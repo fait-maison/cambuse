@@ -1,0 +1,65 @@
+# Architecture technique — Veggie Planner
+
+> La carte technique de Veggie Planner : l'état constaté dans le dépôt en novembre 2026, ce que prévoyait l'ancien PRD (`food-planner-prd.md`, dans l'historique git), et les questions que la refonte ouvre. Le cadrage complet (briques, specs, ADR) viendra à l'étape 9 de la méthode (`methode-design-site-lila.md`).
+
+## État actuel (constaté dans le dépôt, novembre 2026)
+
+### Frontend
+
+- React 18 et Vite 5, en JSX, avec des hooks (dont `useLocalStorage`).
+- Styles en CSS-in-JS (styles en ligne) qui lisent les jetons de `src/tokens.js`. Aucune media query.
+- Pas de routeur : la page affichée est un état de `App.jsx` (`currentPage`). Aucune page n'a sa propre adresse.
+
+### Données
+
+- Tout est dans le `localStorage` du navigateur : rien n'est partagé entre appareils ni entre personnes.
+- Clés : `veggie-recipes`, `veggie-selected`, `veggie-recurring`, `veggie-checked`, `veggie-enseignes`, `veggie-pantry`, `veggie-history`.
+- Au premier lancement, `src/data/demoData.js` remplit la bibliothèque avec 26 recettes, `src/data/defaultEnseignes.js` crée 6 enseignes, et `App.jsx` crée 4 produits récurrents.
+- Une recette contient : un identifiant, un nom, une liste d'ingrédients, une source (`Manuel`, `Import`…), un favori, et pour les recettes de départ une source de protéines, qui n'est plus une exigence. L'URL d'une recette importée n'est pas gardée.
+- L'application n'a pas encore servi : aucune donnée réelle n'est à migrer.
+
+### Backend d'import (`veggie-planner-api/`)
+
+- FastAPI (Python 3.12), avec `recipe-scrapers` et `httpx`.
+- `POST /api/import` : récupère le nom et les ingrédients d'une recette depuis une URL, pour tout site que reconnaît `recipe-scrapers`. `GET /api/health`.
+- Le frontend l'appelle à l'adresse `VITE_API_URL` (`/api` dans l'image Docker, `.env.local` en développement). L'ingress du chart Helm envoie `/api` au backend : même domaine, pas de CORS.
+
+### Déploiement
+
+- Frontend : image Docker multi-stage (build Node 20, service Nginx sur le port 80), `ghcr.io/fait-maison/veggie-planner`.
+- Backend : image `ghcr.io/fait-maison/veggie-planner-api` (port 8000), déclarée dans le chart Helm.
+- Chart Helm `helm/veggie-planner/` : frontend et backend, services ClusterIP, ingress désactivé par défaut.
+- CI GitHub Actions : construit et pousse l'image du frontend, publie le chart Helm sur les tags `v*.*.*`. **Constat : la CI ne construit pas l'image du backend.**
+- Hébergement : sur le NAS (issue #5), où Authelia assure déjà l'authentification unique.
+
+## Ce que prévoyait l'ancien PRD (mars 2026)
+
+| Sujet | Ancien PRD | Aujourd'hui |
+|---|---|---|
+| Frontend | React 18+, hooks, CSS-in-JS avec jetons | Conforme |
+| Backend | Aucun pour le MVP ; une API d'import d'URL (Should), puis l'API Claude pour les suggestions (Could) | Le backend d'import existe ; pas d'API de suggestions |
+| Données | `localStorage`, migration envisageable vers Supabase ou Firebase pour synchroniser plusieurs appareils | `localStorage` |
+| Hébergement | Statique (Vercel, Netlify ou GitHub Pages) | Docker sur le NAS |
+| CI/CD | Déploiement automatique à chaque push (Vercel, Netlify) | GitHub Actions vers GHCR, chart Helm |
+| Charge | Non critique, usage limité à un couple | Ouverture à des foyers de proches |
+
+## Exigences de `PRODUCT.md` qui pèsent sur la technique
+
+- Affichage initial en moins de 2 secondes, interactions en moins de 500 ms.
+- WCAG 2.1 AA.
+- Chrome, Firefox, Safari et Edge, dernières versions stables.
+
+## Ce que la refonte change (à trancher à l'étape 9)
+
+1. **Comptes de proches** : l'authentification passe par Authelia en reverse proxy, qui transmet l'identité de la personne dans un en-tête (`Remote-User`). Pas d'authentification propre à l'application (issue #5). Les comptes sont créés, et chaque personne rattachée à son foyer, hors de l'application, par un membre du foyer d'origine : l'application lit ce rattachement, sans doute via les groupes Authelia (en-tête `Remote-Groups`).
+2. **Données partagées entre appareils** : une semaine se prépare aussi chacun·e sur son appareil, et les courses aussi. Le `localStorage`, même préfixé par personne comme le propose l'issue #5, ne le permet pas : il faut un stockage côté serveur. Le modèle est décidé (novembre 2026) : des **foyers indépendants**, chacun avec ses recettes, ses enseignes, son planning et sa liste ; dans un foyer, tout est commun, idéalement mis à jour en direct sur tous les appareils. Un nouveau foyer démarre à vide : les données de départ actuelles (26 recettes, 6 enseignes, 4 récurrents) deviennent celles du foyer d'origine. À trancher : le stockage, la synchronisation en direct, la lecture du foyer d'une personne, et plus tard la consultation des recettes des autres foyers.
+3. **Téléphone** : l'application doit marcher aussi bien sur téléphone qu'à l'ordinateur (issue #4). Pas besoin de fonctionner sans connexion.
+4. **Adresses** : sans routeur, aucune page n'a d'adresse propre. À reconsidérer avec la navigation et le zoning (étape 7).
+5. **Styles** : garder les styles en ligne ou passer à des feuilles de style avec jetons. À décider avec le design system (étape 10).
+
+## Questions techniques ouvertes
+
+- **Backend d'import sans problème de CORS** (question de l'ancien PRD) : réglée par le backend FastAPI servi sous `/api`, sur le même domaine que le frontend.
+- **Limites du `localStorage`, environ 5 Mo** (question de l'ancien PRD) : sans objet une fois les données côté serveur.
+- **Coût des suggestions IA** (question de l'ancien PRD) : cache, pré-génération mensuelle ? Elles portent l'objectif n° 1 du produit et s'adaptent au régime de chaque foyer.
+- **Issues ouvertes** : ingrédients importés sans quantités (#15), traduits en français (#16), limite de débit sur le backend (#17), audit de sécurité (#18).

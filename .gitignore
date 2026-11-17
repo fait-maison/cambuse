@@ -37,3 +37,6 @@ Thumbs.db
 # Testing
 coverage
 *.lcov
+
+# Skill impeccable : le lanceur retélécharge son binaire
+.claude/skills/impeccable/scripts/bin/

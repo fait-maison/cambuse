@@ -2,14 +2,44 @@
 
 ## Projet
 
-Application web de planification de repas végétariens avec génération de liste de courses.
+Application web de planification des repas et de gestion des courses, née pour un foyer végétarien lillois et ouverte à des foyers de proches. Ce n'est pas une application de recettes : une recette, c'est un nom et ses ingrédients.
+
+## Documents de référence
+
+- `PRODUCT.md` : **seule référence produit** (gabarit impeccable) : publics, objectifs, fonctions et priorités, parcours, contraintes, hors périmètre. Ne pas recréer de PRD séparé : l'ancien (`food-planner-prd.md`, dans l'historique git) y a été fusionné.
+- `DESIGN.md` : règles visuelles et éditoriales. Pour l'instant, seulement le point de départ (constats sur l'existant, pas des décisions).
+- `architecture.md` : état technique constaté, ce que la refonte change, questions techniques ouvertes.
+- `methode-design-site-lila.md` : la méthode de design suivie pour la refonte.
+
+Toute décision prise en conversation est reportée au fil de l'eau dans `PRODUCT.md` ou `DESIGN.md`.
+
+## Refonte en cours
+
+La refonte (issues #3 à #6) suit `methode-design-site-lila.md`, une conversation par étape. Skill `impeccable` dans `.claude/skills/impeccable` (copié du projet LILA).
+
+| Étape | État |
+|---|---|
+| 1. Base produit (`PRODUCT.md`) | Close le 17 novembre 2026 |
+| 2. Benchmark | Suivante |
+| 3. Moodboard | |
+| 4. Premières pistes | Sautée : l'app actuelle en tient lieu |
+| 5. Guidelines (`DESIGN.md` sans valeurs) | |
+| 6. Une piste, palette, typo | Comparaisons sur l'app elle-même, en ne changeant que les jetons |
+| 7. Navigation et zoning | Y trancher le périmètre de la V1 et les priorités « [à fixer] » |
+| 8. Wireframes | Inclut les contenus éditoriaux (étape 11) |
+| 9. Cadrage technique | Stockage serveur, foyers, synchronisation (voir `architecture.md`) |
+| 10. Design system | |
+| 12. Prototype assemblé | Sans doute remplacé par la refonte directement dans l'app |
+
+Planches publiées : aucune pour l'instant.
 
 ## Stack
 
-- **Frontend** : React 18 + Vite 5
+- **Frontend** : React 18 + Vite 5, sans routeur (la page courante est un état de `App.jsx`)
 - **Styles** : CSS-in-JS avec design tokens (`src/tokens.js`)
-- **Runtime** : Nginx (image Docker multi-stage)
-- **CI/CD** : GitHub Actions → GHCR (`ghcr.io/fait-maison/veggie-planner`)
+- **Backend d'import** : `veggie-planner-api/` (FastAPI + recipe-scrapers), sert uniquement à importer une recette depuis une URL (`POST /api/import`)
+- **Runtime** : Nginx (image Docker multi-stage) ; API sur le port 8000
+- **CI/CD** : GitHub Actions → GHCR (`ghcr.io/fait-maison/veggie-planner`). L'image `veggie-planner-api` n'est pas construite par la CI
 
 ## Commandes
 
@@ -17,6 +47,9 @@ Application web de planification de repas végétariens avec génération de lis
 npm run dev      # dev server sur http://localhost:5173
 npm run build    # build de production dans dist/
 npm run preview  # prévisualiser le build
+
+# backend d'import, sur http://localhost:8000
+cd veggie-planner-api && pip3 install -r requirements.txt && python3 -m uvicorn main:app --reload
 ```
 
 ## Structure
@@ -24,18 +57,21 @@ npm run preview  # prévisualiser le build
 ```
 src/
 ├── components/   # Header, Card, Button, Panel
-├── pages/        # PlanningPage, CoursesPage, RecettesPage
-├── data/         # demoData.js (seed localStorage au premier lancement)
+├── pages/        # PlanningPage, RecettesPage, CoursesPage, EnseignesPage, HistoriquePage
+├── data/         # demoData.js, defaultEnseignes.js (seed localStorage au premier lancement)
 ├── hooks/        # useLocalStorage
-├── utils/        # generateShoppingList (dédoublonnage, tri fr)
+├── utils/        # generateShoppingList (dédoublonnage, tri fr), distributeByEnseigne
 ├── tokens.js     # design tokens (couleurs, spacing, radius, shadows)
-└── App.jsx       # routing, état partagé (recipes, selectedRecipes, recurringItems)
+└── App.jsx       # navigation, état partagé (recettes, plats choisis, récurrents, enseignes, garde-manger, historique)
+veggie-planner-api/   # backend d'import de recettes
+helm/veggie-planner/  # chart Helm (frontend + backend)
 ```
 
 ## Déploiement
 
-- **Docker** : port 80 (Nginx)
-- **Helm chart** : `helm/veggie-planner/` (ClusterIP, ingress désactivé par défaut)
+- **Docker** : frontend sur le port 80 (Nginx), backend sur le port 8000
+- **Helm chart** : `helm/veggie-planner/` (ClusterIP, ingress désactivé par défaut ; l'ingress envoie `/api` au backend)
+- **Hébergement** : le NAS, derrière Authelia
 
 ```bash
 helm lint helm/veggie-planner/
@@ -43,16 +79,12 @@ helm template veggie-planner helm/veggie-planner/
 helm install veggie-planner helm/veggie-planner/ --set ingress.enabled=true
 ```
 
-## État du MVP (mars 2026)
+## État de l'application (novembre 2026)
 
-Toutes les fonctionnalités "Must" du PRD sont implémentées :
-- Planning + sélection de recettes (localStorage)
-- Génération de liste de courses avec dédoublonnage
-- Page Courses : 2 colonnes (ingrédients | récurrents), cases à cocher, ajout manuel, déduplication inter-colonnes et intra-liste, persistance des états cochés (`veggie-checked`)
-- Page Recettes : bibliothèque, recherche, favoris, ajout manuel, édition des ingrédients (modal), suppression
-- Persistance complète en localStorage
-
-Page Enseignes : navigation présente, non implémentée (Phase 2).
+- En place : planning (« Ma liste »), bibliothèque (recherche, favoris, ajout manuel, import d'URL, édition des ingrédients, suppression), liste de courses (dédoublonnage, récurrents, ajout manuel, cases à cocher, répartition par enseigne au glisser-déposer), garde-manger, enseignes, historique (archiver, reprendre).
+- Pas encore : suggestions de recettes (le Planning liste toute la bibliothèque), foyers et comptes (#5), version téléphone (#4).
+- L'application n'a encore jamais servi au quotidien : aucune donnée réelle à migrer.
+- Le détail fonction par fonction est dans `PRODUCT.md` (section Capabilities and Constraints).
 
 ## Gestion du backlog
 
@@ -60,12 +92,13 @@ Page Enseignes : navigation présente, non implémentée (Phase 2).
 - Projet GitHub : `https://github.com/orgs/fait-maison/projects/1`
 - `gh` est authentifié avec le compte `ClementineYadro`
 - Un workflow GitHub ajoute automatiquement toute nouvelle issue au projet — **ne pas faire `gh project item-add` manuellement**
-- Authentification : Authelia (SSO sur le NAS) — pour toute feature nécessitant de l'auth ou de l'isolation par utilisateur, s'appuyer sur Authelia via reverse proxy plutôt que de réimplémenter un système d'auth
+- Authentification : Authelia (SSO sur le NAS) — pour toute feature nécessitant de l'auth ou de l'isolation par utilisateur, s'appuyer sur Authelia via reverse proxy plutôt que de réimplémenter un système d'auth. La création des comptes et leur rattachement à un foyer se font hors de l'application
 
 ## Notes
 
-- Pas de backend — tout en localStorage
-- `demoData.js` sert uniquement de seed au premier lancement (si localStorage vide)
-- Palette : sage green, terracotta, cream
-- La source de protéines n'est plus affichée dans l'UI — c'est un critère réservé aux futures suggestions depuis des sites externes (Phase 4)
-- Clés localStorage : `veggie-recipes`, `veggie-selected`, `veggie-recurring`, `veggie-checked`
+- Données en localStorage, par navigateur ; les foyers partagés demanderont un stockage côté serveur (voir `architecture.md`)
+- `demoData.js` sert uniquement de seed au premier lancement (si localStorage vide) : ce sont les recettes du foyer d'origine. Un nouveau foyer démarrera à vide
+- Source de protéines : retirée de l'interface (mars 2026) puis des exigences (novembre 2026) ; le champ `protein` subsiste dans les recettes de départ
+- Saisonnalité et fonctionnement hors connexion : hors périmètre
+- Clés localStorage : `veggie-recipes`, `veggie-selected`, `veggie-recurring`, `veggie-checked`, `veggie-enseignes`, `veggie-pantry`, `veggie-history`
+- Écriture inclusive (point médian)
