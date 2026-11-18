@@ -40,7 +40,7 @@ Pour l'instant, ce document contient le **point de départ** (ce que l'ancien PR
 
 ## Ce que dit le moodboard (novembre 2026)
 
-Planche : https://claude.ai/artifact/At55zEfqrpsK2ZUT76Jiaf. Relevé « Ce qui revient » du 17 novembre 2026 : 14 références gardées, 8 écartées, collecte encore ouverte. Ce sont des constats qui serviront à écrire les guidelines à l'étape 5.
+Planche : https://claude.ai/artifact/At55zEfqrpsK2ZUT76Jiaf, instantané figé dans `moodboard/index.html`. Relevé « Ce qui revient » final : 14 références gardées, 8 écartées, collecte close le 18 novembre 2026. Ce sont des constats qui servent de point de départ aux guidelines de l'étape 5.
 
 ### Principes posés pendant le tri
 

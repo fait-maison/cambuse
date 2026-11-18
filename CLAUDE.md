@@ -21,9 +21,9 @@ La refonte (issues #3 à #6) suit `methode-design-site-lila.md`, une conversatio
 |---|---|
 | 1. Base produit (`PRODUCT.md`) | Close le 17 novembre 2026 |
 | 2. Benchmark | Close le 18 novembre 2026 : planche figée dans `benchmark/`, quatre pistes reportées dans `PRODUCT.md` |
-| 3. Moodboard | En cours : relevé du 17 novembre 2026 (14 références gardées, 8 écartées) reporté dans `DESIGN.md` ; collecte encore ouverte |
+| 3. Moodboard | Close le 18 novembre 2026 : 14 références gardées, 8 écartées ; relevé reporté dans `DESIGN.md`, instantané figé dans `moodboard/` |
 | 4. Premières pistes | Sautée : l'app actuelle en tient lieu |
-| 5. Guidelines (`DESIGN.md` sans valeurs) | |
+| 5. Guidelines (`DESIGN.md` sans valeurs) | Suivante |
 | 6. Une piste, palette, typo | Comparaisons sur l'app elle-même, en ne changeant que les jetons |
 | 7. Navigation et zoning | Y trancher le périmètre de la V1 et les priorités « [à fixer] » |
 | 8. Wireframes | Inclut les contenus éditoriaux (étape 11) |
@@ -34,7 +34,7 @@ La refonte (issues #3 à #6) suit `methode-design-site-lila.md`, une conversatio
 Planches publiées (artifacts privés claude.ai) :
 
 - Benchmark (figé, ne plus republier) : https://claude.ai/artifact/CrTxva6SJjD3w4iw6uXxA4 — source dans `benchmark/` (captures dans `benchmark/shots/`)
-- Moodboard : https://claude.ai/artifact/At55zEfqrpsK2ZUT76Jiaf — source de la page dans `moodboard/index.html` ; références et relevé dans la base partagée de l'artifact (collection `refs`, document `releve/courant`), pas dans le dépôt
+- Moodboard : https://claude.ai/artifact/At55zEfqrpsK2ZUT76Jiaf — instantané figé dans `moodboard/index.html` (références et relevé embarqués, captures dans `moodboard/shots/`, s'ouvre sans connexion, ne se republie plus). La planche vivante garde sa base partagée (collection `refs`, document `releve/courant`)
 
 ## Stack
 
