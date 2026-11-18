@@ -20,7 +20,7 @@ La refonte (issues #3 à #6) suit `methode-design-site-lila.md`, une conversatio
 | Étape | État |
 |---|---|
 | 1. Base produit (`PRODUCT.md`) | Close le 17 novembre 2026 |
-| 2. Benchmark | En cours : planche publiée le 17 novembre 2026, à relire (`benchmark/`) |
+| 2. Benchmark | Close le 18 novembre 2026 : planche figée dans `benchmark/`, quatre pistes reportées dans `PRODUCT.md` |
 | 3. Moodboard | En cours : relevé du 17 novembre 2026 (14 références gardées, 8 écartées) reporté dans `DESIGN.md` ; collecte encore ouverte |
 | 4. Premières pistes | Sautée : l'app actuelle en tient lieu |
 | 5. Guidelines (`DESIGN.md` sans valeurs) | |
@@ -33,7 +33,7 @@ La refonte (issues #3 à #6) suit `methode-design-site-lila.md`, une conversatio
 
 Planches publiées (artifacts privés claude.ai) :
 
-- Benchmark : https://claude.ai/artifact/CrTxva6SJjD3w4iw6uXxA4 — source dans `benchmark/` (captures dans `benchmark/shots/`)
+- Benchmark (figé, ne plus republier) : https://claude.ai/artifact/CrTxva6SJjD3w4iw6uXxA4 — source dans `benchmark/` (captures dans `benchmark/shots/`)
 - Moodboard : https://claude.ai/artifact/At55zEfqrpsK2ZUT76Jiaf — source de la page dans `moodboard/index.html` ; références et relevé dans la base partagée de l'artifact (collection `refs`, document `releve/courant`), pas dans le dépôt
 
 ## Stack

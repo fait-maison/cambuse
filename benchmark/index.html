@@ -1,0 +1,724 @@
+<title>Benchmark Veggie Planner</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Schibsted+Grotesk:wght@600;700;800&display=swap">
+<style>
+/* Layout : rapport à une colonne ; bandes de captures qui défilent à l'horizontale ; grille comparative à première colonne collée. Tons neutres de dossier de travail : la planche ne préjuge pas de l'identité de Veggie Planner. */
+:root {
+  --bg: #f2f3f0;
+  --surface: #ffffff;
+  --ink: #17191b;
+  --muted: #5a605c;
+  --line: #d8dcd6;
+  --accent: #2949b8;
+  --accent-soft: #e7ebfa;
+  --mark: #fff4c2;
+  --good: #1d7a4d;
+  --good-soft: #e2f2e8;
+  --bad: #b3362b;
+  --bad-soft: #fbe8e5;
+  --mid: #8a5a00;
+  --mid-soft: #fbf0d6;
+  --shadow: 0 1px 2px rgb(20 24 22 / .06), 0 6px 18px rgb(20 24 22 / .07);
+  --display: "Schibsted Grotesk", "Arial Narrow", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121416; --surface: #1a1d20; --ink: #eceeec; --muted: #a3aaa5; --line: #2c3134;
+    --accent: #9fb1ff; --accent-soft: #222a48; --mark: #38331a;
+    --good: #6fd39f; --good-soft: #16291f; --bad: #ff9a8f; --bad-soft: #331b19; --mid: #e6b955; --mid-soft: #2e2513;
+    --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 6px 18px rgb(0 0 0 / .3);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121416; --surface: #1a1d20; --ink: #eceeec; --muted: #a3aaa5; --line: #2c3134;
+  --accent: #9fb1ff; --accent-soft: #222a48; --mark: #38331a;
+  --good: #6fd39f; --good-soft: #16291f; --bad: #ff9a8f; --bad-soft: #331b19; --mid: #e6b955; --mid-soft: #2e2513;
+  --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 6px 18px rgb(0 0 0 / .3);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.55 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 56px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h2 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); font-weight: 800; letter-spacing: -.01em; }
+h3 { font-size: 1.2rem; font-weight: 700; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+.eyebrow { font: 500 .78rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 1.12rem; color: var(--ink); max-width: 64ch; }
+.note { color: var(--muted); font-size: .93rem; max-width: 72ch; }
+
+/* En-tête */
+.top { padding-top: 40px; display: grid; gap: 18px; }
+.top h1 { font-size: clamp(2rem, 5.4vw, 3.4rem); font-weight: 800; letter-spacing: -.02em; max-width: 18ch; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 4px 0 0; }
+.facts div { display: grid; gap: 2px; min-width: 0; }
+.facts dt { font: 500 .72rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 0; font-size: .95rem; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; margin-top: 6px; }
+.toc a { display: inline-block; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); text-decoration: none; color: var(--ink); font-size: .92rem; }
+.toc a:hover { border-color: var(--accent); color: var(--accent); }
+
+section { display: grid; gap: 20px; scroll-margin-top: 16px; }
+.section-head { display: grid; gap: 8px; }
+
+/* À retenir */
+.takeaways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.take { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: grid; gap: 12px; align-content: start; }
+.take h3 { display: flex; align-items: center; gap: 10px; font-size: 1.05rem; }
+.take h3::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: currentColor; flex: none; }
+.take.good h3 { color: var(--good); }
+.take.bad h3 { color: var(--bad); }
+.take.own h3 { color: var(--accent); }
+.take li { font-size: .95rem; }
+.src { color: var(--muted); font-size: .86rem; }
+
+/* Grille */
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: separate; border-spacing: 0; min-width: 1060px; width: 100%; font-size: .86rem; line-height: 1.45; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+tr:last-child th, tr:last-child td { border-bottom: 0; }
+thead th { font: 600 .82rem/1.3 var(--body); background: var(--surface); position: sticky; top: 0; }
+thead th small { display: block; font: 400 .72rem/1.3 var(--mono); color: var(--muted); margin-top: 2px; }
+tbody th { font-weight: 600; width: 150px; }
+th:first-child { position: sticky; left: 0; background: var(--surface); z-index: 1; border-right: 1px solid var(--line); }
+.vp { background: var(--mark); }
+thead th.vp { background: var(--mark); }
+.pill { display: inline-block; font: 500 .68rem/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; padding: 3px 6px; border-radius: 4px; vertical-align: 1px; margin-left: 2px; white-space: nowrap; }
+.pill.pay { background: var(--mid-soft); color: var(--mid); }
+.na { color: var(--muted); font-style: italic; }
+
+/* Fiches */
+.fiches { display: grid; gap: 28px; }
+.fiche { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: grid; gap: 18px; box-shadow: var(--shadow); min-width: 0; }
+.fiche.start { border-color: var(--ink); }
+.fiche-head { display: grid; gap: 6px; }
+.fiche-head h3 { font-size: 1.45rem; font-weight: 800; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.tag { font: 500 .7rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 5px 8px; border-radius: 4px; background: var(--ink); color: var(--surface); }
+.meta { font: 400 .8rem/1.5 var(--mono); color: var(--muted); }
+.shots { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x proximity; min-width: 0; }
+.shots figure { margin: 0; flex: none; width: min-content; display: grid; gap: 8px; scroll-snap-align: start; }
+.shots img { height: clamp(300px, 58vw, 440px); width: auto; max-width: none; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); display: block; }
+.shots figcaption { font-size: .82rem; color: var(--muted); line-height: 1.4; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+.cols h4 { margin: 0 0 8px; font: 600 .78rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.verdict { list-style: none; padding: 0; }
+.verdict li { padding-left: 26px; position: relative; font-size: .95rem; }
+.verdict li::before { position: absolute; left: 0; top: 1px; width: 18px; height: 18px; border-radius: 4px; font: 600 .8rem/18px var(--mono); text-align: center; }
+.verdict .plus::before { content: "+"; background: var(--good-soft); color: var(--good); }
+.verdict .minus::before { content: "−"; background: var(--bad-soft); color: var(--bad); }
+
+/* Pistes */
+.pistes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.piste { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: grid; gap: 10px; align-content: start; }
+.piste .fn { font: 500 .74rem/1.3 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--accent); }
+.piste h3 { font-size: 1.12rem; }
+.piste p, .piste li { font-size: .95rem; }
+.piste .notkept { justify-self: start; font-size: .84rem; padding: 4px 10px; border-radius: 6px; border: 1px dashed var(--line); color: var(--muted); }
+.piste .decided { justify-self: start; font-size: .84rem; padding: 4px 10px; border-radius: 6px; background: var(--good-soft); color: var(--good); }
+
+/* Pied */
+.sources { border-top: 1px solid var(--line); padding-top: 24px; display: grid; gap: 12px; }
+.sources h2 { font-size: 1.2rem; }
+.sources li, .sources p { font-size: .88rem; color: var(--muted); }
+.sources a { word-break: break-word; }
+
+@media (max-width: 820px) {
+  .takeaways, .pistes, .cols { grid-template-columns: minmax(0, 1fr); }
+  .fiche { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow">Veggie Planner · refonte · étape 2 de la méthode</p>
+  <h1>Benchmark des applis de repas et de courses</h1>
+  <p class="lede">Ce que font six applis comparables pour choisir les plats de la semaine, faire la liste et les courses, et ce que Veggie Planner peut en tirer. L'app actuelle sert de point de départ.</p>
+  <dl class="facts">
+    <div><dt>Consulté le</dt><dd>17 novembre 2026</dd></div>
+    <div><dt>Sources</dt><dd>Fiches App Store France des éditeurs ; app actuelle capturée en local</dd></div>
+    <div><dt>Statut</dt><dd>Close le 18 novembre 2026, planche figée</dd></div>
+  </dl>
+  <ul class="toc" aria-label="Sommaire">
+    <li><a href="#retenir">À retenir</a></li>
+    <li><a href="#grille">La grille</a></li>
+    <li><a href="#fiches">Les fiches</a></li>
+    <li><a href="#pistes">Pistes pour Veggie Planner</a></li>
+  </ul>
+</header>
+
+<section id="retenir" aria-labelledby="retenir-t">
+  <div class="section-head">
+    <h2 id="retenir-t">À retenir</h2>
+    <p class="note">Jugé à l'aune de <code>PRODUCT.md</code> : planifier et faire les courses, pas cuisiner ; ses propres recettes d'abord ; des commerces de quartier ; à plusieurs, sur tous les appareils.</p>
+  </div>
+  <div class="takeaways">
+    <div class="take good">
+      <h3>Ce qui marche</h3>
+      <ul>
+        <li>Une liste de plats sans jours. <span class="src">Jow, file d'attente d'AnyList et de Samsung Food</span></li>
+        <li>Ressortir ses propres recettes oubliées. <span class="src">AnyList « Make It Again », Samsung Food « Previous »</span></li>
+        <li>Remplacer une suggestion d'un geste. <span class="src">Jow</span></li>
+        <li>Chaque article dit pour quelle recette il est là. <span class="src">Paprika, AnyList</span></li>
+        <li>La liste partagée, cochée en temps réel. <span class="src">Bring!, AnyList, Menu de la Semaine</span></li>
+        <li>Des vignettes dessinées plutôt que des photos. <span class="src">Bring!</span></li>
+      </ul>
+    </div>
+    <div class="take bad">
+      <h3>Ce qui ne nous va pas</h3>
+      <ul>
+        <li>La recette complète au centre : étapes, portions, minuteurs, vidéos, nutrition.</li>
+        <li>Les catalogues fermés et le drive des grandes enseignes. <span class="src">Jow, Samsung Food</span></li>
+        <li>Le calendrier repas par repas, lourd pour 7 à 10 plats. <span class="src">Paprika, Menu de la Semaine</span></li>
+        <li>Offres, prospectus, cartes de fidélité, scores santé. <span class="src">Bring!, Samsung Food</span></li>
+        <li>La synchro, les magasins ou le garde-manger réservés à l'abonnement. <span class="src">Paprika, AnyList, Samsung Food</span></li>
+        <li>Une photo de plat sur chaque écran. <span class="src">toutes sauf Bring!</span></li>
+      </ul>
+    </div>
+    <div class="take own">
+      <h3>Ce que personne ne fait</h3>
+      <ul>
+        <li>Une recette réduite à son nom et ses ingrédients.</li>
+        <li>Une liste rangée par commerce de quartier. Rattacher un article à un magasin reste rare : AnyList le fait en payant, Menu de la Semaine semble le proposer.</li>
+        <li>Un outil privé, entre proches, sans abonnement ni publicité.</li>
+        <li>Un foyer qui démarre à vide : toutes les autres partent d'un catalogue.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="grille" aria-labelledby="grille-t">
+  <div class="section-head">
+    <h2 id="grille-t">La grille</h2>
+    <p class="note">D'après les descriptions et les captures des éditeurs. « Non indiqué » : rien dans la fiche ni dans les captures. La colonne surlignée est l'app actuelle.</p>
+  </div>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Grille comparative, défilable à l'horizontale">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Critère</th>
+          <th scope="col" class="vp">Veggie Planner<small>app actuelle</small></th>
+          <th scope="col">Jow<small>4,8 · 49 059 notes</small></th>
+          <th scope="col">Samsung Food<small>4,6 · 95 notes</small></th>
+          <th scope="col">AnyList<small>4,6 · 131 notes</small></th>
+          <th scope="col">Paprika 4<small>4,7 · 283 notes</small></th>
+          <th scope="col">Menu de la Semaine<small>4,5 · 383 notes</small></th>
+          <th scope="col">Bring!<small>4,7 · 28 338 notes</small></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Forme du planning</th>
+          <td class="vp">Liste de plats, sans jours (« Ma liste »)</td>
+          <td>Liste de recettes, sans jours (« Mon menu »)</td>
+          <td>Semaine par jours, plus une file d'attente</td>
+          <td>Calendrier par jour, plus une file d'attente</td>
+          <td>Jour, semaine ou mois, repas par repas ; menus réutilisables</td>
+          <td>Calendrier par jour et par repas, collations comprises</td>
+          <td>Pas de planning</td>
+        </tr>
+        <tr>
+          <th scope="row">Suggestions</th>
+          <td class="vp">Aucune : toute la bibliothèque est proposée</td>
+          <td>Selon le foyer, les goûts, les régimes, les ustensiles ; « Remplacer »</td>
+          <td>D'après ce qu'on mange et enregistre ; plans par IA <span class="pill pay">payant</span></td>
+          <td>Tirées de ses recettes : « Quick Prep », « Make It Again »</td>
+          <td>Aucune</td>
+          <td>Générateur selon régime, allergies et garde-manger</td>
+          <td>Catalogue de recettes éditorial</td>
+        </tr>
+        <tr>
+          <th scope="row">D'où viennent les recettes</th>
+          <td class="vp">Les siennes : saisie, import d'URL</td>
+          <td>Catalogue Jow, plus de 5 000 recettes</td>
+          <td>Catalogue public de 240 000 recettes, import de tout site</td>
+          <td>Les siennes : import web, saisie</td>
+          <td>Les siennes : sites, réseaux sociaux, scan <span class="pill pay">payant</span>, saisie</td>
+          <td>Les siennes (URL, photo) et des recettes suggérées</td>
+          <td>Ingrédients importés de sites, catalogue</td>
+        </tr>
+        <tr>
+          <th scope="row">Fiche recette</th>
+          <td class="vp">Nom et ingrédients</td>
+          <td>Complète, tutoriels vidéo</td>
+          <td>Complète, cuisson guidée, nutrition</td>
+          <td>Complète, mise à l'échelle</td>
+          <td>Complète, mode cuisine mains libres, minuteurs</td>
+          <td>Complète, calories et macros</td>
+          <td>Ingrédients et portions</td>
+        </tr>
+        <tr>
+          <th scope="row">Liste générée</th>
+          <td class="vp">Dédoublonnée, sans quantités</td>
+          <td>Quantités ajustées au foyer, prix, panier de drive</td>
+          <td>Avec quantités</td>
+          <td>Avec quantités et recette d'origine</td>
+          <td>Articles identiques regroupés, recette d'origine</td>
+          <td>D'après les repas planifiés et le stock</td>
+          <td>Par import des ingrédients d'une recette</td>
+        </tr>
+        <tr>
+          <th scope="row">Rangement en magasin</th>
+          <td class="vp">Par enseigne, au glisser-déposer</td>
+          <td>Par rayon de l'enseigne de drive</td>
+          <td><span class="na">Non indiqué</span></td>
+          <td>Catégories réordonnables selon le magasin ; par magasin <span class="pill pay">payant</span></td>
+          <td>Par allée</td>
+          <td>Par catégorie ; « Afficher la boutique » semble rattacher l'article à un magasin</td>
+          <td>Tri automatique, adaptable aux rayons ; listes multiples</td>
+        </tr>
+        <tr>
+          <th scope="row">Produits habituels</th>
+          <td class="vp">Récurrents cochés par défaut</td>
+          <td>« Liste magique » de produits favoris</td>
+          <td><span class="na">Non indiqué</span></td>
+          <td>Autocomplétion à la saisie</td>
+          <td><span class="na">Non indiqué</span></td>
+          <td><span class="na">Non indiqué</span></td>
+          <td>« Utilisé récemment », suggestions à la saisie</td>
+        </tr>
+        <tr>
+          <th scope="row">Garde-manger</th>
+          <td class="vp">Ses ingrédients sortent de la liste</td>
+          <td><span class="na">Non indiqué</span></td>
+          <td>Automatisé, avec suggestions <span class="pill pay">payant</span></td>
+          <td><span class="na">Non indiqué</span></td>
+          <td>Suivi du garde-manger</td>
+          <td>Frigo et garde-manger, menus générés avec</td>
+          <td>Non</td>
+        </tr>
+        <tr>
+          <th scope="row">À plusieurs</th>
+          <td class="vp">Non : tout reste dans un navigateur</td>
+          <td><span class="na">Non indiqué</span></td>
+          <td>Listes et plans partagés</td>
+          <td>Liste partagée, cochée en temps réel</td>
+          <td>Synchro, comptes famille <span class="pill pay">payant</span></td>
+          <td>Plan et liste partagés en temps réel</td>
+          <td>Listes partagées en temps réel, notifications</td>
+        </tr>
+        <tr>
+          <th scope="row">Appareils</th>
+          <td class="vp">Ordinateur ; déborde sur téléphone</td>
+          <td>iPhone, iPad</td>
+          <td>iPhone, iPad, web</td>
+          <td>iPhone ; ordinateur et montre <span class="pill pay">payant</span></td>
+          <td>Téléphone, tablette, ordinateur ; hors ligne</td>
+          <td>iPhone, iPad</td>
+          <td>Téléphone, tablette, montre, web</td>
+        </tr>
+        <tr>
+          <th scope="row">Modèle</th>
+          <td class="vp">Privé, gratuit, sans publicité</td>
+          <td>Gratuit ; le panier part en drive ou en livraison</td>
+          <td>Gratuit, plus Samsung Food+</td>
+          <td>Gratuit, plus AnyList Complete</td>
+          <td>Gratuit jusqu'à 50 recettes, plus Premium</td>
+          <td>Gratuit au téléchargement</td>
+          <td>Gratuit ; offres et prospectus des magasins</td>
+        </tr>
+        <tr>
+          <th scope="row">Images</th>
+          <td class="vp">Aucune</td>
+          <td>Photos de plats partout</td>
+          <td>Photos de plats partout</td>
+          <td>Photos de plats</td>
+          <td>Vignettes photo des recettes</td>
+          <td>Photos de plats</td>
+          <td>Vignettes dessinées par article</td>
+        </tr>
+        <tr>
+          <th scope="row">Langue et ton</th>
+          <td class="vp">Vouvoie ; « Ma liste », « Ce que j'ai déjà »</td>
+          <td>Vouvoie ; « Mon menu », « Mon panier »</td>
+          <td>Fiche en français, captures en anglais</td>
+          <td>Anglais seulement</td>
+          <td>Vouvoie</td>
+          <td>Vouvoie</td>
+          <td>Tutoie ; « J'ai aussi besoin… »</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="fiches" aria-labelledby="fiches-t">
+  <div class="section-head">
+    <h2 id="fiches-t">Les fiches</h2>
+    <p class="note">Les captures des applis sont les visuels promotionnels de leur fiche App Store, pas l'app en usage. Les bandes de captures défilent à l'horizontale.</p>
+  </div>
+  <div class="fiches">
+
+    <article class="fiche start" id="veggie">
+      <div class="fiche-head">
+        <h3><span class="tag">Point de départ</span>Veggie Planner</h3>
+        <p class="meta">App actuelle · web · données dans le navigateur · jamais utilisée au quotidien · capturée avec les recettes de départ et 6 plats choisis</p>
+      </div>
+      <div class="shots">
+        <figure><img src="shots/veggie-desktop-planning.webp" width="1600" height="1000" alt="Page Planning sur ordinateur : grille de recettes en suggestions, six cochées, et Ma liste à droite avec les six plats numérotés." loading="lazy"><figcaption>Planning : toute la bibliothèque en « suggestions », « Ma liste » à droite.</figcaption></figure>
+        <figure><img src="shots/veggie-desktop-courses.webp" width="1600" height="1000" alt="Page Courses sur ordinateur : bloc Ce que j'ai déjà, puis une liste À distribuer dont chaque article porte l'étiquette Recette." loading="lazy"><figcaption>Courses : 51 articles pour 6 plats, tous marqués « Recette », sans dire laquelle.</figcaption></figure>
+        <figure><img src="shots/veggie-desktop-recettes.webp" width="1600" height="1000" alt="Page Recettes sur ordinateur : liste de recettes avec leurs ingrédients, un cœur, un crayon et une corbeille." loading="lazy"><figcaption>Recettes : nom, ingrédients, favori, modifier, supprimer.</figcaption></figure>
+        <figure><img src="shots/veggie-mobile-planning.webp" width="780" height="1688" alt="Page Planning sur téléphone : la grille de recettes et la navigation sont coupées par le bord droit de l'écran." loading="lazy"><figcaption>Sur téléphone, la page fait 621 px pour 390 : « Ma liste » et la navigation sortent de l'écran.</figcaption></figure>
+        <figure><img src="shots/veggie-mobile-courses.webp" width="780" height="1688" alt="Page Courses sur téléphone : titre, bloc Ce que j'ai déjà et début de la liste." loading="lazy"><figcaption>Courses sur téléphone : le garde-manger passe avant la liste.</figcaption></figure>
+      </div>
+      <div class="cols">
+        <div>
+          <h4>Ce que ça fait</h4>
+          <ul>
+            <li>Toutes les recettes sont proposées ; un clic les ajoute à « Ma liste », numérotée.</li>
+            <li>La liste de courses réunit les ingrédients et les récurrents, avec un compteur.</li>
+            <li>Les articles se glissent vers des enseignes, vides au départ : tout commence « À distribuer ».</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Constats</h4>
+          <ul class="verdict">
+            <li class="plus">Une liste sans jours, choisie en un clic, avec une coche nette.</li>
+            <li class="minus">Pas de vraie suggestion : rien ne sert l'objectif n° 1.</li>
+            <li class="minus">Un article ne dit pas pour quel plat il est là.</li>
+            <li class="minus">Inutilisable sur téléphone en l'état.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="fiche" id="jow">
+      <div class="fiche-head">
+        <h3>Jow</h3>
+        <p class="meta">Jow · gratuit · 4,8 sur l'App Store France (49 059 notes) · iPhone, iPad · plus de 6 000 magasins de grandes enseignes en drive ou livraison</p>
+      </div>
+      <div class="shots">
+        <figure><img src="shots/jow-1.webp" width="600" height="1067" alt="Écran Mon menu de Jow : 5 recettes sélectionnées, réglages Foyer, Régimes, Goûts, Équipement, et un bouton Remplacer sous chaque recette." loading="lazy"><figcaption>« Mon menu » : 5 recettes pour le foyer, chacune remplaçable.</figcaption></figure>
+        <figure><img src="shots/jow-2.webp" width="600" height="1067" alt="Catalogue de recettes Jow en grille de photos, avec des onglets Express, New, Familial, Brunch." loading="lazy"><figcaption>Le catalogue, par envies.</figcaption></figure>
+        <figure><img src="shots/jow-3.webp" width="600" height="1067" alt="Écran Mon panier de Jow : produits avec quantité, prix et bouton Changer." loading="lazy"><figcaption>Le panier se remplit, quantités et prix compris.</figcaption></figure>
+        <figure><img src="shots/jow-4.webp" width="600" height="1067" alt="Écran Rayons de Jow : liste magique de produits et rayons du magasin." loading="lazy"><figcaption>On complète par rayon avec ses produits habituels.</figcaption></figure>
+      </div>
+      <div class="cols">
+        <div>
+          <h4>Ce que ça fait</h4>
+          <ul>
+            <li>Un profil du foyer (taille, régimes, goûts, ustensiles), puis des recettes proposées.</li>
+            <li>Chaque recette du menu se remplace ou se retire.</li>
+            <li>Le panier se remplit avec les bonnes quantités et part en drive ou en livraison.</li>
+            <li>Des tutoriels vidéo pour cuisiner.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Pour Veggie Planner</h4>
+          <ul class="verdict">
+            <li class="plus">Le menu est une liste de recettes, sans jours.</li>
+            <li class="plus">« Remplacer » en un geste.</li>
+            <li class="plus">Le régime posé au départ, pour des suggestions adaptées au foyer.</li>
+            <li class="minus">Catalogue fermé : on ne planifie pas ses propres recettes.</li>
+            <li class="minus">Tout mène au drive des grandes surfaces, l'inverse des commerces de quartier.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="fiche" id="samsungfood">
+      <div class="fiche-head">
+        <h3>Samsung Food</h3>
+        <p class="meta">Foodient Ltd · gratuit, Samsung Food+ payant · 4,6 sur l'App Store France (95 notes) · iPhone, iPad, web</p>
+      </div>
+      <div class="shots">
+        <figure><img src="shots/samsungfood-1.webp" width="600" height="1067" alt="Écran Plan de Samsung Food : onglets Plan, For you, Queue, Previous ; semaine en cours, file d'attente, repas du jour." loading="lazy"><figcaption>« Plan » : la semaine par jours, avec une file d'attente.</figcaption></figure>
+        <figure><img src="shots/samsungfood-2.webp" width="600" height="1067" alt="Liste de recettes cochées dans Samsung Food." loading="lazy"><figcaption>Des recettes cochées pour la semaine.</figcaption></figure>
+        <figure><img src="shots/samsungfood-5.webp" width="600" height="1067" alt="Feuille de partage du téléphone avec l'icône Samsung Food pour enregistrer une recette." loading="lazy"><figcaption>Enregistrer une recette depuis n'importe quelle appli.</figcaption></figure>
+        <figure><img src="shots/samsungfood-6.webp" width="600" height="1067" alt="Liste de courses Samsung Food avec quantités et cases à cocher." loading="lazy"><figcaption>La liste, avec quantités.</figcaption></figure>
+      </div>
+      <div class="cols">
+        <div>
+          <h4>Ce que ça fait</h4>
+          <ul>
+            <li>Un plan de la semaine, une file d'attente d'envies, « For you » et « Previous ».</li>
+            <li>Recettes publiques, communautés, notes, scores santé.</li>
+            <li>Import de tout site, listes partagées, livraison de courses.</li>
+            <li>IA, garde-manger et suivi nutritionnel avec l'abonnement.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Pour Veggie Planner</h4>
+          <ul class="verdict">
+            <li class="plus">« Previous » : revoir ce qu'on a déjà mangé.</li>
+            <li class="plus">Une file d'attente d'envies avant de planifier.</li>
+            <li class="plus">Enregistrer depuis le partage du téléphone.</li>
+            <li class="minus">Surchargée : communautés, nutrition, scores santé.</li>
+            <li class="minus">IA et garde-manger payants.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="fiche" id="anylist">
+      <div class="fiche-head">
+        <h3>AnyList</h3>
+        <p class="meta">Purple Cover, Inc. · gratuit, AnyList Complete payant · 4,6 sur l'App Store France (131 notes) · en anglais seulement</p>
+      </div>
+      <div class="shots">
+        <figure><img src="shots/anylist-0.webp" width="598" height="1300" alt="Liste de courses AnyList partagée, rangée par catégories, avec la recette d'origine sous un article." loading="lazy"><figcaption>Liste partagée, rangée par catégorie, avec la recette d'origine.</figcaption></figure>
+        <figure><img src="shots/anylist-4.webp" width="598" height="1300" alt="Calendrier mensuel des repas dans AnyList et repas du jour." loading="lazy"><figcaption>Calendrier des repas, puis la liste.</figcaption></figure>
+        <figure><img src="shots/anylist-5.webp" width="598" height="1300" alt="File d'attente des recettes à planifier dans AnyList." loading="lazy"><figcaption>La file d'attente des envies.</figcaption></figure>
+        <figure><img src="shots/anylist-6.webp" width="598" height="1300" alt="Suggestions AnyList : Quick Prep, Time Intensive, Make It Again." loading="lazy"><figcaption>Suggestions tirées de ses recettes, dont « Make It Again ».</figcaption></figure>
+      </div>
+      <div class="cols">
+        <div>
+          <h4>Ce que ça fait</h4>
+          <ul>
+            <li>Une liste partagée, cochée en temps réel, rangée par catégories réordonnables selon le magasin.</li>
+            <li>Des recettes importées du web, un calendrier des repas qui remplit la liste.</li>
+            <li>Une file d'attente et des suggestions tirées de ses propres recettes.</li>
+            <li>Magasins, ordinateur et montre avec l'abonnement.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Pour Veggie Planner</h4>
+          <ul class="verdict">
+            <li class="plus">« Make It Again » : ressortir ses recettes, l'objectif n° 1 sans IA.</li>
+            <li class="plus">Chaque article dit pour quelle recette il est là.</li>
+            <li class="plus">Le temps réel, présenté comme la promesse principale.</li>
+            <li class="minus">Ranger par magasin est payant.</li>
+            <li class="minus">En anglais.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="fiche" id="paprika">
+      <div class="fiche-head">
+        <h3>Paprika 4</h3>
+        <p class="meta">Hindsight Labs LLC · gratuit jusqu'à 50 recettes sur un appareil, Premium pour le reste · 4,7 sur l'App Store France (283 notes) · téléphone, tablette, ordinateur · fonctionne hors ligne</p>
+      </div>
+      <div class="shots">
+        <figure><img src="shots/paprika-0.webp" width="598" height="1300" alt="Bibliothèque de recettes Paprika avec vignettes photo et notes." loading="lazy"><figcaption>La bibliothèque : ses recettes, avec photo.</figcaption></figure>
+        <figure><img src="shots/paprika-2.webp" width="598" height="1300" alt="Liste de courses Paprika par rayon, avec la recette d'origine sous chaque article." loading="lazy"><figcaption>La liste par rayon, la recette d'origine sous l'article.</figcaption></figure>
+        <figure><img src="shots/paprika-3.webp" width="598" height="1300" alt="Planning de la semaine Paprika, repas par repas." loading="lazy"><figcaption>Le planning, repas par repas.</figcaption></figure>
+        <figure><img src="shots/paprika-4.webp" width="598" height="1300" alt="Paprika sur ordinateur, tablette et téléphone." loading="lazy"><figcaption>Sur téléphone, tablette et ordinateur.</figcaption></figure>
+      </div>
+      <div class="cols">
+        <div>
+          <h4>Ce que ça fait</h4>
+          <ul>
+            <li>Des recettes depuis les sites, les réseaux sociaux ou un scan, et un mode cuisine.</li>
+            <li>Une liste par rayon où les articles identiques sont regroupés.</li>
+            <li>Un garde-manger, un planning jour, semaine ou mois, des menus réutilisables.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Pour Veggie Planner</h4>
+          <ul class="verdict">
+            <li class="plus">Les menus réutilisables, proches de la reprise d'une semaine de l'historique.</li>
+            <li class="plus">L'article garde sa recette d'origine en sous-titre.</li>
+            <li class="minus">Tout tourne autour de la cuisine : portions, minuteurs, nutrition.</li>
+            <li class="minus">Synchro et comptes famille payants.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="fiche" id="menusemaine">
+      <div class="fiche-head">
+        <h3>Menu de la Semaine</h3>
+        <p class="meta">JOJO APPS · gratuit au téléchargement · 4,5 sur l'App Store France (383 notes) · iPhone, iPad</p>
+      </div>
+      <div class="shots">
+        <figure><img src="shots/menusemaine-0.webp" width="598" height="1300" alt="Journée dans Menu de la Semaine : petit-déjeuner, déjeuner, dîner, avec calories et protéines." loading="lazy"><figcaption>Le jour, repas par repas, avec les calories.</figcaption></figure>
+        <figure><img src="shots/menusemaine-1.webp" width="598" height="1300" alt="Liste d'achats par catégorie avec un interrupteur Afficher la boutique." loading="lazy"><figcaption>La liste par catégorie, avec « Afficher la boutique ».</figcaption></figure>
+        <figure><img src="shots/menusemaine-2.webp" width="598" height="1300" alt="Gestion des recettes : onglets Mes recettes et Recettes suggérées." loading="lazy"><figcaption>« Mes recettes » et « Recettes suggérées ».</figcaption></figure>
+      </div>
+      <div class="cols">
+        <div>
+          <h4>Ce que ça fait</h4>
+          <ul>
+            <li>Un calendrier par jour et par repas, collations comprises.</li>
+            <li>Un générateur de menus selon le régime, les allergies et le garde-manger.</li>
+            <li>Une liste générée, partagée en temps réel avec le partenaire.</li>
+            <li>Import de recettes par URL ou par photo.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Pour Veggie Planner</h4>
+          <ul class="verdict">
+            <li class="plus">Les régimes pris en charge, dont végétarien et végétalien.</li>
+            <li class="plus">Le plan et la liste partagés avec le partenaire.</li>
+            <li class="minus">La grille repas par repas, lourde pour 7 à 10 plats.</li>
+            <li class="minus">La nutrition en tête de page.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="fiche" id="bring">
+      <div class="fiche-head">
+        <h3>Bring!</h3>
+        <p class="meta">Bring! Labs AG · gratuit · 4,7 sur l'App Store France (28 338 notes) · téléphone, tablette, montre, web · liste de courses seule, sans planning</p>
+      </div>
+      <div class="shots">
+        <figure><img src="shots/bring-0.webp" width="600" height="1067" alt="Liste d'achat Bring! partagée, articles en vignettes dessinées." loading="lazy"><figcaption>La liste partagée, en vignettes dessinées.</figcaption></figure>
+        <figure><img src="shots/bring-3.webp" width="600" height="1067" alt="Liste Bring! triée par catégorie, avec une section Utilisé récemment." loading="lazy"><figcaption>Triée par catégorie, avec « Utilisé récemment ».</figcaption></figure>
+        <figure><img src="shots/bring-5.webp" width="600" height="1067" alt="Recette en ligne dont les ingrédients s'ajoutent à la liste Bring!." loading="lazy"><figcaption>Les ingrédients d'une recette en ligne, ajoutés à la liste.</figcaption></figure>
+        <figure><img src="shots/bring-7.webp" width="600" height="1067" alt="Plusieurs listes Bring! : Maison, Bureau, Party, Vacances, chacune avec ses membres." loading="lazy"><figcaption>Plusieurs listes partagées, chacune avec ses membres.</figcaption></figure>
+      </div>
+      <div class="cols">
+        <div>
+          <h4>Ce que ça fait</h4>
+          <ul>
+            <li>Une liste partagée en temps réel, avec notifications.</li>
+            <li>Des articles en vignettes, triés par catégorie, adaptables aux rayons.</li>
+            <li>Plusieurs listes, chacune avec ses membres ; import des ingrédients d'une recette en ligne.</li>
+            <li>Offres et prospectus des magasins, cartes de fidélité.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Pour Veggie Planner</h4>
+          <ul class="verdict">
+            <li class="plus">Des vignettes dessinées : lisible sans aucune photo à fournir.</li>
+            <li class="plus">« Utilisé récemment » pour les produits habituels.</li>
+            <li class="plus">Une liste par contexte, piste pour une vue par enseigne.</li>
+            <li class="minus">Offres, prospectus, cartes de fidélité : du bruit pour nous.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="pistes" aria-labelledby="pistes-t">
+  <div class="section-head">
+    <h2 id="pistes-t">Pistes pour Veggie Planner</h2>
+    <p class="note">Classées selon les fonctions de <code>PRODUCT.md</code>. Quatre pistes ont été retenues le 18 novembre 2026 et reportées dans <code>PRODUCT.md</code>.</p>
+  </div>
+  <div class="pistes">
+    <div class="piste">
+      <p class="fn">Planning des repas</p>
+      <h3>Garder la liste sans jours</h3>
+      <p class="decided">Décidé dans PRODUCT.md : aucun jour attribué, on pioche dans la liste au jour le jour.</p>
+      <ul>
+        <li>Jow et les files d'attente d'AnyList et de Samsung Food montrent qu'une liste de plats suffit.</li>
+        <li>Les calendriers repas par repas (Paprika, Menu de la Semaine) pèsent pour 7 à 10 plats.</li>
+        <li>Remplacer un plat d'un geste, comme Jow.</li>
+      </ul>
+    </div>
+    <div class="piste">
+      <p class="fn">Suggestions · objectif n° 1</p>
+      <h3>Commencer par ses propres recettes</h3>
+      <p class="decided">Retenue le 18 novembre 2026</p>
+      <ul>
+        <li>Ressortir celles qu'on n'a pas faites depuis longtemps et les favoris oubliés (AnyList « Make It Again », Samsung Food « Previous »).</li>
+        <li>Cela marche sans IA, dès qu'un foyer a quelques recettes et un historique.</li>
+        <li>Plus tard, des suggestions adaptées au régime du foyer, posé au départ (Jow, Menu de la Semaine).</li>
+      </ul>
+    </div>
+    <div class="piste">
+      <p class="fn">Bibliothèque de recettes</p>
+      <h3>Une fiche minimale, assumée</h3>
+      <p class="decided">Retenue le 18 novembre 2026</p>
+      <ul>
+        <li>Aucune des six ne réduit la recette à son nom et ses ingrédients : c'est la singularité de Veggie Planner.</li>
+        <li>L'import par URL est partout : rien à inventer, il doit simplement être rapide.</li>
+        <li>L'ajout en cuisine d'une recette inventée doit tenir en quelques secondes.</li>
+      </ul>
+    </div>
+    <div class="piste">
+      <p class="fn">Liste de courses</p>
+      <h3>Dire pour quel plat est chaque article</h3>
+      <p class="notkept">Non retenue à ce stade</p>
+      <ul>
+        <li>Paprika et AnyList écrivent la recette d'origine sous l'article.</li>
+        <li>L'app actuelle se contente d'une étiquette « Recette ».</li>
+        <li>Utile aussi en cuisine, pour retrouver ce qui était prévu.</li>
+      </ul>
+    </div>
+    <div class="piste">
+      <p class="fn">Répartition par enseigne</p>
+      <h3>L'enseigne d'abord</h3>
+      <p class="decided">Retenue le 18 novembre 2026</p>
+      <ul>
+        <li>Les autres rangent par rayon. Seul AnyList rattache clairement un article à un magasin, et en payant ; Menu de la Semaine semble le proposer.</li>
+        <li>Les listes multiples de Bring!, chacune avec ses membres, donnent une forme possible à une vue par enseigne.</li>
+        <li>À voir : un rangement par rayon à l'intérieur d'une enseigne.</li>
+      </ul>
+    </div>
+    <div class="piste">
+      <p class="fn">Produits récurrents</p>
+      <h3>Des habitudes plutôt qu'une liste figée</h3>
+      <p class="notkept">Non retenue à ce stade</p>
+      <ul>
+        <li>Bring! remonte ce qu'on a « Utilisé récemment », Jow les produits favoris.</li>
+        <li>À croiser avec les récurrents cochés par défaut de l'app actuelle.</li>
+      </ul>
+    </div>
+    <div class="piste">
+      <p class="fn">Foyers et comptes</p>
+      <h3>Le temps réel est la norme</h3>
+      <p class="decided">Déjà dans PRODUCT.md, idéalement en direct</p>
+      <ul>
+        <li>Bring!, AnyList et Menu de la Semaine en font leur promesse principale.</li>
+        <li>À prévoir dès le cadrage technique, avec ce que l'autre a coché visible tout de suite.</li>
+      </ul>
+    </div>
+    <div class="piste">
+      <p class="fn">Premier usage</p>
+      <h3>Soigner le foyer vide</h3>
+      <p class="notkept">Non retenue à ce stade</p>
+      <ul>
+        <li>Toutes les autres démarrent sur un catalogue ; un foyer Veggie Planner démarre à vide.</li>
+        <li>L'écran vide doit mener à la première recette (import d'URL) et aux premières enseignes.</li>
+        <li>Le profil de Jow (foyer, régimes) montre comment poser le régime dès le départ.</li>
+      </ul>
+    </div>
+    <div class="piste">
+      <p class="fn">Images · à croiser avec le moodboard</p>
+      <h3>Se passer de photos</h3>
+      <p class="decided">Retenue le 18 novembre 2026</p>
+      <p class="decided">Décidé dans PRODUCT.md : aucune photo à fournir ni à gérer.</p>
+      <ul>
+        <li>Seul Bring! s'en passe, avec des vignettes dessinées par article.</li>
+        <li>C'est la voie compatible avec « pas de photos à gérer ».</li>
+      </ul>
+    </div>
+    <div class="piste">
+      <p class="fn">Ton · pour DESIGN.md</p>
+      <h3>Deux voix en français</h3>
+      <p class="notkept">Non retenue à ce stade</p>
+      <ul>
+        <li>Jow vouvoie, avec des possessifs (« Mon menu », « Mon panier ») ; Bring! tutoie (« J'ai aussi besoin… »).</li>
+        <li>L'app actuelle vouvoie, avec « Ma liste » et « Ce que j'ai déjà ».</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="sources" aria-labelledby="sources-t">
+  <h2 id="sources-t">Sources et méthode</h2>
+  <p>Descriptions et captures tirées des fiches App Store France des éditeurs, consultées le 17 novembre 2026. Les notes sont celles de l'App Store France à cette date. Les captures restent la propriété de leurs éditeurs.</p>
+  <ul>
+    <li>Jow : <a href="https://apps.apple.com/fr/app/id1301257625">apps.apple.com/fr/app/id1301257625</a></li>
+    <li>Samsung Food : <a href="https://apps.apple.com/fr/app/id1133637674">apps.apple.com/fr/app/id1133637674</a></li>
+    <li>AnyList : <a href="https://apps.apple.com/fr/app/id522167641">apps.apple.com/fr/app/id522167641</a></li>
+    <li>Paprika 4 : <a href="https://apps.apple.com/fr/app/id1303222868">apps.apple.com/fr/app/id1303222868</a></li>
+    <li>Menu de la Semaine : <a href="https://apps.apple.com/fr/app/id1619509620">apps.apple.com/fr/app/id1619509620</a></li>
+    <li>Bring! : <a href="https://apps.apple.com/fr/app/id580669177">apps.apple.com/fr/app/id580669177</a></li>
+  </ul>
+  <p>Mealime et Yummly, cités par l'ancien PRD, n'apparaissent pas dans la recherche de l'App Store France ni États-Unis : ils ne sont pas dans ce benchmark. Veggie Planner a été capturé en local, à 1 440 px et à 390 px de large, avec ses recettes de départ et six plats choisis.</p>
+</footer>
+
+</div>
