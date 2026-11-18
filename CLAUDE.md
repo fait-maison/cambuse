@@ -2,12 +2,12 @@
 
 ## Projet
 
-Application web de planification des repas et de gestion des courses, née pour un foyer végétarien lillois et ouverte à des foyers de proches. Ce n'est pas une application de recettes : une recette, c'est un nom et ses ingrédients.
+Application web de planification des repas et de gestion des courses, née pour un foyer végétarien lillois et ouverte à des foyers de proches. Ce n'est pas une application de recettes : une recette, c'est un nom et ses ingrédients. Les plats de la semaine ne sont attribués à aucun jour (on y pioche au jour le jour), et aucune photo n'est à gérer, ni par recette ni par ingrédient.
 
 ## Documents de référence
 
 - `PRODUCT.md` : **seule référence produit** (gabarit impeccable) : publics, objectifs, fonctions et priorités, parcours, contraintes, hors périmètre. Ne pas recréer de PRD séparé : l'ancien (`food-planner-prd.md`, dans l'historique git) y a été fusionné.
-- `DESIGN.md` : règles visuelles et éditoriales. Pour l'instant, seulement le point de départ (constats sur l'existant, pas des décisions).
+- `DESIGN.md` : règles visuelles et éditoriales. Pour l'instant, le point de départ et le relevé du moodboard (des constats, pas des décisions).
 - `architecture.md` : état technique constaté, ce que la refonte change, questions techniques ouvertes.
 - `methode-design-site-lila.md` : la méthode de design suivie pour la refonte.
 
@@ -20,8 +20,8 @@ La refonte (issues #3 à #6) suit `methode-design-site-lila.md`, une conversatio
 | Étape | État |
 |---|---|
 | 1. Base produit (`PRODUCT.md`) | Close le 17 novembre 2026 |
-| 2. Benchmark | Suivante |
-| 3. Moodboard | |
+| 2. Benchmark | En cours : planche publiée le 17 novembre 2026, à relire (`benchmark/`) |
+| 3. Moodboard | En cours : relevé du 17 novembre 2026 (14 références gardées, 8 écartées) reporté dans `DESIGN.md` ; collecte encore ouverte |
 | 4. Premières pistes | Sautée : l'app actuelle en tient lieu |
 | 5. Guidelines (`DESIGN.md` sans valeurs) | |
 | 6. Une piste, palette, typo | Comparaisons sur l'app elle-même, en ne changeant que les jetons |
@@ -31,7 +31,10 @@ La refonte (issues #3 à #6) suit `methode-design-site-lila.md`, une conversatio
 | 10. Design system | |
 | 12. Prototype assemblé | Sans doute remplacé par la refonte directement dans l'app |
 
-Planches publiées : aucune pour l'instant.
+Planches publiées (artifacts privés claude.ai) :
+
+- Benchmark : https://claude.ai/artifact/CrTxva6SJjD3w4iw6uXxA4 — source dans `benchmark/` (captures dans `benchmark/shots/`)
+- Moodboard : https://claude.ai/artifact/At55zEfqrpsK2ZUT76Jiaf — source de la page dans `moodboard/index.html` ; références et relevé dans la base partagée de l'artifact (collection `refs`, document `releve/courant`), pas dans le dépôt
 
 ## Stack
 

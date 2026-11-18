@@ -93,8 +93,8 @@ Ce que les applications de recettes et les outils généralistes ne peuvent pas 
 ### Trois moments, chaque semaine
 
 - **Préparer la semaine** : en début de semaine, sur ordinateur ou sur téléphone, côte à côte sur un même écran ou chacun·e sur son appareil. On choisit 7 à 10 plats et on vérifie la liste.
-- **Faire les courses** : sur ordinateur ou sur téléphone, ensemble ou chacun·e de son côté, dans plusieurs enseignes. En magasin, on coche au fur et à mesure ; ce que l'un·e coche, l'autre le voit, idéalement en direct.
-- **Cuisiner** : en cuisine, l'application sert à se souvenir de ce qu'on avait prévu pour la semaine, et à ajouter une recette qu'on vient d'inventer. Elle ne guide pas la cuisine.
+- **Faire les courses** : une fois par semaine, sur ordinateur ou sur téléphone, ensemble ou chacun·e de son côté, dans plusieurs enseignes. En magasin, on coche au fur et à mesure ; ce que l'un·e coche, l'autre le voit, idéalement en direct.
+- **Cuisiner** : chaque jour, on choisit quoi manger parmi les plats prévus pour la semaine ; aucun plat n'est attribué à un jour à l'avance. En cuisine, l'application sert à retrouver ces plats et à ajouter une recette qu'on vient d'inventer. Elle ne guide pas la cuisine.
 
 Au premier usage, un foyer démarre à vide : il saisit ou importe ses premières recettes et ses enseignes avant sa première liste.
 
@@ -144,7 +144,7 @@ Navigation actuelle : Planning, Recettes, Courses, Enseignes, Historique.
 
 | Fonction | Besoin | Priorité | Critères d'acceptation | Dépend de | État |
 |---|---|---|---|---|---|
-| **Planning des repas** | Choisir facilement ses plats de la semaine, pour gagner du temps. | Must | Liste simple de 7 à 10 plats, sans calendrier ; ajout et retrait de plats ; sauvegarde automatique. | Bibliothèque | Fait |
+| **Planning des repas** | Choisir facilement ses plats de la semaine, pour gagner du temps. | Must | Liste simple de 7 à 10 plats, sans calendrier ni jour attribué ; ajout et retrait de plats ; sauvegarde automatique. | Bibliothèque | Fait |
 | **Suggestions de recettes** | Recevoir des idées de recettes, pour varier ses repas. | Must | Au moins 10 suggestions ; adaptées au régime du foyer ; favori possible. | — | À faire : le Planning propose toute la bibliothèque |
 | **Bibliothèque de recettes** | Retrouver facilement ses recettes préférées. | Must | Sauvegarde persistante ; recherche par nom ou par ingrédient ; favoris ; suppression. | — | Fait, avec la modification des ingrédients |
 | **Ajout manuel de recettes** | Ajouter ses propres recettes. | Must | Formulaire nom et ingrédients ; saisie validée ; ajout à la bibliothèque. | Bibliothèque | Fait |
@@ -158,7 +158,7 @@ Navigation actuelle : Planning, Recettes, Courses, Enseignes, Historique.
 | **Gestion des enseignes** | Personnaliser ses enseignes selon ses habitudes. | Should | Ajout, modification, suppression ; ordre de priorité ; spécialités par enseigne. | — | Fait (#11), sans ordre de priorité |
 | **Plats et desserts** | Distinguer les plats des desserts dans le planning et la bibliothèque. | [à fixer] | Un type par recette ; bibliothèque séparée ou filtrée ; suggestions triées par type ; données existantes compatibles. | Bibliothèque | À faire (#2) |
 | **Garde-manger** | Ne pas racheter ce qu'on a déjà. | Could | Section dédiée ; suggestions de recettes qui utilisent ces ingrédients ; ingrédients exclus de la liste. | Suggestions, liste de courses | En partie : exclusion faite (#12), suggestions à faire |
-| **Historique des semaines** | Revoir et reprendre ses anciennes semaines. | Could | Liste des semaines passées ; reprise rapide d'une semaine ; recettes les plus utilisées. | Stockage | En partie : archiver et reprendre (#14 ouverte) ; statistiques à faire |
+| **Historique des semaines** | Revoir et reprendre ses anciennes semaines. | Could | Liste des semaines passées ; reprise rapide d'une semaine ; recettes les plus utilisées ; chaque recette garde la trace des semaines où elle a été cuisinée. | Stockage | En partie : archiver et reprendre (#14 ouverte) ; statistiques à faire |
 | **Export PDF** | Emporter sa liste en magasin. | Could | PDF organisé par enseigne ; adapté à l'impression et au téléphone. | Répartition par enseigne | À faire |
 
 ### Cas limites
@@ -196,7 +196,8 @@ Navigation actuelle : Planning, Recettes, Courses, Enseignes, Historique.
 
 ### Hors périmètre
 
-- **Les recettes de cuisine** : pas d'étapes, de quantités ni de pas-à-pas. Veggie Planner planifie les repas et gère les courses ; ce n'est pas une application de recettes.
+- **Les recettes de cuisine** : pas d'étapes, de quantités ni de pas-à-pas. Veggie Planner planifie les repas et gère les courses ; ce n'est pas une application de recettes, et la vue d'une recette reste très simple.
+- **Les photos** : aucune photo ni image à fournir ou à gérer, ni par recette ni par ingrédient. L'application doit rester agréable à regarder sans (voir `DESIGN.md`).
 - **La gestion des comptes** : la création des comptes dans Authelia et le rattachement de chaque personne à son foyer se font hors de l'application, par un membre du foyer d'origine.
 - **La saisonnalité** : l'application ne porte pas de calendrier des produits de saison.
 - **Le fonctionnement sans connexion** : pas nécessaire.
@@ -205,7 +206,7 @@ Navigation actuelle : Planning, Recettes, Courses, Enseignes, Historique.
 
 - **Foyer** : les personnes qui partagent recettes, enseignes, planning et liste. Chaque foyer est indépendant des autres.
 - **Foyer d'origine** : le foyer pour qui l'application est née.
-- **Ma liste** : les plats choisis pour la semaine.
+- **Ma liste** : les plats choisis pour la semaine, sans jour attribué : on y pioche au jour le jour.
 - **Liste de courses** : les articles à acheter, générés depuis Ma liste.
 - **Produits récurrents** : les articles achetés chaque semaine (yaourts, œufs, pain…), cochés par défaut.
 - **Garde-manger** : les ingrédients déjà à la maison, exclus de la liste de courses. L'ancien PRD parlait d'inventaire « Ce que j'ai déjà ».
@@ -221,10 +222,12 @@ Navigation actuelle : Planning, Recettes, Courses, Enseignes, Historique.
 
 - **Une source de protéines obligatoire pour chaque recette** : retirée de l'interface le 9 mars 2026, puis des exigences le 17 novembre 2026.
 - **Un seul appareil, côte à côte, suffit au foyer** (ancienne hypothèse) : invalidée en novembre 2026. La semaine se prépare aussi chacun·e sur son appareil.
+- **Attribuer chaque plat à un jour de la semaine** : écarté le 17 novembre 2026, au moodboard. Le foyer fait ses courses une fois par semaine, puis choisit chaque jour parmi les plats prévus.
 
 ### Questions ouvertes
 
 1. **Le périmètre de la V1 refondue** : quelles fonctions en font partie, et avec quelle priorité pour celles marquées [à fixer] ? À trancher au zoning (étape 7).
+2. **Les plats déjà cuisinés** : il est décidé (18 novembre 2026) que chaque recette garde la trace des semaines où elle a été cuisinée, pour l'historique et pour ne pas oublier les recettes appréciées. Reste à savoir comment on sait qu'un plat a été cuisiné : on le marque dans Ma liste au fil de la semaine, ou tous les plats d'une semaine archivée comptent comme cuisinés ?
 
 ## Brand Commitments
 
@@ -243,6 +246,7 @@ Navigation actuelle : Planning, Recettes, Courses, Enseignes, Historique.
 | Backlog GitHub `fait-maison/veggie-planner` | Ce qui est fait (#7 à #13) et ce qui est demandé (#2 à #6, #14 à #18). |
 | L'application actuelle | Les fonctions qui existent et leurs mots (Ma liste, récurrents, garde-manger, enseignes). |
 | `maquette-app-courses.jsx` | La maquette de janvier 2026 dont vient l'interface actuelle. |
+| Moodboard (novembre 2026, planche claude.ai) | Trois principes posés en triant les références : ce n'est pas une application de recettes (la vue recette reste très simple), aucune photo à gérer, aucun plat attribué à un jour. La trace des semaines où un plat a été cuisiné en découle. Les goûts visuels relevés sont dans `DESIGN.md`. |
 
 À ne pas inventer :
 
@@ -253,13 +257,14 @@ Navigation actuelle : Planning, Recettes, Courses, Enseignes, Historique.
 
 ## Product Principles
 
-Tirés de l'ancien PRD et des réponses de novembre 2026 ; validés le 17 novembre 2026.
+Tirés de l'ancien PRD et des réponses de novembre 2026 ; validés le 17 novembre 2026. Le sixième vient du tri du moodboard, le même jour.
 
 1. **Varier sans repartir de zéro.** Les idées nouvelles se mêlent aux plats qu'on aime déjà et qu'on avait oubliés.
 2. **Rien à ressaisir.** Choisir ses plats suffit : la liste se fait, se dédoublonne, retire ce qu'on a déjà et ajoute les récurrents.
 3. **À plusieurs, sur n'importe quel appareil.** Une semaine se prépare côte à côte ou chacun·e de son côté, et tout le foyer voit la même chose, en direct si possible.
 4. **Utilisable sur le moment.** En magasin, la liste se lit et se coche vite ; en cuisine, on retrouve ce qui était prévu et on ajoute vite une recette qu'on vient d'inventer.
 5. **Suggérer, jamais bloquer.** L'application conseille (moins de 7 plats, plus de 10) sans rien interdire.
+6. **Une réserve, pas un calendrier.** Les plats de la semaine ne sont rattachés à aucun jour : on fait les courses une fois, puis on choisit chaque jour parmi ce qui a été prévu.
 
 ## Accessibility & Inclusion
 

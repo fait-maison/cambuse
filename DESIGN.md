@@ -2,7 +2,7 @@
 
 > Les règles visuelles et éditoriales de Veggie Planner. **Elles ne sont pas encore rédigées.** Elles viendront à l'étape 5 de la méthode (`methode-design-site-lila.md`), à partir de `PRODUCT.md`, du benchmark et du moodboard.
 
-Pour l'instant, ce document ne contient que le **point de départ** : ce que l'ancien PRD et l'application actuelle disent du design. Ce sont des constats, pas des décisions. La refonte (issue #3) ne les reprend pas d'office : elle s'en sert pour relever ce qui plaît et ce qui est à écarter.
+Pour l'instant, ce document contient le **point de départ** (ce que l'ancien PRD et l'application actuelle disent du design) et **ce que le moodboard a relevé**. Ce sont des constats, pas des décisions. La refonte (issue #3) ne les reprend pas d'office : elle s'en sert pour relever ce qui plaît et ce qui est à écarter.
 
 ---
 
@@ -30,11 +30,45 @@ Pour l'instant, ce document ne contient que le **point de départ** : ce que l'a
 
 ### Déjà dépassé
 
-- **Desktop-first** : depuis novembre 2026, l'ordinateur et le téléphone comptent autant l'un que l'autre (voir `PRODUCT.md`, section 4).
+- **Desktop-first** : depuis novembre 2026, l'ordinateur et le téléphone comptent autant l'un que l'autre (voir `PRODUCT.md`, section Operating Context).
 
 ### Identité
 
 - L'application est publiée sous l'organisation **Fait maison**. Le logo viendra plus tard (issue #6) : l'identité sera retravaillée en parallèle et dépendra du design fait ici.
+
+---
+
+## Ce que dit le moodboard (novembre 2026)
+
+Planche : https://claude.ai/artifact/At55zEfqrpsK2ZUT76Jiaf. Relevé « Ce qui revient » du 17 novembre 2026 : 14 références gardées, 8 écartées, collecte encore ouverte. Ce sont des constats qui serviront à écrire les guidelines à l'étape 5.
+
+### Principes posés pendant le tri
+
+- **Ne pas ressembler aux applications de planification de repas** : elles se ressemblent toutes. Les références viennent d'autres types d'applications (notes, émotions, tâches) et d'objets du quotidien (papeterie, menus, fiches).
+- **Aucune photo à gérer**, ni par recette ni par ingrédient : l'intérêt visuel vient de la couleur, de la typographie et des formes (voir `PRODUCT.md`, Hors périmètre).
+- **Une vue recette très simple** : un nom et ses ingrédients. Ce n'est pas une application de recettes.
+- **Aucun jour** : la semaine est une réserve où l'on pioche, pas un calendrier (principe produit n° 6). Pas de bandeau de semaine, pas de séquence entre les plats.
+
+### Ce qui revient
+
+- **Le papier qu'on écrit** (5 références) : post-it, liste lignée surlignée, classeur à onglets, fiches tapées à la machine, fiche d'emprunt tamponnée. On surligne, on barre, on tamponne ; le papier reste organisé (lignes, onglets, cases).
+- **La couleur floue et granuleuse** (5) : des taches aux bords flous, du grain, des dégradés chauds (rouge, orange, jaune) relevés de bleu et de vert.
+- **Une pastille par recette** (4) : une petite icône de couleur générée à partir du nom de la recette (le menu « Table », Boring Avatars), à la place d'une photo.
+- **Rond, pas en grille** (4) : des mots dans des bulles, des blocs très arrondis, un menu qui fait le tour de la page.
+- **Le menu imprimé** (3) : des titres à empattements, de l'italique, de petites capitales espacées pour les détails, des filets entre les lignes.
+
+### Ce qui tire dans deux sens
+
+- **Le papier ou la couleur floue** : autant de références de chaque côté, et aucune ne les réunit encore.
+- **Deux écritures** : les empattements et l'italique du menu, ou la main et la machine à écrire.
+- **Rangé ou en vrac** : le classeur et la pile de fiches rangent tout, le nuage de bulles pose les choses librement. Ce pourraient être deux vues : la bibliothèque qu'on range, la réserve de la semaine où l'on pioche.
+
+### Ce qui manque encore
+
+- Une recette ouverte, très simple.
+- La façon de montrer les plats déjà cuisinés, et la trace des semaines où une recette a été cuisinée (décidée côté produit le 18 novembre 2026).
+- La liste de courses en magasin : deux colonnes (ingrédients, produits récurrents), cochée d'une main.
+- Le ton des textes en français, et le mouvement.
 
 ---
 
@@ -56,4 +90,8 @@ Puis, aux étapes suivantes : **Pages et zoning** (étape 7).
 
 ## Essayé puis écarté
 
-Rien pour l'instant.
+Au tri du moodboard (17 novembre 2026) :
+
+- **Ranger les plats par jour ou en séquence** (Structured, un journal d'humeur, un chemin qui relie des étapes) : la semaine n'a pas de jours.
+- **Les aplats de couleur nets** (deux nuanciers, des cartes à pastilles, les bandes en dégradé de Clear) : écartés au second tri, alors que la couleur floue et granuleuse est gardée. Raison déduite du tri, à confirmer.
+- **Les fonds noirs** (Clear, un tableau à lettres de café) : écartés. How We Feel est gardé malgré son fond noir, pour ses bulles. Raison déduite du tri, à confirmer.

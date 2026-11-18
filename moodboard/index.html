@@ -1,0 +1,648 @@
+<title>Moodboard Veggie Planner</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout : même modèle que la planche LILA. En-tête court, relevé repliable, barre d'outils collante, mur de captures en colonnes, fenêtre d'ajout. Neutres discrets pour laisser parler les références (aucune couleur « végétale » qui orienterait les goûts). */
+:root {
+  --bg: #eef0f3;
+  --surface: #ffffff;
+  --ink: #15171c;
+  --muted: #5a6273;
+  --line: #d5d9e1;
+  --accent: #2f43c8;
+  --accent-soft: #e6e9fb;
+  --danger: #b02a20;
+  --danger-soft: #fbe7e5;
+  --pin: #f2c230;
+  --shadow: 0 1px 2px rgb(20 24 40 / .06), 0 6px 18px rgb(20 24 40 / .08);
+  --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101217; --surface: #1a1d24; --ink: #eceef3; --muted: #a0a7b6; --line: #2d323c;
+    --accent: #95a3ff; --accent-soft: #232a4d; --danger: #ff8f85; --danger-soft: #33191a; --pin: #e9b850;
+    --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 6px 18px rgb(0 0 0 / .35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101217; --surface: #1a1d24; --ink: #eceef3; --muted: #a0a7b6; --line: #2d323c;
+  --accent: #95a3ff; --accent-soft: #232a4d; --danger: #ff8f85; --danger-soft: #33191a; --pin: #e9b850;
+  --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 6px 18px rgb(0 0 0 / .35);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 1240px; margin-inline: auto; }
+a { color: var(--accent); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.05; margin: 0; }
+p { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+/* En-tête */
+.masthead { padding-block: 44px 20px; display: grid; gap: 14px; }
+.kicker { font-family: var(--mono); font-size: .8125rem; letter-spacing: .04em; color: var(--muted); text-transform: uppercase; }
+h1 { font-size: clamp(2.25rem, 6vw, 4rem); font-weight: 900; font-stretch: 115%; letter-spacing: -.02em; }
+.lead { font-size: 1.125rem; max-width: 62ch; }
+
+/* Où chercher */
+details.where { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; max-width: 900px; }
+details.where summary { cursor: pointer; padding: 12px 16px; font-family: var(--display); font-weight: 800; font-stretch: 105%; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+details.where summary::-webkit-details-marker { display: none; }
+details.where summary::after { content: "+"; font-family: var(--mono); color: var(--muted); }
+details.where[open] summary::after { content: "−"; }
+.where-body { padding: 0 16px 16px; display: grid; gap: 14px; }
+.where-body h3 { font-size: .8125rem; font-family: var(--mono); font-weight: 500; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.where-body ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 20px; }
+.where-body li { font-size: .9375rem; color: var(--muted); }
+.where-body li a, .where-body li b { font-weight: 700; }
+.where-body li b { color: var(--ink); }
+.tip { font-size: .9375rem; border-left: 3px solid var(--pin); padding-left: 12px; max-width: 70ch; }
+kbd { font-family: var(--mono); font-size: .8125rem; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }
+
+/* Barre d'outils */
+.toolbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 14px; margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; border-bottom: 1px solid var(--line); }
+.btn { border: 0; border-radius: 999px; padding: 9px 18px; font-weight: 700; background: var(--accent); color: var(--surface); }
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 400px; min-width: 0; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 12px; font-size: .875rem; display: inline-flex; gap: 6px; align-items: center; }
+.chip .n { font-family: var(--mono); font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.chip[aria-pressed="true"] .n { color: inherit; opacity: .7; }
+.chip.todo { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.count { font-family: var(--mono); font-size: .8125rem; color: var(--muted); white-space: nowrap; }
+
+/* Mur */
+.board { columns: 3 300px; column-gap: 18px; padding-top: 20px; }
+.card { break-inside: avoid; margin-bottom: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); display: grid; }
+.card.out { opacity: .6; }
+.shot { display: block; background: var(--bg); border-bottom: 1px solid var(--line); }
+.shot img { display: block; width: 100%; height: auto; }
+.shot.none { aspect-ratio: 16 / 10; display: grid; place-items: center; text-align: center; padding: 16px; color: var(--muted); font-size: .875rem; background: repeating-linear-gradient(135deg, var(--bg) 0 10px, var(--surface) 10px 20px); }
+.card-body { padding: 12px 14px 14px; display: grid; gap: 8px; min-width: 0; }
+.card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; min-width: 0; }
+.card h3 { font-size: 1.0625rem; font-weight: 800; font-stretch: 100%; overflow-wrap: anywhere; }
+.src { font-family: var(--mono); font-size: .6875rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); white-space: nowrap; }
+.card .url { font-size: .8125rem; overflow-wrap: anywhere; }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.tag { font-size: .75rem; font-weight: 600; background: var(--accent-soft); color: var(--accent); border-radius: 4px; padding: 1px 7px; }
+.note { font-size: .9375rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.by { font-family: var(--mono); font-size: .6875rem; color: var(--muted); }
+.triage { display: flex; gap: 8px; flex-wrap: wrap; background: var(--accent-soft); border-radius: 10px; padding: 10px; align-items: center; }
+.triage p { font-size: .8125rem; font-weight: 600; color: var(--accent); flex: 1 1 100%; }
+.triage button { border-radius: 999px; padding: 6px 14px; font-size: .875rem; font-weight: 700; border: 1px solid var(--accent); }
+.triage .like { background: var(--accent); color: var(--surface); }
+.triage .nope { background: var(--surface); color: var(--accent); }
+.verdict-tag { font-family: var(--mono); font-size: .6875rem; text-transform: uppercase; letter-spacing: .05em; border-radius: 4px; padding: 2px 7px; }
+.verdict-tag.oui { background: var(--accent-soft); color: var(--accent); }
+.verdict-tag.non { background: var(--danger-soft); color: var(--danger); }
+.card-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; align-items: center; }
+.link-btn { background: none; border: 0; padding: 2px 4px; font-size: .8125rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.link-btn:hover { color: var(--ink); }
+.confirm { display: flex; gap: 8px; align-items: center; font-size: .8125rem; background: var(--danger-soft); color: var(--danger); border-radius: 8px; padding: 4px 8px; }
+.confirm button { border: 0; border-radius: 6px; padding: 2px 10px; font-size: .8125rem; font-weight: 700; }
+.confirm .yes { background: var(--danger); color: var(--surface); }
+.confirm .no { background: transparent; color: var(--danger); }
+
+/* États vides */
+.empty { padding: 48px 20px; text-align: center; display: grid; gap: 12px; justify-items: center; color: var(--muted); max-width: 52ch; margin-inline: auto; }
+.empty h2 { color: var(--ink); font-size: 1.5rem; font-weight: 850; font-stretch: 105%; }
+
+/* Fenêtre d'ajout */
+dialog { border: 0; border-radius: 16px; padding: 0; width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); background: var(--surface); color: var(--ink); box-shadow: 0 20px 60px rgb(0 0 0 / .3); }
+dialog::backdrop { background: rgb(8 10 16 / .6); }
+dialog form { display: grid; gap: 16px; padding: 22px; }
+dialog h2 { font-size: 1.5rem; font-weight: 850; font-stretch: 105%; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field > label, .field > .label { font-weight: 700; font-size: .9375rem; }
+.hint { font-size: .8125rem; color: var(--muted); font-weight: 400; }
+input[type="url"], input[type="text"], textarea { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; width: 100%; }
+textarea { min-height: 84px; resize: vertical; }
+.drop { border: 2px dashed var(--line); border-radius: 10px; padding: 16px; text-align: center; color: var(--muted); font-size: .9375rem; display: grid; gap: 8px; justify-items: center; }
+.drop.over { border-color: var(--accent); background: var(--accent-soft); }
+.drop img { max-height: 200px; width: auto; border-radius: 6px; }
+.drop .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.tagpick { display: flex; flex-wrap: wrap; gap: 6px; }
+.form-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; align-items: center; }
+.form-error { color: var(--danger); font-size: .875rem; margin-right: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Relevé */
+details.synth { margin-top: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+details.synth > summary { cursor: pointer; list-style: none; padding: 16px 20px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+details.synth > summary::-webkit-details-marker { display: none; }
+details.synth > summary h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); font-weight: 850; font-stretch: 110%; }
+details.synth > summary .meta { font-family: var(--mono); font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.synth-body { padding: 0 20px 22px; display: grid; gap: 22px; }
+.synth-intro { max-width: 70ch; color: var(--muted); }
+.stats { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .875rem; color: var(--muted); }
+.stats b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.patterns { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.pattern { border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 10px; align-content: start; background: var(--bg); min-width: 0; }
+.pattern h3 { font-size: 1.125rem; font-weight: 800; font-stretch: 105%; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.pattern h3 .n { font-family: var(--mono); font-size: .75rem; font-weight: 500; color: var(--muted); white-space: nowrap; }
+.thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.thumbs img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); display: block; background: var(--surface); }
+.pattern p { font-size: .9375rem; }
+.pattern .pour { font-size: .875rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; }
+.pattern .pour b { color: var(--ink); }
+.learned { background: var(--accent-soft); border-radius: 12px; padding: 14px 18px; display: grid; gap: 8px; }
+.learned h3 { font-size: 1.125rem; font-weight: 800; font-stretch: 105%; color: var(--accent); }
+.learned ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: .9375rem; max-width: 76ch; }
+.synth-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px 32px; }
+.synth-cols h3 { font-size: 1.0625rem; font-weight: 800; font-stretch: 105%; margin-bottom: 8px; }
+.synth-cols ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: .9375rem; max-width: 62ch; }
+.synth-wait { display: grid; gap: 10px; max-width: 70ch; }
+.synth-wait ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: .9375rem; color: var(--muted); }
+
+@media (max-width: 560px) {
+  .masthead { padding-block: 32px 16px; }
+  .toolbar { position: static; }
+}
+</style>
+
+<div class="wrap">
+  <header class="masthead">
+    <p class="kicker">Refonte de Veggie Planner · Moodboard · <span id="etat">collecte</span></p>
+    <h1>Moodboard de l'appli</h1>
+    <p class="lead">Les interfaces qui me plaisent, d'applis de cuisine, de listes de courses ou de n'importe où ailleurs. Pour chaque référence : une capture, et ce qui me plaît dedans. Le tri viendra plus tard.</p>
+    <details class="where" id="where" open>
+      <summary>Où chercher, et comment capturer</summary>
+      <div class="where-body">
+        <h3>Sur le web</h3>
+        <ul>
+          <li><a href="https://mobbin.com/" target="_blank" rel="noopener">Mobbin</a> · des écrans d'applis réelles, filtrables par type d'écran (liste, fiche, recherche, onboarding). Compte gratuit.</li>
+          <li><a href="https://dribbble.com/search/recipe-app" target="_blank" rel="noopener">Dribbble</a> · des maquettes d'applis de recettes et de courses : plein d'idées visuelles, rarement de vraies applis.</li>
+          <li><a href="https://land-book.com/" target="_blank" rel="noopener">Land-book</a> · des pages d'accueil par catégorie, dont des marques alimentaires et des épiceries.</li>
+          <li><a href="https://www.siteinspire.com/" target="_blank" rel="noopener">Siteinspire</a> · de vrais sites, filtrables par style et par sujet.</li>
+          <li><a href="https://godly.website/" target="_blank" rel="noopener">Godly</a> · de vrais sites très éditoriaux, souvent animés.</li>
+          <li><a href="https://fontsinuse.com/" target="_blank" rel="noopener">Fonts In Use</a> · des polices en situation : menus, emballages, livres de cuisine.</li>
+          <li><a href="https://www.behance.net/" target="_blank" rel="noopener">Behance</a> · des identités complètes : emballages, épiceries, livres de recettes.</li>
+          <li><a href="https://www.cosmos.so/" target="_blank" rel="noopener">Cosmos</a> et <a href="https://www.are.na/" target="_blank" rel="noopener">Are.na</a> · des planches d'images déjà réunies par d'autres.</li>
+        </ul>
+        <h3>Sur le téléphone et ailleurs</h3>
+        <ul>
+          <li><b>Les applis de recettes</b> · Mela, Crouton, Paprika, Jow, Mealime : la fiche recette, la bibliothèque, le mode cuisine.</li>
+          <li><b>Les applis de listes</b> · Bring!, Rappels, Things, ou n'importe quelle appli dont la case à cocher fait plaisir.</li>
+          <li><b>Les sites de recettes déjà lus</b> · <a href="https://www.pickuplimes.com/" target="_blank" rel="noopener">Pick Up Limes</a>, <a href="https://rainbowplantlife.com/" target="_blank" rel="noopener">Rainbow Plant Life</a>, et les autres.</li>
+          <li><b>Hors écran</b> · un livre de cuisine, un menu de restaurant, un ticket de caisse, un carnet de courses : une photo suffit.</li>
+        </ul>
+        <p class="tip">Sur Mac, <kbd>⌘</kbd> <kbd>Ctrl</kbd> <kbd>⇧</kbd> <kbd>4</kbd> capture une zone de l'écran dans le presse-papiers : il suffit ensuite de la coller (<kbd>⌘</kbd> <kbd>V</kbd>) dans la fenêtre d'ajout. Sur téléphone, une capture d'écran se choisit avec « Choisir une image ». Pour une appli, la capture suffit, sans lien. Pour un site, le lien suffit : Claude fera la capture.</p>
+      </div>
+    </details>
+  </header>
+
+  <details class="synth" id="synth" open>
+    <summary><h2>Ce qui revient</h2><span class="meta" id="synth-meta">Pas encore de relevé</span></summary>
+    <div class="synth-body" id="synth-body">
+      <div class="synth-wait">
+        <p class="synth-intro">Le relevé de ce que les références ont en commun, d'après les captures et les notes. Claude le rédige quand la planche compte une quinzaine de références, et le refait quand elle grossit.</p>
+        <ol>
+          <li>J'ajoute ce qui me plaît, avec une phrase sur ce qui me plaît dedans.</li>
+          <li>Claude propose d'autres références, que je garde ou que j'écarte.</li>
+          <li>Claude relève ce qui revient, ce qui tire dans deux sens et ce qui manque.</li>
+        </ol>
+      </div>
+      <p class="stats" id="stats" hidden></p>
+    </div>
+  </details>
+
+  <div class="toolbar" role="toolbar" aria-label="Ajouter et filtrer">
+    <button class="btn" type="button" id="add-btn">+ J'ajoute une référence</button>
+    <div class="filters" id="filters" aria-label="Filtrer par ce qui plaît"></div>
+    <span class="count" id="count" aria-live="polite"></span>
+  </div>
+
+  <main id="board-wrap">
+    <div class="empty" id="status">
+      <h2>Chargement de la planche…</h2>
+    </div>
+    <div class="board" id="board" hidden></div>
+  </main>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <form id="ref-form" novalidate>
+    <h2 id="dlg-title">J'ajoute une référence</h2>
+    <div class="field">
+      <label for="f-url">Lien <span class="hint">(facultatif pour une appli ou une photo)</span></label>
+      <input type="url" id="f-url" name="url" placeholder="https://…" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="f-nom">Nom <span class="hint">(obligatoire sans lien)</span></label>
+      <input type="text" id="f-nom" name="nom" placeholder="Ex. Mela, Jow, ou le titre du shot Dribbble" autocomplete="off">
+    </div>
+    <div class="field" id="drop-field">
+      <span class="label" id="drop-label">Capture <span class="hint">(facultative avec un lien)</span></span>
+      <div class="drop" id="drop" aria-labelledby="drop-label">
+        <img id="drop-preview" alt="Aperçu de la capture" hidden>
+        <p id="drop-text">Je colle une capture (<kbd>⌘</kbd> <kbd>V</kbd>), je la glisse ici, ou je choisis un fichier.</p>
+        <div class="row">
+          <label class="btn ghost" for="f-file">Choisir une image</label>
+          <button class="btn ghost" type="button" id="drop-clear" hidden>Retirer</button>
+        </div>
+        <input type="file" id="f-file" accept="image/*" class="sr">
+      </div>
+    </div>
+    <div class="field">
+      <span class="label" id="tags-label">Ce qui me plaît</span>
+      <div class="tagpick" id="f-tags" role="group" aria-labelledby="tags-label"></div>
+    </div>
+    <div class="field">
+      <label for="f-note">Pourquoi</label>
+      <textarea id="f-note" name="note" placeholder="Ex. la photo du plat en pleine largeur, les ingrédients qui se cochent pendant qu'on cuisine, les rayons du magasin en couleur…"></textarea>
+    </div>
+    <div class="form-actions">
+      <p class="form-error" id="form-error" role="alert"></p>
+      <button class="btn ghost" type="button" id="cancel-btn">Annuler</button>
+      <button class="btn" type="submit" id="save-btn">J'ajoute</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(() => {
+  const TAGS = ["Typographie", "Couleurs", "Mise en page", "Photo", "Illustration", "Mobile", "Animation", "Fiche recette", "Liste à cocher", "Planning de la semaine", "Ton des textes"];
+  const SOURCES = {
+    "dribbble.com": "Dribbble", "siteinspire.com": "Siteinspire", "godly.website": "Godly", "httpster.net": "Httpster",
+    "land-book.com": "Land-book", "mobbin.com": "Mobbin", "fontsinuse.com": "Fonts In Use", "awwwards.com": "Awwwards",
+    "behance.net": "Behance", "pinterest.com": "Pinterest", "pinterest.fr": "Pinterest", "cosmos.so": "Cosmos", "are.na": "Are.na",
+    "apps.apple.com": "App Store", "play.google.com": "Google Play", "pickuplimes.com": "Pick Up Limes", "rainbowplantlife.com": "Rainbow Plant Life",
+    "unsplash.com": "Unsplash"
+  };
+  const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+
+  const $ = id => document.getElementById(id);
+  const board = $("board"), status = $("status"), filtersEl = $("filters"), countEl = $("count");
+  const dlg = $("dlg"), form = $("ref-form");
+
+  let db = null, assets = null, refs = [], active = new Set(), view = "tout";
+  /* view : "tout" (sans les écartés), "a-trier", "ecartes", "sans-capture" */
+  const inView = r => view === "a-trier" ? r.ajoutePar === "claude" && !r.avis
+    : view === "ecartes" ? r.avis === "non"
+    : view === "sans-capture" ? !r.assetId && r.avis !== "non"
+    : r.avis !== "non";
+  let editingId = null, pendingBlob = null, existingAssetId = null, confirmId = null;
+
+  const host = url => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; } };
+  const deep = url => { try { return new URL(url).pathname.length > 1; } catch { return false; } };
+  const sourceOf = url => { const h = host(url); const k = Object.keys(SOURCES).find(d => h === d || h.endsWith("." + d)); return k ? SOURCES[k] : "Site"; };
+  const plural = (n, one, many) => `${n} ${n > 1 ? many : one}`;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  function showStatus(title, text) {
+    board.hidden = true;
+    status.hidden = false;
+    status.replaceChildren(el("h2", null, title));
+    if (text) status.append(el("p", null, text));
+  }
+
+  function renderFilters() {
+    filtersEl.replaceChildren();
+    const mk = (label, n, pressed, onClick, extra) => {
+      const b = el("button", "chip" + (extra ? " " + extra : ""));
+      b.type = "button"; b.setAttribute("aria-pressed", pressed);
+      b.append(label, el("span", "n", n));
+      b.addEventListener("click", onClick);
+      filtersEl.append(b);
+    };
+    const kept = refs.filter(r => r.avis !== "non");
+    const toggleView = v => () => { view = view === v ? "tout" : v; render(); };
+    const todo = refs.filter(r => r.ajoutePar === "claude" && !r.avis).length;
+    if (todo) mk("À trier", todo, view === "a-trier", toggleView("a-trier"), "todo");
+    mk("Tout", kept.length, active.size === 0 && view === "tout", () => { active.clear(); view = "tout"; render(); });
+    TAGS.forEach(t => {
+      const n = kept.filter(r => (r.tags || []).includes(t)).length;
+      if (n) mk(t, n, active.has(t), () => { active.has(t) ? active.delete(t) : active.add(t); render(); });
+    });
+    const missing = kept.filter(r => !r.assetId).length;
+    if (missing) mk("Sans capture", missing, view === "sans-capture", toggleView("sans-capture"));
+    const out = refs.length - kept.length;
+    if (out) mk("Écartées", out, view === "ecartes", toggleView("ecartes"));
+  }
+
+  function renderStats() {
+    const stats = $("stats");
+    const kept = refs.filter(r => r.avis !== "non");
+    const counts = TAGS.map(t => [t, kept.filter(r => (r.tags || []).includes(t)).length]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
+    stats.replaceChildren();
+    stats.hidden = !counts.length;
+    if (!counts.length) return;
+    stats.append(el("span", null, "Sur la planche aujourd'hui :"));
+    counts.forEach(([t, n]) => { const s = el("span", null, t + " "); s.append(el("b", null, n)); stats.append(s); });
+  }
+
+  async function setAvis(r, avis) {
+    try { await db.collection("refs").doc(r.id).update({ avis }); }
+    catch { /* la carte garde son état */ }
+  }
+
+  function card(r) {
+    const c = el("article", "card" + (r.avis === "non" ? " out" : ""));
+    const shot = el(r.url ? "a" : "div");
+    if (r.url) { shot.href = r.url; shot.target = "_blank"; shot.rel = "noopener"; }
+    if (r.assetId) {
+      shot.className = "shot";
+      const img = document.createElement("img");
+      img.src = "/_blob/" + r.assetId; img.loading = "lazy";
+      img.alt = "Capture de " + (r.nom || host(r.url) || "la référence");
+      shot.append(img);
+    } else {
+      shot.className = "shot none";
+      shot.textContent = "Pas encore de capture. Claude la fera à partir du lien.";
+    }
+    c.append(shot);
+
+    const body = el("div", "card-body");
+    const head = el("div", "card-head");
+    head.append(el("h3", null, r.nom || host(r.url) || "Sans nom"), el("span", "src", r.url ? sourceOf(r.url) : "Capture"));
+    body.append(head);
+
+    if (r.url) {
+      const a = el("a", "url", host(r.url) + (deep(r.url) ? "/…" : ""));
+      a.href = r.url; a.target = "_blank"; a.rel = "noopener";
+      body.append(a);
+    }
+    if (r.tags?.length) {
+      const tags = el("div", "tags");
+      r.tags.forEach(t => tags.append(el("span", "tag", t)));
+      body.append(tags);
+    }
+    if (r.note) body.append(el("p", "note", r.note));
+    if (r.ajoutePar === "claude") body.append(el("p", "by", "Proposé par Claude"));
+    if (r.ajoutePar === "claude" && !r.avis) {
+      const t = el("div", "triage");
+      const like = el("button", "like", "Ça me plaît"); like.type = "button";
+      like.addEventListener("click", () => setAvis(r, "oui"));
+      const nope = el("button", "nope", "Pas pour moi"); nope.type = "button";
+      nope.addEventListener("click", () => setAvis(r, "non"));
+      t.append(el("p", null, "Ça me plaît ?"), like, nope);
+      body.append(t);
+    }
+
+    const actions = el("div", "card-actions");
+    if (r.avis) {
+      const undo = el("button", "link-btn", "Changer d'avis"); undo.type = "button";
+      undo.addEventListener("click", () => setAvis(r, r.avis === "oui" ? "non" : "oui"));
+      actions.append(el("span", "verdict-tag " + r.avis, r.avis === "oui" ? "Gardée" : "Écartée"), undo);
+    }
+    if (confirmId === r.id) {
+      const conf = el("div", "confirm");
+      conf.append("Je retire cette référence ?");
+      const yes = el("button", "yes", "Oui, retirer"); yes.type = "button";
+      yes.addEventListener("click", () => remove(r));
+      const no = el("button", "no", "Non"); no.type = "button";
+      no.addEventListener("click", () => { confirmId = null; render(); });
+      conf.append(yes, no); actions.append(conf);
+    } else {
+      const edit = el("button", "link-btn", "Modifier"); edit.type = "button";
+      edit.addEventListener("click", () => openForm(r));
+      const del = el("button", "link-btn", "Retirer"); del.type = "button";
+      del.addEventListener("click", () => { confirmId = r.id; render(); });
+      actions.append(edit, del);
+    }
+    body.append(actions);
+    c.append(body);
+    return c;
+  }
+
+  function render() {
+    renderFilters();
+    renderStats();
+    if (!refs.length) {
+      showStatus("La planche est vide", "J'ajoute une première référence avec le bouton en haut : un lien ou une capture suffit.");
+      countEl.textContent = "";
+      return;
+    }
+    const total = refs.filter(r => r.avis !== "non").length;
+    const shown = refs.filter(r => inView(r) && [...active].every(t => (r.tags || []).includes(t)));
+    countEl.textContent = view === "tout" && shown.length === total ? plural(total, "référence", "références") : plural(shown.length, "affichée", "affichées");
+    if (!shown.length) {
+      if (view !== "tout") { view = "tout"; render(); return; }
+      showStatus("Aucune référence ne coche tous ces filtres", "J'enlève un filtre pour en voir plus.");
+      return;
+    }
+    status.hidden = true;
+    board.hidden = false;
+    board.replaceChildren(...shown.map(card));
+  }
+
+  /* Relevé « Ce qui revient » : un document de la base (releve/courant), rédigé par Claude. */
+  const dateFr = iso => { const d = new Date(iso + "T12:00:00"); return isNaN(d) ? "" : `${d.getDate() === 1 ? "1er" : d.getDate()} ${MOIS[d.getMonth()]} ${d.getFullYear()}`; };
+  function items(list) {
+    const ul = document.createElement("ul");
+    (list || []).forEach(it => {
+      const li = document.createElement("li");
+      if (typeof it === "string") li.textContent = it;
+      else { if (it.titre) li.append(el("strong", null, it.titre), " "); li.append(it.texte || ""); }
+      ul.append(li);
+    });
+    return ul;
+  }
+  function renderReleve(r) {
+    const meta = $("synth-meta"), body = $("synth-body"), stats = $("stats");
+    $("etat").textContent = r?.close ? "collecte close" : "collecte";
+    if (!r) return;
+    const bits = [r.close ? "Relevé final" : "Relevé"];
+    if (r.date) bits.push(dateFr(r.date));
+    if (r.gardees != null) bits.push(plural(r.gardees, "gardée", "gardées") + (r.ecartees ? ", " + plural(r.ecartees, "écartée", "écartées") : ""));
+    meta.textContent = bits.filter(Boolean).join(" · ");
+    body.replaceChildren();
+    if (r.intro) body.append(el("p", "synth-intro", r.intro));
+    body.append(stats);
+    if (r.appris?.length) {
+      const box = el("div", "learned");
+      box.append(el("h3", null, "Ce que le tri a appris"), items(r.appris));
+      body.append(box);
+    }
+    if (r.motifs?.length) {
+      const grid = el("div", "patterns");
+      r.motifs.forEach(m => {
+        const a = el("article", "pattern");
+        const h = el("h3", null, (m.titre || "") + " ");
+        if (m.nombre != null) h.append(el("span", "n", typeof m.nombre === "number" ? plural(m.nombre, "référence", "références") : m.nombre));
+        a.append(h);
+        if (m.images?.length) {
+          const th = el("div", "thumbs");
+          m.images.slice(0, 4).forEach(im => {
+            const img = document.createElement("img");
+            img.src = "/_blob/" + (im.id || im); img.alt = im.alt || ""; img.loading = "lazy";
+            th.append(img);
+          });
+          a.append(th);
+        }
+        if (m.texte) a.append(el("p", null, m.texte));
+        if (m.pourVeggie) { const p = el("p", "pour"); p.append(el("b", null, "Pour Veggie Planner :"), " " + m.pourVeggie); a.append(p); }
+        grid.append(a);
+      });
+      body.append(grid);
+    }
+    if (r.tensions?.length || r.manques?.length) {
+      const cols = el("div", "synth-cols");
+      if (r.tensions?.length) { const d = document.createElement("div"); d.append(el("h3", null, "Ce qui tire dans deux sens"), items(r.tensions)); cols.append(d); }
+      if (r.manques?.length) { const d = document.createElement("div"); d.append(el("h3", null, "Ce qui manque encore"), items(r.manques)); cols.append(d); }
+      body.append(cols);
+    }
+  }
+
+  /* Fenêtre d'ajout */
+  const tagBox = $("f-tags");
+  TAGS.forEach(t => {
+    const b = el("button", "chip", t);
+    b.type = "button"; b.dataset.tag = t; b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", () => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"));
+    tagBox.append(b);
+  });
+
+  const preview = $("drop-preview"), dropText = $("drop-text"), dropClear = $("drop-clear");
+  function setPreview(src) {
+    preview.hidden = !src; dropClear.hidden = !src; dropText.hidden = !!src;
+    if (src) preview.src = src; else preview.removeAttribute("src");
+  }
+  function takeFile(file) {
+    if (!file || !file.type.startsWith("image/")) return;
+    pendingBlob = file;
+    setPreview(URL.createObjectURL(file));
+  }
+
+  function openForm(r) {
+    editingId = r?.id || null;
+    pendingBlob = null;
+    existingAssetId = r?.assetId || null;
+    form.reset();
+    $("form-error").textContent = "";
+    $("dlg-title").textContent = r ? "Je modifie cette référence" : "J'ajoute une référence";
+    $("save-btn").textContent = r ? "J'enregistre" : "J'ajoute";
+    $("f-url").value = r?.url || "";
+    $("f-nom").value = r?.nom || "";
+    $("f-note").value = r?.note || "";
+    tagBox.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", String(!!r?.tags?.includes(b.dataset.tag))));
+    setPreview(existingAssetId ? "/_blob/" + existingAssetId : null);
+    $("drop-field").hidden = !assets;
+    dlg.showModal();
+    $("f-url").focus();
+  }
+
+  $("add-btn").addEventListener("click", () => openForm(null));
+  $("cancel-btn").addEventListener("click", () => dlg.close());
+  $("f-file").addEventListener("change", e => takeFile(e.target.files[0]));
+  dropClear.addEventListener("click", () => { pendingBlob = null; existingAssetId = null; setPreview(null); });
+  dlg.addEventListener("paste", e => {
+    const item = [...(e.clipboardData?.items || [])].find(i => i.type.startsWith("image/"));
+    if (item && assets) { e.preventDefault(); takeFile(item.getAsFile()); }
+  });
+  const drop = $("drop");
+  drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });
+  drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+  drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("over"); takeFile(e.dataTransfer.files[0]); });
+
+  /* Réduit les grandes captures avant l'envoi (les GIF animés restent tels quels). */
+  async function shrink(blob) {
+    if (blob.type === "image/gif" || blob.type === "image/svg+xml") return blob;
+    try {
+      const bmp = await createImageBitmap(blob);
+      const scale = Math.min(1, 1600 / bmp.width);
+      if (scale === 1 && blob.size < 1.5e6) return blob;
+      const cv = document.createElement("canvas");
+      cv.width = Math.round(bmp.width * scale); cv.height = Math.round(bmp.height * scale);
+      cv.getContext("2d").drawImage(bmp, 0, 0, cv.width, cv.height);
+      return await new Promise(res => cv.toBlob(b => res(b || blob), "image/webp", .86));
+    } catch { return blob; }
+  }
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const err = $("form-error");
+    let url = $("f-url").value.trim();
+    if (url && !/^https?:\/\//i.test(url)) url = "https://" + url;
+    const nom = $("f-nom").value.trim();
+    const hasShot = !!(pendingBlob || existingAssetId);
+    if (url && !host(url)) { err.textContent = "Ce lien n'a pas l'air valide. Il ressemble d'habitude à https://mobbin.com/…"; $("f-url").focus(); return; }
+    if (!url && !hasShot) { err.textContent = "Il faut un lien ou une capture."; $("f-url").focus(); return; }
+    if (!url && !nom) { err.textContent = "Sans lien, la référence a besoin d'un nom (par exemple celui de l'appli)."; $("f-nom").focus(); return; }
+    const save = $("save-btn"); save.disabled = true; err.textContent = "";
+    try {
+      const prev = editingId ? refs.find(r => r.id === editingId) : null;
+      let assetId = existingAssetId;
+      if (pendingBlob) {
+        save.textContent = "Envoi de la capture…";
+        const up = await assets.upload(await shrink(pendingBlob));
+        assetId = up.id;
+      }
+      const data = {
+        url: url || null,
+        nom,
+        tags: [...tagBox.querySelectorAll('.chip[aria-pressed="true"]')].map(b => b.dataset.tag),
+        note: $("f-note").value.trim(),
+        assetId: assetId || null,
+      };
+      if (prev) {
+        await db.collection("refs").doc(editingId).update(data);
+        if (prev.assetId && prev.assetId !== assetId) assets?.delete(prev.assetId).catch(() => {});
+      } else {
+        await db.collection("refs").add({ ...data, ajoutePar: "moi", createdAt: new Date().toISOString() });
+      }
+      dlg.close();
+    } catch (x) {
+      const code = x?.code;
+      err.textContent = code === "too_large" ? "Cette capture est trop lourde (20 Mo maximum)."
+        : code === "not_granted" || code === "not_uploader" || code === "permission_denied" ? "Je n'ai pas le droit de modifier cette planche."
+        : "L'enregistrement a échoué. Je réessaie dans un instant.";
+    } finally {
+      save.disabled = false;
+      save.textContent = editingId ? "J'enregistre" : "J'ajoute";
+    }
+  });
+
+  async function remove(r) {
+    try {
+      await db.collection("refs").doc(r.id).delete();
+      if (r.assetId) assets?.delete(r.assetId).catch(() => {});
+    } catch { /* la carte reste affichée */ }
+    confirmId = null;
+    render();
+  }
+
+  /* Connexion à la planche partagée */
+  (async () => {
+    const timer = setTimeout(() => { if (!db) showStatus("La planche ne répond pas", "Elle se charge seulement dans claude.ai, en étant connecté·e. Je recharge la page dans un moment."); }, 10000);
+    db = await claude.use("db");
+    assets = await claude.use("assets");
+    if (!db) {
+      clearTimeout(timer);
+      $("add-btn").disabled = true;
+      showStatus("La planche n'est pas disponible ici", "Elle se charge seulement dans claude.ai, en étant connecté·e.");
+      return;
+    }
+    db.collection("refs").orderBy("createdAt", "desc").onSnapshot(snap => {
+      clearTimeout(timer);
+      refs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      render();
+    }, () => {
+      clearTimeout(timer);
+      showStatus("La planche ne se charge pas", "Je recharge la page dans un moment.");
+    });
+    db.doc("releve/courant").onSnapshot(snap => {
+      renderReleve(snap.exists ? snap.data() : null);
+    }, () => { /* le relevé reste en attente */ });
+  })();
+})();
+</script>
