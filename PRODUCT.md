@@ -112,9 +112,9 @@ L'ordinateur et le téléphone comptent **autant** l'un que l'autre. L'ancien PR
 
 1. En début de semaine, on ouvre l'application.
 2. On parcourt les suggestions de recettes ; on peut passer à ses favoris ou aux recettes des semaines passées.
-3. On choisit les recettes qui tentent, 7 à 10 plats. Chacune rejoint « Ma liste » et apparaît comme choisie.
+3. On choisit les recettes qui tentent, 7 à 10 plats. Chacune rejoint « Cette semaine » et apparaît comme choisie.
 4. On peut ajouter une recette à la main : nom et ingrédients.
-5. On relit « Ma liste » et on peut retirer un plat.
+5. On relit « Cette semaine » et on peut retirer un plat.
 6. On génère la liste de courses. On peut toujours revenir modifier son choix.
 
 **2. Faire les courses**
@@ -212,8 +212,8 @@ Navigation actuelle : Planning, Recettes, Courses, Enseignes, Historique.
 
 - **Foyer** : les personnes qui partagent recettes, enseignes, planning et liste. Chaque foyer est indépendant des autres.
 - **Foyer d'origine** : le foyer pour qui l'application est née.
-- **Ma liste** : les plats choisis pour la semaine, sans jour attribué : on y pioche au jour le jour.
-- **Liste de courses** : les articles à acheter, générés depuis Ma liste.
+- **Cette semaine** : les plats choisis pour la semaine, sans jour attribué : on y pioche au jour le jour. L'application actuelle l'appelle « Ma liste » (renommé le 19 novembre 2026, pour ne pas avoir deux listes).
+- **Liste de courses** : les articles à acheter, générés depuis les plats de la semaine.
 - **Produits récurrents** : les articles achetés chaque semaine (yaourts, œufs, pain…), cochés par défaut.
 - **Garde-manger** : les ingrédients déjà à la maison, exclus de la liste de courses. L'ancien PRD parlait d'inventaire « Ce que j'ai déjà ».
 - **Enseigne** : un magasin ou commerce habituel.
@@ -233,14 +233,14 @@ Navigation actuelle : Planning, Recettes, Courses, Enseignes, Historique.
 ### Questions ouvertes
 
 1. **Le périmètre de la V1 refondue** : quelles fonctions en font partie, et avec quelle priorité pour celles marquées [à fixer] ? À trancher au zoning (étape 7).
-2. **Les plats déjà cuisinés** : il est décidé (18 novembre 2026) que chaque recette garde la trace des semaines où elle a été cuisinée, pour l'historique et pour ne pas oublier les recettes appréciées. Reste à savoir comment on sait qu'un plat a été cuisiné : on le marque dans Ma liste au fil de la semaine, ou tous les plats d'une semaine archivée comptent comme cuisinés ?
+2. **Les plats déjà cuisinés** : il est décidé (18 novembre 2026) que chaque recette garde la trace des semaines où elle a été cuisinée, pour l'historique et pour ne pas oublier les recettes appréciées. Reste à savoir comment on sait qu'un plat a été cuisiné : on le marque dans « Cette semaine » au fil des jours, ou tous les plats d'une semaine archivée comptent comme cuisinés ?
 
 ## Brand Commitments
 
 - **Nom** : Veggie Planner.
 - **Organisation** : Fait maison (`fait-maison` sur GitHub).
 - **Logo** : à venir (#6). L'identité sera retravaillée en parallèle du design et en dépendra.
-- **Ton** : pas encore défini ; il sera écrit dans `DESIGN.md` (section Ton éditorial). Seul acquis : l'écriture inclusive, au point médian.
+- **Ton** : écrit dans `DESIGN.md` (section Ton éditorial) le 18 novembre 2026 et précisé le 19 : très peu de texte, des libellés à l'infinitif et des messages au présent impersonnel, sans tutoiement ni vouvoiement. Acquis : l'écriture inclusive, au point médian.
 
 ## Evidence on Hand
 
