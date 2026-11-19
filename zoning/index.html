@@ -1,0 +1,397 @@
+<title>Zoning Veggie Planner</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Planche de zoning (étape 7) : la page est neutre, les écrans restent clairs.
+   Seules les zones parlent : la valeur du gris dit l'importance, la forme dit l'encombrement. */
+:root{
+  --bg:#F1F2F3;--fg:#1C1F23;--muted:#5A6068;--line:#D3D6DA;--surface:#FFFFFF;--focus:#1C1F23;
+  --f:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* gris des zones (écrans toujours clairs) */
+  --z1:#4A4A4A;--z2:#858585;--z3:#B4B4B4;--z4:#D9D9D9;--zctx:#EFEFEF;--ecran:#FFFFFF;--sys:#F1F1F1;--grille:#F5F5F5;--pli:#F8F8F8;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171A;--fg:#E7E9EC;--muted:#A2A8B0;--line:#33373D;--surface:#1E2125;--focus:#E7E9EC;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15171A;--fg:#E7E9EC;--muted:#A2A8B0;--line:#33373D;--surface:#1E2125;--focus:#E7E9EC;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f);font-size:14px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:1560px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+h1{font-size:22px;margin:0;font-weight:700;letter-spacing:-.01em}
+header p{margin:0;color:var(--muted);max-width:72ch}
+h2{font-size:18px;margin:0;font-weight:700}
+.eyebrow{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin:0 0 8px}
+
+/* Plan du site : sert aussi de sélecteur de page */
+.plan{display:flex;flex-wrap:wrap;gap:10px}
+.grp{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px}
+.grp .fl{color:var(--muted);font-size:13px;padding:0 2px}
+.pg{font:inherit;font-size:13.5px;border:1px solid transparent;background:transparent;color:var(--fg);padding:6px 10px;border-radius:7px;cursor:pointer;font-weight:500}
+.pg.main{font-weight:700}
+.pg:hover{border-color:var(--line)}
+.pg[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.pg:focus-visible,.row:focus-visible,.chk input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* Clé */
+.cle{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:13px;color:var(--muted)}
+.cle span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:26px;height:16px;border-radius:2px;display:inline-block;flex:none}
+.sw.i1{background:var(--z1)}.sw.i2{background:var(--z2)}.sw.i3{background:var(--z3)}.sw.i4{background:var(--z4)}
+.sw.cond{background:transparent;border:2px dashed var(--z2)}
+.chk{display:inline-flex;align-items:center;gap:6px;color:var(--fg);cursor:pointer}
+
+/* La page choisie */
+.page-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.page-hd p{margin:0;color:var(--muted)}
+.figs{display:flex;gap:32px;align-items:flex-start}
+.figs.stack{flex-direction:column;gap:22px}
+figure{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+figcaption{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+figcaption b{color:var(--fg);font-weight:600}
+.box{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--ecran)}
+.box.tel{border-radius:22px;border:6px solid #2B2E33}
+.cv{position:absolute;left:0;top:0;transform-origin:0 0;background:var(--ecran);font-family:var(--f)}
+
+/* Zones */
+.z{position:absolute;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;padding:8px 10px;overflow:hidden;border-radius:0;color:#141414;transition:outline-color .12s}
+.z .zn{font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.z .zl{font-weight:500;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.z.i1{background:var(--z1);color:#fff}.z.i2{background:var(--z2)}.z.i3{background:var(--z3)}.z.i4{background:var(--z4)}
+.z.cond{background:transparent;border:3px dashed #8a8a8a;color:#333}
+.z.ctx{background:var(--zctx);border:2px dashed #C9C9C9;color:#6a6a6a}
+.z.small{flex-direction:row;align-items:center;gap:6px;padding:4px 8px}
+.z.tiny{align-items:center;justify-content:center;padding:0}
+.z.tiny .zl{display:none}
+.z.hl,.nv.hl{outline:4px solid #000;outline-offset:-4px;z-index:9}
+.z.i1.hl{outline-color:#000}
+.z.fixe{z-index:5;box-shadow:0 0 0 3px #fff}
+.cv.m .z .zn{font-size:22px}.cv.m .z .zl{font-size:14px}
+.cv.d .z .zn{font-size:30px}.cv.d .z .zl{font-size:21px}
+.cv.m .z.small .zn{font-size:18px}.cv.d .z.small .zn{font-size:26px}
+.sys{position:absolute;left:0;top:0;width:390px;height:47px;background:var(--sys);display:flex;align-items:center;justify-content:center;color:#888;font-size:12px}
+.col{position:absolute;top:0;bottom:0;background:var(--grille)}
+.pli{position:absolute;left:0;right:0;bottom:0;background:var(--pli);border-top:2px dashed #9A9A9A}
+.pli i{position:absolute;right:8px;top:-22px;font-style:normal;font-size:13px;color:#777;font-variant-numeric:tabular-nums}
+.cv.d .pli i{font-size:20px}
+/* éléments de la navigation */
+.nv{position:absolute;display:flex;align-items:center;justify-content:center;background:var(--z3);color:#222;font-weight:500;text-align:center;line-height:1.1}
+.nv.on{background:var(--z1);color:#fff;font-weight:700}
+.nv.wm{background:var(--z4)}
+.cv.m .nv{font-size:12px}.cv.d .nv{font-size:19px}
+
+/* Légende commune */
+.leg{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.legwrap{overflow-x:auto}
+.leg th{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+.leg td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.leg tr:last-child td{border-bottom:0}
+.row{cursor:default}
+.row.hl td{background:color-mix(in srgb,var(--fg) 7%,transparent)}
+.leg .n{font-weight:700;font-variant-numeric:tabular-nums;width:44px}
+.leg .nom{font-weight:600;white-space:nowrap}
+.leg .ct{color:var(--fg);max-width:70ch}
+.leg .ct em{font-style:normal;color:var(--muted)}
+.leg .ou{white-space:nowrap;color:var(--muted);font-size:13px}
+.tag{display:inline-block;font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin:0 4px 3px 0;color:var(--muted);white-space:nowrap}
+
+.decisions{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.decisions ul{margin:0;padding-left:18px;display:grid;gap:6px;max-width:90ch}
+.decisions b{font-weight:600}
+@media (max-width:700px){.leg .ou{white-space:normal}.leg .nom{white-space:normal}}
+@media (prefers-reduced-motion:reduce){.z{transition:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Zoning</h1>
+    <p>Étape 7 de la refonte, close et figée le 19 novembre 2026. Les pages, la navigation et ce que contient chaque page, sans aucun style : téléphone (390 × 844) et ordinateur (1440 × 900, 12 colonnes), mêmes numéros de zones.</p>
+  </header>
+
+  <section aria-labelledby="plan-t">
+    <p class="eyebrow" id="plan-t">Plan du site</p>
+    <nav class="plan" id="plan" aria-label="Pages"></nav>
+  </section>
+
+  <div class="cle" aria-label="Clé de lecture">
+    <span><i class="sw i1"></i>1 essentiel</span>
+    <span><i class="sw i2"></i>2 important</span>
+    <span><i class="sw i3"></i>3 secondaire</span>
+    <span><i class="sw i4"></i>4 discret</span>
+    <span><i class="sw cond"></i>selon les cas</span>
+    <span>Pointillé gris : le bas de l'écran avant défilement (le pli). Une page plus haute que l'écran est dessinée en entier, défilée jusqu'en bas ; les zones fixes restent toujours en bas de l'écran.</span>
+    <label class="chk"><input type="checkbox" id="grille" checked> Colonnes de l'ordinateur</label>
+  </div>
+
+  <section id="vue" aria-live="polite"></section>
+
+  <section class="decisions" aria-labelledby="dec-t">
+    <p class="eyebrow" id="dec-t">Tranché à cette étape</p>
+    <ul>
+      <li><b>Périmètre de la V1</b> : toutes les fonctions Must et Should, plus le garde-manger et l'historique. Foyers et comptes en Must. Hors V1 : plats et desserts, export PDF, import d'une recette depuis une adresse. Plus aucune suggestion de recettes ni d'IA : Recettes se trie par dernière fois cuisinée.</li>
+      <li><b>Pages</b> : Cette semaine (avec Semaines passées), Courses, Recettes (avec la fiche et l'ajout d'une recette), Foyer (produits récurrents, garde-manger, enseignes, personnes du foyer).</li>
+      <li><b>Navigation</b> : les quatre pages dans cet ordre, en barre d'onglets en bas au téléphone, en barre fine en haut à l'ordinateur.</li>
+      <li><b>Un plat cuisiné</b> : on le marque dans Cette semaine ; il reçoit le tampon et reste à part. À la nouvelle semaine, les plats pas cuisinés restent.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+/* ============================================================
+   Les zones, page par page. Tout se retouche ici.
+   imp : 1 essentiel … 4 discret ; cond : n'apparaît que dans certains cas ; fixe : reste à l'écran au défilement.
+   m : téléphone, en px réels (x, y, w, h ; x et w par défaut : gouttière de 16 px, soit x 16, w 358).
+   d : ordinateur, en colonnes (c : première colonne, s : nombre de colonnes) et px (y, h).
+   m ou d peut être une liste de rectangles (une zone en plusieurs morceaux), ou null (absente sur cet appareil).
+   grille : [colonnes, rangées] dessinées dans la zone, pour dire sa composition.
+   ============================================================ */
+const TEL={w:390,h:844,statut:47,barre:83};      // barre d'état et barre d'onglets (avec l'indicateur d'accueil)
+const ORDI={w:1440,h:900,marge:48,col:90,goutt:24,barre:64};
+const NAV=["Cette semaine","Courses","Recettes","Foyer"];
+
+const ZONING=[
+ {id:"cette-semaine",nom:"Cette semaine",groupe:"Cette semaine",principale:true,nav:"Cette semaine",
+  depuis:"Page d'arrivée.",
+  zones:[
+   {n:1,nom:"En-tête",imp:2,contenu:"Le titre et le compte : « 6 plats, 2 cuisinés ».",
+    m:{w:290,y:63,h:84},d:{c:1,s:5,y:96,h:72}},
+   {n:2,nom:"Semaines passées",imp:4,contenu:"Ouvre l'historique.",
+    m:{x:330,w:44,y:79,h:44},d:{c:10,s:3,y:112,h:40}},
+   {n:3,nom:"Indication",imp:4,cond:true,contenu:"Moins de 7 plats, ou plus de 10 : quelques mots, sans bloquer.",
+    m:{y:155,h:36},d:{c:1,s:7,y:176,h:32}},
+   {n:4,nom:"Plats à cuisiner",imp:1,contenu:"Les plats posés, sans jours ni ordre : pastille et nom. Toucher un plat ouvre sa fiche ; le geste « Cuisinée » pose le tampon ; on peut retirer un plat.",
+    vide:"Une ligne et « Ajouter des plats ».",
+    m:{y:199,h:354,grille:[2,3]},d:{c:1,s:7,y:224,h:372,grille:[3,2]}},
+   {n:5,nom:"Plats cuisinés",imp:3,contenu:"Les plats déjà cuisinés cette semaine, tamponnés, à part. Le tampon peut s'enlever.",
+    m:{y:569,h:150,grille:[2,1]},d:{c:1,s:7,y:612,h:150,grille:[3,1]}},
+   {n:6,nom:"Nouvelle semaine",imp:4,contenu:"Range la semaine finie dans l'historique : les plats cuisinés quittent la table, les autres restent. Une fois par semaine, en bas de la page, après les plats cuisinés ; confirmée dans la page.",
+    m:{y:735,h:48},d:{c:1,s:3,y:786,h:44}},
+   {n:7,nom:"Ajouter des plats",imp:2,fixe:true,contenu:"Le bouton principal : ouvre Recettes pour choisir des plats.",
+    m:{y:693,h:52},d:{c:7,s:3,y:112,h:40}},
+   {n:8,nom:"Fiche ouverte",imp:2,contenu:"La fiche du plat choisi, à côté de la table (ses zones : page Fiche d'une recette). Au téléphone, la fiche prend tout l'écran.",
+    m:null,d:{c:8,s:5,y:176,h:654}}
+  ]},
+ {id:"semaines-passees",nom:"Semaines passées",groupe:"Cette semaine",nav:"Cette semaine",
+  depuis:"S'ouvre depuis Cette semaine (zone 2).",
+  zones:[
+   {n:1,nom:"Retour",imp:3,contenu:"Retour à Cette semaine.",
+    m:{y:47,h:56},d:{c:1,s:3,y:88,h:32}},
+   {n:2,nom:"En-tête",imp:2,contenu:"Le titre « Semaines passées ».",
+    m:{y:111,h:56},d:{c:1,s:5,y:128,h:56}},
+   {n:3,nom:"Liste des semaines",imp:1,contenu:"« Semaine du 9 novembre » et le nombre de plats cuisinés, les plus récentes d'abord.",
+    vide:"Aucune semaine finie : une ligne.",
+    m:[{y:175,h:176,grille:[1,3]},{y:639,h:176,grille:[1,3]}],d:{c:1,s:4,y:200,h:640,grille:[1,10]}},
+   {n:4,nom:"Une semaine ouverte",imp:2,contenu:"Ses plats, cuisinés (tamponnés) ou non. Au téléphone, elle s'ouvre dans la liste.",
+    m:{y:359,h:216,grille:[2,2]},d:{c:5,s:8,y:200,h:520,grille:[4,2]}},
+   {n:5,nom:"Reprendre cette semaine",imp:2,contenu:"Remet ses plats dans Cette semaine.",
+    m:{y:583,h:48},d:{c:5,s:3,y:736,h:48}}
+  ]},
+ {id:"recettes",nom:"Recettes",groupe:"Recettes",principale:true,nav:"Recettes",
+  depuis:"Dans la navigation, et depuis « Ajouter des plats » (Cette semaine).",
+  zones:[
+   {n:1,nom:"En-tête",imp:2,contenu:"Le titre et le nombre de recettes.",
+    m:{y:63,h:56},d:{c:1,s:3,y:96,h:56}},
+   {n:2,nom:"Recherche",imp:2,contenu:"Par nom ou par ingrédient.",
+    m:{y:127,h:48},d:{c:1,s:5,y:168,h:44}},
+   {n:3,nom:"Tri et favorites",imp:3,contenu:"Ordre alphabétique, ou dernière fois cuisinée (les plus anciennes d'abord) ; filtre « Favorites ».",
+    m:{y:183,h:40},d:{c:1,s:5,y:220,h:36}},
+   {n:4,nom:"Bibliothèque",imp:1,contenu:"Un intercalaire par lettre, une rangée par recette : pastille, nom, nombre d'ingrédients, dernière semaine cuisinée, favorite, tampon « Cette semaine ». Ajouter à la semaine d'un geste ; toucher une rangée ouvre la fiche.",
+    vide:"Nouveau foyer : une ligne et « Ajouter une recette ».",
+    m:{w:326,y:231,h:700,grille:[1,10]},d:{c:1,s:5,y:268,h:600,grille:[1,10]}},
+   {n:5,nom:"Index A–Z",imp:4,contenu:"Sur le bord, pour sauter à une lettre. Disparaît avec le tri par dernière fois cuisinée.",
+    m:{x:350,w:24,y:231,h:440},d:null},
+   {n:6,nom:"Ajouter une recette",imp:2,fixe:true,contenu:"Le bouton principal : ouvre une fiche vierge, à remplir.",
+    m:{y:693,h:52},d:{c:4,s:2,y:104,h:40}},
+   {n:7,nom:"Fiche ouverte",imp:2,contenu:"La recette choisie, à côté de la bibliothèque, sans la quitter (ses zones : page Fiche d'une recette). Au téléphone, la fiche prend tout l'écran.",
+    m:null,d:{c:6,s:7,y:96,h:732}}
+  ]},
+ {id:"fiche",nom:"Fiche d'une recette",groupe:"Recettes",nav:"Recettes",
+  depuis:"S'ouvre depuis Recettes ou Cette semaine. À l'ordinateur, à côté de la liste.",
+  ctx:{d:[{c:1,s:5,y:96,h:732,label:"Recettes : la bibliothèque"}]},
+  zones:[
+   {n:1,nom:"Barre du haut",imp:3,contenu:"Retour (ou fermer, à l'ordinateur), favorite, modifier, supprimer. La suppression se confirme dans la page.",
+    m:{y:47,h:56},d:{c:6,s:4,y:96,h:48}},
+   {n:2,nom:"Pastille",imp:3,contenu:"La tache d'encre de la recette.",
+    m:{w:72,y:115,h:72},d:{c:6,s:1,y:160,h:90}},
+   {n:3,nom:"Nom",imp:1,contenu:"Le nom de la recette.",
+    m:{x:100,w:274,y:115,h:72},d:{c:7,s:6,y:160,h:90}},
+   {n:4,nom:"Ingrédients",imp:1,contenu:"Un par ligne. Douze lignes tiennent sur l'écran du téléphone avec les tampons ; au-delà, la fiche défile.",
+    m:{y:199,h:408,grille:[1,12]},d:{c:6,s:7,y:266,h:456,grille:[1,12]}},
+   {n:5,nom:"Cuisinée",imp:3,contenu:"Les tampons datés des semaines où la recette a été cuisinée.",
+    vide:"Jamais cuisinée : rien, pas même le titre.",
+    m:{y:615,h:66,grille:[3,1]},d:{c:6,s:7,y:738,h:90,grille:[5,1]}},
+   {n:6,nom:"Action de la semaine",imp:2,fixe:true,contenu:"« Ajouter à la semaine » ; si le plat est de la semaine : « Cuisinée » et « Retirer de la semaine ».",
+    m:{y:693,h:52},d:{c:10,s:3,y:96,h:48}}
+  ]},
+ {id:"ajouter",nom:"Ajouter une recette",groupe:"Recettes",nav:"Recettes",
+  depuis:"S'ouvre depuis Recettes (zone 6). À l'ordinateur, à la place de la fiche.",
+  ctx:{d:[{c:1,s:5,y:96,h:732,label:"Recettes : la bibliothèque"}]},
+  zones:[
+   {n:1,nom:"Barre du haut",imp:3,contenu:"Annuler.",
+    m:{y:47,h:56},d:{c:6,s:4,y:96,h:48}},
+   {n:2,nom:"Nom",imp:1,contenu:"Le nom de la recette.",
+    m:{y:115,h:64},d:{c:6,s:7,y:160,h:64}},
+   {n:3,nom:"Ingrédients",imp:1,contenu:"Un par ligne, ou séparés par des virgules.",
+    m:{y:187,h:494,grille:[1,13]},d:{c:6,s:7,y:240,h:560,grille:[1,14]}},
+   {n:4,nom:"Enregistrer",imp:2,fixe:true,contenu:"La recette rejoint la bibliothèque et sa fiche s'ouvre.",
+    m:{y:693,h:52},d:{c:10,s:3,y:96,h:48}}
+  ]},
+ {id:"courses",nom:"Courses",groupe:"Courses",principale:true,nav:"Courses",
+  depuis:"Dans la navigation.",
+  zones:[
+   {n:1,nom:"En-tête",imp:2,contenu:"Le titre et le compte des articles pris : « 4 sur 47 ».",
+    m:{y:63,h:72},d:{c:1,s:5,y:96,h:72}},
+   {n:2,nom:"Onglets des enseignes",imp:2,contenu:"Une enseigne à la fois, avec son nombre d'articles ; « À répartir » en dernier. Ils défilent de côté. À l'ordinateur, chaque bloc porte son onglet.",
+    m:{y:143,h:48,grille:[4,1]},d:null},
+   {n:3,nom:"Bloc de l'enseigne",imp:1,contenu:"Les articles de l'enseigne. Toute la ligne se touche pour prendre l'article (barré d'un trait) ; un produit récurrent porte « chaque semaine ». À l'ordinateur, toutes les enseignes côte à côte, et un article se glisse d'un bloc à l'autre.",
+    vide:"Aucun plat cette semaine : une ligne et un lien vers Recettes ; les produits récurrents restent.",
+    m:{y:199,h:432,grille:[1,10]},
+    d:[{c:1,s:3,y:192,h:336,grille:[1,8]},{c:4,s:3,y:192,h:336,grille:[1,8]},{c:7,s:3,y:192,h:336,grille:[1,8]},{c:10,s:3,y:192,h:336,grille:[1,8]},{c:1,s:3,y:544,h:280,grille:[1,6]},{c:4,s:3,y:544,h:280,grille:[1,6]}]},
+   {n:4,nom:"Ajouter un article",imp:3,contenu:"Un champ d'ajout rapide ; l'article va dans son enseigne, ou dans « À répartir ». Au téléphone, au bas du bloc.",
+    m:{y:639,h:48},d:{c:9,s:4,y:112,h:44}},
+   {n:5,nom:"À répartir",imp:3,cond:true,contenu:"Les articles sans enseigne, à glisser vers la bonne. Au téléphone, c'est le dernier onglet.",
+    m:null,d:{c:7,s:3,y:544,h:280}},
+   {n:6,nom:"Garde-manger",imp:4,contenu:"En bas de la liste : les ingrédients retirés parce qu'ils sont déjà à la maison (modifiables dans Foyer).",
+    m:{y:695,h:56},d:{c:1,s:6,y:840,h:44}}
+  ]},
+ {id:"foyer",nom:"Foyer",groupe:"Foyer",principale:true,nav:"Foyer",
+  depuis:"Dans la navigation.",
+  zones:[
+   {n:1,nom:"En-tête",imp:2,contenu:"Le titre et le nom du foyer.",
+    m:{y:63,h:72},d:{c:1,s:5,y:96,h:72}},
+   {n:2,nom:"Produits récurrents",imp:1,contenu:"Les articles achetés chaque semaine : ajouter, retirer.",
+    m:{y:143,h:220,grille:[1,4]},d:{c:1,s:4,y:192,h:360,grille:[1,6]}},
+   {n:3,nom:"Garde-manger",imp:1,contenu:"Les ingrédients déjà à la maison, exclus de la liste de courses : ajouter, retirer.",
+    m:{y:379,h:200,grille:[1,4]},d:{c:5,s:4,y:192,h:360,grille:[1,6]}},
+   {n:4,nom:"Enseignes",imp:2,contenu:"Les enseignes du foyer, dans l'ordre où on les parcourt : nom et ce qu'on y achète ; ajouter, modifier, supprimer, réordonner.",
+    m:{y:595,h:300,grille:[1,6]},d:{c:9,s:4,y:192,h:520,grille:[1,6]}},
+   {n:5,nom:"Personnes du foyer",imp:3,contenu:"Lues dans Authelia, rien à modifier ici : la personne connectée, les autres, et « Se déconnecter ».",
+    m:{y:911,h:120,grille:[1,2]},d:{c:1,s:8,y:576,h:136,grille:[2,1]}}
+  ]}
+];
+
+/* La navigation (zone 0) est commune à toutes les pages */
+const ZONE_NAV=p=>({n:0,nom:"Navigation",imp:3,nav:true,fixe:true,
+  contenu:`Les quatre pages, dans cet ordre : Cette semaine, Courses, Recettes, Foyer. Au téléphone, barre d'onglets en bas ; à l'ordinateur, barre fine en haut avec le nom de l'application. « ${p.nav} » est active.`,
+  m:{x:0,w:TEL.w,y:TEL.h-TEL.barre,h:TEL.barre},d:{x:0,w:ORDI.w,y:0,h:ORDI.barre}});
+
+/* ---------- Géométrie ---------- */
+const colX=c=>ORDI.marge+(c-1)*(ORDI.col+ORDI.goutt);
+const colW=s=>s*ORDI.col+(s-1)*ORDI.goutt;
+function rects(z,dev){
+  const g=z[dev];if(!g)return[];
+  return (Array.isArray(g)?g:[g]).map(r=>dev==="m"
+    ?{x:r.x??16,w:r.w??358,y:r.y,h:r.h,grille:r.grille,label:r.label}
+    :{x:r.x??colX(r.c),w:r.w??colW(r.s),y:r.y,h:r.h,grille:r.grille,label:r.label});
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function zoneHTML(z,r,dev){
+  const cls=["z",z.cond?"cond":"i"+z.imp];
+  if(z.fixe&&!z.nav)cls.push("fixe");
+  const small=(dev==="m"?r.h<60:r.h<60), tiny=r.w<(dev==="m"?60:110);
+  if(tiny)cls.push("tiny");else if(small)cls.push("small");
+  let bg="";
+  if(r.grille){const[c,ro]=r.grille;const line=z.imp===1&&!z.cond?"rgba(255,255,255,.22)":"rgba(0,0,0,.10)";
+    bg=`background-image:linear-gradient(to right,${line} 1px,transparent 1px),linear-gradient(to bottom,${line} 1px,transparent 1px);background-size:${r.w/c}px ${r.h/ro}px;background-position:-1px -1px;`;}
+  return `<div class="${cls.join(" ")}" data-n="${z.n}" title="${z.n}. ${esc(z.nom)}" style="left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;${bg}"><span class="zn">${z.n}</span><span class="zl">${esc(z.nom)}</span></div>`;
+}
+function navHTML(p,dev,H){
+  if(dev==="m"){
+    const y=H-TEL.barre,w=(TEL.w-16*2-8*3)/4;
+    return `<div class="z i3" data-n="0" title="0. Navigation" style="left:0;top:${y}px;width:${TEL.w}px;height:${TEL.barre}px;padding:0"></div>`+
+      NAV.map((l,i)=>`<div class="nv${l===p.nav?" on":""}" data-n="0" style="left:${16+i*(w+8)}px;top:${y+8}px;width:${w}px;height:44px">${l}</div>`).join("")+
+      `<span class="nv wm" style="left:${TEL.w/2-28}px;top:${H-12}px;width:56px;height:4px;padding:0"></span>`;
+  }
+  const items=[["Veggie Planner",1,2,"wm"],["Cette semaine",4,2],["Courses",6,2],["Recettes",8,2],["Foyer",11,2]];
+  return `<div class="z i3" data-n="0" title="0. Navigation" style="left:0;top:0;width:${ORDI.w}px;height:${ORDI.barre}px;padding:0"></div>`+
+    items.map(([l,c,s,k])=>`<div class="nv${k?" "+k:""}${l===p.nav?" on":""}" data-n="0" style="left:${colX(c)}px;top:12px;width:${colW(s)}px;height:40px">${l}</div>`).join("");
+}
+function canvasHTML(p,dev){
+  const W=dev==="m"?TEL.w:ORDI.w, fold=dev==="m"?TEL.h:ORDI.h;
+  let bottom=0;
+  p.zones.forEach(z=>{if(z.fixe)return;rects(z,dev).forEach(r=>bottom=Math.max(bottom,r.y+r.h))});
+  (p.ctx?.[dev]||[]).forEach(r=>bottom=Math.max(bottom,r.y+r.h));
+  /* la page dépasse l'écran seulement si son contenu passe sous la barre d'onglets ou le bouton fixe */
+  const basM=TEL.barre+(p.zones.some(z=>z.fixe&&z.m)?68:8);
+  const H=dev==="m"?(bottom>fold-basM?bottom+16+basM:fold):Math.max(fold,bottom+32);
+  let h="";
+  if(dev==="d"&&state.grille)for(let c=1;c<=12;c++)h+=`<div class="col" style="left:${colX(c)}px;width:${ORDI.col}px"></div>`;
+  if(H>fold)h+=`<div class="pli" style="top:${fold}px"><i>pli · ${fold} px</i></div>`;
+  if(dev==="m")h+=`<div class="sys">barre d'état</div>`;
+  (p.ctx?.[dev]?rects({[dev]:p.ctx[dev]},dev):[]).forEach(r=>{
+    h+=`<div class="z ctx" style="left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px"><span class="zl">${esc(r.label)}</span></div>`;});
+  /* au téléphone, une page plus haute que l'écran est dessinée défilée jusqu'en bas :
+     les zones fixes (bouton principal, navigation) suivent le bas de l'écran, donc le bas de la page */
+  p.zones.forEach(z=>rects(z,dev).forEach(r=>{if(dev==="m"&&z.fixe)r.y+=H-fold;h+=zoneHTML(z,r,dev)}));
+  h+=navHTML(p,dev,H);
+  return {html:h,W,H};
+}
+
+/* ---------- Rendu ---------- */
+const state={page:"cette-semaine",grille:true};
+const GROUPES=["Cette semaine","Courses","Recettes","Foyer"];
+function renderPlan(){
+  document.getElementById("plan").innerHTML=GROUPES.map(g=>{
+    const ps=ZONING.filter(p=>p.groupe===g);
+    return `<div class="grp">`+ps.map((p,i)=>`${i===1?'<span class="fl" aria-hidden="true">→</span>':""}<button type="button" class="pg${p.principale?" main":""}" data-page="${p.id}" aria-pressed="${p.id===state.page}">${esc(p.nom)}</button>`).join("")+`</div>`;
+  }).join("");
+}
+function where(z){
+  const t=[];
+  if(!z.m)t.push("ordinateur seulement");
+  if(!z.d)t.push("téléphone seulement");
+  if(z.fixe)t.push("fixe");
+  if(z.cond)t.push("selon les cas");
+  return t.map(x=>`<span class="tag">${x}</span>`).join("");
+}
+function render(){
+  const p=ZONING.find(x=>x.id===state.page)||ZONING[0];
+  const zones=[ZONE_NAV(p),...p.zones];
+  const m=canvasHTML(p,"m"),d=canvasHTML(p,"d");
+  document.getElementById("vue").innerHTML=`
+    <div class="page-hd"><h2>${esc(p.nom)}</h2><p>${esc(p.depuis)}</p></div>
+    <div class="figs" id="figs">
+      <figure><div class="box tel" id="bm"><div class="cv m" style="width:${m.W}px;height:${m.H}px">${m.html}</div></div>
+        <figcaption><b>Téléphone</b> · 390 × 844${m.H>TEL.h?` · page de ${m.H} px`:""}</figcaption></figure>
+      <figure style="flex:1"><div class="box" id="bd"><div class="cv d" style="width:${d.W}px;height:${d.H}px">${d.html}</div></div>
+        <figcaption><b>Ordinateur</b> · 1440 × 900 · 12 colonnes${d.H>ORDI.h?` · page de ${d.H} px`:""}</figcaption></figure>
+    </div>
+    <div class="legwrap"><table class="leg"><thead><tr><th>N°</th><th>Zone</th><th>Contenu</th><th>Importance</th><th>Où</th></tr></thead><tbody>
+    ${zones.map(z=>`<tr class="row" tabindex="0" data-n="${z.n}"><td class="n">${z.n}</td><td class="nom">${esc(z.nom)}</td>
+      <td class="ct">${esc(z.contenu)}${z.vide?`<br><em>Vide : ${esc(z.vide)}</em>`:""}</td>
+      <td><i class="sw ${z.cond?"cond":"i"+z.imp}" title="${z.imp}"></i></td><td class="ou">${where(z)}</td></tr>`).join("")}
+    </tbody></table></div>`;
+  renderPlan();scale();bindHL();
+}
+function scale(){
+  const figs=document.getElementById("figs");if(!figs)return;
+  const W=figs.parentElement.clientWidth, wide=W>=900;
+  figs.classList.toggle("stack",!wide);
+  const sp=wide?Math.min(.78,(W*.26)/TEL.w):Math.min(.86,(W-12)/TEL.w);
+  const sd=wide?(W-TEL.w*sp-12-32-2)/ORDI.w:(W-2)/ORDI.w;
+  [["bm",sp,12],["bd",sd,2]].forEach(([id,s,b])=>{
+    const box=document.getElementById(id),cv=box.firstElementChild;
+    cv.style.transform=`scale(${s})`;
+    box.style.width=(parseFloat(cv.style.width)*s+b)+"px";
+    box.style.height=(parseFloat(cv.style.height)*s+b)+"px";
+  });
+}
+function bindHL(){
+  const v=document.getElementById("vue");
+  const set=n=>v.querySelectorAll("[data-n]").forEach(e=>e.classList.toggle("hl",n!==null&&e.dataset.n===n));
+  v.querySelectorAll(".row,.z").forEach(e=>{
+    e.addEventListener("mouseenter",()=>set(e.dataset.n));e.addEventListener("mouseleave",()=>set(null));
+    e.addEventListener("focus",()=>set(e.dataset.n));e.addEventListener("blur",()=>set(null));
+  });
+}
+document.getElementById("plan").addEventListener("click",e=>{
+  const b=e.target.closest("[data-page]");if(!b)return;
+  state.page=b.dataset.page;try{history.replaceState(null,"","#"+state.page)}catch(_){location.hash=state.page}render();
+});
+document.getElementById("grille").addEventListener("change",e=>{state.grille=e.target.checked;render()});
+function fromHash(){const h=location.hash.slice(1);if(ZONING.some(p=>p.id===h))state.page=h}
+window.addEventListener("hashchange",()=>{fromHash();render()});
+let t;window.addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(scale,80)});
+fromHash();render();
+</script>

@@ -173,7 +173,7 @@ Le bloc d'une enseigne : son nom, le nombre d'articles pris, les lignes d'articl
 
 ### Champs
 
-Recherche, ajout rapide d'un article, adresse d'une recette à importer, saisie d'une recette. Papier de la fiche, contour à l'encre, coins arrondis. Le message d'erreur s'écrit sous le champ et dit quoi faire.
+Recherche, ajout rapide d'un article, saisie d'une recette. Papier de la fiche, contour à l'encre, coins arrondis. Le message d'erreur s'écrit sous le champ et dit quoi faire.
 
 ### Navigation
 
@@ -185,7 +185,7 @@ Trois encres d'ambiance, floues, superposées, avec du grain. Sur chaque écran,
 
 ### États communs
 
-Vide (un foyer qui démarre : la boîte vide mène à la première recette et à l'import d'une adresse), chargement, erreur (import qui échoue), confirmation brève après une action. **[forme exacte : wireframes]**
+Vide (un foyer qui démarre : la boîte vide mène à la première recette), chargement, erreur (enregistrement qui échoue), confirmation brève après une action. **[forme exacte : wireframes]**
 
 ## Ton éditorial
 
@@ -193,9 +193,9 @@ Vide (un foyer qui démarre : la boîte vide mène à la première recette et à
 
 ### Ce qui s'écrit
 
-- **Libellés** (boutons, onglets, navigation) : un verbe à l'infinitif ou un nom court. « Ajouter à la semaine », « Importer une recette », « Liste de courses ».
-- **Messages** (erreurs, écrans vides, confirmations quand elles sont nécessaires) : au présent impersonnel, une phrase courte qui dit ce qui s'est passé, puis ce qu'on peut faire. « Ce site n'est pas reconnu. La recette peut être saisie à la main. » Un écran vide tient en une ligne et une action.
-- **Indications** (compteurs, suggestions) : un chiffre ou quelques mots, pas une phrase. « 5 plats », « 4 sur 47 », « Pas cuisinée depuis 9 semaines ». On propose, on n'interdit jamais (principe produit n° 5).
+- **Libellés** (boutons, onglets, navigation) : un verbe à l'infinitif ou un nom court. « Ajouter à la semaine », « Ajouter une recette », « Liste de courses ».
+- **Messages** (erreurs, écrans vides, confirmations quand elles sont nécessaires) : au présent impersonnel, une phrase courte qui dit ce qui s'est passé, puis ce qu'on peut faire. « La recette n'a pas été enregistrée. Il suffit de réessayer. » Un écran vide tient en une ligne et une action.
+- **Indications** (compteurs, dernière fois cuisinée) : un chiffre ou quelques mots, pas une phrase. « 5 plats », « 4 sur 47 », « Pas cuisinée depuis 9 semaines ». On propose, on n'interdit jamais (principe produit n° 5).
 
 ### Sans interpeller
 
@@ -255,7 +255,40 @@ Un mot par chose, le même partout (écrans, `DESIGN.md`, code). Les noms vienne
 
 ## Pages et zoning
 
-À venir à l'étape 7.
+Le zoning (étape 7) fixe les pages, la navigation et le contenu de chaque page, sans aucun style. Planche : `zoning/` (les zones sont décrites dans l'objet `ZONING` de son script).
+
+### Pages
+
+Quatre pages, et trois écrans qui s'ouvrent depuis elles :
+
+- **Cette semaine** : les plats choisis, sans jours ni ordre ; ceux qui restent à cuisiner, puis ceux déjà cuisinés, tamponnés. C'est la page d'arrivée. Elle ouvre **Semaines passées** (l'historique).
+- **Courses** : la liste de la semaine, par enseigne.
+- **Recettes** : la bibliothèque, rangée par ordre alphabétique ou triée par dernière fois cuisinée. Elle ouvre la **fiche** d'une recette et la fiche vierge pour **ajouter une recette**.
+- **Foyer** : ce qui appartient au foyer et bouge peu : les produits récurrents, le garde-manger, les enseignes, les personnes du foyer (lues dans Authelia).
+
+Aucune page de suggestions : la bibliothèque se trie par dernière fois cuisinée.
+
+### Navigation
+
+Les quatre pages, dans cet ordre : Cette semaine, Courses, Recettes, Foyer. Au téléphone, une barre d'onglets en bas, à portée de pouce, sans entrée « Plus ». À l'ordinateur, une barre fine en haut : le nom de l'application, les quatre pages ; toute la largeur reste au contenu (les enseignes côte à côte, la fiche ouverte à côté de la bibliothèque).
+
+### Un plat cuisiné
+
+Dans Cette semaine, un geste « Cuisinée » pose le tampon de la semaine sur le plat, qui reste sur la table, à part des plats à cuisiner. Une nouvelle semaine range la semaine finie dans l'historique ; les plats cuisinés quittent la table, les autres y restent.
+
+### Zones, page par page
+
+Les numéros sont ceux de la planche, les mêmes au téléphone et à l'ordinateur. La zone 0 est partout la navigation. Le téléphone garde l'action principale en bas, au-dessus de la barre d'onglets ; l'ordinateur la place en haut à droite du contenu.
+
+- **Cette semaine** : 1 en-tête (titre, « 6 plats, 2 cuisinés ») ; 2 accès aux semaines passées ; 3 indication, selon les cas (moins de 7 ou plus de 10 plats) ; 4 plats à cuisiner, posés sans ordre, chacun ouvre sa fiche et reçoit le geste « Cuisinée » ; 5 plats cuisinés, tamponnés, à part ; 6 nouvelle semaine, en bas de la page, après les plats cuisinés, confirmée dans la page ; 7 « Ajouter des plats » (principal, mène à Recettes) ; 8 à l'ordinateur, la fiche du plat ouverte à côté.
+- **Semaines passées** : 1 retour ; 2 en-tête ; 3 liste des semaines, les plus récentes d'abord ; 4 une semaine ouverte (ses plats, cuisinés ou non) ; 5 « Reprendre cette semaine ».
+- **Courses** : 1 en-tête (titre, « 4 sur 47 ») ; 2 au téléphone, onglets des enseignes ; 3 bloc de l'enseigne, une enseigne à la fois au téléphone, toutes côte à côte à l'ordinateur ; 4 ajouter un article ; 5 à l'ordinateur, bloc « À répartir », selon les cas (au téléphone, c'est le dernier onglet) ; 6 garde-manger, en bas de la liste.
+- **Recettes** : 1 en-tête (titre, nombre de recettes) ; 2 recherche (nom ou ingrédient) ; 3 tri (ordre alphabétique, ou dernière fois cuisinée, les plus anciennes d'abord) et filtre « Favorites » ; 4 bibliothèque (intercalaires et rangées, ajout à la semaine d'un geste) ; 5 au téléphone, index A–Z sur le bord, sauf avec le tri par dernière fois cuisinée ; 6 « Ajouter une recette » (principal) ; 7 à l'ordinateur, la fiche ouverte à côté.
+- **Fiche d'une recette** : 1 barre du haut (retour ou fermer, favorite, modifier, supprimer avec confirmation dans la page) ; 2 pastille ; 3 nom ; 4 ingrédients (douze lignes tiennent sur un téléphone avec les tampons) ; 5 « Cuisinée » et ses tampons, absent si la recette n'a jamais été cuisinée ; 6 action de la semaine (« Ajouter à la semaine », ou « Cuisinée » et « Retirer de la semaine »). Au téléphone, plein écran ; à l'ordinateur, à côté de la bibliothèque.
+- **Ajouter une recette** : la fiche vierge, sans import. 1 annuler ; 2 nom ; 3 ingrédients, un par ligne ou séparés par des virgules ; 4 « Enregistrer ».
+- **Foyer** : 1 en-tête (titre, nom du foyer) ; 2 produits récurrents ; 3 garde-manger ; 4 enseignes, dans l'ordre où on les parcourt ; 5 personnes du foyer, lues dans Authelia, et « Se déconnecter ».
+
+**États vides.** Cette semaine sans plat : une ligne et « Ajouter des plats ». Recettes d'un nouveau foyer : une ligne et « Ajouter une recette ». Courses sans plat : une ligne et un lien vers Recettes, les produits récurrents restent. Semaines passées sans semaine finie : une ligne.
 
 ---
 
