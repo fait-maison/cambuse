@@ -1,0 +1,463 @@
+<title>Boîte à fiches</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Archivo:wdth,wght@62..125,100..900&family=Anybody:wdth,wght@50..150,100..900&family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
+<style>
+/* Planche : un en-tête compact, puis les écrans côte à côte (téléphones) ou l'un sous l'autre (ordinateur).
+   Le cadre suit le thème de l'appareil ; les écrans restent clairs, comme décidé dans DESIGN.md. */
+:root{
+  --bg:#EEF0EC; --fg:#1A1D21; --muted:#596069; --line:#D2D6D0; --chip:#FFFFFF; --on:#1A1D21; --on-fg:#FFFFFF;
+  --ui:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#16181B;--fg:#ECEDEE;--muted:#A4AAB2;--line:#33373D;--chip:#212429;--on:#ECEDEE;--on-fg:#16181B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16181B;--fg:#ECEDEE;--muted:#A4AAB2;--line:#33373D;--chip:#212429;--on:#ECEDEE;--on-fg:#16181B;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--ui)}
+::selection{background:var(--on);color:var(--on-fg)}
+.top{padding-block:20px 8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between}
+.intro{max-width:70ch;min-width:0}
+.top h1{margin:0;font-size:22px;letter-spacing:-.01em;text-wrap:balance}
+.top p{margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;min-width:0}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--chip);border:1px solid var(--line);border-radius:22px;padding:3px}
+.seg button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--fg);padding:7px 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--on);color:var(--on-fg);font-weight:600}
+.seg button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.board{padding-block:12px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.board.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.board.rows{display:grid;gap:52px}
+.cell{min-width:0}
+.cap{min-width:0}
+.cap h2{margin:0;font-size:16.5px;letter-spacing:-.005em}
+.tag{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:var(--on);color:var(--on-fg);font-size:12px;font-weight:600;letter-spacing:0;vertical-align:2px}
+.cap p{margin:4px 0 0;font-size:13.5px;line-height:1.45;color:var(--muted);max-width:62ch}
+.board.cols .cap{min-height:6.6em}
+.sw{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+.sw i{width:20px;height:20px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.ratio{margin-top:6px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.stage{margin:8px 0 0;display:flex;justify-content:center;padding:12px}
+.board.rows .stage{justify-content:flex-start;padding:2px}
+.scaler{position:relative;flex:none}
+.foot{padding-block:0 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));font-size:13px;line-height:1.5;color:var(--muted);max-width:92ch}
+@media (max-width:1100px){
+  .board.cols{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));gap:16px}
+  .board.cols .cell{flex:0 0 min(84vw,400px);scroll-snap-align:start}
+}
+
+/* ===== Écrans : toutes les valeurs comparées sont des jetons posés sur .scr ===== */
+.scr{position:absolute;top:0;left:0;transform-origin:0 0;overflow:hidden;display:flex;flex-direction:column;font-size:16px;line-height:1.4;-webkit-font-smoothing:antialiased;text-align:left;font-synthesis:none;
+  background:var(--table);color:var(--encre);font-family:var(--f),system-ui,sans-serif;
+  --filet:color-mix(in srgb,var(--encre) 18%,transparent);
+  --contour:color-mix(in srgb,var(--encre) 42%,transparent);
+  --ombre-posee:0 1px 1px color-mix(in srgb,var(--encre) 9%,transparent),0 3px 8px -2px color-mix(in srgb,var(--encre) 13%,transparent);
+  --ombre-levee:0 2px 3px color-mix(in srgb,var(--encre) 10%,transparent),0 20px 40px -10px color-mix(in srgb,var(--encre) 28%,transparent)}
+.scr *,.scr *::before,.scr *::after{box-sizing:border-box}
+.scr ul{list-style:none;margin:0;padding:0}
+.scr h1,.scr h2,.scr h3,.scr p{margin:0;font-weight:inherit}
+.scr.m{width:390px;height:844px;border-radius:46px;outline:10px solid #141619;box-shadow:0 24px 50px rgba(0,0,0,.22)}
+.scr.d{width:1280px;height:800px;border-radius:14px;flex-direction:row;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 24px 50px rgba(0,0,0,.14)}
+.scr .body{flex:1;min-height:0;min-width:0;overflow:auto;position:relative;z-index:1;scrollbar-width:none}
+.fond{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.fond svg{position:absolute;top:0;left:0;overflow:visible}
+.scr .body::-webkit-scrollbar{display:none}
+.scr.m .body{padding-top:54px}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic.full{fill:currentColor}
+.pas{flex:none;display:block;overflow:visible}
+.halo{position:absolute;pointer-events:none;z-index:0;overflow:visible}
+.lift{position:relative;z-index:1}
+.grow{flex:1}
+
+/* Titres : la seule voix forte, avec le décalage d'encre */
+.ttl{font-weight:var(--wg-titre);font-stretch:var(--wd-titre);font-size:52px;line-height:.95;letter-spacing:var(--tr-titre);text-shadow:var(--decalage)}
+.etq{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--encre-pale)}
+
+/* Contrôles : ronds */
+.ibtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--fiche);border:1.5px solid var(--contour);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap;flex:none}
+.btn.pri{background:var(--encre);color:var(--fiche)}
+.btn.sec{background:var(--fiche);border:1.5px solid var(--encre);color:var(--encre)}
+.btn.big{width:100%;height:54px;font-size:16.5px}
+.field{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border-radius:14px;background:var(--fiche);border:1.5px solid var(--contour);color:var(--encre-pale);font-size:15.5px;white-space:nowrap;overflow:hidden}
+.chips{display:flex;gap:8px}
+.chip{height:36px;padding:0 14px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--contour);background:var(--fiche);font-size:14.5px;font-weight:600;white-space:nowrap}
+.chip b{font-weight:500;color:var(--encre-pale);font-variant-numeric:tabular-nums}
+.chip.on{background:var(--encre);border-color:var(--encre);color:var(--fiche)}
+.chip.on b{color:inherit;opacity:.8}
+.add{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--encre);display:grid;place-items:center;flex:none}
+
+/* L'encre pâle reste sur le papier : sur la table, où se posent les taches, le texte secondaire est à l'encre pleine */
+/* Navigation (provisoire, décidée au zoning) */
+.tabbar{flex:none;height:86px;display:flex;justify-content:space-around;align-items:flex-start;padding:10px 6px 0;position:relative;z-index:4;background:var(--fiche);border-top:1px solid var(--filet)}
+.tb{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;width:86px;color:var(--encre-pale);font-weight:500}
+.tb.on{color:var(--encre);font-weight:750}
+.tb.on .ic{stroke-width:2.3}
+.rail{width:224px;flex:none;padding:26px 14px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--filet);position:relative;z-index:2}
+.wm{font-weight:var(--wg-titre);font-stretch:var(--wd-titre);font-size:23px;letter-spacing:var(--tr-titre);padding:0 12px 24px}
+.nav{display:flex;align-items:center;gap:12px;height:44px;padding:0 14px;border-radius:999px;font-size:15px;color:var(--encre);font-weight:500}
+.nav.on{background:var(--fiche);color:var(--encre);font-weight:700}
+.nav.on .ic{stroke-width:2.3}
+.sep{height:1px;background:var(--filet);margin:10px 14px}
+
+/* En-têtes */
+.hd{padding:6px 20px 8px;display:flex;flex-direction:column;gap:12px;position:relative;z-index:1}
+.row{display:flex;align-items:center;gap:10px}
+.row .ttl{flex:1;min-width:0}
+.compte{font-size:15px;color:var(--encre);white-space:nowrap;font-variant-numeric:tabular-nums}
+.compte b{color:var(--encre);font-size:20px;font-weight:800}
+.topbar{display:flex;align-items:center;gap:10px;padding:0 16px 8px}
+.back{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:15.5px;flex:1}
+.actionbar{position:absolute;left:0;right:0;bottom:86px;padding:18px 18px 12px;z-index:3}
+/* Sous le bouton d'action, la liste s'efface et laisse voir la table et ses taches */
+.scr .body.fade{-webkit-mask-image:linear-gradient(#000 calc(100% - 150px),transparent calc(100% - 60px));mask-image:linear-gradient(#000 calc(100% - 150px),transparent calc(100% - 60px))}
+
+/* Papier : la fiche, la rangée, le bloc, l'onglet (coins par jeton) */
+.boite{padding:0 34px 28px 16px;position:relative;z-index:1}
+.grp{break-inside:avoid}
+.inter{display:flex;margin:16px 0 8px;border-bottom:2px solid var(--c)}
+.inter span{font-weight:800;font-stretch:var(--wd-titre);font-size:15px;line-height:1;padding:7px 14px 5px;border-radius:var(--r-onglet);background:var(--c)}
+.rangee{display:flex;align-items:center;gap:12px;background:var(--fiche);border-radius:var(--r-papier);padding:10px 10px 10px 12px;margin-bottom:6px;box-shadow:var(--ombre-posee)}
+.rangee.sel{box-shadow:0 0 0 2px var(--encre),var(--ombre-posee)}
+.txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.nm{font-weight:700;font-stretch:var(--wd-nom);font-size:16.5px;line-height:1.18;letter-spacing:-.005em}
+.meta{display:block;font-size:13.5px;line-height:1.3;color:var(--encre-pale);font-variant-numeric:tabular-nums}
+.meta .fav{display:inline-block;width:14px;height:14px;color:var(--encre);vertical-align:-2px;margin-right:5px}
+.az{position:absolute;right:6px;top:292px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;font-weight:700;z-index:2;background:var(--fiche);border-radius:999px;padding:6px 5px}
+.az i{font-style:normal;color:var(--contour);font-weight:400}
+
+.fiche{position:relative;z-index:1;background:var(--fiche);border-radius:var(--r-papier);padding:16px 20px 18px;box-shadow:var(--ombre-levee)}
+.fiche-hd{display:flex;align-items:flex-start;justify-content:space-between}
+.fiche-hd .ibtn{color:var(--encre)}
+.fiche-t{font-weight:var(--wg-titre);font-stretch:var(--wd-titre);font-size:30px;line-height:1;letter-spacing:var(--tr-titre);margin-top:12px;padding-bottom:10px;border-bottom:2px solid var(--encre);text-wrap:balance;text-shadow:var(--decalage)}
+.lignes li{height:30px;line-height:30px;border-bottom:1px solid var(--filet);font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cuisinee{margin-top:14px}
+.tampons{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;padding:2px}
+.fiche-m{margin:2px 16px 0}
+
+/* Tampon daté : rectangulaire, double cadre, penché, grain d'encreur */
+.tampon{display:inline-flex;flex-direction:column;align-items:center;color:var(--tampon);border:2px solid currentColor;box-shadow:inset 0 0 0 2px var(--fiche),inset 0 0 0 3.2px currentColor;border-radius:2px;padding:6px 11px 7px;text-transform:uppercase;font-size:10px;font-weight:700;letter-spacing:.09em;line-height:1.2;transform:rotate(var(--r,-3deg));filter:url(#f-stamp);white-space:nowrap}
+.tampon b{font-size:16px;letter-spacing:0;font-weight:800;text-transform:none;font-stretch:var(--wd-nom)}
+.tampon.s{flex-direction:row;padding:2px 7px;font-size:10px;letter-spacing:.08em;border-width:1.5px;box-shadow:none}
+
+/* La table : les plats posés, sans jours ni ordre */
+.table{columns:2;column-gap:12px;padding:6px 16px 180px;position:relative;z-index:1}
+.posee{break-inside:avoid;background:var(--fiche);border-radius:var(--r-papier);box-shadow:var(--ombre-posee);padding:12px 12px 14px;margin-bottom:12px;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.posee .nm{font-size:17px}
+.posee .x{position:absolute;top:4px;right:4px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--encre-pale)}
+.posee .x .ic{width:18px;height:18px}
+.vide{break-inside:avoid;border:2px dashed var(--contour);border-radius:var(--r-papier);display:flex;align-items:center;justify-content:center;gap:8px;min-height:96px;margin-bottom:12px;color:var(--encre);font-weight:650;font-size:15px}
+
+/* Le bloc de courses */
+.onglets{display:flex;gap:3px;overflow:hidden;padding:0 16px;margin-top:4px;position:relative;z-index:1}
+.onglet{flex:none;padding:10px 12px 9px;border-radius:var(--r-onglet);background:var(--c);font-weight:700;font-size:14px;white-space:nowrap}
+.onglet i{font-style:normal;font-weight:500;color:var(--encre-pale);margin-left:5px;font-variant-numeric:tabular-nums}
+.onglet.on{background:var(--fiche)}
+.bloc-p{background:var(--fiche);margin:0 16px;border-radius:0 var(--r-papier) var(--r-papier) var(--r-papier);padding:2px 18px 6px;box-shadow:var(--ombre-posee);position:relative;z-index:1}
+.bloc-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:12px 0 10px;border-bottom:2px solid var(--encre)}
+.bloc-hd .h{font-weight:800;font-stretch:var(--wd-nom);font-size:19px;line-height:1.15;letter-spacing:-.01em}
+.bloc-hd .n{font-size:13.5px;color:var(--encre-pale);white-space:nowrap;font-variant-numeric:tabular-nums}
+.articles li{display:flex;align-items:center;gap:12px;min-height:50px;border-bottom:1px solid var(--filet);font-size:17.5px}
+/* Un article pris : un geste de stylo, à l'encre, sur un mot qui pâlit. Toute la ligne se touche. */
+.articles .t{position:relative}
+.done .t{color:var(--encre-pale)}
+.mq{flex:none;width:26px;height:26px;display:grid;place-items:center;color:var(--encre)}
+.mq svg{width:26px;height:26px;overflow:visible;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.trait{position:absolute;left:-5px;width:calc(100% + 10px);top:50%;height:10px;margin-top:-4px;overflow:visible;fill:none;stroke:var(--encre);stroke-width:2.2;stroke-linecap:round}
+.articles.m-marge li,.addline.m-marge{gap:16px;background:linear-gradient(var(--a3),var(--a3)) 32px 0/1.5px 100% no-repeat}
+.rec .t{background:linear-gradient(100deg,transparent 1%,var(--surligneur) 2%,var(--surligneur) 97%,transparent 98%);border-radius:2px;padding:0 4px;margin-left:-4px}
+.recl{margin-left:auto;font-size:12px;color:var(--encre-pale);white-space:nowrap}
+.mq .ic{width:22px;height:22px}
+.addline{display:flex;align-items:center;gap:12px;min-height:50px;color:var(--encre-pale);font-size:16px}
+.garde{padding:14px 20px 26px;font-size:13.5px;color:var(--encre);position:relative;z-index:1}
+.grip{color:var(--contour);width:18px;height:18px;margin-left:auto}
+
+/* Ordinateur */
+.main{padding:28px 32px 32px}
+.hdd{display:flex;align-items:center;gap:12px;margin-bottom:16px;position:relative;z-index:1}
+.hdd .ttl{font-size:60px;flex:none}
+.hd.flat{padding:0 0 4px}
+.boite.d{padding:0 0 20px}
+.panel{width:500px;flex:none;position:relative;overflow:hidden;border-left:1px solid var(--filet);padding:34px 34px}
+.panel .fiche-t{font-size:36px}
+.panel .lignes li{height:33px;line-height:33px;font-size:16px}
+.acts{display:flex;gap:10px;margin-top:22px;align-items:center;position:relative;z-index:1}
+.table.d{columns:4;column-gap:16px;padding:6px 0 30px}
+.table.d .posee{padding:14px 14px 16px}
+.table.d .posee .nm{font-size:19px}
+.blocs{columns:3;column-gap:20px;position:relative;z-index:1}
+.bloc{break-inside:avoid;margin-bottom:20px}
+.bloc .onglet{display:inline-block}
+.bloc .bloc-p{margin:0;padding:2px 16px 4px}
+.bloc .articles li{min-height:40px;font-size:15.5px;gap:10px}
+.bloc .mq,.bloc .mq svg{width:22px;height:22px}
+.bloc .articles.m-marge li{gap:14px;background-position:27px 0}
+.bloc.loose .onglet{background:transparent;padding-left:0}
+.bloc.loose .bloc-p{background:transparent;border:2px dashed var(--contour);box-shadow:none;border-radius:var(--r-papier)}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="f-ink" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="b" in2="n" scale="13" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="f-halo" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="34" result="b"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="9" result="n"/>
+    <feDisplacementMap in="b" in2="n" scale="34" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="f-tache" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="16" result="b"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="5" result="n"/>
+    <feDisplacementMap in="b" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="f-stamp" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="11" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.7 0 0 0 1.75" result="m"/>
+    <feComposite in="SourceGraphic" in2="m" operator="in"/>
+  </filter>
+</svg>
+
+<header class="top">
+  <div class="intro">
+    <h1>La boîte à fiches</h1>
+    <p>Étape 6 : le prototype de la piste retenue, construit d'après <code>DESIGN.md</code>, et des variantes comparées sur ses écrans. Tout est choisi : palette, police, décalage d'encre, coins du papier, habillage du fond de page et façon de marquer un article pris. Recettes du foyer d'origine ; la semaine, les achats et les dates sont inventés pour l'exemple.</p>
+  </div>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Planche">
+      <button type="button" data-planche="proto" aria-pressed="true">Prototype</button>
+      <button type="button" data-planche="palettes" aria-pressed="false">Palettes</button>
+      <button type="button" data-planche="typo" aria-pressed="false">Typo et effets</button>
+      <button type="button" data-planche="fond" aria-pressed="false">Fond de page</button>
+      <button type="button" data-planche="liste" aria-pressed="false">Liste de courses</button>
+    </div>
+    <div class="seg" role="group" aria-label="Ce qui varie" id="seg-varie" hidden>
+      <button type="button" data-varie="famille" aria-pressed="true">Police</button>
+      <button type="button" data-varie="decalage" aria-pressed="false">Décalage d'encre</button>
+      <button type="button" data-varie="coins" aria-pressed="false">Coins du papier</button>
+    </div>
+    <div class="seg" role="group" aria-label="Écran" id="seg-ecran" hidden>
+      <button type="button" data-screen="recettes" aria-pressed="false">Recettes</button>
+      <button type="button" data-screen="recette" aria-pressed="true">Une recette</button>
+      <button type="button" data-screen="semaine" aria-pressed="false">Cette semaine</button>
+      <button type="button" data-screen="courses" aria-pressed="false">Courses</button>
+    </div>
+    <div class="seg" role="group" aria-label="Appareil">
+      <button type="button" data-device="m" aria-pressed="true">Téléphone</button>
+      <button type="button" data-device="d" aria-pressed="false">Ordinateur</button>
+    </div>
+  </div>
+</header>
+<main id="board" class="board cols"></main>
+<p class="foot">Le prototype applique les choix faits : palette « Imprimé », Bricolage Grotesque, décalage rose léger, coins nets, taches à fond perdu, article pris barré d'un trait. La ligne d'un article se touche en entier et reste une case à cocher pour les lecteurs d'écran. Les pastilles sont calculées à partir des ingrédients de chaque recette (calcul provisoire). Les encres s'inspirent des encres de risographie. La navigation est provisoire : elle se décide au zoning (étape 7).</p>
+
+<script>
+/* ---------- Données : recettes du foyer d'origine (src/data/demoData.js) ---------- */
+const RAW=[["Bourguignon aux champignons et lentilles",1,["Lentilles vertes","Champignons de Paris","Oignon","Ail","Bouquet garni (laurier + thym)","Carottes","Beurre","Farine","Vin de Bourgogne","Bouillon de légumes"]],["Lasagnes aux lentilles",1,["Farine","Œufs","Lait","Beurre","Noix de muscade","Parmesan","Emmental","Lentilles vertes","Oignon","Carottes","Pulpe de tomate","Huile d'olive","Ail","Laurier","Thym","Romarin","Vin rouge"]],["Pois chiches butter masala",1,["Pois chiches","Fromage blanc","Épices tandoori","Garam masala","Cannelle","Piment en poudre","Cumin en graines","Clou de girofle","Beurre ghee","Oignon","Ail","Gingembre","Pulpe de tomates","Noix de cajou","Riz basmati"]],["Chili sin carne",0,["Oignon","Ail","Poivron rouge","Poivron vert","Haricots rouges","Haricots noirs","Pulpe de tomates","Bouillon de légumes","Concentré de tomate","Huile d'olive","Paprika","Piment en poudre","Cumin","Riz basmati"]],["Pâtes carbonara aux champignons fumés",0,["Spaghetti","Crème liquide","Champignons shiitake","Sauce soja","Oignon","Parmesan","Jaunes d'œuf"]],["Hachis parmentier",1,["Lentilles vertes","Carottes","Oignon","Ail","Persil","Concentré de tomate","Chapelure","Emmental","Pommes de terre","Lait","Beurre"]],["Bo bun tofu",0,["Vermicelles de riz","Tofu ferme","Salade verte","Concombre","Carotte","Cacahuètes","Basilic","Coriandre","Sauce soja","Huile de sésame","Gingembre","Ail","Miel"]],["Endives au gratin fromager",0,["Endives","Emmental","Sucre","Beurre","Noix de muscade","Lait","Farine","Noix"]],["Croque champignons-épinards",0,["Pain de mie","Champignons de Paris","Épinards","Beurre demi-sel","Emmental"]],["Quiche poireaux et champignons",1,["Pâte brisée","Œufs","Crème fraîche","Lait","Poireaux","Champignons de Paris","Emmental","Cumin en graines"]],["Pizza",0,["Farine","Levure boulangère fraîche","Mozzarella","Pulpe de tomate","Basilic","Huile d'olive","Champignons de Paris","Poivrons"]],["Welsh aux champignons",0,["Cheddar","Champignons de Paris","Pain de campagne","Bière blonde","Moutarde","Paprika","Œufs"]],["Couscous",1,["Oignons","Miel","Raisins secs","Cannelle","Pois chiches","Carottes","Courgettes","Navets","Céleri","Ras-el-hanout","Piment","Coriandre","Concentré de tomates","Semoule","Beurre","Harissa"]],["Blanquette de champignons et haricots blancs",0,["Haricots blancs","Champignons de Paris","Carottes","Vin blanc sec","Bouillon de légumes","Oignons","Ail","Beurre","Huile d'olive","Crème fraîche","Citron","Fécule de maïs","Jaune d'œuf","Riz"]],["Fajitas d'hiver",0,["Galettes de maïs","Haricots noirs","Champignons","Salade iceberg","Crème fraîche","Cheddar","Ail","Oignon","Poivrons piquillos","Paprika","Jus de citron","Piment thaï séché","Coriandre"]],["Banh Bao",0,["Farine","Sucre","Huile neutre","Levure boulangère","Chou chinois","Shiitake","Tofu ferme","Oignons nouveaux","Sauce soja","Œuf"]],["Poivrons farcis",0,["Poivrons rouges","Lentilles vertes","Champignons de Paris","Oignon","Ail","Œuf","Chapelure","Persil","Thym","Riz basmati","Bouillon de légumes"]],["Œufs cocotte aux épinards",0,["Œufs","Épinards frais","Champignons de Paris","Emmental","Pommes de terre","Lait","Beurre","Noix de muscade"]],["Risotto",1,["Riz rond","Bouillon de légumes","Beurre","Vin blanc","Parmesan","Crème liquide","Champignons de Paris"]],["Gratin de chou-fleur",0,["Chou-fleur","Œufs","Lait","Beurre","Farine","Noix de muscade","Emmental"]],["Fondant au chocolat",1,["Chocolat noir","Cacao","Beurre","Sucre","Farine","Œufs"]],["Cookies",1,["Sucre blanc","Sucre roux","Œufs","Farine","Levure chimique","Beurre","Chocolat noir"]],["Tiramisu",1,["Œufs","Sucre","Farine","Café","Amaretto","Mascarpone","Extrait de vanille","Cacao"]],["Muffins",0,["Farine","Sucre roux","Levure chimique","Beurre","Sucre vanillé","Œuf","Lait","Chocolat blanc","Framboises"]],["Cake à la vanille",0,["Œufs","Beurre","Farine","Sucre","Levure chimique","Lait","Extrait de vanille liquide"]],["Sablés",0,["Beurre","Sucre","Farine","Œuf"]]];
+const R=RAW.map(([n,f,i],k)=>({k,n,f:!!f,i}));
+/* Exemple : les plats de la semaine, la dernière semaine où chaque plat a été cuisiné (lundis), la recette ouverte */
+const WEEK=new Set([6,9,12,7,2,22,16]);
+const LAST={0:"9 nov.",1:"26 oct.",2:"2 nov.",3:"14 sept.",4:"19 oct.",5:"5 oct.",6:"16 nov.",9:"16 nov.",12:"12 oct.",13:"21 sept.",18:"28 sept.",20:"7 sept.",22:"2 nov."};
+const OPEN=R[0];
+const HIST=["21 sept.","19 oct.","9 nov."];
+
+const norm=s=>s.toLowerCase().replace(/œ/g,"oe").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/s\b/g,"").trim();
+const SORTED=[...R].sort((a,b)=>a.n.localeCompare(b.n,"fr"));
+const GROUPS=[];SORTED.forEach(r=>{const L=norm(r.n).charAt(0).toUpperCase();let g=GROUPS[GROUPS.length-1];if(!g||g.l!==L){g={l:L,rows:[]};GROUPS.push(g)}g.rows.push(r)});
+const LETTERS=new Set(GROUPS.map(g=>g.l));
+const NFAV=R.filter(r=>r.f).length;
+
+/* Liste de courses générée depuis les plats de la semaine, sans le garde-manger, répartie par enseigne */
+const ENS=[["Maraîcher Wazemmes","Wazemmes"],["Parents Primeurs","Primeurs"],["Asie Nord","Asie Nord"],["Day by day","Day by day"],["Naturalia/Biocoop","Biocoop"],["O'Tera","O'Tera"],["À répartir","À répartir"]];
+const PANTRY=new Set(["Farine","Sucre","Cannelle","Clou de girofle","Cumin en graines","Noix de muscade","Piment","Piment en poudre","Bouillon de légumes","Café","Miel"].map(norm));
+const MAP={};[[0,"Carottes,Oignon,Ail,Poireaux,Endives,Courgettes,Navets,Céleri,Champignons de Paris,Salade verte,Concombre,Poivrons rouges"],[1,"Coriandre,Basilic,Persil,Thym,Raisins secs,Noix"],[2,"Vermicelles de riz,Tofu ferme,Sauce soja,Huile de sésame,Gingembre,Cacahuètes,Noix de cajou,Épices tandoori,Garam masala"],[3,"Lentilles vertes,Pois chiches,Semoule,Ras-el-hanout,Harissa,Riz basmati,Cacao,Chapelure"],[4,"Beurre,Beurre ghee,Crème fraîche,Fromage blanc,Lait,Mascarpone,Pâte brisée,Pulpe de tomates,Concentré de tomates,Extrait de vanille"],[5,"Emmental,Œufs"]].forEach(([e,s])=>s.split(",").forEach(x=>MAP[norm(x)]=e));
+const DONE=new Set(["Carottes","Oignon","Ail","Poireaux","Tofu ferme","Emmental","Crème fraîche"].map(norm));
+const LIST=ENS.map(()=>[]);const seen=new Set();let NPANTRY=0;
+[...WEEK].forEach(k=>R[k].i.forEach(t=>{const key=norm(t);if(seen.has(key))return;seen.add(key);if(PANTRY.has(key)){NPANTRY++;return}const e=key in MAP?MAP[key]:6;LIST[e].push({t,d:DONE.has(key)})}));
+[["Yaourts nature",4],["Lait d'avoine",4],["Pain au levain",5],["Œufs bio",5]].forEach(([t,e])=>LIST[e].push({t,r:1}));
+LIST.forEach(l=>l.sort((a,b)=>a.t.localeCompare(b.t,"fr")));
+const TOTAL=LIST.reduce((s,l)=>s+l.length,0);const NDONE=LIST.flat().filter(x=>x.d).length;
+
+/* ---------- Jetons : chaque proposition ne surcharge que ceux-ci ---------- */
+const PALETTES=[
+  {name:"Imprimé",note:"Le point de départ : les encres de la recette de la piste 3. Encre bleue, encres chaudes, tampon rouge.",
+   v:{"--table":"#EFEEE9","--fiche":"#FBFAF7","--encre":"#26399A","--encre-pale":"#56629F","--tampon":"#C23744","--surligneur":"rgba(255,210,31,.55)","--a1":"#FF6C2F","--a2":"#FFD21F","--a3":"#FF9CC2","--a4":"#F15060","--pb":"#3255A4","--pv":"#00A95C"}},
+  {name:"Fluo",note:"La même encre bleue, avec des encres d'ambiance fluorescentes. Tampon framboise.",
+   v:{"--table":"#EFEEE9","--fiche":"#FBFAF7","--encre":"#26399A","--encre-pale":"#56629F","--tampon":"#D0245A","--surligneur":"rgba(255,233,22,.62)","--a1":"#FF7477","--a2":"#FFE916","--a3":"#FF48B0","--a4":"#FF6C2F","--pb":"#0078BF","--pv":"#00A95C"}},
+  {name:"Sapin",note:"Une encre vert sapin, des encres chaudes plus douces (tournesol, corail, abricot). Tampon brique.",
+   v:{"--table":"#ECEEE9","--fiche":"#FAFBF8","--encre":"#1D5248","--encre-pale":"#4A7168","--tampon":"#B93A2B","--surligneur":"rgba(255,181,17,.45)","--a1":"#FF6C2F","--a2":"#FFB511","--a3":"#FF8E91","--a4":"#F6A04D","--pb":"#3255A4","--pv":"#67B346"}},
+  {name:"Bordeaux",note:"Une encre bordeaux, des encres chaudes avec un rose plus franc. Tampon bleu.",
+   v:{"--table":"#F1EDEC","--fiche":"#FCFAF9","--encre":"#6B2647","--encre-pale":"#8E5670","--tampon":"#235BA8","--surligneur":"rgba(255,210,31,.55)","--a1":"#FF6C2F","--a2":"#FFD21F","--a3":"#F984CA","--a4":"#F6A04D","--pb":"#0078BF","--pv":"#00A95C"}}
+];
+const FAMILLES=[
+  {name:"Bricolage Grotesque",note:"Le point de départ. Une grotesque à l'ancienne, un peu irrégulière, très expressive en étroit.",
+   v:{"--f":"'Bricolage Grotesque'","--wd-titre":"78%","--wd-nom":"90%","--tr-titre":"-.035em","--wg-titre":"800"}},
+  {name:"Archivo",note:"Plus sobre et plus compacte, avec une très grande plage de largeurs.",
+   v:{"--f":"Archivo","--wd-titre":"68%","--wd-nom":"88%","--tr-titre":"-.02em","--wg-titre":"800"}},
+  {name:"Anybody",note:"La plus excentrique : des largeurs extrêmes et une allure d'affiche.",
+   v:{"--f":"Anybody","--wd-titre":"62%","--wd-nom":"86%","--tr-titre":"-.02em","--wg-titre":"850"}},
+  {name:"Mona Sans",note:"Contemporaine et régulière, la plus neutre des quatre.",
+   v:{"--f":"'Mona Sans'","--wd-titre":"76%","--wd-nom":"92%","--tr-titre":"-.03em","--wg-titre":"800"}}
+];
+const DECALAGES=[
+  {name:"Orange, léger",note:"Le point de départ : une seconde encre à peine décalée sous les lettres.",v:{"--decalage":"2px 1.5px 0 color-mix(in srgb,var(--a1) 60%,transparent)"}},
+  {name:"Orange, marqué",note:"Un repérage franchement raté, plus visible de loin.",v:{"--decalage":"4px 3px 0 color-mix(in srgb,var(--a1) 75%,transparent)"}},
+  {name:"Rose, léger",note:"Une encre plus douce, presque un halo sous le titre.",v:{"--decalage":"2px 1.5px 0 var(--a3)"}},
+  {name:"Jaune, marqué",note:"Le jaune du surligneur, décalé vers le bas.",v:{"--decalage":"3px 3px 0 var(--a2)"}}
+];
+const COINS=[
+  {name:"Nets",note:"Le papier coupé droit. Les contrôles (boutons, champs, cases, pastilles) restent ronds.",v:{"--r-papier":"2px","--r-onglet":"4px 4px 0 0"}},
+  {name:"Légers",note:"Un papier aux coins à peine adoucis.",v:{"--r-papier":"6px","--r-onglet":"7px 7px 0 0"}},
+  {name:"Arrondis",note:"Le papier s'arrondit, sans aller jusqu'aux contrôles.",v:{"--r-papier":"12px","--r-onglet":"10px 10px 0 0"}},
+  {name:"Très arrondis",note:"Comme dans les pistes et le DESIGN.md actuel.",v:{"--r-papier":"20px","--r-onglet":"12px 12px 0 0"}}
+];
+/* Fond de page et liste de courses : ce qui change n'est plus un jeton mais l'habillage du fond et le geste sur la liste */
+const FONDS=[
+  {name:"Dans l'en-tête",note:"Le point de départ : un halo de trois encres derrière le titre, qui défile avec la page. La liste reste sur la table nue.",fond:"entete"},
+  {name:"À fond perdu",note:"Des taches coupées par les bords de l'écran, en haut et en bas, comme un imprimé à fond perdu. Elles restent en place ; la liste défile par-dessus.",fond:"bords"},
+  {name:"Sous le papier",note:"Des taches semées sur toute la table, sous les fiches : elles se voient entre les rangées et dans les marges, et défilent avec la page.",fond:"table"},
+  {name:"Le lavis",note:"Les trois encres, très diluées, teintent toute la table comme un premier passage d'impression. Le papier des fiches ressort davantage.",fond:"lavis"}
+];
+const COCHES=[
+  {name:"Le trait",note:"Rien devant l'article. Pris, il est barré d'un trait de stylo et passe à l'encre pâle.",coche:"trait"},
+  {name:"La coche dans la marge",note:"Une marge rose, comme sur un cahier. Pris, l'article reçoit une coche à la main dans la marge.",coche:"marge"},
+  {name:"La puce du carnet",note:"Un point devant chaque article, comme dans un carnet. Pris, le point est barré d'une croix.",coche:"puce"},
+  {name:"La case dessinée",note:"Une case tracée à la main plutôt qu'une case d'interface. Pris, une coche la déborde.",coche:"case"}
+];
+/* Les choix faits à l'étape 6 */
+const CHOIX={palettes:0,famille:0,decalage:2,coins:0,fond:1,coche:0};
+const DEF={...PALETTES[CHOIX.palettes].v,...FAMILLES[CHOIX.famille].v,...DECALAGES[CHOIX.decalage].v,...COINS[CHOIX.coins].v};
+const theme=(p={})=>{const v={...DEF,...(p.v||{})};return{v,fond:p.fond||FONDS[CHOIX.fond].fond,coche:p.coche||COCHES[CHOIX.coche].coche,inks:["--a1","--a2","--a3","--a4","--pb","--pv"].map(k=>v[k]),warm:["--a1","--a2","--a3","--a4"].map(k=>v[k])}};
+const styleOf=T=>Object.entries(T.v).map(([k,x])=>`${k}:${x}`).join(";");
+const tint=j=>`color-mix(in srgb,var(--a${j%3+1}) ${[26,42,32][j%3]}%,var(--fiche))`;
+
+/* ---------- Pastilles et halos ---------- */
+function hash(s){let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function rng(a){return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const seedOf=r=>r.i.map(norm).sort().join("|");           /* les ingrédients, pas le nom */
+function pick(r,T){const g=rng(hash(seedOf(r))),P=T.inks;const a=Math.floor(g()*P.length);let b=Math.floor(g()*P.length);if(b===a)b=(b+1)%P.length;return[P[a],P[b],g]}
+function pastille(r,T,s){const [a,b,g]=pick(r,T);return `<svg class="pas" width="${s}" height="${s}" viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#f-ink)"><circle cx="${44+g()*12}" cy="${44+g()*12}" r="33" fill="${a}"/><circle cx="${32+g()*36}" cy="${32+g()*36}" r="${15+g()*9}" fill="${b}"/></g></svg>`}
+function halo(cols,seed,w,h,style,op){const g=rng(hash(seed)),m=Math.min(w,h);return `<svg class="halo" style="${style}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><g filter="url(#f-halo)" opacity="${op}">${cols.map(c=>`<circle cx="${(.22+g()*.56)*w}" cy="${(.3+g()*.4)*h}" r="${(.2+g()*.1)*m}" fill="${c}"/>`).join("")}</g></svg>`}
+const warm3=(T,seed)=>{const g=rng(hash(seed)),W=[...T.warm];const s=Math.floor(g()*4);W.splice(s,1);return W};
+const ficheInks=T=>{const [a,b]=pick(OPEN,T);return [a,b,T.warm.find(x=>x!==a&&x!==b)]};
+const haloFiche=(T,w,h,style)=>halo(ficheInks(T),OPEN.n,w,h,style,.72);
+/* Les trois encres d'ambiance d'un écran : celles de la fiche ouverte quand elle est à l'écran (règle des trois encres) */
+const SEED={recettes:"boite",semaine:"table",courses:"courses"};
+const amb=(T,dev,key)=>key==="recette"||(dev==="d"&&key==="recettes")?ficheInks(T):warm3(T,SEED[key]);
+/* Halo d'en-tête : seulement avec le fond « Dans l'en-tête » */
+const hh=(T,cols,seed,w,h,style)=>T.fond==="entete"?halo(cols,seed,w,h,style,.8):"";
+/* Les autres fonds : une couche sous tout l'écran */
+function fondLayer(T,dev,key){
+  if(T.fond==="entete")return "";
+  const m=dev==="m",W=m?390:1280,H=m?844:800,cols=amb(T,dev,key),g=rng(hash(T.fond+dev+key));
+  let s=[],filt="f-halo",op=.8;
+  if(T.fond==="bords"){
+    if(m){s=[[W-15,15,125],[W-95,70,85],[W+25,135,95],[-5,H-175,115],[70,H-120,80],[-45,H-265,70]];if(key==="courses")s=s.map(([x,y,r])=>[W-x,y,r])}
+    else{const x=key==="recettes"?560:900;s=[[x,-25,185],[x+150,35,120],[x-150,-55,130],[40,H+15,180],[195,H-35,110],[-45,H-170,120]]}
+  }else if(T.fond==="table"){
+    filt="f-tache";op=.75;
+    const n=m?9:16,x0=m?-20:224,x1=m?W+20:W,y0=m?120:110,y1=m?H-90:H+20;
+    for(let i=0;i<n;i++)s.push([x0+g()*(x1-x0),y0+(i+g())/n*(y1-y0),(m?38:55)+g()*(m?40:50)]);
+  }else{
+    op=.3;
+    s=m?[[W*.15,H*.12,230],[W*.95,H*.33,220],[W*.1,H*.58,230],[W*.9,H*.82,230],[W*.5,H*.45,190],[W*.4,H*.95,200]]
+       :[[W*.25,H*.1,380],[W*.75,H*.2,360],[W*.15,H*.75,380],[W*.6,H*.85,380],[W*.95,H*.7,330],[W*.45,H*.45,300]];
+  }
+  return `<div class="fond" aria-hidden="true"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><g filter="url(#${filt})" opacity="${op}">${s.map(([x,y,r],i)=>`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(0)}" fill="${cols[i%3]}"/>`).join("")}</g></svg></div>`;
+}
+
+/* ---------- Gestes de stylo sur la liste : tracés à la main, un peu différents d'un article à l'autre ---------- */
+const J=(g,a)=>(g()*2-1)*a,f1=n=>n.toFixed(1);
+function coche(g,o=0){const a=[4+J(g,.7),12.6+J(g,.9)],b=[9.6+J(g,.6),18.6+J(g,.6)],c=[21.5+o+J(g,1),2.5-o+J(g,1.2)];
+  return `<path d="M${f1(a[0])} ${f1(a[1])} Q${f1((a[0]+b[0])/2+J(g,.6))} ${f1((a[1]+b[1])/2+1)} ${f1(b[0])} ${f1(b[1])} Q${f1(13+J(g,1))} ${f1(9+J(g,1))} ${f1(c[0])} ${f1(c[1])}" stroke-width="2.4"/>`}
+function croix(g){return `<path d="M${f1(6.5+J(g,.8))} ${f1(6+J(g,.8))} Q${f1(12+J(g,1.2))} ${f1(12.5+J(g,1.2))} ${f1(18+J(g,.8))} ${f1(18.5+J(g,.8))}M${f1(17.8+J(g,.8))} ${f1(5.8+J(g,.8))} Q${f1(11.5+J(g,1.2))} ${f1(12+J(g,1.2))} ${f1(6+J(g,.8))} ${f1(18.2+J(g,.8))}" stroke-width="2.2"/>`}
+function caseMain(g){const p=[[4.6,5],[19.4,4.5],[19.7,19.4],[4.8,19.8],[4.3,3.9]].map(([x,y])=>[x+J(g,.45),y+J(g,.45)]);return `<path d="M${p.map(q=>q.map(f1).join(" ")).join(" L")}" stroke-width="1.8"/>`}
+function mq(k,d,seed){const g=rng(hash(k+seed));let p="";
+  if(k==="puce")p=`<circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/>`+(d?croix(g):"");
+  else if(k==="case")p=caseMain(g)+(d?coche(g,3):"");
+  else if(k==="marge"&&d)p=coche(g);
+  return `<span class="mq">${p?`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`:""}</span>`}
+function trait(seed){const g=rng(hash("t"+seed)),y0=6.3+J(g,.7),y1=3.9+J(g,.7);return `<svg class="trait" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 ${f1(y0)} C${f1(30+J(g,8))} ${f1(y0-.8+J(g,1))} ${f1(70+J(g,8))} ${f1(y1+.8+J(g,1))} 100 ${f1(y1)}" vector-effect="non-scaling-stroke"/></svg>`}
+
+/* ---------- Icônes ---------- */
+const ICONS={search:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',plus:'<path d="M12 5v14M5 12h14"/>',check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',back:'<path d="M14.5 5.5 8 12l6.5 6.5"/>',x:'<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',heart:'<path d="M12 19.5s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7.5 2.3c0 5.6-7.5 10.2-7.5 10.2z"/>',more:'<circle cx="5.5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.4" fill="currentColor" stroke="none"/>',edit:'<path d="M4.5 19.5h3.8L19 8.8 15.2 5 4.5 15.7z"/><path d="m13.5 6.7 3.8 3.8"/>',link:'<path d="M10 14a3.8 3.8 0 0 0 5.4 0l3-3a3.8 3.8 0 0 0-5.4-5.4l-1 1"/><path d="M14 10a3.8 3.8 0 0 0-5.4 0l-3 3a3.8 3.8 0 0 0 5.4 5.4l1-1"/>',bowl:'<path d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0z"/><path d="M9 8.2c0-1.2 1-1.6 1-2.8M13.5 8.2c0-1.2 1-1.6 1-2.8"/>',box:'<path d="M4 9.5h16v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/><path d="M6.5 9.5V5.5h11v4"/><path d="M10 13.5h4"/>',basket:'<path d="M3.5 9.5h17l-1.6 9a1.5 1.5 0 0 1-1.5 1.2H6.6a1.5 1.5 0 0 1-1.5-1.2z"/><path d="m8.5 9.5 3-5.5M15.5 9.5l-3-5.5"/>',grip:'<circle cx="9" cy="7" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="7" r="1.1" fill="currentColor" stroke="none"/><circle cx="9" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="9" cy="17" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="17" r="1.1" fill="currentColor" stroke="none"/>',store:'<path d="M4 10v9h16v-9"/><path d="M3 10l1.5-5h15L21 10z"/><path d="M10 19v-5h4v5"/>',pantry:'<rect x="6" y="3.5" width="12" height="17" rx="2"/><path d="M6 11h12M10 7.5h4"/>',clock:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 2"/>'};
+const ic=(n,c="")=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+
+/* ---------- Écrans ---------- */
+const S={
+  tabbar(on){return `<nav class="tabbar">${[["semaine","Cette semaine","bowl"],["recettes","Recettes","box"],["courses","Courses","basket"],["plus","Plus","more"]].map(([k,l,i])=>`<span class="tb${k===on?" on":""}">${ic(i)}<span>${l}</span></span>`).join("")}</nav>`},
+  rail(on){return `<aside class="rail"><span class="wm">Veggie Planner</span>${[["semaine","Cette semaine","bowl"],["recettes","Recettes","box"],["courses","Courses","basket"]].map(([k,l,i])=>`<span class="nav${k===on?" on":""}">${ic(i)}${l}</span>`).join("")}<span class="sep"></span><span class="nav">${ic("store")}Enseignes</span><span class="nav">${ic("pantry")}Garde-manger</span><span class="nav">${ic("clock")}Historique</span></aside>`},
+  rangee(r,T,sel){const w=WEEK.has(r.k),l=LAST[r.k];return `<div class="rangee${sel?" sel":""}">${pastille(r,T,44)}<div class="txt"><span class="nm">${r.n}</span>${w?'<span class="tampon s" style="--r:-2deg">Cette semaine</span>':`<span class="meta">${r.f?ic("heart","full fav"):""}${r.i.length} ingrédients${l?` · sem. du ${l}`:""}</span>`}</div>${w?"":`<span class="add">${ic("plus")}</span>`}</div>`},
+  boite(T,sel){return GROUPS.map((g,j)=>`<div class="grp"><div class="inter" style="--c:${tint(j)}"><span>${g.l}</span></div>${g.rows.map(r=>S.rangee(r,T,sel&&r===OPEN)).join("")}</div>`).join("")},
+  filtres(){return `<span class="field">${ic("search")}<span>Chercher une recette, un ingrédient</span></span><div class="chips"><span class="chip on">Toutes <b>${R.length}</b></span><span class="chip">Favorites <b>${NFAV}</b></span><span class="chip">Oubliées</span></div>`},
+  fiche(T,s){return `<article class="fiche"><div class="fiche-hd">${pastille(OPEN,T,s)}<span class="ibtn">${ic("heart","full")}</span></div><h2 class="fiche-t">${OPEN.n}</h2><ul class="lignes">${OPEN.i.map(i=>`<li>${i}</li>`).join("")}</ul><div class="cuisinee"><span class="etq">Cuisinée</span><div class="tampons">${HIST.map((d,k)=>`<span class="tampon" style="--r:${[-4,2.5,-1.5][k]}deg">Sem. du<b>${d}</b></span>`).join("")}</div></div></article>`},
+  posee(r,T,s){return `<div class="posee">${pastille(r,T,s)}<span class="nm">${r.n}</span><span class="meta">${r.i.length} ingrédients</span><span class="x">${ic("x")}</span></div>`},
+  bloc(T,e,big){const it=LIST[e],n=it.filter(x=>x.d).length,k=T.coche,mk=k!=="trait";return `<div class="bloc-p">${big?`<div class="bloc-hd"><span class="h">${ENS[e][0]}</span><span class="n">${n} sur ${it.length}</span></div>`:""}<ul class="articles m-${k}">${it.map(x=>`<li class="${x.d?"done":""}${x.r?" rec":""}">${mk?mq(k,x.d,x.t):""}<span class="t">${x.t}${!mk&&x.d?trait(x.t):""}</span>${x.r?'<span class="recl">chaque semaine</span>':""}${big?"":ic("grip","grip")}</li>`).join("")}</ul>${big?`<span class="addline m-${k}">${mk?`<span class="mq">${ic("plus")}</span>`:ic("plus")} Ajouter un article</span>`:""}</div>`},
+
+  m_recettes(T){return `<div class="body">${hh(T,amb(T,"m","recettes"),"boite",420,330,"top:-80px;right:-150px")}<div class="hd"><div class="row"><h1 class="ttl">Recettes</h1><span class="ibtn">${ic("link")}</span><span class="ibtn">${ic("plus")}</span></div>${S.filtres()}</div><div class="boite">${S.boite(T)}</div></div><div class="az">${"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(l=>LETTERS.has(l)?`<span>${l}</span>`:`<i>${l}</i>`).join("")}</div>${S.tabbar("recettes")}`},
+  m_recette(T){return `<div class="body fade">${haloFiche(T,560,560,"top:-30px;left:-85px")}<div class="topbar lift"><span class="back">${ic("back")}Recettes</span><span class="ibtn">${ic("edit")}</span><span class="ibtn">${ic("more")}</span></div><div class="fiche-m">${S.fiche(T,54)}</div><div style="height:150px"></div></div><div class="actionbar"><span class="btn pri big">${ic("plus")} Ajouter à la semaine</span></div>${S.tabbar("recettes")}`},
+  m_semaine(T){return `<div class="body fade">${hh(T,amb(T,"m","semaine"),"table",420,330,"top:-90px;left:-150px")}<div class="hd"><div class="row"><h1 class="ttl">Cette semaine</h1></div><span class="compte"><b>${WEEK.size}</b> plats</span></div><div class="table">${[...WEEK].map(k=>S.posee(R[k],T,46)).join("")}<span class="vide">${ic("plus")} Ajouter</span></div></div><div class="actionbar"><span class="btn pri big">${ic("basket")} Préparer les courses</span></div>${S.tabbar("semaine")}`},
+  m_courses(T){return `<div class="body">${hh(T,amb(T,"m","courses"),"courses",420,330,"top:-90px;left:-150px")}<div class="hd"><div class="row"><h1 class="ttl">Courses</h1><span class="compte"><b>${NDONE}</b> sur ${TOTAL}</span></div></div><div class="onglets">${ENS.map(([n,s],e)=>`<span class="onglet${e===0?" on":""}" style="--c:${tint(e)}">${s}<i>${LIST[e].length}</i></span>`).join("")}</div>${S.bloc(T,0,true)}<p class="garde">Garde-manger : ${NPANTRY} articles retirés</p></div>${S.tabbar("courses")}`},
+
+  d_recettes(T){return `${S.rail("recettes")}<div class="body main">${hh(T,amb(T,"d","recettes"),"boite",460,340,"top:-170px;left:220px")}<div class="hdd"><h1 class="ttl">Recettes</h1><span class="grow"></span><span class="ibtn">${ic("link")}</span><span class="ibtn">${ic("plus")}</span></div><div class="hd flat">${S.filtres()}</div><div class="boite d">${S.boite(T,true)}</div></div><section class="panel">${haloFiche(T,640,620,"top:-70px;left:-80px")}<div class="lift">${S.fiche(T,64)}</div><div class="acts"><span class="btn pri">${ic("plus")} Ajouter à la semaine</span><span class="btn sec">${ic("edit")} Modifier</span><span class="grow"></span><span class="ibtn">${ic("more")}</span></div></section>`},
+  d_semaine(T){return `${S.rail("semaine")}<div class="body main">${hh(T,amb(T,"d","semaine"),"table",520,360,"top:-200px;left:300px")}<div class="hdd"><h1 class="ttl">Cette semaine</h1><span class="compte" style="align-self:flex-end;margin-bottom:8px"><b>${WEEK.size}</b> plats</span><span class="grow"></span><span class="btn pri">${ic("basket")} Préparer les courses</span></div><div class="table d">${[...WEEK].map(k=>S.posee(R[k],T,56)).join("")}<span class="vide">${ic("plus")} Ajouter</span></div></div>`},
+  d_courses(T){return `${S.rail("courses")}<div class="body main">${hh(T,amb(T,"d","courses"),"courses",520,360,"top:-200px;left:260px")}<div class="hdd"><h1 class="ttl">Courses</h1><span class="compte" style="align-self:flex-end;margin-bottom:8px"><b>${NDONE}</b> sur ${TOTAL}</span><span class="grow"></span><span class="field" style="width:300px">${ic("plus")}<span>Ajouter un article</span></span></div><div class="blocs">${ENS.map(([n],e)=>`<div class="bloc${e===6?" loose":""}"><span class="onglet${e===6?"":" on"}" style="--c:${tint(e)};${e===6?"":`background:${tint(e)}`}">${n}<i>${LIST[e].filter(x=>x.d).length} sur ${LIST[e].length}</i></span>${S.bloc(T,e,false)}</div>`).join("")}</div><p class="garde" style="padding:0">Garde-manger : ${NPANTRY} articles retirés</p></div>`}
+};
+
+/* ---------- Contraste (WCAG) affiché sous chaque palette ---------- */
+function lum(h){const n=parseInt(h.slice(1),16),c=[n>>16&255,n>>8&255,n&255].map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return((Math.max(x,y)+.05)/(Math.min(x,y)+.05)).toFixed(1).replace(".",",")};
+
+/* ---------- Planche ---------- */
+const SCREENS={recettes:"Recettes",recette:"Une recette",semaine:"Cette semaine",courses:"Courses"};
+const NOTES={
+  m:{recettes:"La boîte : un intercalaire par lettre, une rangée par fiche, l'index A–Z au bord.",recette:"La fiche ouverte, levée de la table, avec son halo et ses tampons datés. Les taches débordent des bords de l'écran.",semaine:"La table : les plats posés, sans jours ni ordre. On y pioche.",courses:"Le bloc d'une enseigne : un article pris est barré d'un trait de stylo, d'une main en magasin."},
+  d:{recettes:"La boîte, et la fiche ouverte à côté sans la quitter.",semaine:"La table : les plats posés, sans jours ni ordre.",courses:"Toutes les enseignes côte à côte ; on glisse un article d'un bloc à l'autre."}
+};
+const state={planche:"proto",screen:"recette",device:"m",varie:"famille"};
+try{const s=JSON.parse(localStorage.getItem("boite-vue")||"null");if(s&&["proto","palettes","typo","fond","liste"].includes(s.planche)&&SCREENS[s.screen]&&["m","d"].includes(s.device)&&["famille","decalage","coins"].includes(s.varie))Object.assign(state,s)}catch(e){}
+const board=document.getElementById("board");
+
+function scr(T,dev,key){if(dev==="d"&&key==="recette")key="recettes";return `<div class="scr ${dev}" style="${styleOf(T)}" aria-hidden="true">${fondLayer(T,dev,key)}${S[dev+"_"+key](T)}</div>`}
+function cell(title,note,T,dev,key,extra="",tag=""){const where=dev==="m"?"sur téléphone":"sur ordinateur";return `<section class="cell"><div class="cap"><h2>${title}${tag?`<span class="tag">${tag}</span>`:""}</h2><p>${note}</p>${extra}</div><figure class="stage" role="img" aria-label="${title} : ${SCREENS[key]==="Une recette"&&dev==="d"?"Recettes":SCREENS[key]}, ${where}"><div class="scaler">${scr(T,dev,key)}</div></figure></section>`}
+function swatches(p){const v=p.v,lab=[["Encre",v["--encre"]],["Encre pâle",v["--encre-pale"]],["Table",v["--table"]],["Fiche",v["--fiche"]],["Ambiance",v["--a1"]],["Ambiance",v["--a2"]],["Ambiance",v["--a3"]],["Ambiance",v["--a4"]],["Pastilles",v["--pb"]],["Pastilles",v["--pv"]],["Tampon",v["--tampon"]]];
+  return `<div class="sw" role="img" aria-label="Encres de la palette ${p.name}">${lab.map(([l,c])=>`<i style="background:${c}" title="${l} ${c}"></i>`).join("")}</div><p class="ratio">Contraste sur la fiche : texte ${cr(v["--encre"],v["--fiche"])}:1 · secondaire ${cr(v["--encre-pale"],v["--fiche"])}:1 · tampon ${cr(v["--tampon"],v["--fiche"])}:1</p>`}
+
+function render(){
+  const dev=state.device;let cells="";
+  if(state.planche==="proto"){
+    const keys=dev==="m"?["recettes","recette","semaine","courses"]:["recettes","semaine","courses"];
+    cells=keys.map(k=>cell(dev==="d"&&k==="recettes"?"Recettes et une recette":SCREENS[k],NOTES[dev][k],theme({}),dev,k)).join("");
+  }else if(state.planche==="palettes"){
+    cells=PALETTES.map((p,i)=>cell(`${i+1}. ${p.name}`,p.note,theme(p),dev,state.screen,swatches(p),i===CHOIX.palettes?"Retenue":"")).join("");
+  }else if(state.planche==="typo"){
+    const V={famille:FAMILLES,decalage:DECALAGES,coins:COINS}[state.varie],tag={famille:"Retenue",decalage:"Retenu",coins:"Retenus"}[state.varie];
+    cells=V.map((p,i)=>cell(`${i+1}. ${p.name}`,p.note,theme(p),dev,state.screen,"",i===CHOIX[state.varie]?tag:"")).join("");
+  }else if(state.planche==="fond"){
+    cells=FONDS.map((p,i)=>cell(`${i+1}. ${p.name}`,p.note,theme(p),dev,state.screen,"",i===CHOIX.fond?"Retenu":"")).join("");
+  }else{
+    cells=COCHES.map((p,i)=>cell(`${i+1}. ${p.name}`,p.note,theme(p),dev,"courses","",i===CHOIX.coche?"Retenu":"")).join("");
+  }
+  board.className="board "+(dev==="m"?"cols":"rows");
+  board.innerHTML=cells;
+  document.getElementById("seg-ecran").hidden=state.planche==="proto"||state.planche==="liste";
+  document.getElementById("seg-varie").hidden=state.planche!=="typo";
+  [["planche","planche"],["screen","screen"],["device","device"],["varie","varie"]].forEach(([a,k])=>document.querySelectorAll(`[data-${a}]`).forEach(b=>b.setAttribute("aria-pressed",String(b.dataset[a]===state[k]))));
+  try{localStorage.setItem("boite-vue",JSON.stringify(state))}catch(e){}
+  fit();
+}
+function fit(){
+  const m=state.device==="m",W=m?390:1280,H=m?844:800;
+  board.querySelectorAll(".stage").forEach(st=>{
+    const cs=getComputedStyle(st),avail=st.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-(m?20:0);
+    let s=Math.min(1,avail/W);
+    if(m)s=Math.min(s,(window.innerHeight-40)/H);
+    s=Math.max(s,.25);
+    const sc=st.querySelector(".scaler");sc.style.width=W*s+"px";sc.style.height=H*s+"px";sc.firstElementChild.style.transform=`scale(${s})`;
+  });
+}
+[["planche","planche"],["screen","screen"],["device","device"],["varie","varie"]].forEach(([a,k])=>document.querySelectorAll(`[data-${a}]`).forEach(b=>b.addEventListener("click",()=>{state[k]=b.dataset[a];render()})));
+let raf;window.addEventListener("resize",()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(fit)});
+render();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+</script>

@@ -7,7 +7,7 @@ description: La boîte à fiches de la cuisine, pour choisir les plats de la sem
 
 # Veggie Planner : règles visuelles et éditoriales
 
-> Les guidelines de l'étape 5 (`methode-design-site-lila.md`), rédigées à partir de `PRODUCT.md`, du benchmark, du moodboard et de la planche des pistes. **Aucune valeur exacte** (couleur, police, mesure) : elles viendront à l'étape 6, en comparant sur l'application elle-même, puis au design system (étape 10). Les marques entre crochets renvoient aux étapes suivantes.
+> Les guidelines de l'étape 5 (`methode-design-site-lila.md`), rédigées à partir de `PRODUCT.md`, du benchmark, du moodboard et de la planche des pistes. Les choix de l'étape 6 (palette, police, décalage d'encre, coins du papier, habillage du fond de page, marque d'un article pris) y sont reportés ; elles ont été comparées sur un prototype de la piste (`prototype/`). Les autres valeurs (tailles, espacements, ombres, rayons des contrôles) viendront au design system (étape 10). Les marques entre crochets renvoient aux étapes suivantes.
 
 ---
 
@@ -24,12 +24,13 @@ C'est un outil qu'on utilise chaque semaine, souvent d'une main, en magasin ou e
 **Caractéristiques clés :**
 
 - **Clair** : un papier clair. Un mode sombre, tiré de la palette claire, viendra avec le design system (étape 10).
-- **Flou pour l'ambiance, aplat doux pour les objets** : les halos et taches d'ambiance sont flous et granuleux ; les fiches, onglets et cases restent nets.
+- **Flou pour l'ambiance, aplat doux pour les objets** : les halos et taches d'ambiance sont flous et granuleux ; les fiches, onglets et traits de stylo restent nets.
+- **À fond perdu** : les taches d'encre débordent des bords de l'écran, en haut et en bas, comme sur un imprimé ; la fiche ouverte garde son halo.
 - **Une pastille par recette** : une tache d'encre calculée à partir des ingrédients. Aucune photo.
 - **Rangé dans la boîte, posé sur la table** : la bibliothèque suit l'ordre alphabétique ; la semaine n'a ni jours ni ordre.
-- **Une seule famille de caractères**, une grotesque expressive : grasse et étroite pour les titres, plus sage pour le texte.
+- **Une seule famille de caractères**, Bricolage Grotesque : grasse et étroite pour les titres, plus sage pour le texte.
 - **Le texte à l'encre de couleur**, jamais en noir ni en gris.
-- **Rond** : coins très arrondis, pastilles rondes, boutons en pilule.
+- **Le papier net, les contrôles ronds** : fiches, rangées, bloc et onglets aux coins presque droits, comme du papier coupé ; boutons en pilule, champs et pastilles arrondis.
 - **Les gestes signature** : l'onglet, le tampon daté, le surligneur, le trait qui barre.
 
 ### Mouvement
@@ -38,35 +39,38 @@ Le mouvement vient des gestes du fil conducteur, un seul par action : une fiche 
 
 ## Colors
 
-Un papier clair et des encres de risographie : une encre foncée pour le texte, des encres chaudes pour l'ambiance, relevées de bleu et de vert dans les pastilles. Les valeurs viendront à l'étape 6 ; le point de départ est la recette ouverte de la troisième piste (voir Annexes).
+Un papier clair et des encres de risographie : une encre bleue pour le texte, des encres chaudes pour l'ambiance, relevées de bleu et de vert dans les pastilles. Palette « Imprimé », retenue à l'étape 6 : les encres de la recette ouverte de la troisième piste, gardées telles quelles (voir Annexes).
 
 ### Encre (primary)
 
-- **Encre** : une encre foncée de couleur (du bleu dans la piste 3), pas du noir. Elle sert au texte, aux icônes, aux traits des fiches et des cases, au bouton principal plein. **[étape 6]**
-- **Encre pâle** : la même encre, éclaircie, pour le texte secondaire (nombre d'ingrédients, dernière semaine cuisinée, compteurs). Jamais un gris neutre. **[étape 6]**
+- **Encre** `#26399A` : un bleu d'encre, pas du noir. Elle sert au texte, aux icônes, aux traits des fiches, aux gestes de stylo de la liste de courses, au bouton principal plein. 9,4:1 sur la fiche, 8,5:1 sur la table.
+- **Encre pâle** `#56629F` : la même encre, éclaircie, pour le texte secondaire posé sur le papier (nombre d'ingrédients, dernière semaine cuisinée, article pris). Jamais un gris neutre. 5,5:1 sur la fiche.
 
 ### Encres d'ambiance (secondary)
 
-- **Encres chaudes** : trois ou quatre encres (orange, jaune, rose, rouge dans la piste 3) pour les halos flous derrière l'en-tête et derrière une fiche ouverte. Elles se superposent comme à l'impression, avec du grain. Jamais derrière du texte courant. **[étape 6]**
-- **Encres des pastilles** : les encres chaudes, plus un bleu et un vert. Chaque pastille en combine deux. **[étape 6]**
+- **Encres chaudes** : orange `#FF6C2F`, jaune `#FFD21F`, rose `#FF9CC2`, rouge `#F15060`. Elles font les taches floues aux bords de l'écran et le halo d'une fiche ouverte, et se superposent comme à l'impression, avec du grain. Jamais derrière du texte courant.
+- **Encres des pastilles** : les encres chaudes, plus un bleu `#3255A4` et un vert `#00A95C`. Chaque pastille en combine deux.
 
 ### Encres de marque (tertiary)
 
-- **Tampon** : une seule encre pour tous les tampons (rouge dans la piste 3). Elle ne sert à rien d'autre. **[étape 6]**
-- **Surligneur** : un jaune translucide qui marque les produits récurrents dans la liste de courses. **[étape 6]**
-- **Intercalaires et onglets** : des teintes pâles tirées des encres, en aplat doux, pour les lettres de la boîte et les enseignes. Elles distinguent sans coder : la teinte d'un onglet n'a pas de sens en soi, mais une enseigne garde la sienne d'une semaine à l'autre. **[étape 6]**
+- **Tampon** `#C23744` : une seule encre pour tous les tampons. Elle ne sert à rien d'autre. 5,1:1 sur la fiche.
+- **Surligneur** : le jaune `#FFD21F` à 55 % d'opacité, qui marque les produits récurrents dans la liste de courses.
+- **Décalage d'encre** : le rose `#FF9CC2` (voir Typography).
+- **Intercalaires et onglets** : l'orange, le jaune et le rose mêlés au papier de la fiche (de 26 à 42 % d'encre), en aplat doux, pour les lettres de la boîte et les enseignes. Elles distinguent sans coder : la teinte d'un onglet n'a pas de sens en soi, mais une enseigne garde la sienne d'une semaine à l'autre.
 
 ### Papier (neutral)
 
-- **Table** : le fond des écrans, un papier clair à peine soutenu. Blanc cassé neutre, ni crème ni beige. **[étape 6]**
-- **Fiche** : le papier le plus clair, pour les fiches, le bloc de courses et les champs. Table et fiche ne se distinguent que par la clarté. **[étape 6]**
-- **Filets** : l'encre très diluée, pour les lignes d'une fiche et les séparations. **[étape 6]**
+- **Table** `#EFEEE9` : le fond des écrans, un papier clair à peine soutenu. Blanc cassé neutre, ni crème ni beige.
+- **Fiche** `#FBFAF7` : le papier le plus clair, pour les fiches, le bloc de courses et les champs. Table et fiche ne se distinguent que par la clarté.
+- **Filets** : l'encre à 18 %, pour les lignes d'une fiche et les séparations ; à 42 % pour le contour des champs et des boutons secondaires.
 
 ### États
 
-L'erreur, l'avertissement et la confirmation ont leurs couleurs propres, distinctes du tampon et des encres d'ambiance, et ne s'expriment jamais par la couleur seule. **[étape 6]**
+L'erreur, l'avertissement et la confirmation ont leurs couleurs propres, distinctes du tampon et des encres d'ambiance, et ne s'expriment jamais par la couleur seule. **[étape 10]**
 
 **La règle de l'encre.** Le texte est imprimé à l'encre : jamais noir pur, jamais gris neutre. Le texte secondaire est la même encre, éclaircie.
+
+**L'encre pâle reste sur le papier.** Sur la table, où se posent les taches, le texte secondaire (compteurs, garde-manger, navigation) est à l'encre pleine : l'encre pâle n'y garde pas 4,5:1 sous une tache.
 
 **La règle du flou.** La couleur qui fait l'atmosphère a des bords flous et du grain. Un aplat de couleur vive ne sert jamais de fond ; les aplats restent doux et réservés aux objets qu'on manipule.
 
@@ -74,8 +78,8 @@ L'erreur, l'avertissement et la confirmation ont leurs couleurs propres, distinc
 
 ## Typography
 
-**Police de titre :** une grotesque expressive, variable en largeur et en graisse, employée grasse, étroite et serrée. **[étape 6 ; point de départ : la police de la recette ouverte de la piste 3]**
-**Police de texte :** la même famille, en graisse normale et en largeur pleine. **[étape 6]**
+**Police de titre :** Bricolage Grotesque (Google Fonts, variable en graisse, en largeur et en taille optique), retenue à l'étape 6. Pour les titres : graisse 800, largeur 78 %, interlettrage −0,035 em.
+**Police de texte :** la même famille, en graisse normale et en largeur pleine. Noms de recette en liste : gras, largeur 90 %.
 **Pas de troisième police.** Ni machine à écrire, ni manuscrite, ni chasse fixe.
 
 **Caractère :** une seule voix imprimée, franche et chaleureuse, qui change de graisse et de largeur plutôt que de famille. Les titres ont la présence d'une affiche, le texte reste un outil.
@@ -89,11 +93,11 @@ L'erreur, l'avertissement et la confirmation ont leurs couleurs propres, distinc
 - **Étiquette** : compteurs, en-têtes de section, mention « chaque semaine ». Petite, souvent en capitales espacées. **[étape 10]**
 - **Lettrage de tampon** : capitales espacées pour « Semaine du », date en plus grand. **[étape 10]**
 
-**La règle du décalage.** Le décalage d'encre (une seconde encre légèrement décalée sous les lettres, comme une impression mal repérée) est réservé aux grands titres : titre d'écran et nom de la recette ouverte. Jamais sur le texte courant, un bouton ou une étiquette. L'encre et l'écart se règlent à l'étape 6.
+**La règle du décalage.** Le décalage d'encre (une seconde encre légèrement décalée sous les lettres, comme une impression mal repérée) est réservé aux grands titres : titre d'écran et nom de la recette ouverte. Jamais sur le texte courant, un bouton ou une étiquette. Retenu à l'étape 6 : l'encre rose, décalée de 2 px vers la droite et de 1,5 px vers le bas, sans flou.
 
 **La règle de la main.** La main se voit dans les gestes (surligner, barrer, tamponner), pas dans une police manuscrite ni dans une machine à écrire.
 
-**Chiffres et signes.** Chiffres tabulaires pour les compteurs (« 4 sur 47 »). La police retenue doit dessiner proprement le point médian de l'écriture inclusive, les ligatures « œ » et les capitales accentuées.
+**Chiffres et signes.** Chiffres tabulaires pour les compteurs (« 4 sur 47 »). La police doit dessiner proprement le point médian de l'écriture inclusive, les ligatures « œ » et les capitales accentuées : c'est le cas de Bricolage Grotesque (vérifié à l'étape 6, ainsi que les guillemets français et l'apostrophe typographique).
 
 ## Layout
 
@@ -102,9 +106,9 @@ Un outil d'abord : la navigation, les contrôles et l'organisation des écrans r
 - **Deux lieux.** La boîte, rangée : la bibliothèque par ordre alphabétique, avec un intercalaire par lettre et, au téléphone, un index A–Z sur le bord. La table, posée : les plats de la semaine sans jours, sans ordre et sans grille de calendrier. **[forme exacte de la table : zoning et wireframes]**
 - **Une fiche tient sur un écran.** La recette ouverte est une seule fiche : pastille, nom, ingrédients, tampons. Ni onglets, ni sections repliées, ni étapes. Avec 10 à 15 ingrédients, elle tient sur un écran de téléphone.
 - **Les courses se lisent par enseigne.** Au téléphone, une enseigne à la fois, choisie par des onglets ; à l'ordinateur, toutes les enseignes côte à côte, et on glisse un article d'une enseigne à l'autre.
-- **D'une main en magasin.** Les cases à cocher sont grandes, l'action principale est à portée de pouce, en bas de l'écran.
+- **D'une main en magasin.** La ligne d'article entière se touche, l'action principale est à portée de pouce, en bas de l'écran.
 - **Le téléphone et l'ordinateur comptent autant.** Mêmes lieux, mêmes noms, mêmes gestes. À l'ordinateur, la fiche s'ouvre à côté de la boîte sans la quitter.
-- **L'ambiance reste en marge.** Les halos se posent derrière l'en-tête et derrière la fiche ouverte, jamais derrière une liste qu'on parcourt.
+- **L'ambiance reste en marge, à fond perdu.** Les taches d'encre débordent des bords de l'écran, coupées par le cadre : un groupe en haut, un autre en bas, dans le coin opposé. Elles restent en place et la liste défile par-dessus. Elles se placent loin des textes posés sur la table (compteurs, garde-manger) ; au-dessus du bouton principal, la liste s'efface et laisse voir la table. La fiche ouverte garde son halo. **[placement exact par écran : wireframes]**
 - **Rythme.** Serré à l'intérieur d'un groupe (les lignes d'une fiche, les articles d'une enseigne), large entre les groupes. **[espacements : étape 10]**
 
 ## Elevation & Depth
@@ -119,15 +123,18 @@ Le halo d'encre n'est pas une ombre : c'est de la couleur posée sur la table, s
 
 ## Shapes
 
-- **Fiches et bloc** : des rectangles aux coins très arrondis. Une fiche reste une fiche : pas de coins cornés, pas de bord dentelé, pas de texture de carton.
-- **Onglets** : la forme de l'intercalaire, coins arrondis en haut, posé sur la fiche ou le bloc qu'il désigne. La même forme sert aux lettres de la boîte et aux enseignes.
+**La règle du papier coupé.** Le papier a des coins nets, comme une fiche coupée au massicot ; ce qu'on touche est rond. Retenu à l'étape 6 : un rayon de 2 px pour le papier, 4 px en haut des onglets.
+
+- **Fiches, rangées et bloc** : des rectangles aux coins presque droits. Une fiche reste une fiche : pas de coins cornés, pas de bord dentelé, pas de texture de carton.
+- **Onglets** : la forme de l'intercalaire, coins à peine arrondis en haut, posé sur la fiche ou le bloc qu'il désigne. La même forme sert aux lettres de la boîte et aux enseignes.
 - **Boutons** : en pilule. Les boutons à icône seule sont ronds.
+- **Champs et filtres** : arrondis, comme les boutons ; l'index A–Z du téléphone est une pilule de papier.
 - **Pastilles** : rondes, aux bords flous et granuleux.
-- **Cases à cocher** : carrées aux coins arrondis, à trait épais.
+- **Article pris** : barré d'un trait de stylo à l'encre, tracé à la main, qui déborde un peu du mot et change légèrement d'un article à l'autre. Rien devant l'article : ni case, ni puce.
 - **Tampons** : rectangulaires, comme dans la piste 1, avec un cadre à l'encre du tampon. Légèrement penchés, chacun d'un angle différent ; ce sont les seuls objets penchés.
 - **Lignes** : les ingrédients d'une fiche et les articles du bloc reposent sur des filets fins, comme un papier ligné. Le filet sous le nom de la recette est plus marqué.
 
-**[rayons exacts : étape 10]**
+**[rayons des contrôles : étape 10]**
 
 ## Components
 
@@ -155,7 +162,7 @@ Une semaine où le plat a été cuisiné : « Semaine du 9 novembre ». Rectangu
 
 ### Bloc de courses et ligne d'article
 
-Le bloc d'une enseigne : son nom, le nombre d'articles pris, les lignes d'articles, puis une ligne pour ajouter un article. Une ligne d'article : case à cocher, nom, mention « chaque semaine » au surligneur pour un produit récurrent. Un article pris est coché et barré d'un trait d'encre ; il reste à sa place. À l'ordinateur, une poignée permet de le glisser vers une autre enseigne. Un bloc « À répartir », en pointillés, recueille les articles sans enseigne. Les ingrédients retirés grâce au garde-manger sont signalés en bas de la liste, en encre pâle.
+Le bloc d'une enseigne : son nom, le nombre d'articles pris, les lignes d'articles, puis une ligne pour ajouter un article. Une ligne d'article : nom, mention « chaque semaine » au surligneur pour un produit récurrent. Toute la ligne se touche ; pour les lecteurs d'écran, elle reste une case à cocher. Un article pris est barré d'un trait de stylo et passe à l'encre pâle ; il reste à sa place. Le trait se trace avec un petit mouvement, de gauche à droite. À l'ordinateur, une poignée permet de le glisser vers une autre enseigne. Un bloc « À répartir », en pointillés, recueille les articles sans enseigne. Les ingrédients retirés grâce au garde-manger sont signalés en bas de la liste, en encre pâle.
 
 ### Boutons
 
@@ -174,7 +181,7 @@ Standard pour chaque appareil, décidée au zoning (étape 7). L'entrée active 
 
 ### Halo d'encre
 
-Deux ou trois encres d'ambiance, floues, superposées, avec du grain, derrière l'en-tête d'un écran ou la fiche ouverte. Les couleurs du halo d'une fiche viennent de sa pastille.
+Trois encres d'ambiance, floues, superposées, avec du grain. Sur chaque écran, des taches à fond perdu, aux bords ; derrière la fiche ouverte, un halo. Les couleurs du halo d'une fiche viennent de sa pastille ; quand la fiche est ouverte à l'écran, ce sont les trois encres de tout l'écran.
 
 ### États communs
 
@@ -222,8 +229,8 @@ Un mot par chose, le même partout (écrans, `DESIGN.md`, code). Les noms vienne
 - **Do** réduire une recette à son nom, ses ingrédients et ses tampons datés.
 - **Do** calculer une pastille tache d'encre par recette à partir de ses ingrédients, la même partout.
 - **Do** imprimer le texte à l'encre de couleur, l'encre pâle pour le secondaire (la règle de l'encre).
-- **Do** garder la couleur d'ambiance floue et granuleuse, derrière l'en-tête et la fiche ouverte seulement (la règle du flou).
-- **Do** montrer chaque état par un geste et une forme, pas par la couleur seule : case cochée et trait pour un article pris, tampon pour un plat cuisiné, surligneur pour un produit récurrent.
+- **Do** garder la couleur d'ambiance floue et granuleuse, à fond perdu aux bords de l'écran et derrière la fiche ouverte seulement (la règle du flou).
+- **Do** montrer chaque état par un geste et une forme, pas par la couleur seule : un trait de stylo pour un article pris, tampon pour un plat cuisiné, surligneur pour un produit récurrent.
 - **Do** garder la navigation et les contrôles standard ; le fil conducteur se voit dans la typographie, la couleur, la densité et les gestes.
 - **Do** rendre la liste de courses lisible à bout de bras et utilisable d'une main, une enseigne à la fois au téléphone.
 - **Do** viser WCAG 2.1 AA : contraste du texte, focus visible, libellés accessibles sur les boutons à icône.
@@ -341,3 +348,13 @@ Sur la planche des pistes :
 - **Le tampon rond de « L'imprimé fait maison »** : le tampon rectangulaire de « La boîte à fiches » est gardé.
 - **La pastille calculée à partir du nom** : elle changeait quand on renommait une recette ; elle suit désormais les ingrédients.
 - **« Ma liste »** : le nom actuel des plats choisis, remplacé par « Cette semaine » pour ne pas avoir deux listes à côté de la liste de courses.
+
+Sur le prototype de la piste (étape 6, planche https://claude.ai/artifact/9e6iUCBqz1je56St8J5gah) :
+
+- **Les palettes « Fluo »** (la même encre bleue, des encres d'ambiance fluorescentes, un tampon framboise), **« Sapin »** (une encre vert sapin, un tampon brique) **et « Bordeaux »** (une encre bordeaux, un tampon bleu) : « Imprimé » est gardée.
+- **Les polices Archivo, Anybody et Mona Sans** : Bricolage Grotesque est gardée. Anybody avait le plus de caractère, mais ses lignes secondaires passaient sur deux lignes dans les rangées.
+- **Le décalage orange** (léger, le point de départ, ou marqué) **et le jaune marqué** : le rose léger est retenu.
+- **Les coins légers, arrondis et très arrondis** (ceux des pistes et de la première version de ces guidelines) : le papier a des coins nets, pour coller à l'idée d'un papier.
+- **La case à cocher d'interface** (carrée aux coins arrondis, pleine une fois cochée, l'article barré) : jugée peu fidèle au geste du papier et du crayon. Remplacée par le trait seul.
+- **La coche dans la marge** (une marge rose de cahier), **la puce du carnet** (un point barré d'une croix) **et la case dessinée à la main** : le trait est retenu, sans rien devant l'article.
+- **Le halo dans l'en-tête** (le point de départ, qui défilait avec la page), **les taches sous le papier** (semées sur toute la table) **et le lavis** (toute la table teintée) : les taches à fond perdu sont retenues.

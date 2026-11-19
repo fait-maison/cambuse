@@ -24,7 +24,7 @@ La refonte (issues #3 à #6) suit `methode-design-site-lila.md`, une conversatio
 | 3. Moodboard | Close le 18 novembre 2026 : 14 références gardées, 8 écartées ; relevé reporté dans `DESIGN.md`, instantané figé dans `moodboard/` |
 | 4. Premières pistes | D'abord sautée, puis rattrapée le 18 novembre 2026 pendant l'étape 5 : prototype rapide des trois fils conducteurs proposés, dans `pistes/` |
 | 5. Guidelines (`DESIGN.md` sans valeurs) | Close le 19 novembre 2026 : fil conducteur « La boîte à fiches », polices et couleurs de la recette de la piste 3 comme point de départ de l'étape 6 |
-| 6. Une piste, palette, typo | Comparaisons sur l'app elle-même, en ne changeant que les jetons |
+| 6. Une piste, palette, typo | Close le 19 novembre 2026 : prototype « La boîte à fiches » d'après `DESIGN.md` (`prototype/`), comparaisons sur ses écrans ; retenus et reportés dans `DESIGN.md` : palette « Imprimé », Bricolage Grotesque, décalage rose léger, coins nets, taches à fond perdu, article pris barré d'un trait. Le prototype n'est pas figé : il sert de base aux étapes suivantes |
 | 7. Navigation et zoning | Y trancher le périmètre de la V1 et les priorités « [à fixer] » |
 | 8. Wireframes | Inclut les contenus éditoriaux (étape 11) |
 | 9. Cadrage technique | Stockage serveur, foyers, synchronisation (voir `architecture.md`) |
@@ -36,6 +36,7 @@ Planches publiées (artifacts privés claude.ai) :
 - Benchmark (figé, ne plus republier) : https://claude.ai/artifact/CrTxva6SJjD3w4iw6uXxA4 — source dans `benchmark/` (captures dans `benchmark/shots/`)
 - Moodboard : https://claude.ai/artifact/At55zEfqrpsK2ZUT76Jiaf — instantané figé dans `moodboard/index.html` (références et relevé embarqués, captures dans `moodboard/shots/`, s'ouvre sans connexion, ne se republie plus). La planche vivante garde sa base partagée (collection `refs`, document `releve/courant`)
 - Pistes (étape 4 rattrapée) : https://claude.ai/artifact/WMC6coyTWwVDTHeqwqveKq — source dans `pistes/index.html` (page autonome : recettes du foyer d'origine, trois pistes, téléphone et ordinateur)
+- Boîte à fiches (étape 6) : https://claude.ai/artifact/9e6iUCBqz1je56St8J5gah — source dans `prototype/index.html` (prototype de la piste avec tous les choix de l'étape 6, base des étapes suivantes ; planches de comparaison Palettes, Typo et effets, Fond de page, Liste de courses, choix marqués « Retenu »)
 
 ## Stack
 
