@@ -1,0 +1,924 @@
+<title>Wireframes Veggie Planner</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Planche des wireframes (étape 8) : noir et blanc, une seule famille de caractères (celle du système),
+   aucune couleur ni police de titre. La page est neutre ; les écrans restent clairs dans les deux thèmes. */
+:root{
+  --bg:#F2F2F2;--fg:#161616;--muted:#5C5C5C;--line:#D2D2D2;--surface:#FFFFFF;--focus:#161616;--inv:#FFFFFF;
+  --f:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  /* encres des écrans (toujours clairs) */
+  --e-papier:#FFFFFF;--e-table:#F4F4F4;--e-encre:#111111;--e-pale:#6B6B6B;--e-filet:#CFCFCF;--e-gris:#E4E4E4;--e-off:#B5B5B5;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151515;--fg:#EBEBEB;--muted:#A6A6A6;--line:#353535;--surface:#1F1F1F;--focus:#EBEBEB;--inv:#151515;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151515;--fg:#EBEBEB;--muted:#A6A6A6;--line:#353535;--surface:#1F1F1F;--focus:#EBEBEB;--inv:#151515;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f);font-size:14px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 56px}
+.wrap{max-width:1560px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+header.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+h1{font-size:22px;margin:0;font-weight:700;letter-spacing:-.01em}
+header.top p{margin:0;color:var(--muted);max-width:80ch}
+.eyebrow{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin:0 0 8px}
+
+/* Onglets de la planche et commandes */
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab,.seg button,.var{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:6px 11px;border-radius:7px;cursor:pointer;font-weight:500}
+.tab:hover,.var:hover{border-color:var(--fg)}
+.tab[aria-selected="true"],.var[aria-pressed="true"]{background:var(--fg);color:var(--inv);border-color:var(--fg)}
+.tab.etats{margin-left:8px}
+.cmds{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;border-radius:0;background:transparent}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--inv)}
+.cmds .lbl{font-size:12px;color:var(--muted);margin-right:6px}
+.vars{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button:focus-visible,.note:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+.page-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.page-hd h2{font-size:18px;margin:0}
+.page-hd p{margin:0;color:var(--muted)}
+
+/* Mise en page : écran à gauche, notes à droite (téléphone) ; écran puis notes (ordinateur) */
+.vue{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:start}
+.vue.ordi{grid-template-columns:minmax(0,1fr)}
+@media (max-width:960px){.vue{grid-template-columns:minmax(0,1fr)}}
+.telwrap{display:flex;gap:0;align-items:flex-start;overflow-x:auto;max-width:100%}
+.marge{position:relative;width:40px;flex:none;align-self:stretch}
+.badge{position:absolute;right:8px;min-width:24px;height:24px;border-radius:12px;background:var(--fg);color:var(--inv);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;padding:0 6px;font-variant-numeric:tabular-nums;cursor:default}
+.badge::after{content:"";position:absolute;left:100%;top:50%;width:14px;border-top:1px solid var(--fg)}
+.badge.hl{outline:3px solid var(--fg);outline-offset:2px}
+.cadre{border:6px solid #262626;border-radius:30px;overflow:hidden;background:var(--e-papier);flex:none;position:relative}
+.cadre.defile{height:856px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.cadre.defile::-webkit-scrollbar{display:none}
+.cadre.ordi{border:1px solid var(--line);border-radius:6px;width:100%}
+.cadre.ordi.defile{overflow-y:auto}
+figcaption{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:8px}
+figcaption b{color:var(--fg);font-weight:600}
+figure{margin:0;min-width:0}
+.vue:not(.ordi)>figure{max-width:442px}
+
+/* Notes par zone */
+.notes{display:flex;flex-direction:column;gap:10px;min-width:0}
+.vue.ordi .notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.note.hl{border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
+.note.absent{opacity:.55}
+.note h3{margin:0;font-size:14.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.note h3 .nb{min-width:22px;height:22px;border-radius:11px;background:var(--fg);color:var(--inv);font-size:12px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px;font-variant-numeric:tabular-nums}
+.note dl{margin:0;display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px 10px}
+.note dt{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;padding-top:2px}
+.note dd{margin:0;max-width:72ch}
+@media (max-width:520px){.note dl{grid-template-columns:minmax(0,1fr)}.note dt{padding-top:6px}}
+.tag{display:inline-block;font-size:11px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:1px 7px;color:var(--muted);white-space:nowrap}
+.inc{font-family:inherit;background:color-mix(in srgb,var(--fg) 9%,transparent);padding:0 3px;border-radius:3px}
+
+.bloc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.bloc ul{margin:0;padding-left:18px;display:grid;gap:6px;max-width:100ch}
+.bloc b{font-weight:600}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+
+/* ====================== Les écrans ====================== */
+.ecran{position:relative;background:var(--e-papier);color:var(--e-encre);font-family:var(--f);font-size:16px;line-height:1.3;display:flex;flex-direction:column}
+.ecran.m{width:390px;min-height:844px}
+.ecran.d{width:1440px;min-height:900px}
+.ecran *{box-sizing:border-box}
+.statut{height:47px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:15px;font-weight:600;background:var(--e-papier)}
+.statut i{font-style:normal;display:inline-flex;gap:5px}.statut i b{width:16px;height:10px;border:1.5px solid var(--e-encre);border-radius:2px;display:inline-block}
+.haut{position:sticky;top:0;z-index:20;background:var(--e-papier)}
+.bas{position:sticky;bottom:0;z-index:20;margin-top:auto}
+.bas .principal-wrap{padding:12px 16px;background:linear-gradient(to bottom,rgba(255,255,255,0),var(--e-papier) 40%)}
+.pile{display:flex;flex-direction:column;gap:14px;padding-block:6px 20px;flex:1}
+.pile>.it{padding:0 16px}
+.pile>.it.bleed{padding:0}
+.rangee-z{display:flex;gap:10px;align-items:flex-start}
+.rangee-z>[data-n]{min-width:0}
+.pli{position:absolute;left:0;right:0;border-top:2px dashed #8C8C8C;pointer-events:none;z-index:30}
+.pli span{position:absolute;right:6px;top:-20px;font-size:11px;color:#6B6B6B;background:var(--e-papier);padding:0 4px}
+.cadre.defile .pli{display:none}
+.ecran [data-n]{position:relative}
+.ecran [data-n].hl{outline:2px dashed var(--e-encre);outline-offset:3px;z-index:40}
+.ecran.d [data-n]::before{content:attr(data-n);position:absolute;left:-22px;top:0;width:19px;height:19px;border-radius:10px;background:var(--e-encre);color:#fff;font:700 11.5px/19px var(--f);text-align:center;z-index:45;font-variant-numeric:tabular-nums}
+.ecran.d .ctx [data-n]::before{display:none}
+.ecran.d .bandeau-d[data-n]::before{left:14px;top:22px}
+
+/* Ordinateur : 12 colonnes de 90 px, gouttières de 24 px, marges de 48 px */
+.bandeau-d{position:sticky;top:0;z-index:20;height:64px;border-bottom:1px solid var(--e-encre);background:var(--e-papier);display:grid;grid-template-columns:repeat(12,90px);column-gap:24px;padding:0 48px;align-items:center}
+.rang-d{display:grid;grid-template-columns:repeat(12,90px);column-gap:24px;padding:0 48px;align-items:start}
+.corps-d{display:flex;flex-direction:column;gap:24px;padding-block:32px 40px}
+.cell{display:flex;flex-direction:column;gap:16px;min-width:0}
+.cell.colle{position:sticky;top:88px}
+.cell.fin{align-items:flex-end}
+.cell .ligne-z{display:flex;gap:24px;align-items:center;justify-content:space-between}
+.cell .ligne-z:has(.feuille){align-items:flex-start}
+.cell.papier{border:1px solid var(--e-encre);border-radius:2px;padding:20px 24px 24px;box-shadow:0 6px 18px rgba(0,0,0,.14);background:var(--e-papier)}
+.ctx{opacity:.38;pointer-events:none}
+.nue{height:420px;border:1.5px dashed #A8A8A8;display:flex;align-items:center;justify-content:center;color:#7A7A7A;font-size:14px;font-style:italic}
+.ctx-l{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--e-pale)}
+
+/* Typo des écrans (tailles indicatives, valeurs à l'étape 10) */
+.t-titre{font-size:28px;line-height:1.1;font-weight:750;letter-spacing:-.01em;margin:0}
+.ecran.d .t-titre{font-size:32px}
+.t-compte{font-size:15px;color:var(--e-pale);font-variant-numeric:tabular-nums;margin-top:4px}
+.t-sec{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin:0}
+.t-pale{color:var(--e-pale);font-size:14px}
+.t-msg{font-size:15px;line-height:1.4}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Pastille */
+.pastille{display:inline-block;border-radius:50%;flex:none;background:radial-gradient(circle at 38% 40%,#8E8E8E 0,#BDBDBD 38%,#E2E2E2 62%,rgba(226,226,226,0) 72%)}
+
+/* Tampon */
+.tampon{display:inline-block;border:1.5px solid var(--e-encre);padding:3px 7px 2px;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;transform:rotate(var(--r,-3deg));line-height:1.2;background:transparent}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;border:1.5px solid var(--e-encre);background:var(--e-papier);color:var(--e-encre);font:600 16px var(--f);white-space:nowrap}
+.btn.p{background:var(--e-encre);color:#fff;height:52px;font-size:17px}
+.btn.plein{width:100%}
+.ecran.d .btn{height:44px;font-size:15px}
+.btn.off{background:var(--e-gris);border-color:var(--e-gris);color:#8A8A8A}
+.btn.p.off{background:var(--e-off);border-color:var(--e-off);color:#fff}
+.btn.lien{border-color:transparent;padding:0 6px;text-decoration:underline;text-underline-offset:3px;height:44px}
+.btn.survol{background:#EDEDED}.btn.p.survol{background:#3A3A3A}
+.btn.appui{background:#DCDCDC;transform:translateY(1px)}.btn.p.appui{background:#000;transform:translateY(1px)}
+.focus{outline:2.5px solid var(--e-encre);outline-offset:3px}
+.ib{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--e-encre);background:var(--e-papier);display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--e-encre);position:relative}
+.ib.nu{border-color:transparent}
+.ib.plein{background:var(--e-encre);color:#fff}
+.ib svg,.btn svg,.nav-m svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ib.pt{width:36px;height:36px}.ib.pt svg{width:18px;height:18px}
+.ib[aria-pressed="true"] svg{fill:currentColor}
+
+/* Champs */
+.champ{display:flex;flex-direction:column;gap:6px}
+.champ label{font-size:14px;font-weight:600}
+.champ .in{height:48px;border:1.5px solid var(--e-encre);border-radius:24px;padding:0 18px;display:flex;align-items:center;gap:10px;background:var(--e-papier);font-size:16px}
+.ecran.d .champ .in{height:44px}
+.champ .in .ph{color:#8A8A8A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.champ .in svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.champ .in.err{border-width:2.5px}
+.champ .aide{font-size:13.5px;color:var(--e-pale)}
+.champ .erreur{font-size:14px;font-weight:600;display:flex;gap:6px;align-items:flex-start}
+.champ .erreur::before{content:"!";flex:none;width:18px;height:18px;border-radius:50%;background:var(--e-encre);color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+.caret{display:inline-block;width:1.5px;height:20px;background:var(--e-encre);margin-left:-8px}
+.zone-texte{border:1.5px solid var(--e-encre);border-radius:14px;padding:4px 18px 10px;background:var(--e-papier)}
+
+/* Segment et filtre (tri) */
+.segm{display:inline-flex;border:1.5px solid var(--e-encre);border-radius:999px;overflow:hidden;height:40px;flex:none}
+.segm span{display:flex;align-items:center;padding:0 13px;font-size:14px;font-weight:500;white-space:nowrap}
+.segm span.on{background:var(--e-encre);color:#fff;font-weight:600}
+.puce{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 13px;border:1.5px solid var(--e-encre);border-radius:999px;font-size:14px;font-weight:500;white-space:nowrap}
+.puce.on{background:var(--e-encre);color:#fff}
+.puce svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+.puce.on svg{fill:currentColor}
+
+/* Fiche : rangée */
+.boite{display:flex;flex-direction:column}
+.onglet{align-self:flex-start;border:1px solid var(--e-encre);border-bottom:0;border-radius:4px 4px 0 0;padding:3px 12px 2px;font-weight:750;font-size:14px;background:var(--e-papier);margin-left:12px;position:relative;z-index:1}
+.boite .onglet{margin-top:10px}
+.boite .onglet:first-child{margin-top:0}
+.rangee{display:grid;grid-template-columns:36px minmax(0,1fr) 44px;gap:10px;align-items:center;min-height:64px;padding:8px 8px 8px 12px;border:1px solid var(--e-encre);border-radius:2px;background:var(--e-papier);margin-top:-1px;position:relative}
+.rangee .nom{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px;min-width:0}
+.rangee .nom span{overflow:hidden;text-overflow:ellipsis}
+.rangee .nom svg{width:14px;height:14px;flex:none;fill:var(--e-encre);stroke:var(--e-encre);stroke-width:1.5}
+.rangee .meta span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.rangee .meta{font-size:13px;color:var(--e-pale);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px;margin-top:2px}
+.rangee .tampon{font-size:9.5px;padding:2px 5px 1px;flex:none}
+.rangee.ouverte{box-shadow:inset 4px 0 0 var(--e-encre);background:#F7F7F7}
+.rangee.survol{background:#F3F3F3}
+.rangee.appui{background:#E6E6E6}
+.rangee mark{background:var(--e-gris);color:inherit;padding:0 2px}
+
+/* Index A–Z */
+.index{width:24px;border:1px solid var(--e-encre);border-radius:12px;display:flex;flex-direction:column;align-items:center;padding:6px 0;gap:0;font-size:10.5px;font-weight:700;line-height:16.2px}
+.index span.vide{color:#A8A8A8;font-weight:500}
+
+/* Fiche : posée */
+.table{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ecran.d .table{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.posee{border:1px solid var(--e-encre);border-radius:2px;background:var(--e-papier);padding:12px 10px 12px 12px;min-height:118px;display:flex;flex-direction:column;gap:10px;box-shadow:0 2px 5px rgba(0,0,0,.08);position:relative}
+.posee .h{display:flex;justify-content:space-between;align-items:flex-start}
+.posee .nom{font-size:16px;font-weight:600;line-height:1.22;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.posee .tampon{position:absolute;right:10px;top:16px}
+.posee.cuite .nom{color:var(--e-encre)}
+.posee.ouverte{box-shadow:0 0 0 2px var(--e-encre)}
+.posee.petite{min-height:0;flex-direction:row;align-items:center;padding:8px 10px;gap:10px;box-shadow:none}
+.posee.petite{align-items:flex-start}
+.posee.petite .pc{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.posee.petite .nom{font-size:14.5px;-webkit-line-clamp:3;min-width:0;overflow-wrap:anywhere}
+.posee.petite .tampon{position:static;font-size:9px;padding:2px 4px 1px}
+
+/* Fiche : ouverte */
+.barre-fiche{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 10px;background:var(--e-papier)}
+.barre-fiche .g{display:flex;gap:4px;align-items:center}
+.barre-fiche .titre{font-size:15px;font-weight:600}
+.ent-fiche{display:flex;gap:16px;align-items:center;padding-bottom:12px;border-bottom:2.5px solid var(--e-encre)}
+.ent-fiche .t-titre{font-size:26px}
+.ingr{display:flex;flex-direction:column}
+.ingr .l{min-height:34px;display:flex;align-items:flex-end;padding-bottom:5px;border-bottom:1px solid var(--e-filet);font-size:16px}
+.cuisinee{display:flex;flex-direction:column;gap:10px}
+.cuisinee .tps{display:flex;flex-wrap:wrap;gap:12px 10px;padding:2px 2px}
+.actions{display:flex;gap:10px}
+.actions .btn{flex:1}
+.actions.col{flex-direction:column}
+.fiche-d{display:flex;flex-direction:column;gap:18px}
+.fiche-d .barre-fiche{padding:0;height:auto;min-height:48px;flex-wrap:wrap;row-gap:10px;justify-content:flex-start;column-gap:4px}
+.fiche-d .barre-fiche .g.act{margin-left:auto}
+
+/* Confirmation en place */
+.conf{border:1.5px solid var(--e-encre);border-radius:2px;padding:14px;display:flex;flex-direction:column;gap:12px;background:var(--e-papier)}
+.conf .bts{display:flex;gap:10px;flex-wrap:wrap}
+.conf .bts .btn{flex:1}
+
+/* Feuille et lignes */
+.feuille{border:1px solid var(--e-encre);border-radius:2px;background:var(--e-papier);display:flex;flex-direction:column;box-shadow:0 2px 5px rgba(0,0,0,.08)}
+.feuille.pointilles{border-style:dashed;box-shadow:none}
+.feuille .fh{display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px 10px;border-bottom:1.5px solid var(--e-encre)}
+.feuille .fh b{font-size:17px}
+.feuille .fh span{font-size:14px;color:var(--e-pale);font-variant-numeric:tabular-nums}
+.avec-onglet{display:flex;flex-direction:column}
+.avec-onglet .onglet{margin-left:12px}
+.feuille.cible{outline:2.5px dashed var(--e-encre);outline-offset:4px}
+.ligne{min-height:48px;display:flex;align-items:center;gap:10px;padding:6px 14px;border-bottom:1px solid var(--e-filet);font-size:16px;position:relative}
+.ecran.d .ligne{min-height:42px;font-size:15px;padding:4px 12px}
+.ligne:last-child{border-bottom:0}
+.ligne .txt{position:relative;display:inline-block}
+.ligne.pris .txt{color:var(--e-pale)}
+.ligne.pris .txt::after{content:"";position:absolute;left:-4px;right:-6px;top:52%;height:2px;background:var(--e-encre);transform:rotate(var(--r,-1.5deg));border-radius:1px}
+.ligne .txt.bas{background:linear-gradient(transparent 10%,#DADADA 10%,#DADADA 88%,transparent 88%);padding:0 4px;margin:0 -4px}
+.surl{font-size:13px;padding:1px 5px;background:linear-gradient(transparent 12%,var(--e-gris) 12%,var(--e-gris) 90%,transparent 90%);white-space:nowrap}
+.ligne .droite{margin-left:auto;display:flex;align-items:center;gap:8px}
+.poignee{width:18px;height:22px;flex:none;color:var(--e-pale);margin-left:-4px}
+.poignee svg{width:18px;height:22px;fill:currentColor;stroke:none}
+.ligne.leve{background:var(--e-papier);border:1px solid var(--e-encre);box-shadow:0 10px 24px rgba(0,0,0,.22);transform:rotate(-1.5deg);margin:2px -6px;z-index:5}
+.ligne.trou{background:repeating-linear-gradient(45deg,transparent 0 6px,#EEE 6px 12px)}
+.ligne.ajout{color:#8A8A8A;gap:8px}
+.ligne.ajout svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.ligne.entree .droite .ib{width:36px;height:36px}
+.choix{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px 14px;border-bottom:1px solid var(--e-filet);background:#FAFAFA}
+.choix .puce{height:36px}
+.garde{display:flex;flex-direction:column;gap:6px;color:var(--e-pale);font-size:14px;line-height:1.4}
+.garde a{color:var(--e-encre);text-decoration:underline;text-underline-offset:3px;font-weight:600;font-size:14px}
+
+/* Onglets des enseignes au téléphone */
+.onglets-m{display:flex;gap:6px;overflow-x:auto;padding:0 16px;border-bottom:1px solid var(--e-encre);scrollbar-width:none}
+.onglets-m span{flex:none;border:1px solid var(--e-encre);border-bottom:0;border-radius:4px 4px 0 0;padding:10px 12px 8px;font-size:14px;font-weight:500;white-space:nowrap;background:var(--e-table);display:flex;gap:6px;align-items:baseline;min-height:44px}
+.onglets-m span b{font-weight:400;color:var(--e-pale);font-size:13px;font-variant-numeric:tabular-nums}
+.onglets-m span.on{background:var(--e-papier);font-weight:750;margin-bottom:-1px;padding-bottom:9px}
+.onglets-m span.rep{border-style:dashed}
+
+/* Liste des semaines */
+.semaines{display:flex;flex-direction:column;border-top:1px solid var(--e-filet)}
+.sem{display:flex;align-items:center;gap:10px;min-height:56px;border-bottom:1px solid var(--e-filet);padding:6px 4px}
+.sem .st{display:flex;flex-direction:column;gap:2px}
+.sem .st b{font-size:16px}
+.sem .st span{font-size:13.5px;color:var(--e-pale);font-variant-numeric:tabular-nums}
+.sem svg{width:18px;height:18px;margin-left:auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sem.ouverte{border-bottom:0}
+.sem.ouverte svg{transform:rotate(180deg)}
+.sem.sel{box-shadow:inset 4px 0 0 var(--e-encre);background:#F7F7F7;padding-left:12px}
+
+/* Navigation */
+.nav-m{height:83px;border-top:1px solid var(--e-encre);background:var(--e-papier);display:grid;grid-template-columns:repeat(4,1fr);padding:0 8px;position:relative}
+.nav-m a{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;padding-top:7px;height:49px;font-size:11.5px;color:var(--e-pale);text-decoration:none;font-weight:500}
+.nav-m a.on{color:var(--e-encre);font-weight:750}
+.nav-m a.on svg{stroke-width:2.4}
+.nav-m::after{content:"";position:absolute;left:50%;bottom:8px;width:134px;height:5px;border-radius:3px;background:var(--e-encre);transform:translateX(-50%)}
+.nav-d{display:contents}
+.nav-d .wm{grid-column:1/span 2;font-weight:800;font-size:18px;letter-spacing:-.01em}
+.nav-d a{font-size:16px;color:var(--e-pale);text-decoration:none;font-weight:500;justify-self:start;padding:8px 0;border-bottom:2.5px solid transparent;white-space:nowrap}
+.nav-d a.on{color:var(--e-encre);font-weight:750;border-bottom-color:var(--e-encre)}
+
+/* Bandeau bref (confirmation, erreur) */
+.bandeau{display:flex;align-items:center;gap:12px;justify-content:space-between;background:var(--e-encre);color:#fff;border-radius:2px;padding:10px 10px 10px 16px;font-size:15px;min-height:48px}
+.bandeau .btn{height:36px;background:transparent;color:#fff;border-color:#fff;font-size:14px;padding:0 14px}
+.bandeau.err{background:var(--e-papier);color:var(--e-encre);border:2.5px solid var(--e-encre)}
+.bandeau.err .btn{color:var(--e-encre);border-color:var(--e-encre)}
+
+/* Chargement */
+.sq{background:#EAEAEA;border-radius:2px}
+.vide-msg{display:flex;flex-direction:column;gap:14px;align-items:flex-start;padding:20px 0}
+
+/* Onglet États */
+.etats-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:16px}
+@media (max-width:460px){.etats-grille{grid-template-columns:minmax(0,1fr)}}
+.etat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.etat h3{margin:0;font-size:15px}
+.etat .sc{background:var(--e-papier);color:var(--e-encre);border:1px solid var(--line);border-radius:6px;padding:16px;overflow-x:auto}
+.etat .sc .ecran-mini{width:358px;max-width:100%;display:flex;flex-direction:column;gap:12px;font-family:var(--f);font-size:16px;line-height:1.3}
+.etat p{margin:0;color:var(--muted);font-size:13.5px}
+.etat .duo{display:flex;flex-direction:column;gap:12px}
+.etat .duo .lg{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:#6B6B6B;font-weight:600}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1>Wireframes</h1>
+    <p>Étape 8 de la refonte, close et figée le 19 novembre 2026. Ce qu'il y a dans chaque zone et comment ça marche, avec les vrais textes, les tailles et les états. Les pages, les écrans et les numéros sont ceux du zoning (figé) ; depuis l'abandon de la semaine, quelques zones sont retirées et gardent leur numéro. Les faits encore inconnus sont entre [crochets].</p>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Pages et écrans"></nav>
+
+  <div class="cmds">
+    <span><span class="lbl">Appareil</span><span class="seg" id="seg-dev"><button type="button" data-dev="m">Téléphone</button><button type="button" data-dev="d">Ordinateur</button></span></span>
+    <span><span class="lbl">Affichage</span><span class="seg" id="seg-mode"><button type="button" data-mode="page">Page entière</button><button type="button" data-mode="defile">Écran qui défile</button></span></span>
+  </div>
+
+  <section id="vue" aria-live="polite"></section>
+
+  <div class="cols2">
+    <section class="bloc" aria-labelledby="dec-t">
+      <p class="eyebrow" id="dec-t">Tranché à cette étape</p>
+      <ul>
+        <li><b>Six composants</b> : trois objets de papier, la <b>fiche</b> (rangée, posée, ouverte, vierge), la <b>feuille</b> (une enseigne, une section du Foyer) et la <b>ligne</b> (article, ingrédient, entrée, ligne d'ajout) ; trois contrôles, le <b>bouton</b>, le <b>champ</b> et la <b>navigation</b>. La pastille, le tampon et l'onglet en sont des parties. Ces noms ne s'écrivent jamais à l'écran.</li>
+        <li><b>Plus de semaine</b> : « Au menu » montre les plats à cuisiner et les 6 derniers plats cuisinés ; l'historique range tous les plats cuisinés par mois, datés au jour. Mettre un plat au menu ajoute ses ingrédients à la liste de courses, le retirer retire ceux qui restent à prendre. La liste se vide des articles pris après les courses. Les produits récurrents deviennent les <b>produits basiques</b>, ajoutés d'un geste et surlignés.</li>
+        <li><b>Gestes</b> : des boutons visibles, ni balayage ni appui long. « + » puis « ✓ » sur la fiche rangée, « Cuisinée » sur la fiche posée ; retirer du menu et enlever le tampon sur la fiche ouverte.</li>
+        <li><b>Confirmations</b> : en place, à l'endroit du bouton touché, pour supprimer une recette, retirer les articles pris et supprimer une enseigne.</li>
+        <li><b>Ni favoris, ni texte d'aide</b> : l'historique et les tampons disent quelles recettes reviennent ; l'application se comprend d'elle-même. Le nom du foyer se saisit dans l'application ; une fiche montre autant de tampons que l'écran le permet.</li>
+        <li><b>Modifier une recette</b> : sur la fiche vierge, remplie, titrée « Modifier la recette ».</li>
+        <li><b>Courses à l'ordinateur</b> : une poignée pour glisser un article ; « Choisir l'enseigne » sur les articles à répartir, sur les deux appareils. L'enseigne choisie est retenue.</li>
+        <li><b>Fiche ouverte filtrée</b> : à l'ordinateur, elle reste ouverte quand la recherche la retire de la liste.</li>
+      </ul>
+    </section>
+    <section class="bloc" aria-labelledby="ouv-t">
+      <p class="eyebrow" id="ouv-t">Encore entre crochets</p>
+      <ul id="ouverts"></ul>
+    </section>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   Tout se retouche dans les objets ci-dessous :
+   - DONNEES : les recettes, les courses et le foyer d'exemple ;
+   - COMPOSANTS : les six composants (fiche, feuille, ligne, bouton, champ, navigation) ;
+   - PAGES : pour chaque page ou écran, ses variantes, ses zones (contenu, notes) et leur disposition :
+       m : au téléphone, la pile des zones de haut en bas ; haut / bas : les zones collées en haut ou en bas ;
+       d : à l'ordinateur, des rangs de cellules { z: zones, c: 1re colonne, s: nombre de colonnes } ;
+       une zone peut s'écrire n, { n, arg } ou, pour plusieurs zones côte à côte, { row: [...] } ;
+       au téléphone, [n, s] dans un row donne une largeur ; à l'ordinateur, s est un nombre de colonnes.
+   - ETATS : l'onglet États.
+   ============================================================ */
+const TEL={w:390,h:844};
+const ORDI={w:1440,h:900};
+const colW=s=>s*90+(s-1)*24;
+const OUVERTS=[
+  "Deux personnes modifient la même recette en même temps (étape 9, cadrage technique)."
+];
+
+/* ---------- DONNEES ---------- */
+/* Aujourd'hui : le 19 novembre. Les dates de l'année en cours s'écrivent sans l'année. */
+const AUJ={tampon:"19 nov."};
+const RECETTES=[
+  {nom:"Banh Bao",n:10,der:null},
+  {nom:"Blanquette de champignons et haricots blancs",n:14,der:"5 oct.",dep:6},
+  {nom:"Bo bun tofu",n:13,der:"26 oct.",dep:3,menu:true},
+  {nom:"Bourguignon aux champignons et lentilles",n:10,der:"12 oct.",dep:5,menu:true},
+  {nom:"Cake à la vanille",n:7,der:null},
+  {nom:"Chili sin carne",n:14,der:"18 nov.",dep:0},
+  {nom:"Cookies",n:7,der:"2 nov.",dep:2},
+  {nom:"Couscous",n:16,der:"21 sept.",dep:8,menu:true},
+  {nom:"Croque champignons-épinards",n:5,der:"14 nov.",dep:0},
+  {nom:"Endives au gratin fromager",n:8,der:"12 nov.",dep:1},
+  {nom:"Fajitas d'hiver",n:13,der:null},
+  {nom:"Fondant au chocolat",n:6,der:"19 oct.",dep:4},
+  {nom:"Gratin de chou-fleur",n:7,der:"28 sept.",dep:7},
+  {nom:"Hachis parmentier",n:11,der:"14 sept.",dep:9},
+  {nom:"Lasagnes aux lentilles",n:17,der:null},
+];
+const BOURG={nom:"Bourguignon aux champignons et lentilles",
+  ingr:["Lentilles vertes","Champignons de Paris","Oignon","Ail","Bouquet garni (laurier + thym)","Carottes","Beurre","Farine","Vin de Bourgogne","Bouillon de légumes"],
+  tampons:["12 oct.","21 sept.","7 sept.","10 août","13 juil.","2 juin","5 mai","14 avr.","8 mars 2025"]};
+const PLATS={a:["Bourguignon aux champignons et lentilles","Bo bun tofu","Couscous","Quiche poireaux et champignons"],
+  /* les 6 derniers plats cuisinés, les plus récents d'abord */
+  c:[["Chili sin carne","18 nov."],["Risotto","16 nov."],["Croque champignons-épinards","14 nov."],["Endives au gratin fromager","12 nov."],["Welsh aux champignons","10 nov."],["Tiramisu","8 nov."]]};
+/* articles : [nom, pris, basique] */
+const ENSEIGNES=[
+  {nom:"Maraîcher Wazemmes",art:[["Carottes"],["Champignons de Paris",1],["Oignons",1],["Ail"],["Poireaux"],["Courgettes"],["Navets"],["Céleri"],["Coriandre"],["Salade verte"],["Concombre",1],["Épinards frais"]]},
+  {nom:"Parents Primeurs",art:[["Citron"],["Persil"],["Basilic"],["Poivron rouge"],["Poivron vert"],["Pommes de terre"]]},
+  {nom:"Asie Nord",art:[["Vermicelles de riz"],["Tofu ferme"],["Sauce soja"],["Huile de sésame",1],["Cacahuètes"]]},
+  {nom:"Day by day",art:[["Lentilles vertes"],["Pois chiches"],["Semoule"],["Raisins secs"],["Ras-el-hanout"],["Cannelle"],["Haricots rouges"],["Haricots noirs"],["Riz basmati"]]},
+  {nom:"Naturalia/Biocoop",art:[["Yaourts nature",0,1],["Pâte brisée"],["Crème fraîche"],["Emmental"],["Vin de Bourgogne"],["Bouillon de légumes"]]},
+  {nom:"O'Tera",art:[["Œufs bio",0,1],["Lait"],["Miel"],["Harissa"]]},
+];
+const A_REPARTIR=["Gingembre","Galettes de maïs","Piment thaï séché"];
+const TOTAL=ENSEIGNES.reduce((t,e)=>t+e.art.length,0)+A_REPARTIR.length;
+const PRIS=ENSEIGNES.reduce((t,e)=>t+e.art.filter(a=>a[1]).length,0);
+const GARDE=["Beurre","Farine","Huile d'olive","Sel","Sucre","Riz basmati"];
+const BASIQUES=["Yaourts nature","Œufs bio","Pain au levain","Lait d'avoine"];
+/* l'historique, par mois, les plus récents d'abord : [nom, date] */
+const HISTO=[
+  ["Novembre",[...PLATS.c,["Pois chiches butter masala","6 nov."],["Œufs cocotte aux épinards","4 nov."],["Cookies","2 nov."]]],
+  ["Octobre",[["Bo bun tofu","26 oct."],["Fondant au chocolat","19 oct."],["Bourguignon aux champignons et lentilles","12 oct."],["Blanquette de champignons et haricots blancs","5 oct."]]],
+];
+
+/* ---------- Icônes (au trait) ---------- */
+const P={
+ plus:'<path d="M12 5v14M5 12h14"/>',check:'<path d="M5 12.5l4.5 4.5L19 7"/>',back:'<path d="M15 5l-7 7 7 7"/>',
+ close:'<path d="M6 6l12 12M18 6L6 18"/>',star:'<path d="M12 3.6l2.6 5.4 5.9.7-4.4 4 1.2 5.9L12 16.7l-5.3 2.9 1.2-5.9-4.4-4 5.9-.7z"/>',
+ pencil:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',trash:'<path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/>',
+ hist:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v3.7h3.7M12 8v4.2l2.8 1.8"/>',
+ tampon:'<path d="M5 15h14v4H5z"/><path d="M9.5 15v-3.5a2.5 2.5 0 1 1 5 0V15"/>',
+ search:'<circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/>',down:'<path d="M6 9l6 6 6-6"/>',up:'<path d="M6 15l6-6 6 6"/>',
+ menu:'<rect x="3.5" y="6" width="8" height="10" rx=".5"/><rect x="12.5" y="8" width="8" height="10" rx=".5"/>',
+ courses:'<path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',
+ recettes:'<path d="M4 9h16v11H4z"/><path d="M6 9V5.5h7L14.5 9"/>',foyer:'<path d="M4 11l8-6.5 8 6.5"/><path d="M6.5 9.5V20h11V9.5"/>',
+ sortie:'<path d="M14 5h5v14h-5M10 8l-4 4 4 4M6 12h10"/>',
+ purge:'<path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 12.5h9l1-12.5"/><path d="M10 11.5l1.5 1.5 3-3"/>'
+};
+const ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${P[k]}</svg>`;
+const GRIP='<svg viewBox="0 0 18 22" aria-hidden="true"><circle cx="6" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="6" cy="11" r="1.6"/><circle cx="12" cy="11" r="1.6"/><circle cx="6" cy="17" r="1.6"/><circle cx="12" cy="17" r="1.6"/></svg>';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* espaces insécables de la typographie française */
+const typo=h=>h.replace(/« /g,"« ").replace(/ »/g," »").replace(/ ([:;?!])(?=[\s<]|$)/g," $1");
+const ROT=[-3,2,-1.5,3.5,-2.5,1.5];
+const STAR=P.star.match(/d="([^"]+)"/)[1];
+
+/* ---------- COMPOSANTS ---------- */
+const C={
+  /* Bouton : principal (p), secondaire, icône seule (ib), lien */
+  bouton:(label,o={})=>`<span class="btn${o.p?" p":""}${o.plein?" plein":""}${o.off?" off":""}${o.lien?" lien":""}${o.cls?" "+o.cls:""}" role="button"${o.off?' aria-disabled="true"':""}${o.st?` style="${o.st}"`:""}>${o.ico?ico(o.ico):""}${esc(label)}</span>`,
+  icone:(k,label,o={})=>`<span class="ib${o.nu?" nu":""}${o.plein?" plein":""}${o.pt?" pt":""}${o.cls?" "+o.cls:""}" role="button" aria-label="${esc(label)}"${o.pressed!==undefined?` aria-pressed="${o.pressed}"`:""} title="${esc(label)}">${ico(k)}</span>`,
+  /* Champ */
+  champ:(o)=>`<div class="champ">${o.label?`<label>${esc(o.label)}</label>`:""}<div class="in${o.err?" err":""}">${o.ico?ico(o.ico):""}${o.val?esc(o.val)+(o.caret?'<span class="caret"></span>':""):`<span class="ph">${esc(o.ph||"")}</span>`}</div>${o.aide?`<div class="aide">${esc(o.aide)}</div>`:""}${o.err?`<div class="erreur" role="alert">${esc(o.err)}</div>`:""}</div>`,
+  pastille:(t)=>`<span class="pastille" style="width:${t}px;height:${t}px" aria-hidden="true"></span>`,
+  tampon:(txt,i=0)=>`<span class="tampon" style="--r:${ROT[i%ROT.length]}deg">${esc(txt)}</span>`,
+  /* Fiche rangée (Recettes, Historique) */
+  rangee:(r,o={})=>{
+    /* la ligne pâle ne dit que la dernière fois cuisinée ; le tampon « Au menu » la précède */
+    const meta=o.meta??(!r.der?"Jamais cuisinée":o.tri&&r.dep>=2&&!r.menu?`Pas cuisinée depuis ${r.dep} semaines`:`Cuisinée le ${r.der}`);
+    const btn=r.menu?C.icone("check","Retirer du menu",{plein:true}):C.icone("plus","Ajouter au menu");
+    return `<div class="rangee${o.ouverte?" ouverte":""}${o.cls?" "+o.cls:""}">${C.pastille(36)}<div style="min-width:0"><div class="nom"><span>${esc(r.nom)}</span></div><div class="meta">${r.menu?C.tampon("Au menu",1):""}<span>${o.metaHtml||esc(meta)}</span></div></div>${btn}</div>`;
+  },
+  /* Fiche posée (Au menu) : à cuisiner, ou cuisinée (petite, datée) */
+  posee:(nom,o={})=>o.petite
+    ?`<div class="posee petite cuite">${C.pastille(28)}<div class="pc"><div class="nom">${esc(nom)}</div>${C.tampon(o.date,o.i||0)}</div></div>`
+    :`<div class="posee${o.ouverte?" ouverte":""}"><div class="h">${C.pastille(40)}${C.icone("tampon","Cuisinée : "+nom)}</div><div class="nom">${esc(nom)}</div></div>`,
+  /* Feuille */
+  feuille:(titre,compte,lignes,o={})=>`<div class="${o.onglet?"avec-onglet":""}">${o.onglet?`<span class="onglet">${esc(o.onglet)}</span>`:""}<div class="feuille${o.pointilles?" pointilles":""}${o.cible?" cible":""}">${titre?`<div class="fh"><b>${esc(titre)}</b><span>${esc(compte||"")}</span></div>`:""}${lignes}</div></div>`,
+  /* Lignes : un basique est surligné (jaune dans le design, gris ici), sans autre mention */
+  article:(nom,o={})=>`<div class="ligne${o.pris?" pris":""}${o.leve?" leve":""}${o.trou?" trou":""}${o.cls?" "+o.cls:""}" role="checkbox" aria-checked="${!!o.pris}" style="--r:${ROT[(o.i||0)%ROT.length]/2}deg">${o.grip?`<span class="poignee" aria-label="Déplacer ${esc(nom)}">${GRIP}</span>`:""}<span class="txt${o.bas?" bas":""}">${o.trou?"&nbsp;":esc(nom)}${o.bas?'<span class="sr">, basique</span>':""}</span>${o.droite?`<span class="droite">${o.droite}</span>`:""}</div>`,
+  entree:(nom,o={})=>`<div class="ligne entree">${o.grip?`<span class="poignee">${GRIP}</span>`:""}<span class="txt">${esc(nom)}</span>${o.meta?`<span class="t-pale">${esc(o.meta)}</span>`:""}<span class="droite">${o.droite??C.icone("close","Retirer "+nom,{nu:true,pt:true})}</span></div>`,
+  ajout:(ph)=>`<div class="ligne ajout">${ico("plus")}<span>${esc(ph)}</span></div>`,
+  ingredient:(nom)=>`<div class="l">${esc(nom)}</div>`,
+  /* Navigation */
+  nav:(dev,active)=>{
+    const L=[["Au menu","menu"],["Courses","courses"],["Recettes","recettes"],["Foyer","foyer"]];
+    if(dev==="m")return `<nav class="nav-m" aria-label="Pages">${L.map(([l,k])=>`<a${l===active?' class="on" aria-current="page"':""}>${ico(k)}${l}</a>`).join("")}</nav>`;
+    const cols=[4,6,8,11];
+    return `<span class="nav-d"><span class="wm">Veggie Planner</span>${L.map(([l],i)=>`<a style="grid-column:${cols[i]}/span 2"${l===active?' class="on" aria-current="page"':""}>${l}</a>`).join("")}</span>`;
+  },
+  confirmation:(phrase,oui,non)=>`<div class="conf" role="group" aria-label="Confirmation"><div class="t-msg" tabindex="-1">${esc(phrase)}</div><div class="bts">${C.bouton(oui,{p:true})}${C.bouton(non)}</div></div>`,
+};
+
+/* Parties de la fiche ouverte, partagées par la page Fiche et les fiches ouvertes à l'ordinateur */
+const F={
+  entete:(t)=>`<div class="ent-fiche">${C.pastille(72)}<h2 class="t-titre">${esc(t)}</h2></div>`,
+  ingr:(l)=>`<div class="ingr" aria-label="Ingrédients">${l.map(C.ingredient).join("")}</div>`,
+  cuisinee:(tps)=>tps.length?`<div class="cuisinee"><p class="t-sec">Cuisinée</p><div class="tps">${tps.map((t,i)=>C.tampon(t,i)).join("")}</div></div>`:"",
+  /* v : menu (au menu), hors (pas au menu), cuite (cuisinée parmi les 6 derniers) */
+  action:(v,dev)=>{
+    if(v==="hors")return C.bouton("Ajouter au menu",{p:true,plein:dev==="m",ico:"plus"});
+    if(v==="cuite")return `<div class="actions${dev==="m"?" col":""}">${C.bouton("Ajouter au menu",{p:true,ico:"plus"})}${C.bouton("Enlever le tampon du 19 nov.")}</div>`;
+    return `<div class="actions">${C.bouton("Cuisinée",{p:true,ico:"tampon"})}${C.bouton("Retirer du menu")}</div>`;
+  },
+  /* au téléphone, autant que deux rangs en montrent */
+  tampons:(v,max=6)=>(v==="jamais"?[]:v==="cuite"?[AUJ.tampon,...BOURG.tampons]:BOURG.tampons).slice(0,max),
+  /* la fiche entière, à côté de la liste (ordinateur) */
+  entiere:(v="menu")=>`<div class="fiche-d">${F.barreD(v)}${F.entete(BOURG.nom)}${F.ingr(BOURG.ingr)}${F.cuisinee(F.tampons(v,8))}</div>`,
+  barreD:(v)=>`<div class="barre-fiche">${C.icone("close","Fermer",{nu:true})}<span class="g">${C.icone("pencil","Modifier",{nu:true})}${C.icone("trash","Supprimer",{nu:true})}</span><span class="g act">${F.action(v,"d")}</span></div>`
+};
+
+/* La place de la fiche quand aucune recette n'est ouverte : la table nue (annotation de la planche) */
+const NUE=`<div class="nue">Table nue : aucune recette ouverte</div>`;
+
+/* Rendu d'une portion de la bibliothèque */
+function bibliotheque(v,o={}){
+  if(v==="tri"){
+    const l=[...RECETTES].sort((a,b)=>(b.der?b.dep:99)-(a.der?a.dep:99)||a.nom.localeCompare(b.nom,"fr"));
+    return `<div class="boite">${l.slice(0,o.max||11).map(r=>C.rangee(r,{tri:true})).join("")}</div>`;
+  }
+  if(v==="cherche"){
+    const res=[["Bourguignon aux champignons et lentilles","lentilles vertes"],["Hachis parmentier","lentilles vertes"],["Lasagnes aux lentilles",null],["Poivrons farcis","lentilles vertes"]];
+    return `<div class="boite">${res.map(([n,ing])=>{const r=RECETTES.find(x=>x.nom===n)||{nom:n,n:11,der:"14 sept."};
+      return C.rangee(r,{ouverte:o.ouverte&&n===BOURG.nom,metaHtml:ing?`Avec <mark>${esc(ing)}</mark>`:(r.der?`Cuisinée le ${r.der}`:"Jamais cuisinée")})}).join("")}</div>`;
+  }
+  const l=RECETTES;
+  let h="",lettre="";
+  l.slice(0,o.max||13).forEach(r=>{const L=r.nom[0];if(L!==lettre){lettre=L;h+=`<span class="onglet" aria-hidden="true">${L}</span>`}
+    h+=C.rangee(r,{ouverte:o.ouverte&&r.nom===BOURG.nom})});
+  return `<div class="boite">${h}</div>`;
+}
+function historique(ouverte){
+  return `<div class="boite">${HISTO.map(([mois,l])=>`<span class="onglet">${mois}</span>`+l.map(([n,d])=>{
+    const r=RECETTES.find(x=>x.nom===n)||{nom:n,n:8};
+    return C.rangee(r,{meta:`Cuisinée le ${d}`,ouverte:ouverte&&n===BOURG.nom});}).join("")).join("")}</div>`;
+}
+function lignesEnseigne(e,o={}){
+  return e.art.map(([n,pris,bas],i)=>C.article(n,{pris:!!pris,bas:!!bas,i,grip:o.grip,
+    leve:o.leve===n,trou:o.trou===n})).join("")+(o.ajout?C.ajout("Ajouter un article"):"");
+}
+function prisDe(e){return e.art.filter(a=>a[1]).length}
+const BTN_REP=`<span class="btn" style="height:36px;font-size:14px;padding:0 12px">Choisir l'enseigne</span>`;
+const retiree=(nom,pourquoi)=>({nom,retiree:true,html:()=>"",notes:{marche:pourquoi}});
+
+/* ---------- PAGES ---------- */
+const PAGES=[
+/* ==================== AU MENU ==================== */
+{id:"au-menu",nom:"Au menu",nav:"Au menu",
+ depuis:"Page d'arrivée. « Cette semaine » au zoning.",
+ variantes:[["base","4 à cuisiner"],["vide","Rien à cuisiner"]],
+ m:[1,4,5],bas:[7],
+ d:[[{z:[1],c:1,s:5},{z:[7],c:7,s:3}],[{z:[4,5],c:1,s:7},{z:[8],c:8,s:5,colle:true,papier:true}]],
+ zones:{
+  1:{nom:"En-tête",html:c=>`<h1 class="t-titre">Au menu</h1><div class="t-compte">${c.v==="vide"?"Rien à cuisiner":"4 à cuisiner"}</div>`,
+     notes:{marche:"Le titre et le nombre de plats qui restent à cuisiner. Le compte suit chaque geste, sur tous les appareils du foyer. Aucun nombre à atteindre.",
+       tailles:{m:"Titre 28 px ; compte 15 px, encre pleine sur la table, chiffres tabulaires.",d:"Titre 32 px ; colonnes 1 à 5."},
+       etats:"« 4 à cuisiner », « 1 à cuisiner », « Rien à cuisiner »."}},
+  2:retiree("Historique","Retiré : l'historique s'ouvre par « Tout l'historique », sous les derniers plats cuisinés."),
+  3:retiree("Indication","Retirée aux wireframes avec la semaine : plus aucun nombre de plats visé (7 à 10)."),
+  4:{nom:"Plats à cuisiner",html:c=>{
+       if(c.v==="vide")return `<div class="vide-msg"><p class="t-msg">Aucun plat au menu.</p></div>`;
+       return `<div class="table">${PLATS.a.map(n=>C.posee(n,{ouverte:c.dev==="d"&&n===BOURG.nom})).join("")}</div>`;},
+     notes:{marche:"Les fiches posées, sans jours ni ordre : pastille et nom. Le bouton rond « Cuisinée » pose le tampon du jour ; le plat quitte le menu et passe en tête des plats cuisinés, sans autre message. La liste de courses ne bouge pas. Toucher la fiche ailleurs ouvre la recette (plein écran au téléphone, à côté à l'ordinateur). Ordre d'affichage : celui de l'ajout, le dernier ajouté en dernier.",
+       tailles:{m:"Deux colonnes de 173 px, 12 px d'écart. Fiche posée : 118 px de haut au moins, pastille 40 px, nom 16 px sur 3 lignes au plus ; « Cuisinée » : rond de 44 px.",d:"Trois colonnes dans les colonnes 1 à 7, 16 px d'écart."},
+       etats:"Repos, survol (fond gris très clair), appui, focus. Fiche ouverte à côté, à l'ordinateur : contour renforcé. Vide : « Aucun plat au menu. » ; « Ajouter des plats » reste le seul bouton."}},
+  5:{nom:"Derniers plats cuisinés",html:c=>`<p class="t-sec" style="margin-bottom:10px">Cuisinés</p><div class="table">${PLATS.c.map(([n,d],i)=>C.posee(n,{petite:true,date:d,i})).join("")}</div><div style="margin-top:8px">${C.bouton("Tout l'historique",{lien:true,st:"padding:0"})}</div>`,
+     notes:{marche:"Les 6 derniers plats cuisinés, les plus récents d'abord, en fiches posées petites, chacune tamponnée de sa date (« 18 nov. »). Un plat qui vient d'être cuisiné arrive en tête ; le septième ne reste que dans l'historique. Toucher un plat ouvre sa recette ; on l'y remet au menu, ou on enlève son tampon. « Tout l'historique » ouvre l'historique : c'est son seul accès.",
+       tailles:{m:"Intertitre 13 px en capitales espacées ; deux colonnes de fiches posées petites (52 px au moins, pastille 28 px, nom 14,5 px sur 3 lignes au plus, tampon sous le nom) ; lien de 44 px de haut.",d:"Trois colonnes dans les colonnes 1 à 7."},
+       etats:"Absente tant qu'aucun plat n'a été cuisiné. Le tampon se pose avec un petit mouvement, une seule fois."}},
+  6:retiree("Nouvelle semaine","Retirée aux wireframes avec la semaine : le menu se renouvelle au fil de l'eau, la liste de courses se vide des articles pris dans Courses."),
+  7:{nom:"Ajouter des plats",fixe:true,html:c=>C.bouton("Ajouter des plats",{p:true,plein:c.dev==="m",ico:"plus"}),
+     notes:{marche:"Le bouton principal : ouvre Recettes, où l'on met des plats au menu avec « + ». Il reste collé en bas, au-dessus de la barre d'onglets, au téléphone.",
+       tailles:{m:"52 px de haut, 358 px de large, à 12 px au-dessus de la barre d'onglets ; la liste s'efface sous lui.",d:"44 px, colonnes 7 à 9, sur la ligne du titre."},
+       etats:"Repos, survol, appui, focus."}},
+  8:{nom:"Fiche ouverte",m:false,html:c=>c.v==="vide"?NUE:F.entiere("menu"),
+     notes:{marche:"À l'ordinateur, la fiche du plat touché, à côté de la table (zones de la page Fiche d'une recette). « Fermer » la repose. Sans plat ouvert, la place reste vide : la table nue. Elle reste en vue quand la page défile.",
+       tailles:{m:"Absente : au téléphone, la fiche prend tout l'écran.",d:"Colonnes 8 à 12 (546 px), feuille levée, ombre marquée."},
+       etats:"Fermée (table nue), ouverte. Les actions suivent l'état du plat : « Cuisinée » et « Retirer du menu » ; pour un plat cuisiné, « Ajouter au menu » et « Enlever le tampon du 18 nov. »."}},
+ }},
+/* ==================== HISTORIQUE ==================== */
+{id:"historique",nom:"Historique",nav:"Au menu",
+ depuis:"S'ouvre depuis Au menu (« Tout l'historique », zone 5). « Semaines passées » au zoning.",
+ variantes:[["base","Plats cuisinés"],["vide","Aucun plat cuisiné"]],
+ m:[1,2,3],
+ d:[[{z:[1],c:1,s:3}],[{z:[2],c:1,s:5}],[{z:[3],c:1,s:4},{z:[4],c:5,s:8,colle:true,papier:true}]],
+ zones:{
+  1:{nom:"Retour",html:c=>`<div style="margin-left:-12px;display:flex;align-items:center;gap:2px;font-weight:600">${C.icone("back","Retour à Au menu",{nu:true})}Au menu</div>`,
+     notes:{marche:"Retour à Au menu. L'onglet « Au menu » reste actif dans la navigation.",tailles:{m:"44 px de haut ; chevron et libellé 16 px.",d:"Colonnes 1 à 3."},etats:"Repos, survol, appui, focus."}},
+  2:{nom:"En-tête",html:c=>`<h1 class="t-titre">Historique</h1><div class="t-compte">${c.v==="vide"?"Aucun plat cuisiné":"58 plats cuisinés"}</div>`,
+     notes:{marche:"Le titre et le nombre de plats cuisinés depuis le début.",tailles:{m:"Titre 28 px ; compte 15 px.",d:"Titre 32 px."},etats:"« 58 plats cuisinés », « 1 plat cuisiné », « Aucun plat cuisiné »."}},
+  3:{nom:"Plats cuisinés",html:c=>c.v==="vide"?`<p class="t-msg">Aucun plat cuisiné pour l'instant.</p>`:historique(c.dev==="d"),
+     notes:{marche:"Tous les plats cuisinés, les plus récents d'abord, sous un onglet par mois (« Novembre », « Décembre 2025 » pour une autre année). Une fiche rangée par fois où un plat a été cuisiné : pastille, nom et sa date (« Cuisinée le 12 oct. »). Un plat au menu porte le tampon « Au menu ». Le bouton rond « + » remet le plat au menu et devient « ✓ ». Toucher la fiche ailleurs ouvre la recette. La liste se charge par mois en défilant.",
+       tailles:{m:"Fiches rangées de 64 px au moins, comme dans Recettes ; onglet de mois 14 px.",d:"Colonnes 1 à 4 ; la fiche ouverte à côté est marquée d'un trait à gauche."},
+       etats:"Pas au menu (« + »), au menu (« ✓ » plein et tampon), survol, appui, focus. Vide : « Aucun plat cuisiné pour l'instant. »"}},
+  4:{nom:"Fiche ouverte",m:false,html:c=>c.v==="vide"?NUE:F.entiere("menu"),
+     notes:{marche:"À l'ordinateur, la recette du plat touché, à côté de l'historique, comme dans Recettes (zones de la page Fiche d'une recette). C'était la place d'une semaine ouverte au zoning. Sans plat ouvert, la place reste vide : la table nue. Elle reste en vue quand la liste défile.",
+       tailles:{m:"Absente : au téléphone, la fiche prend tout l'écran.",d:"Colonnes 5 à 12 (888 px), feuille levée."},etats:"Fermée (table nue), ouverte."}},
+  5:retiree("Reprendre cette semaine","Retirée aux wireframes avec la semaine : on remet un plat au menu par le « + » de sa fiche rangée."),
+ }},
+/* ==================== COURSES ==================== */
+{id:"courses",nom:"Courses",nav:"Courses",depuis:"Dans la navigation.",
+ variantes:[["base","Une enseigne"],["purge","Retirer les articles pris : confirmation"],["repartir","À répartir : choisir l'enseigne"],["glisser","Glisser un article (ordinateur)"],["vide","Liste vide"]],
+ m:[1,{n:2,bleed:true},3,4,6],
+ d:[[{z:[1],c:1,s:5},{z:[4],c:9,s:4}],
+    [{z:[{n:3,arg:0}],c:1,s:3},{z:[{n:3,arg:1}],c:4,s:3},{z:[{n:3,arg:2}],c:7,s:3},{z:[{n:3,arg:3}],c:10,s:3}],
+    [{z:[{n:3,arg:4}],c:1,s:3},{z:[{n:3,arg:5}],c:4,s:3},{z:[5],c:7,s:3}],
+    [{z:[6],c:1,s:6}]],
+ zones:{
+  1:{nom:"En-tête",html:c=>{
+      const vide=c.v==="vide";
+      const tete=`<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><h1 class="t-titre">Courses</h1><div class="t-compte">${vide?"0 sur 0":`${PRIS} sur ${TOTAL}`}</div></div>${c.v==="purge"?"":C.bouton("Retirer les articles pris",{off:vide,st:"height:40px;font-size:14px;padding:0 14px;margin-top:2px"})}</div>`;
+      return tete+(c.v==="purge"?`<div style="margin-top:14px">${C.confirmation(`Les ${PRIS} articles pris quittent la liste. Les ${TOTAL-PRIS} autres restent.`,`Retirer les ${PRIS} articles`,"Annuler")}</div>`:"");},
+     notes:{marche:"Le titre, le compte des articles pris sur toute la liste (toutes enseignes comprises), et « Retirer les articles pris », pour après les courses. Ce bouton laisse place, sous le titre, à la confirmation : combien d'articles partent, combien restent. Les articles qui n'ont pas été trouvés restent pour la prochaine fois. Le compte suit chaque article pris, sur tous les appareils, idéalement en direct.",
+       tailles:{m:"Titre 28 px ; compte 15 px, chiffres tabulaires ; bouton secondaire de 40 px, 14 px, à droite du titre ; confirmation pleine largeur.",d:"Colonnes 1 à 5 ; la confirmation prend les colonnes 1 à 5."},
+       etats:"« 4 sur 45 » ; « 0 sur 45 » après les courses vidées ; bouton désactivé tant qu'aucun article n'est pris ; confirmation ouverte, le focus sur sa phrase."}},
+  2:{nom:"Onglets des enseignes",d:false,html:c=>{
+       if(c.v==="vide")return "";
+       const on=c.v==="repartir"?"rep":c.v==="purge"?4:0;
+       const tabs=ENSEIGNES.map((e,i)=>`<span class="${on===i?"on":""}">${esc(e.nom)}<b>${e.art.length}</b></span>`).join("")+`<span class="rep${on==="rep"?" on":""}">À répartir<b>${A_REPARTIR.length}</b></span>`;
+       return `<div class="onglets-m" role="tablist">${tabs}</div>`;},
+     notes:{marche:"Au téléphone, une enseigne à la fois, dans l'ordre de Foyer, chacune avec son nombre d'articles. « À répartir », en pointillés, vient en dernier, seulement s'il reste des articles sans enseigne. Ils défilent de côté ; l'onglet actif est ramené en vue. Une enseigne sans article n'a pas d'onglet.",
+       tailles:{m:"44 px de haut ; libellé 14 px, nombre 13 px en encre pâle. Ils débordent du bord droit pour montrer qu'ils défilent.",d:"Absents : à l'ordinateur, chaque feuille porte son onglet."},
+       etats:"Actif (papier de la feuille, graisse forte), repos, survol, focus. Les nombres suivent la répartition. Absents quand la liste est vide."}},
+  3:{nom:"Feuille de l'enseigne",html:(c,arg)=>{
+       if(c.v==="vide"){
+         if(c.dev==="d"&&arg!==0)return "";
+         return `<div class="vide-msg" style="padding:4px 0 4px"><p class="t-msg">La liste de courses est vide.</p>${C.bouton("Choisir des plats",{lien:true,st:"padding:0"})}</div>`;
+       }
+       if(c.dev==="m"){
+         if(c.v==="repartir")return C.feuille("À répartir",`0 sur ${A_REPARTIR.length}`,
+           C.article("Gingembre",{droite:BTN_REP.replace('<span class="btn"','<span class="btn" aria-expanded="true"')})+
+           `<div class="choix" role="group" aria-label="Enseigne pour Gingembre">${ENSEIGNES.map(e=>`<span class="puce">${esc(e.nom)}</span>`).join("")}</div>`+
+           C.article("Galettes de maïs",{droite:BTN_REP})+C.article("Piment thaï séché",{droite:BTN_REP}),{pointilles:true});
+         const e=c.v==="purge"?ENSEIGNES[4]:ENSEIGNES[0];return C.feuille(e.nom,`${prisDe(e)} sur ${e.art.length}`,lignesEnseigne(e));
+       }
+       const e=ENSEIGNES[arg];
+       const g=c.v==="glisser";
+       return C.feuille(null,null,`<div class="fh"><b></b><span>${prisDe(e)} sur ${e.art.length}</span></div>`+
+         lignesEnseigne(e,{grip:true}),{onglet:e.nom,cible:g&&arg===2})
+         +(g&&arg===2?`<div style="margin-top:-6px">${C.article("Gingembre",{grip:true,leve:"Gingembre"})}</div>`:"");},
+     notes:{marche:"La feuille d'une enseigne : son nom, ses articles pris sur son total, ses lignes. Toucher une ligne, n'importe où, prend l'article : barré d'un trait, à l'encre pâle, il reste à sa place jusqu'à « Retirer les articles pris » ; le retoucher le reprend. Un produit basique est surligné, sans autre mention (au surligneur jaune dans le design ; en gris sur cette planche). Les ingrédients des plats au menu arrivent ici quand le plat est mis au menu, et repartent, s'ils sont encore à prendre, quand il en est retiré. À l'ordinateur, toutes les feuilles côte à côte, dans l'ordre de Foyer ; la poignée, à gauche, glisse l'article vers une autre feuille, qui se marque d'un contour ; l'enseigne choisie est retenue. Au clavier : [Espace prend la ligne, poignée au focus puis flèches ? à préciser au design system]. Pour les lecteurs d'écran, chaque ligne est une case à cocher, et un basique est annoncé « basique ».",
+       tailles:{m:"Pleine largeur (358 px) ; lignes de 48 px au moins, texte 16 px, sur des filets ; en-tête de feuille 17 px.",d:"Trois colonnes par feuille (318 px) ; lignes de 42 px, texte 15 px ; poignée de 18 × 22 px, zone de prise de 44 px."},
+       etats:"À prendre, pris (trait et encre pâle), basique (surligné), survol (fond gris très clair, poignée visible), appui, focus (anneau d'encre), levé (ombre marquée, légèrement penché), feuille cible (contour en pointillés). Vide : « La liste de courses est vide. » et « Choisir des plats »."}},
+  4:{nom:"Ajouter un article et les basiques",html:c=>{
+       const bas=C.bouton("Ajouter les basiques",{ico:"plus",st:c.dev==="m"?"":"align-self:flex-start"});
+       if(c.dev==="m")return (c.v==="vide"?C.champ({ph:"Ajouter un article",ico:"plus"})
+         :`<div style="margin-top:-15px;border:1px solid var(--e-encre);border-top:0;border-radius:0 0 2px 2px">${C.ajout("Ajouter un article")}</div>`)+`<div style="margin-top:14px">${bas}</div>`;
+       return `<div style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:10px;align-items:center"><div style="flex:1">${C.champ({ph:"Ajouter un article"})}</div>${C.bouton("Ajouter",{})}</div>${bas}</div>`;},
+     notes:{marche:"Un champ d'ajout rapide : valider (Entrée ou « Ajouter ») ajoute l'article à son enseigne s'il y est déjà rattaché, sinon à « À répartir » ; le champ se vide et garde le focus. Au téléphone, c'est la dernière ligne de la feuille ouverte : l'article va dans cette enseigne. « Ajouter les basiques » ajoute les produits basiques qui ne sont pas déjà à prendre, chacun dans son enseigne, puis un bandeau bref dit « 2 basiques ajoutés. » (certains peuvent arriver sur d'autres onglets).",
+       tailles:{m:"Ligne d'ajout de 48 px au bas de la feuille ; « Ajouter les basiques » : bouton secondaire de 48 px, à sa largeur, sous la feuille.",d:"Champ de 44 px et bouton secondaire, colonnes 9 à 12, sur la ligne du titre ; « Ajouter les basiques » dessous."},
+       etats:"Champ : repos, focus, saisie ; un article déjà à prendre n'est pas ajouté deux fois [la ligne existante clignote une fois ? à trancher au design system]. « Ajouter les basiques » : repos, survol, appui, focus, désactivé quand tous les basiques sont déjà à prendre."}},
+  5:{nom:"À répartir",m:false,cond:true,html:c=>c.v==="vide"?"":C.feuille("À répartir",`0 sur ${A_REPARTIR.length}`,A_REPARTIR.map(n=>C.article(n,{grip:true,droite:n==="Gingembre"&&c.v==="glisser"?"":`<span class="btn" style="height:32px;font-size:13px;padding:0 10px">Choisir l'enseigne</span>`,trou:c.v==="glisser"&&n==="Gingembre"?"x":null})).join(""),{pointilles:true}),
+     notes:{marche:"À l'ordinateur, la feuille en pointillés des articles sans enseigne. Chacun se glisse vers une feuille, ou porte « Choisir l'enseigne », qui ouvre en place la liste des enseignes. Au téléphone, c'est le dernier onglet.",
+       tailles:{m:"Au téléphone : le dernier onglet, même feuille en pointillés.",d:"Colonnes 7 à 9, deuxième rang ; « Choisir l'enseigne » : bouton secondaire de 32 px."},
+       etats:"Absente quand tous les articles ont une enseigne. Article en cours de déplacement : sa place laisse un creux hachuré."}},
+  6:{nom:"Garde-manger",html:c=>c.v==="vide"?"":`<div class="garde"><span>Pas ajoutés, déjà à la maison : ${GARDE.slice(0,4).join(", ")}.</span><a>Modifier le garde-manger</a></div>`,
+     notes:{marche:"En bas de la liste, en encre pâle : les ingrédients des plats au menu laissés de côté parce qu'ils sont dans le garde-manger. Le lien ouvre Foyer, sur la feuille Garde-manger.",
+       tailles:{m:"14 px, sur 2 ou 3 lignes ; lien de 44 px de haut.",d:"Colonnes 1 à 6, sous les feuilles."},
+       etats:"Absent quand aucun ingrédient n'est laissé de côté."}},
+ }},
+/* ==================== RECETTES ==================== */
+{id:"recettes",nom:"Recettes",nav:"Recettes",depuis:"Dans la navigation, et depuis « Ajouter des plats » (Au menu).",
+ variantes:[["base","Ordre alphabétique"],["tri","Dernière fois cuisinée"],["cherche","Recherche « lentilles »"],["vide","Nouveau foyer"]],
+ m:[1,2,3,{row:[4,5]}],bas:[6],
+ d:[[{z:[{row:[[1,3],[6,2]]},2,3,4],c:1,s:5},{z:[7],c:6,s:7,colle:true,papier:true}]],
+ zones:{
+  1:{nom:"En-tête",html:c=>`<h1 class="t-titre">Recettes</h1><div class="t-compte">${c.v==="vide"?"Aucune recette":c.v==="cherche"?"4 sur 26":"26 recettes"}</div>`,
+     notes:{marche:"Le titre et le nombre de recettes ; avec une recherche, le nombre trouvé sur le total.",tailles:{m:"Titre 28 px ; compte 15 px.",d:"Colonnes 1 à 3."},etats:"« 26 recettes », « 4 sur 26 », « Aucune recette »."}},
+  2:{nom:"Recherche",html:c=>c.v==="vide"?"":C.champ({ico:"search",ph:"Nom ou ingrédient",val:c.v==="cherche"?"lentilles":"",caret:c.v==="cherche"}).replace('<div class="in">','<div class="in" role="search">'),
+     notes:{marche:"Cherche dans les noms et les ingrédients, à chaque lettre tapée, sans bouton. Une recette trouvée par un ingrédient le montre à la place de sa ligne pâle (« Avec lentilles vertes »). Une croix efface la recherche. Libellé accessible : « Chercher une recette ».",
+       tailles:{m:"48 px, pleine largeur.",d:"44 px, colonnes 1 à 5."},
+       etats:"Vide (texte indicatif « Nom ou ingrédient »), focus, saisie, sans résultat : « Aucune recette avec « tofu soyeux ». » et « Effacer la recherche ». Absente tant que le foyer n'a aucune recette."}},
+  3:{nom:"Tri",html:c=>c.v==="vide"?"":`<span class="segm" role="group" aria-label="Trier"><span class="${c.v==="tri"?"":"on"}">A à Z</span><span class="${c.v==="tri"?"on":""}">Dernière fois cuisinée</span></span>`,
+     notes:{marche:"Deux tris : « A à Z », ou « Dernière fois cuisinée », les plus anciennes d'abord (les recettes jamais cuisinées en tête). Le tri se combine à la recherche et reste le même d'une visite à l'autre, sur cet appareil. Plus de filtre « Favorites » : l'historique et les tampons disent quelles recettes reviennent.",
+       tailles:{m:"40 px de haut ; segment de deux choix, 14 px.",d:"Colonnes 1 à 5."},
+       etats:"Choix actif (plein, à l'encre), repos, survol, focus."}},
+  4:{nom:"Bibliothèque",html:c=>c.v==="vide"
+       ?`<div class="vide-msg"><p class="t-msg">Aucune recette pour l'instant.</p></div>`
+       :bibliotheque(c.v,{ouverte:c.dev==="d",max:c.dev==="d"?13:12}),
+     notes:{marche:"Une fiche rangée par recette, sous l'onglet de sa lettre : pastille, nom, puis une ligne pâle : la dernière fois où elle a été cuisinée (« Cuisinée le 12 oct. », ou « Jamais cuisinée »). Une recette au menu porte le tampon « Au menu » devant cette date. Le bouton rond « + » la met au menu (ses ingrédients rejoignent la liste de courses) et devient « ✓ » ; le retoucher l'en retire. Toucher la fiche ailleurs ouvre la recette. Avec le tri par dernière fois cuisinée, pas d'onglets de lettres, et la ligne pâle dit « Pas cuisinée depuis 9 semaines » (ou « Cuisinée le 14 nov. » pour les deux dernières semaines, et toujours la date pour une recette au menu, derrière son tampon).",
+       tailles:{m:"Fiche rangée de 64 px au moins ; pastille 36 px ; nom 16 px sur une ligne (coupé par « … ») ; ligne pâle 13 px ; bouton 44 px. Onglet de lettre 14 px, 24 px de haut.",d:"Colonnes 1 à 5 ; la fiche ouverte à côté est marquée d'un trait à gauche."},
+       etats:"Pas au menu (« + »), au menu (« ✓ » plein et tampon), survol, appui, focus, ouverte (ordinateur). Vide : « Aucune recette pour l'instant. » et « Ajouter une recette »."}},
+  5:{nom:"Index A–Z",d:false,etroite:true,html:c=>(c.v==="vide"||c.v==="tri"||c.v==="cherche")?"":`<div class="index" aria-label="Aller à la lettre">${"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(l=>`<span class="${"BCEFGHLPQRSTW".includes(l)?"":"vide"}">${l}</span>`).join("")}</div>`,
+     notes:{marche:"Sur le bord droit : toucher ou glisser le doigt sur une lettre amène à son onglet. Les lettres sans recette restent pâles et inactives. Absent avec le tri par dernière fois cuisinée et pendant une recherche.",
+       tailles:{m:"24 px de large, 440 px de haut ; lettres 10,5 px ; la zone de toucher déborde à 44 px vers la gauche.",d:"Absent à l'ordinateur."},
+       etats:"Repos, lettre touchée (grossie à côté du doigt), lettre sans recette."}},
+  6:{nom:"Ajouter une recette",fixe:true,etroite:true,html:c=>C.bouton("Ajouter une recette",{p:true,plein:c.dev==="m",ico:"plus"}),
+     notes:{marche:"Le bouton principal : ouvre la fiche vierge (écran Ajouter une recette).",tailles:{m:"52 px, 358 px de large, collé au-dessus de la barre d'onglets.",d:"44 px, colonnes 4 et 5, sur la ligne du titre."},etats:"Repos, survol, appui, focus."}},
+  7:{nom:"Fiche ouverte",m:false,html:c=>c.v==="vide"?NUE:F.entiere("menu"),
+     notes:{marche:"La recette touchée, à côté de la bibliothèque, sans la quitter (zones de la page Fiche d'une recette). Elle reste ouverte quand une recherche la retire de la liste ; aucune fiche rangée n'est alors marquée. Sans recette ouverte, la place reste vide : la table nue. Elle reste en vue quand la liste défile.",
+       tailles:{m:"Absente : au téléphone, la fiche prend tout l'écran.",d:"Colonnes 6 à 12 (774 px), feuille levée."},etats:"Fermée (table nue), ouverte."}},
+ }},
+/* ==================== FICHE D'UNE RECETTE ==================== */
+{id:"fiche",nom:"Fiche d'une recette",nav:"Recettes",depuis:"S'ouvre depuis Recettes, Au menu ou l'historique. À l'ordinateur, à côté de la liste.",
+ variantes:[["menu","Au menu"],["hors","Pas au menu"],["cuite","Cuisinée aujourd'hui"],["jamais","Jamais cuisinée"],["supprimer","Supprimer : confirmation"]],
+ haut:[1],m:[{row:[2,3]},4,5],bas:[6],
+ d:[[{ctx:true,c:1,s:5},{z:[{row:[[1,4],[6,3]]},{row:[[2,1],[3,6]]},4,5],c:6,s:7,papier:true}]],
+ zones:{
+  1:{nom:"Barre du haut",html:c=>{
+      const b=`<div class="barre-fiche">${c.dev==="m"?C.icone("back","Retour",{nu:true}):C.icone("close","Fermer",{nu:true})}<span class="g">${C.icone("pencil","Modifier",{nu:true})}${C.icone("trash","Supprimer",{nu:true})}</span></div>`;
+      return b+(c.v==="supprimer"?`<div style="padding:${c.dev==="m"?"0 16px 10px":"0 0 10px"}">${C.confirmation("La recette et ses tampons seront supprimés.","Supprimer la recette","Garder")}</div>`:"");},
+     notes:{marche:"Retour (téléphone) ou Fermer (ordinateur) ; puis deux boutons à icône seule : Modifier (ouvre la fiche vierge remplie, titrée « Modifier la recette ») et Supprimer. Supprimer ouvre la confirmation en place, sous la barre : « La recette et ses tampons seront supprimés. », « Supprimer la recette » et « Garder ». Après suppression, retour à Recettes et bandeau « Recette supprimée. ». La barre reste collée en haut quand la fiche défile.",
+       tailles:{m:"56 px de haut ; boutons de 44 px, icônes 22 px.",d:"48 px, colonnes 6 à 9 de la fiche."},
+       etats:"Boutons au repos, survol, appui, focus ; confirmation ouverte, le focus sur sa phrase, Échap la referme."}},
+  2:{nom:"Pastille",etroite:true,html:c=>C.pastille(c.dev==="m"?72:90),
+     notes:{marche:"La tache d'encre de la recette, calculée à partir de ses ingrédients : la même que sur sa fiche rangée et posée. Décorative pour les lecteurs d'écran.",tailles:{m:"72 px.",d:"90 px, colonne 6."},etats:"Elle change quand les ingrédients changent, pas quand la recette est renommée."}},
+  3:{nom:"Nom",html:c=>`<h1 class="t-titre" style="font-size:${c.dev==="m"?26:30}px">${esc(BOURG.nom)}</h1>`,
+     notes:{marche:"Le nom de la recette, titre de l'écran. Un filet marqué le sépare des ingrédients.",tailles:{m:"26 px, sur 3 lignes au plus ; filet de 2,5 px dessous.",d:"30 px, colonnes 7 à 12."},etats:"—"}},
+  4:{nom:"Ingrédients",html:c=>`<div style="border-top:2.5px solid var(--e-encre);margin-top:-6px"></div>`+F.ingr(BOURG.ingr),
+     notes:{marche:"Un ingrédient par ligne, sur des filets fins, dans l'ordre de la saisie. Pas de quantités, pas d'étapes.",
+       tailles:{m:"Lignes de 34 px, texte 16 px. Douze lignes tiennent avec les tampons au-dessus du bouton ; au-delà, la fiche défile.",d:"Lignes de 38 px, colonnes 6 à 12."},etats:"—"}},
+  5:{nom:"Cuisinée",cond:true,html:c=>F.cuisinee(F.tampons(c.v,c.dev==="m"?6:8)),
+     notes:{marche:"Les tampons des jours où la recette a été cuisinée (« 12 oct. », « 13 juil. 2025 » pour une autre année), les plus récents d'abord, chacun légèrement penché d'un angle différent. Autant de tampons que l'écran en montre, sans faire défiler la fiche pour eux ; les plus anciens restent dans l'historique. Une autre forme viendra plus tard, quand ils seront nombreux.",
+       tailles:{m:"Intertitre 13 px en capitales espacées ; tampons 11 px, 22 px de haut, sur deux rangs au plus au téléphone.",d:"Colonnes 6 à 12."},
+       etats:"Absente si la recette n'a jamais été cuisinée, pas même l'intertitre. Cuisinée aujourd'hui : le tampon « 19 nov. » en tête, posé avec un petit mouvement."}},
+  6:{nom:"Action du menu",fixe:true,etroite:true,html:c=>F.action(c.v==="supprimer"?"menu":c.v==="jamais"?"hors":c.v,c.dev),
+     notes:{marche:"Pas au menu : « Ajouter au menu » (principal). Au menu : « Cuisinée » (principal) et « Retirer du menu ». Cuisinée récemment (parmi les 6 derniers plats cuisinés) : « Ajouter au menu » et « Enlever le tampon du 19 nov. », qui remet le plat au menu, à cuisiner. Chaque geste agit tout de suite, sans message : la fiche change, Au menu et la liste de courses aussi.",
+       tailles:{m:"Collée en bas, au-dessus de la barre d'onglets ; 52 et 48 px de haut ; deux boutons côte à côte, 173 px chacun, ou l'un sous l'autre pour un plat cuisiné (« Enlever le tampon du 19 nov. » ne tient pas en 173 px).",d:"44 px, colonnes 10 à 12, sur la ligne de la barre du haut ; passe sous les icônes quand la fiche est étroite."},
+       etats:"Les trois cas ci-dessus ; chaque bouton au repos, survol, appui, focus, en cours."}},
+ }},
+/* ==================== AJOUTER UNE RECETTE ==================== */
+{id:"ajouter",nom:"Ajouter une recette",nav:"Recettes",depuis:"S'ouvre depuis Recettes (zone 6), ou depuis « Modifier » sur une fiche. À l'ordinateur, à la place de la fiche.",
+ variantes:[["base","En cours de saisie"],["vierge","Vierge"],["modifier","Modifier la recette"],["erreur","Nom manquant"],["echec","Enregistrement en échec"]],
+ haut:[1],m:[2,3],bas:[4],
+ d:[[{ctx:true,c:1,s:5},{z:[{row:[[1,4],[4,3]]},2,3],c:6,s:7,papier:true}]],
+ zones:{
+  1:{nom:"Barre du haut",html:c=>`<div class="barre-fiche" style="justify-content:flex-start;gap:8px">${C.bouton("Annuler",{lien:true})}<span class="titre" style="${c.dev==="m"?"margin:0 auto;transform:translateX(-36px)":""}">${c.v==="modifier"?"Modifier la recette":"Ajouter une recette"}</span></div>`,
+     notes:{marche:"« Annuler » ferme sans rien enregistrer et revient là d'où l'on vient. Si quelque chose a été saisi, rien ne se confirme : la saisie est perdue, sans brouillon. Le titre dit l'écran : « Ajouter une recette » ou « Modifier la recette ».",
+       tailles:{m:"56 px, collée en haut ; titre 15 px.",d:"48 px, colonnes 6 à 9."},etats:"Repos, survol, appui, focus."}},
+  2:{nom:"Nom",html:c=>C.champ({label:"Nom",val:c.v==="vierge"||c.v==="erreur"?"":c.v==="modifier"?BOURG.nom:"Dal de lentilles corail",caret:c.v==="base",ph:"",err:c.v==="erreur"?"La recette a besoin d'un nom.":null}),
+     notes:{marche:"Le nom de la recette, sur une ligne. Le focus y est à l'ouverture, et le clavier s'ouvre au téléphone.",
+       tailles:{m:"Libellé 14 px ; champ de 48 px, texte 16 px (pas de zoom automatique au téléphone).",d:"44 px, colonnes 6 à 12."},
+       etats:"Vide, focus, rempli, erreur : « La recette a besoin d'un nom. », sous le champ, quand on enregistre sans nom ; le focus revient au champ."}},
+  3:{nom:"Ingrédients",html:c=>{
+      const l=c.v==="modifier"?BOURG.ingr:c.v==="vierge"?[]:["Lentilles corail","Lait de coco","Oignon","Ail","Gingembre","Curry en poudre","Tomates concassées","Coriandre"];
+      const rows=[...l,"","",""].slice(0,Math.max(l.length+1,6));
+      return `<div class="champ"><label>Ingrédients</label><div class="zone-texte"><div class="ingr">${rows.map(x=>`<div class="l">${x?esc(x):"&nbsp;"}</div>`).join("")}</div></div></div>`;},
+     notes:{marche:"Une zone de texte sur des filets : un ingrédient par ligne, sans texte d'aide (les filets le disent). Une liste collée avec des virgules se découpe seule à l'enregistrement. Les lignes vides sont ignorées, les doublons fusionnés. Modifier les ingrédients d'un plat au menu met à jour la liste de courses : les nouveaux ingrédients s'y ajoutent, ceux qui disparaissent en partent s'ils sont encore à prendre.",
+       tailles:{m:"Lignes de 34 px, texte 16 px ; la zone grandit avec la saisie et l'écran défile, le bouton reste collé.",d:"Colonnes 6 à 12."},
+       etats:"Vide, focus, rempli. Pas d'erreur : une recette sans ingrédient est permise."}},
+  4:{nom:"Enregistrer",fixe:true,etroite:true,html:c=>
+      (c.v==="echec"?`<div class="bandeau err" role="alert" style="margin-bottom:10px">La recette n'a pas été enregistrée. Il suffit de réessayer.</div>`:"")+
+      C.bouton(c.v==="echec"?"Réessayer":"Enregistrer",{p:true,plein:c.dev==="m",off:c.v==="vierge"}),
+     notes:{marche:"La recette rejoint la bibliothèque et sa fiche s'ouvre (pour une modification : la fiche, mise à jour). Désactivé tant que la fiche est entièrement vierge.",
+       tailles:{m:"52 px, 358 px de large, collé en bas.",d:"44 px, colonnes 10 à 12, sur la ligne de la barre du haut."},
+       etats:"Désactivé (fiche vierge), repos, survol, appui, focus, en cours (« Enregistrement… », désactivé), échec : message au-dessus, « Réessayer », la saisie reste."}},
+ }},
+/* ==================== FOYER ==================== */
+{id:"foyer",nom:"Foyer",nav:"Foyer",depuis:"Dans la navigation.",
+ variantes:[["base","Le foyer"],["nom","Modifier le nom du foyer"],["enseigne","Modifier une enseigne"],["supprimer","Supprimer une enseigne : confirmation"]],
+ m:[1,2,3,4,5],
+ d:[[{z:[1],c:1,s:5}],[{z:[{row:[[2,4],[3,4]]},5],c:1,s:8},{z:[4],c:9,s:4}]],
+ zones:{
+  1:{nom:"En-tête",html:c=>`<h1 class="t-titre">Foyer</h1>`+(c.v==="nom"
+       ?`<div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">${C.champ({label:"Nom du foyer",val:"La maison de Wazemmes",caret:true})}<div style="display:flex;gap:10px">${C.bouton("Enregistrer",{p:true,st:"height:44px;font-size:15px"})}${C.bouton("Annuler",{st:"height:44px;font-size:15px"})}</div></div>`
+       :`<div style="display:flex;align-items:center;gap:4px;margin-top:2px"><span class="t-compte" style="margin:0">La maison de Wazemmes</span>${C.icone("pencil","Modifier le nom du foyer",{nu:true,pt:true})}</div>`),
+     notes:{marche:"Le titre et le nom du foyer, saisi dans l'application. « Modifier le nom du foyer » ouvre en place un champ, « Enregistrer » et « Annuler ». Le nom se voit ici seulement. Un foyer sans nom montre « Nommer le foyer » à la place.",
+       tailles:{m:"Titre 28 px ; nom 15 px et bouton à icône de 36 px dans une zone de 44 px ; champ de 48 px.",d:"Colonnes 1 à 5."},
+       etats:"Lecture, modification en place, sans nom (« Nommer le foyer »)."}},
+  2:{nom:"Produits basiques",html:c=>C.feuille("Produits basiques",`${BASIQUES.length}`,BASIQUES.map(n=>C.entree(n)).join("")+C.ajout("Ajouter un produit basique")),
+     notes:{marche:"Les produits qu'on rachète souvent. « Ajouter les basiques », dans Courses, les ajoute à la liste d'un geste, où ils sont surlignés. Une croix retire un produit, sans confirmation ; la dernière ligne en ajoute un. Retirer un basique ici ne le retire pas de la liste en cours.",
+       tailles:{m:"Feuille pleine largeur ; lignes de 48 px ; croix de 36 px dans une zone de 44 px.",d:"Colonnes 1 à 4."},etats:"Vide : la ligne d'ajout seule ; « Ajouter les basiques » est alors désactivé dans Courses. Survol, focus sur chaque ligne."}},
+  3:{nom:"Garde-manger",html:c=>C.feuille("Garde-manger",`${GARDE.length}`,GARDE.map(n=>C.entree(n)).join("")+C.ajout("Ajouter au garde-manger")),
+     notes:{marche:"Les ingrédients déjà à la maison, laissés de côté quand un plat est mis au menu (et signalés en bas de Courses). Même fonctionnement que les produits basiques.",
+       tailles:{m:"Comme la feuille des produits basiques.",d:"Colonnes 5 à 8."},etats:"Vide : la ligne d'ajout seule."}},
+  4:{nom:"Enseignes",html:c=>{
+      const l=ENSEIGNES.map((e,i)=>{
+        if((c.v==="enseigne"||c.v==="supprimer")&&i===2)return `<div class="ligne entree" style="flex-direction:column;align-items:stretch;gap:12px;padding:12px 14px;background:#FAFAFA">${C.champ({label:"Nom",val:e.nom})}<div><p class="t-sec" style="margin:4px 0 6px">Ce qu'on y achète</p><div class="feuille" style="box-shadow:none">${["Gingembre","Sauce soja","Tofu ferme","Vermicelles de riz","Huile de sésame"].map(n=>C.entree(n)).join("")}${C.ajout("Ajouter un produit")}</div></div><div style="display:flex;gap:8px;flex-wrap:wrap">${C.icone("up","Monter")}${C.icone("down","Descendre")}<span style="flex:1"></span>${c.v==="supprimer"?"":C.bouton("Supprimer l'enseigne",{lien:true})}</div>${c.v==="supprimer"?C.confirmation("Les 5 produits d'Asie Nord repassent « À répartir ».","Supprimer l'enseigne","Garder"):C.bouton("Fermer",{})}</div>`;
+        return C.entree(e.nom,{grip:c.dev==="d",meta:`${[14,9,5,22,17,6][i]} produits`,droite:C.icone("pencil","Modifier "+e.nom,{nu:true,pt:true})});
+      }).join("");
+      return C.feuille("Enseignes","6",l+C.ajout("Ajouter une enseigne"));},
+     notes:{marche:"Les enseignes du foyer, dans l'ordre où on les parcourt : c'est l'ordre des onglets et des feuilles de Courses. Chacune montre combien de produits y sont rattachés. « Modifier » ouvre l'enseigne en place : son nom, ce qu'on y achète (les produits rattachés, qu'on retire ou ajoute), « Monter » et « Descendre », « Supprimer l'enseigne ». À l'ordinateur, une poignée réordonne aussi au glisser. « Supprimer l'enseigne » se confirme en place : ses produits repassent « À répartir », dans la liste comme dans les rattachements.",
+       tailles:{m:"Feuille pleine largeur ; lignes de 56 px ; nombre de produits 14 px en encre pâle.",d:"Colonnes 9 à 12."},
+       etats:"Fermée, ouverte en place, suppression confirmée en place, survol, focus ; ligne levée pendant le glisser (ordinateur). Vide (nouveau foyer) : la ligne d'ajout seule."}},
+  5:{nom:"Personnes du foyer",html:c=>`<div style="display:flex;flex-direction:column;gap:12px"><p class="t-sec">Personnes du foyer</p><div class="semaines">${["[Personne connectée]","[Autre personne du foyer]"].map((n,i)=>`<div class="sem"><span class="st"><b>${n}</b></span></div>`).join("")}</div><div>${C.bouton("Se déconnecter",{ico:"sortie"})}</div></div>`,
+     notes:{marche:"Lues dans Authelia, rien à modifier ici : la personne connectée en premier, puis les autres. « Se déconnecter » passe par Authelia. Les comptes se créent et se rattachent hors de l'application.",
+       tailles:{m:"Lignes de 56 px ; bouton secondaire de 48 px.",d:"Colonnes 1 à 8, sous les deux feuilles."},etats:"« Se déconnecter » au repos, survol, appui, focus."}},
+ }},
+];
+/* La navigation (zone 0) est commune à toutes les pages */
+const NAV0={nom:"Navigation",notes:{
+  marche:"Les quatre pages, dans cet ordre : Au menu, Courses, Recettes, Foyer. L'entrée active prend l'encre et une graisse plus forte. Au téléphone, barre d'onglets en bas, toujours visible ; à l'ordinateur, barre fine en haut, collée, avec le nom de l'application.",
+  tailles:{m:"83 px (49 px d'onglets et l'indicateur d'accueil) ; 4 entrées de 93 px ; icône 22 px, libellé 11,5 px.",d:"64 px ; nom de l'application colonnes 1 et 2 ; pages en colonnes 4, 6, 8 et 11 ; 16 px."},
+  etats:"Active, repos, survol (ordinateur), appui, focus."}};
+
+/* ---------- ÉTATS ---------- */
+const ETATS=[
+ {t:"Vide : Au menu",h:()=>`<p class="t-msg">Aucun plat au menu.</p>${C.bouton("Ajouter des plats",{p:true,ico:"plus"})}`,n:"Une ligne et une action. Les derniers plats cuisinés restent en dessous."},
+ {t:"Vide : Recettes (nouveau foyer)",h:()=>`<p class="t-msg">Aucune recette pour l'instant.</p>${C.bouton("Ajouter une recette",{p:true,ico:"plus"})}`,n:"Ni recherche ni tri tant qu'il n'y a aucune recette."},
+ {t:"Vide : Courses",h:()=>`<p class="t-msg">La liste de courses est vide.</p>${C.bouton("Choisir des plats",{lien:true,st:"padding:0;align-self:flex-start"})}${C.bouton("Ajouter les basiques",{ico:"plus",st:"align-self:flex-start"})}`,n:"Le lien ouvre Recettes ; « Ajouter les basiques » et le champ d'ajout restent."},
+ {t:"Vide : Historique",h:()=>`<p class="t-msg">Aucun plat cuisiné pour l'instant.</p>`,n:"Une ligne, sans action."},
+ {t:"Recherche sans résultat",h:()=>`${C.champ({ico:"search",val:"tofu soyeux"})}<p class="t-msg">Aucune recette avec « tofu soyeux ».</p>${C.bouton("Effacer la recherche",{})}`,n:"Le compte de l'en-tête passe à « 0 sur 26 »."},
+ {t:"Chargement",h:()=>`<div class="sq" style="height:30px;width:60%"></div><div class="sq" style="height:14px;width:30%"></div>${[1,2,3,4].map(()=>`<div style="display:flex;gap:12px;align-items:center;border:1px solid #DDD;padding:14px 12px;margin-top:-13px"><span class="sq" style="width:36px;height:36px;border-radius:50%"></span><span style="flex:1;display:flex;flex-direction:column;gap:6px"><span class="sq" style="height:14px;width:70%"></span><span class="sq" style="height:10px;width:40%"></span></span></div>`).join("")}<span class="sr" role="status">Chargement</span>`,n:"Au premier affichage (moins de 2 secondes visées) : la forme des fiches, en gris, sans animation tournante. Le titre de la page s'affiche tout de suite."},
+ {t:"En cours",h:()=>`${C.bouton("Enregistrement…",{p:true,plein:true,off:true})}`,n:"Un bouton qui attend le serveur : libellé au présent, désactivé, une seule fois cliquable. Les gestes simples (prendre un article, « + », « Cuisinée ») s'affichent tout de suite, sans état « en cours »."},
+ {t:"Erreur : enregistrement",h:()=>`<div class="bandeau err" role="alert"><span>La recette n'a pas été enregistrée. Il suffit de réessayer.</span></div>${C.bouton("Réessayer",{p:true,plein:true})}`,n:"Au-dessus du bouton principal ; la saisie reste. Message au présent impersonnel : ce qui s'est passé, puis ce qu'on peut faire."},
+ {t:"Erreur : changement perdu",h:()=>`<div class="bandeau err" role="alert"><span>Le dernier changement n'a pas été enregistré.</span>${C.bouton("Réessayer")}</div>`,n:"Un geste simple qui échoue (article pris, plat mis au menu) : la ligne revient à son état d'avant, et ce bandeau reste jusqu'à « Réessayer » ou au geste suivant. [Modifications simultanées : étape 9.]"},
+ {t:"Erreur : champ",h:()=>C.champ({label:"Nom",err:"La recette a besoin d'un nom."}),n:"Sous le champ, dit quoi faire ; contour plus épais et repère « ! », pas seulement la couleur."},
+ {t:"Confirmation en place",duo:[["Supprimer une recette",()=>C.confirmation("La recette et ses tampons seront supprimés.","Supprimer la recette","Garder")],["Supprimer une enseigne",()=>C.confirmation("Les 5 produits d'Asie Nord repassent « À répartir ».","Supprimer l'enseigne","Garder")],["Retirer les articles pris",()=>C.confirmation(`Les ${PRIS} articles pris quittent la liste. Les ${TOTAL-PRIS} autres restent.`,`Retirer les ${PRIS} articles`,"Annuler")]],n:"À l'endroit du bouton touché, sans boîte par-dessus la page. Le focus va sur la phrase ; Échap, « Garder » ou « Annuler » referment."},
+ {t:"Confirmation brève",h:()=>`<div class="bandeau" role="status"><span>Recette supprimée.</span></div><div class="bandeau" role="status"><span>2 basiques ajoutés.</span></div>`,n:"Seulement quand le résultat n'est pas sous les yeux : après une suppression (retour à Recettes), ou quand des basiques arrivent sur d'autres onglets. En bas, au-dessus du bouton principal, 4 secondes, lu par les lecteurs d'écran."},
+ {t:"Survol (ordinateur)",duo:[["Repos",()=>C.rangee(RECETTES[2])+C.bouton("Ajouter des plats",{p:true})],["Survol",()=>C.rangee(RECETTES[2],{cls:"survol"})+C.bouton("Ajouter des plats",{p:true,cls:"survol"})]],n:"Fond gris très clair sur les fiches et les lignes, bouton principal un peu plus clair. Sur une ligne d'article, la poignée apparaît."},
+ {t:"Appui",duo:[["Appui",()=>C.rangee(RECETTES[0],{cls:"appui"})+C.bouton("Ajouter au menu",{p:true,cls:"appui",ico:"plus"})]],n:"Fond gris plus soutenu, le bouton s'enfonce d'1 px. Au téléphone, c'est le seul retour du toucher."},
+ {t:"Focus",duo:[["Focus clavier",()=>`<div style="padding:4px">${C.bouton("Ajouter des plats",{p:true,cls:"focus"})}</div><div style="padding:4px">${C.icone("plus","Ajouter au menu",{cls:"focus"})}</div>`]],n:"Un anneau d'encre de 2,5 px, décalé de 3 px, sur tout ce qui se touche. Visible au clavier seulement (focus-visible)."},
+ {t:"Désactivé",duo:[["Désactivé",()=>`${C.bouton("Enregistrer",{p:true,plein:true,off:true})}<div style="display:flex;gap:8px;flex-wrap:wrap">${C.bouton("Retirer les articles pris",{off:true,st:"height:40px;font-size:14px;padding:0 14px"})}${C.bouton("Ajouter les basiques",{off:true,ico:"plus",st:"height:40px;font-size:14px;padding:0 14px"})}</div>`]],n:"Gris, sans contraste d'action, et aria-disabled. « Enregistrer » sur une fiche vierge ; « Retirer les articles pris » tant qu'aucun article n'est pris ; « Ajouter les basiques » quand ils sont tous déjà à prendre."},
+ {t:"Article pris, basique",duo:[["À prendre",()=>C.feuille(null,null,C.article("Champignons de Paris")+C.article("Œufs bio",{bas:true}))],["Pris",()=>C.feuille(null,null,C.article("Champignons de Paris",{pris:true})+C.article("Œufs bio",{bas:true,pris:true,i:3}))]],n:"Un basique est surligné, sans autre mention (jaune dans le design, gris ici). Un article pris est barré d'un trait de stylo, à l'encre pâle ; il reste à sa place jusqu'à « Retirer les articles pris ». Le compte passe de « 4 sur 45 » à « 5 sur 45 »."},
+ {t:"Plat cuisiné",duo:[["À cuisiner",()=>`<div class="table">${C.posee("Couscous")}${C.posee("Bo bun tofu")}</div>`],["Cuisiné, parmi les derniers",()=>`<div class="table">${C.posee("Couscous",{petite:true,date:"19 nov.",i:2})}${C.posee("Chili sin carne",{petite:true,date:"18 nov.",i:4})}</div>`]],n:"« Cuisinée » pose le tampon du jour ; le plat quitte les plats à cuisiner et arrive en tête des derniers plats cuisinés. Le tampon se pose avec un petit mouvement, une seule fois."},
+ {t:"Au menu",duo:[["Pas au menu",()=>C.rangee(RECETTES[0])],["Au menu",()=>C.rangee(RECETTES[3])]],n:"« + » devient « ✓ » plein ; le tampon « Au menu » apparaît devant la date de la ligne pâle."},
+ {t:"Onglet actif",duo:[["Courses, téléphone",()=>`<div class="onglets-m" style="padding:0"><span class="on">Maraîcher Wazemmes<b>12</b></span><span>Parents Primeurs<b>6</b></span></div>`]],n:"L'onglet actif prend le papier de la feuille qu'il ouvre et une graisse forte ; les autres restent sur la table."},
+];
+
+/* ---------- Rendu ---------- */
+const state={page:"au-menu",dev:"m",mode:"page",v:{}};
+const TABS=[...PAGES.map(p=>[p.id,p.nom]),["etats","États"]];
+const zDef=(p,n)=>n===0?NAV0:p.zones[n];
+const surAppareil=(z,dev)=>!(z[dev]===false);
+
+function zoneHTML(p,item,ctx){
+  const it=typeof item==="number"?{n:item}:item;
+  const z=zDef(p,it.n);if(!z||!surAppareil(z,ctx.dev))return "";
+  const h=z.html(ctx,it.arg);if(!h)return "";
+  const st=ctx.dev==="d"?(ctx.inRow?(z.etroite?"flex:none":`flex:1 1 ${colW(it.s||1)}px;min-width:0`):""):(ctx.inRow?(z.etroite?"flex:none":"flex:1;min-width:0"):"");
+  return typo(`<div data-n="${it.n}"${st?` style="${st}"`:""}>${h}</div>`);
+}
+function pileItem(p,item,ctx){
+  if(item&&item.row){
+    /* au téléphone, une zone « etroite » garde sa largeur, l'autre prend la place restante */
+    const parts=item.row.map(x=>Array.isArray(x)?{n:x[0],s:x[1]}:x).map(x=>zoneHTML(p,x,{...ctx,inRow:true})).join("");
+    return parts?`<div class="${ctx.dev==="m"?"it rangee-z":"ligne-z"}">${parts}</div>`:"";
+  }
+  const it=typeof item==="number"?{n:item}:item;
+  const h=zoneHTML(p,it,ctx);if(!h)return "";
+  return ctx.dev==="m"?`<div class="it${it.bleed?" bleed":""}">${h}</div>`:h;
+}
+function ecranM(p,v){
+  const ctx={dev:"m",v};
+  const haut=(p.haut||[]).map(n=>zoneHTML(p,n,ctx)).join("");
+  const pile=p.m.map(i=>pileItem(p,i,ctx)).join("");
+  const bas=(p.bas||[]).map(n=>zoneHTML(p,n,ctx)).filter(Boolean).join("");
+  return `<div class="ecran m"><div class="haut"><div class="statut"><span>9:41</span><i><b></b></i></div>${haut}</div>
+    <div class="pile">${pile}</div>
+    <div class="bas">${bas?`<div class="principal-wrap">${bas}</div>`:""}<div data-n="0">${C.nav("m",p.nav)}</div></div>
+    <div class="pli" style="top:${TEL.h}px"><span>pli · 844 px</span></div></div>`;
+}
+function ecranD(p,v){
+  const ctx={dev:"d",v};
+  const ctxRecettes=PAGES.find(x=>x.id==="recettes");
+  const rows=p.d.map(row=>`<div class="rang-d">${row.map(cell=>{
+    const st=`grid-column:${cell.c}/span ${cell.s}`;
+    if(cell.ctx){const c2={dev:"d",v:"base"};
+      return `<div class="cell ctx" style="${st}"><span class="ctx-l">Recettes : la bibliothèque</span>${([{row:[[1,3],[6,2]]},2,3].map(i=>pileItem(ctxRecettes,i,c2)).join("")+typo(bibliotheque("base",{ouverte:p.id==="fiche",max:12}))).replace(/ data-n="\d+"/g,"")}</div>`;}
+    const inner=cell.z.map(i=>pileItem(p,i,ctx)).join("");
+    return `<div class="cell${cell.colle?" colle":""}${cell.fin?" fin":""}${cell.papier&&!inner.includes('class="nue"')?" papier":""}" style="${st}">${inner}</div>`;}).join("")}</div>`).join("");
+  return `<div class="ecran d"><div class="bandeau-d" data-n="0">${C.nav("d",p.nav)}</div><div class="corps-d">${rows}</div>
+    <div class="pli" style="top:${ORDI.h}px"><span>pli · 900 px</span></div></div>`;
+}
+function notesHTML(p){
+  const ns=[0,...Object.keys(p.zones).map(Number)];
+  return ns.map(n=>{const z=zDef(p,n);const abs=!surAppareil(z,state.dev);
+    const inc=s=>esc(s).replace(/\[([^\]]+)\]/g,'<span class="inc">[$1]</span>');
+    if(z.retiree)return typo(`<article class="note absent" data-n="${n}" tabindex="0"><h3><span class="nb">${n}</span>${esc(z.nom)} <span class="tag">retirée</span></h3><dl><dt>Pourquoi</dt><dd>${inc(z.notes.marche)}</dd></dl></article>`);
+    const tags=[z.m===false?"ordinateur seulement":"",z.d===false?"téléphone seulement":"",z.fixe||n===0?"collée":"",z.cond?"selon les cas":""].filter(Boolean);
+    return typo(`<article class="note${abs?" absent":""}" data-n="${n}" tabindex="0"><h3><span class="nb">${n}</span>${esc(z.nom)} ${tags.map(t=>`<span class="tag">${t}</span>`).join("")}</h3>
+      <dl><dt>Comment ça marche</dt><dd>${inc(z.notes.marche)}</dd>
+      <dt>Tailles</dt><dd>${inc(z.notes.tailles[state.dev])}</dd>
+      <dt>États</dt><dd>${inc(z.notes.etats)}</dd></dl></article>`);}).join("");
+}
+function renderTabs(){
+  document.getElementById("tabs").innerHTML=TABS.map(([id,nom])=>`<button type="button" role="tab" class="tab${id==="etats"?" etats":""}" data-page="${id}" aria-selected="${id===state.page}">${esc(nom)}</button>`).join("");
+  document.querySelectorAll("#seg-dev button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.dev===state.dev));
+  document.querySelectorAll("#seg-mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===state.mode));
+}
+function render(){
+  renderTabs();
+  const vue=document.getElementById("vue");
+  if(state.page==="etats"){
+    vue.innerHTML=typo(`<div class="page-hd"><h2>États</h2><p>Les états communs, sur les composants retenus. Les mêmes au téléphone et à l'ordinateur, sauf le survol.</p></div>
+      <div class="etats-grille" style="margin-top:14px">${ETATS.map(e=>`<section class="etat"><h3>${esc(e.t)}</h3><div class="sc"><div class="ecran-mini">${e.duo?`<div class="duo">${e.duo.map(([lg,f])=>`<span class="lg">${esc(lg)}</span>${f()}`).join("")}</div>`:e.h()}</div></div><p>${esc(e.n).replace(/\[([^\]]+)\]/g,'<span class="inc">[$1]</span>')}</p></section>`).join("")}</div>`);
+    return;
+  }
+  const p=PAGES.find(x=>x.id===state.page);
+  const v=state.v[p.id]||p.variantes[0][0];
+  const vars=`<div class="vars"><span class="lbl" style="font-size:12px;color:var(--muted)">Variante</span>${p.variantes.map(([id,nom])=>`<button type="button" class="var" data-v="${id}" aria-pressed="${id===v}">${esc(nom)}</button>`).join("")}</div>`;
+  const hd=`<div class="page-hd"><h2>${esc(p.nom)}</h2><p>${esc(p.depuis)}</p></div>`;
+  if(state.dev==="m"){
+    vue.innerHTML=`${hd}<div style="margin:12px 0 16px">${vars}</div><div class="vue"><figure><div class="telwrap"><div class="marge" id="marge"></div><div class="cadre${state.mode==="defile"?" defile":""}" id="cadre">${ecranM(p,v)}</div></div><figcaption><b>Téléphone</b> · 390 × 844, échelle 1 · ${state.mode==="defile"?"l'écran défile : la barre d'onglets, le bouton principal et la barre du haut restent collés":"page entière, dessinée défilée jusqu'en bas : les zones collées sont sous le contenu ; pointillé : le pli"}</figcaption></figure><div class="notes" id="notes">${notesHTML(p)}</div></div>`;
+  }else{
+    vue.innerHTML=`${hd}<div style="margin:12px 0 16px">${vars}</div><div class="vue ordi"><figure><div class="cadre ordi${state.mode==="defile"?" defile":""}" id="cadre">${ecranD(p,v)}</div><figcaption><b>Ordinateur</b> · 1440 × 900, 12 colonnes de 90 px, gouttières de 24 px · numéros au coin de chaque zone · ${state.mode==="defile"?"l'écran défile : la barre du haut et la fiche ouverte restent en vue":"page entière ; pointillé : le pli"}</figcaption></figure><div class="notes" id="notes">${notesHTML(p)}</div></div>`;
+  }
+  layout();bind();
+}
+function layout(){
+  const cadre=document.getElementById("cadre");if(!cadre)return;
+  if(state.dev==="d"){
+    const ec=cadre.firstElementChild;const z=Math.min(1,(cadre.clientWidth)/ORDI.w);
+    ec.style.zoom=z;cadre.style.height=state.mode==="defile"?(ORDI.h*z+2)+"px":"";
+    const pli=ec.querySelector(".pli");if(pli)pli.hidden=ec.offsetHeight<=ORDI.h+2;
+  }else{
+    const ec=cadre.firstElementChild,pli=ec.querySelector(".pli");
+    if(pli)pli.hidden=ec.offsetHeight<=TEL.h+2;
+    /* l'onglet d'enseigne actif est ramené en vue */
+    ec.querySelectorAll(".onglets-m").forEach(o=>{const on=o.querySelector(".on");if(on)o.scrollLeft=Math.max(0,on.offsetLeft-o.offsetLeft-16-(o.clientWidth-on.offsetWidth-32)/2)});
+    badges();
+  }
+}
+function badges(){
+  const marge=document.getElementById("marge"),cadre=document.getElementById("cadre");if(!marge||!cadre)return;
+  const top0=cadre.getBoundingClientRect().top+6, H=cadre.clientHeight;
+  const seen=[];
+  marge.innerHTML="";marge.style.height=cadre.offsetHeight+"px";
+  cadre.querySelectorAll(".ecran [data-n]").forEach(el=>{
+    let y=el.getBoundingClientRect().top-top0;
+    if(y<-10||y>H-10)return;
+    while(seen.some(s=>Math.abs(s-y)<26))y+=26;seen.push(y);
+    const b=document.createElement("span");b.className="badge";b.dataset.n=el.dataset.n;b.textContent=el.dataset.n;b.style.top=(y+6)+"px";
+    marge.appendChild(b);
+  });
+  bindHL(marge);
+}
+function setHL(n){
+  document.querySelectorAll("#vue [data-n]").forEach(e=>e.classList.toggle("hl",n!==null&&e.dataset.n===String(n)));
+}
+function bindHL(root){
+  root.querySelectorAll(".note,.badge").forEach(e=>{
+    e.addEventListener("mouseenter",()=>setHL(e.dataset.n));e.addEventListener("mouseleave",()=>setHL(null));
+    e.addEventListener("focus",()=>setHL(e.dataset.n));e.addEventListener("blur",()=>setHL(null));
+  });
+}
+function bind(){
+  document.querySelectorAll(".var").forEach(b=>b.addEventListener("click",()=>{state.v[state.page]=b.dataset.v;render()}));
+  const n=document.getElementById("notes");if(n)bindHL(n);
+  const c=document.getElementById("cadre");if(c&&state.dev==="m")c.addEventListener("scroll",badges,{passive:true});
+}
+document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(!b)return;state.page=b.dataset.page;
+  try{history.replaceState(null,"","#"+state.page)}catch(_){location.hash=state.page}render();});
+document.getElementById("seg-dev").addEventListener("click",e=>{const b=e.target.closest("[data-dev]");if(!b)return;state.dev=b.dataset.dev;render()});
+document.getElementById("seg-mode").addEventListener("click",e=>{const b=e.target.closest("[data-mode]");if(!b)return;state.mode=b.dataset.mode;render()});
+function fromHash(){const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h))state.page=h}
+window.addEventListener("hashchange",()=>{fromHash();render()});
+let tm;window.addEventListener("resize",()=>{clearTimeout(tm);tm=setTimeout(layout,80)});
+document.querySelectorAll(".bloc ul").forEach(u=>u.innerHTML=typo(u.innerHTML));
+document.getElementById("ouverts").innerHTML=typo(OUVERTS.map(o=>`<li>${esc(o)}</li>`).join(""));
+fromHash();render();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+</script>

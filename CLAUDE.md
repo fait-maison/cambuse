@@ -26,9 +26,10 @@ La refonte (issues #3 à #6) suit `methode-design-site-lila.md`, une conversatio
 | 5. Guidelines (`DESIGN.md` sans valeurs) | Close le 19 novembre 2026 : fil conducteur « La boîte à fiches », polices et couleurs de la recette de la piste 3 comme point de départ de l'étape 6 |
 | 6. Une piste, palette, typo | Close le 19 novembre 2026 : prototype « La boîte à fiches » d'après `DESIGN.md` (`prototype/`), comparaisons sur ses écrans ; retenus et reportés dans `DESIGN.md` : palette « Imprimé », Bricolage Grotesque, décalage rose léger, coins nets, taches à fond perdu, article pris barré d'un trait. Le prototype n'est pas figé : il sert de base aux étapes suivantes |
 | 7. Navigation et zoning | Close le 19 novembre 2026 : périmètre tranché (foyers et comptes en Must ; garde-manger et historique dans la V1 ; plats et desserts, export PDF hors V1 ; import depuis une URL retiré de la V1 ; suggestions et IA écartées, Recettes se trie par dernière fois cuisinée) ; quatre pages dans l'ordre Cette semaine, Courses, Recettes, Foyer, onglets en bas au téléphone, barre en haut à l'ordinateur ; un plat cuisiné se marque dans Cette semaine. planche figée dans `zoning/` ; issues #15 à #17 (import) à revoir plus tard |
-| 8. Wireframes | Inclut les contenus éditoriaux (étape 11) |
+| 8. Wireframes | Close le 19 novembre 2026, planche figée dans `wireframes/` : composants fixés (fiche, feuille, ligne, bouton, champ, navigation), gestes par boutons visibles, confirmations en place, modification sur la fiche vierge, poignée à l'ordinateur ; les vrais textes s'écrivent dans les wireframes. La semaine est abandonnée : « Au menu » (plats à cuisiner, 6 derniers cuisinés), historique daté au jour, liste de courses continue vidée des articles pris, produits récurrents renommés « produits basiques ». Retirés ensuite : les favoris, tout texte d'aide à l'écran, le bouton Historique en haut d'Au menu. Zoning non retouché : les zones retirées gardent leur numéro |
 | 9. Cadrage technique | Stockage serveur, foyers, synchronisation (voir `architecture.md`) |
 | 10. Design system | |
+| 11. Contenus éditoriaux | Abandonnée : les libellés et messages s'écrivent dans les wireframes (étape 8), d'après le Ton éditorial de `DESIGN.md` |
 | 12. Prototype assemblé | Sans doute remplacé par la refonte directement dans l'app |
 
 Planches publiées (artifacts privés claude.ai) :
@@ -38,6 +39,7 @@ Planches publiées (artifacts privés claude.ai) :
 - Pistes (étape 4 rattrapée) : https://claude.ai/artifact/WMC6coyTWwVDTHeqwqveKq — source dans `pistes/index.html` (page autonome : recettes du foyer d'origine, trois pistes, téléphone et ordinateur)
 - Boîte à fiches (étape 6) : https://claude.ai/artifact/9e6iUCBqz1je56St8J5gah — source dans `prototype/index.html` (prototype de la piste avec tous les choix de l'étape 6, base des étapes suivantes ; planches de comparaison Palettes, Typo et effets, Fond de page, Liste de courses, choix marqués « Retenu »)
 - Zoning (étape 7, figé, ne plus republier) : https://claude.ai/artifact/BodF5BTQGvY7Y81uNQ6Urj — source dans `zoning/index.html` (zones dans l'objet `ZONING` du script)
+- Wireframes (étape 8, figé, ne plus republier) : https://claude.ai/artifact/Vz5YGXPmibETUxZMumLhtn — source dans `wireframes/index.html` (données d'exemple en tête du script, composants dans `C`, pages, zones et notes dans `PAGES`, onglet États dans `ETATS`, points ouverts dans `OUVERTS`)
 
 ## Stack
 
@@ -88,7 +90,7 @@ helm install veggie-planner helm/veggie-planner/ --set ingress.enabled=true
 ## État de l'application (novembre 2026)
 
 - En place : planning (« Ma liste »), bibliothèque (recherche, favoris, ajout manuel, import d'URL, édition des ingrédients, suppression), liste de courses (dédoublonnage, récurrents, ajout manuel, cases à cocher, répartition par enseigne au glisser-déposer), garde-manger, enseignes, historique (archiver, reprendre).
-- Pas encore : foyers et comptes (#5), version téléphone (#4), marquer un plat cuisiné et trier la bibliothèque par dernière fois cuisinée. Les suggestions de recettes sont écartées (novembre 2026) : pas d'IA dans l'usage du produit.
+- Pas encore : foyers et comptes (#5), version téléphone (#4), marquer un plat cuisiné et trier la bibliothèque par dernière fois cuisinée. La refonte remplace la semaine par un menu continu et une liste de courses stockée (voir `architecture.md`) : la liste, les récurrents (devenus basiques) et l'historique sont à refaire. Les suggestions de recettes sont écartées (novembre 2026) : pas d'IA dans l'usage du produit.
 - L'application n'a encore jamais servi au quotidien : aucune donnée réelle à migrer.
 - Le détail fonction par fonction est dans `PRODUCT.md` (section Capabilities and Constraints).
 

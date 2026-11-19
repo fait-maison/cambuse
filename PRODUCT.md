@@ -2,9 +2,9 @@
 
 <!-- impeccable:product-schema 1 -->
 
-> **Veggie Planner** aide un foyer à choisir ses plats de la semaine et à faire ses courses sans rien oublier : on choisit les plats, la liste de courses se fait toute seule. Né pour un foyer végétarien lillois, il s'ouvre à des foyers de proches. L'application est privée et tourne sur le NAS.
+> **Veggie Planner** aide un foyer à choisir ce qu'il va cuisiner et à faire ses courses sans rien oublier : on met des plats au menu, la liste de courses se remplit toute seule. Né pour un foyer végétarien lillois, il s'ouvre à des foyers de proches. L'application est privée et tourne sur le NAS.
 
-Ce document est la seule référence produit de Veggie Planner : à qui il s'adresse, à quoi il sert, ce qu'il doit faire, dans quel cadre et avec quelles contraintes. Il reprend tout l'ancien PRD (`food-planner-prd.md`, janvier à mars 2026, conservé dans l'historique git), mis à jour le 17 novembre 2026, puis au zoning (étape 7) le 19 novembre 2026. Il ne prend aucune décision visuelle (`DESIGN.md`) ni technique (`architecture.md`).
+Ce document est la seule référence produit de Veggie Planner : à qui il s'adresse, à quoi il sert, ce qu'il doit faire, dans quel cadre et avec quelles contraintes. Il reprend tout l'ancien PRD (`food-planner-prd.md`, janvier à mars 2026, conservé dans l'historique git), mis à jour le 17 novembre 2026, puis au zoning (étape 7) et aux wireframes (étape 8) le 19 novembre 2026, quand la semaine a laissé place à un menu continu. Il ne prend aucune décision visuelle (`DESIGN.md`) ni technique (`architecture.md`).
 
 ## Platform
 
@@ -18,14 +18,14 @@ Deux personnes d'environ 30 ans, végétariennes, qui travaillent et vivent à L
 
 | Qui | Ce qu'iel veut | Ce qui pèse aujourd'hui |
 |---|---|---|
-| **Alex** | Varier les repas avec de nouvelles idées, passer moins de temps à organiser les courses, privilégier le local et la saison. | Le manque d'idées (jugé critique), la liste faite à la main, les recettes réussies qu'on oublie, les produits récurrents oubliés qui obligent à repartir faire des courses. |
+| **Alex** | Varier les repas avec de nouvelles idées, passer moins de temps à organiser les courses, privilégier le local et la saison. | Le manque d'idées (jugé critique), la liste faite à la main, les recettes réussies qu'on oublie, les produits de base oubliés qui obligent à repartir faire des courses. |
 | **Sam** | Participer au choix des plats, ne pas gaspiller ce qu'on a déjà, s'y retrouver entre les 6 enseignes habituelles. | Les mêmes plats qui reviennent faute de temps pour chercher, les ingrédients achetés pour rien, les courses éparpillées entre plusieurs magasins. |
 
-Iels préparent la semaine ensemble, côte à côte ou chacun·e sur son appareil, et valident la liste avant de partir faire les courses.
+Iels choisissent les plats ensemble, côte à côte ou chacun·e sur son appareil, et relisent la liste avant de partir faire les courses.
 
 ### Les foyers de proches
 
-L'application s'ouvre à des proches. Chaque foyer est **indépendant** : ses recettes, ses enseignes, son planning et sa liste. Il démarre à vide. Ces foyers ne sont pas forcément végétariens et vivent en majorité à Lille. Chaque personne a son compte Authelia.
+L'application s'ouvre à des proches. Chaque foyer est **indépendant** : ses recettes, ses enseignes, son menu et sa liste. Il démarre à vide. Ces foyers ne sont pas forcément végétariens et vivent en majorité à Lille. Chaque personne a son compte Authelia.
 
 ### Qui fait vivre l'application
 
@@ -37,18 +37,18 @@ Le grand public : il n'y a pas d'inscription libre, l'application est réservée
 
 ## Product Purpose
 
-Veggie Planner allège la charge mentale des repas de la semaine : il propose des idées variées, évite d'oublier les recettes qu'on aime, fait la liste de courses et limite le gaspillage.
+Veggie Planner allège la charge mentale des repas du quotidien : il propose des idées variées, évite d'oublier les recettes qu'on aime, fait la liste de courses et limite le gaspillage.
 
 ### Objectif n° 1 : ne plus manquer d'idées
 
-D'après la recherche utilisateur, le manque d'inspiration est le problème n° 1, jugé critique : on répète les mêmes plats faute de temps pour chercher, et on oublie les recettes déjà testées et appréciées. Choisir les plats de la semaine doit devenir facile et varié. Confirmé en novembre 2026.
+D'après la recherche utilisateur, le manque d'inspiration est le problème n° 1, jugé critique : on répète les mêmes plats faute de temps pour chercher, et on oublie les recettes déjà testées et appréciées. Choisir ses plats doit devenir facile et varié. Confirmé en novembre 2026.
 
-Décidé le 19 novembre 2026, au zoning : l'objectif n° 1 ne passe pas par des suggestions. Le 18 novembre, après le benchmark, on avait prévu des suggestions qui commencent par les recettes du foyer (pas cuisinées depuis longtemps, favorites oubliées), puis des idées nouvelles ; elles sont écartées, et aucune IA n'entre dans l'usage du produit. L'objectif repose sur la bibliothèque du foyer : chaque recette garde les semaines où elle a été cuisinée, la bibliothèque se trie par dernière fois cuisinée, et les idées nouvelles arrivent par les recettes que le foyer ajoute lui-même. L'import depuis une URL sort aussi de la V1 (19 novembre 2026).
+Décidé le 19 novembre 2026, au zoning : l'objectif n° 1 ne passe pas par des suggestions. Le 18 novembre, après le benchmark, on avait prévu des suggestions qui commencent par les recettes du foyer (pas cuisinées depuis longtemps, favorites oubliées), puis des idées nouvelles ; elles sont écartées, et aucune IA n'entre dans l'usage du produit. L'objectif repose sur la bibliothèque du foyer : chaque recette garde les dates où elle a été cuisinée, la bibliothèque se trie par dernière fois cuisinée, et les idées nouvelles arrivent par les recettes que le foyer ajoute lui-même. L'import depuis une URL sort aussi de la V1 (19 novembre 2026).
 
 ### Objectifs secondaires
 
-- **Gagner du temps sur la liste de courses** : elle se fait toute seule à partir des plats choisis.
-- **Ne rien oublier** : les produits récurrents reviennent chaque semaine.
+- **Gagner du temps sur la liste de courses** : elle se remplit toute seule à partir des plats mis au menu.
+- **Ne rien oublier** : les produits basiques s'ajoutent à la liste d'un geste.
 - **Gaspiller moins** : ne pas racheter ce qu'on a déjà, n'acheter que ce qui sert.
 - **Faire ses courses dans plusieurs commerces sans s'éparpiller** : la liste se répartit par enseigne.
 
@@ -59,8 +59,8 @@ Décidé le 19 novembre 2026, au zoning : l'objectif n° 1 ne passe pas par des 
 - 60 % de temps en moins pour préparer la liste de courses.
 - La moitié des recettes appréciées resservies dans le mois.
 - 30 % de gaspillage en moins.
-- Aucun produit récurrent oublié pendant 4 semaines de suite.
-- Un foyer prépare sa semaine à deux, chacun·e sur son appareil, et voit la même chose.
+- Aucun produit basique oublié pendant 4 semaines de suite.
+- Un foyer choisit ses plats à deux, chacun·e sur son appareil, et voit la même chose.
 
 Rien n'est mesuré : l'application n'a pas encore servi.
 
@@ -68,14 +68,14 @@ Rien n'est mesuré : l'application n'a pas encore servi.
 
 Prévue en mars 2026, rien n'est en place :
 
-- **Pour commencer** : le nombre de recettes choisies par semaine, de favoris et de produits récurrents. Événements suivis : choisir ou retirer une recette, ajouter une recette à la main, marquer un plat cuisiné, marquer un favori. Pas de tableau de bord ni d'alerte.
+- **Pour commencer** : le nombre de plats mis au menu par semaine et de produits basiques. Événements suivis : mettre une recette au menu ou l'en retirer, ajouter une recette à la main, marquer un plat cuisiné, ajouter les basiques, retirer les articles pris. Pas de tableau de bord ni d'alerte.
 - **Plus tard** : les plats les plus préparés, la fréquence d'achat par produit, le temps moyen de planification.
 
 ## Positioning
 
 Ce que les applications de recettes et les outils généralistes ne peuvent pas dire à sa place :
 
-- **Planifier et faire les courses, pas cuisiner.** Ce n'est pas une application de recettes : pas d'étapes, pas de quantités. Une recette, c'est un nom et ses ingrédients, juste ce qu'il faut pour choisir la semaine et faire la liste. Aucune des six applis du benchmark ne réduit une recette à si peu.
+- **Planifier et faire les courses, pas cuisiner.** Ce n'est pas une application de recettes : pas d'étapes, pas de quantités. Une recette, c'est un nom et ses ingrédients, juste ce qu'il faut pour choisir ses plats et faire la liste. Aucune des six applis du benchmark ne réduit une recette à si peu.
 - **Ses propres recettes d'abord.** La bibliothèque part des plats du foyer et s'enrichit des recettes qu'il ajoute. Pas un catalogue imposé.
 - **Né végétarien, adapté à chaque foyer.** Le foyer d'origine est végétarien, ses recettes aussi, souvent des classiques adaptés (« bœuf haché → lentilles vertes »). Les foyers de proches ne le sont pas forcément : chacun a ses propres recettes.
 - **Les commerces de quartier.** Les courses se font dans plusieurs enseignes (un maraîcher, un primeur, une épicerie asiatique, des magasins bio), pas dans un seul supermarché, à Lille pour la plupart des foyers. La liste se lit d'abord par enseigne. Dans le benchmark, les autres applis rangent par rayon ; seul AnyList rattache un article à un magasin, et en payant.
@@ -94,11 +94,13 @@ D'après le benchmark du 17 novembre 2026 (`benchmark/`, fiches App Store France
 
 ## Operating Context
 
-### Trois moments, chaque semaine
+### Trois moments, au fil des jours
 
-- **Préparer la semaine** : en début de semaine, sur ordinateur ou sur téléphone, côte à côte sur un même écran ou chacun·e sur son appareil. On choisit 7 à 10 plats et on vérifie la liste.
-- **Faire les courses** : une fois par semaine, sur ordinateur ou sur téléphone, ensemble ou chacun·e de son côté, dans plusieurs enseignes. En magasin, on coche au fur et à mesure ; ce que l'un·e coche, l'autre le voit, idéalement en direct.
-- **Cuisiner** : chaque jour, on choisit quoi manger parmi les plats prévus pour la semaine ; aucun plat n'est attribué à un jour à l'avance. En cuisine, l'application sert à retrouver ces plats, à marquer celui qu'on a cuisiné et à ajouter une recette qu'on vient d'inventer. Elle ne guide pas la cuisine.
+Décidé le 19 novembre 2026, aux wireframes : plus de semaine. Le menu est un en-cours qui se renouvelle quand on a le temps de s'y pencher, la liste de courses vit à son rythme et se vide de ce qui a été acheté, chaque plat cuisiné est daté au jour.
+
+- **Remplir le menu** : quand on a le temps, sur ordinateur ou sur téléphone, côte à côte ou chacun·e sur son appareil. On met quelques plats au menu, sans nombre à atteindre ; leurs ingrédients rejoignent la liste de courses.
+- **Faire les courses** : quand il le faut, sur ordinateur ou sur téléphone, ensemble ou chacun·e de son côté, dans plusieurs enseignes. En magasin, on raye au fur et à mesure ; ce que l'un·e raye, l'autre le voit, idéalement en direct. Après les courses, on retire de la liste ce qui a été acheté ; ce qui n'a pas été trouvé reste pour la prochaine fois.
+- **Cuisiner** : chaque jour, on choisit quoi manger parmi les plats au menu ; aucun plat n'est attribué à un jour. En cuisine, l'application sert à retrouver ces plats, à marquer celui qu'on a cuisiné et à ajouter une recette qu'on vient d'inventer. Elle ne guide pas la cuisine.
 
 Au premier usage, un foyer démarre à vide : il saisit ses premières recettes et ses enseignes avant sa première liste.
 
@@ -106,38 +108,36 @@ L'ordinateur et le téléphone comptent **autant** l'un que l'autre. L'ancien PR
 
 ### Parcours
 
-**1. Préparer la semaine**
+**1. Remplir le menu**
 
-1. En début de semaine, on ouvre l'application.
-2. On parcourt ses recettes, par exemple triées par dernière fois cuisinée, ou ses favorites ; on peut aussi reprendre une semaine passée.
-3. On choisit les recettes qui tentent, 7 à 10 plats. Chacune rejoint « Cette semaine » et apparaît comme choisie.
+1. Quand on a le temps de s'y pencher, on ouvre l'application.
+2. On parcourt ses recettes, par exemple triées par dernière fois cuisinée ; on peut aussi repartir de l'historique.
+3. On met au menu les recettes qui tentent, autant qu'on veut. Chacune rejoint « Au menu » et apparaît comme choisie ; ses ingrédients rejoignent la liste de courses, sauf ceux du garde-manger et ceux qui sont déjà à prendre.
 4. On peut ajouter une recette à la main : nom et ingrédients.
-5. On relit « Cette semaine » et on peut retirer un plat.
-6. La liste de courses suit les plats choisis, sans rien à générer : on la retrouve dans « Courses ». On peut toujours revenir modifier son choix.
+5. On relit « Au menu » et on peut retirer un plat : ses ingrédients encore à prendre quittent la liste, s'ils ne servent à aucun autre plat.
 
 **2. Faire les courses**
 
-1. On ouvre « Courses » : la liste est faite d'après les plats de la semaine.
-2. Les ingrédients y sont dédoublonnés, les produits récurrents cochés par défaut.
+1. On ouvre « Courses » : la liste contient les ingrédients des plats au menu, dédoublonnés, et ce qu'on y a ajouté.
+2. « Ajouter les basiques » y ajoute les produits basiques qui n'y sont pas déjà.
 3. On ajoute des articles à la main.
-4. On ajuste les produits récurrents (cocher, décocher).
-5. En magasin, on coche les articles au fur et à mesure ; le compteur se met à jour.
-6. Les articles sont répartis par enseigne pour optimiser le parcours ; on ajuste la répartition au glisser-déposer.
+4. En magasin, on raye les articles au fur et à mesure ; le compteur se met à jour.
+5. Les articles sont répartis par enseigne pour optimiser le parcours ; on ajuste la répartition au glisser-déposer.
+6. Après les courses, « Retirer les articles pris » vide la liste de ce qui a été acheté, après confirmation ; les articles qui n'ont pas été trouvés restent.
 
 **3. Ajouter une recette**
 
 1. Dans la bibliothèque, on ajoute une recette, y compris en cuisine quand on vient d'en inventer une.
 2. On saisit son nom et ses ingrédients (un par ligne ou séparés par des virgules).
-3. On valide : la recette rejoint la bibliothèque, où on la retrouvera les semaines suivantes.
-4. On peut la marquer en favori.
+3. On valide : la recette rejoint la bibliothèque, où on la retrouvera plus tard.
 
-**4. Cuisiner et changer de semaine**
+**4. Cuisiner**
 
-Décidé le 19 novembre 2026, au zoning.
+Décidé au zoning, revu aux wireframes le 19 novembre 2026.
 
-1. Chaque jour, dans « Cette semaine », on choisit un plat parmi ceux qui restent à cuisiner.
-2. Une fois cuisiné, on le marque d'un geste : il reçoit le tampon de la semaine et reste dans « Cette semaine », à part des plats à cuisiner. La recette garde cette semaine dans sa trace.
-3. On commence une nouvelle semaine : la semaine finie rejoint l'historique, les plats cuisinés quittent « Cette semaine », ceux qui n'ont pas été cuisinés y restent (leurs ingrédients sont déjà achetés) et on peut les retirer.
+1. Chaque jour, dans « Au menu », on choisit un plat parmi ceux qui restent à cuisiner.
+2. Une fois cuisiné, on le marque d'un geste : il quitte les plats à cuisiner et rejoint les plats cuisinés, dont les 6 derniers restent visibles dans « Au menu ». La recette reçoit un tampon daté du jour.
+3. Tout ce qui a été cuisiné reste dans l'historique, du plus récent au plus ancien ; on peut en remettre un plat au menu.
 
 ## Capabilities and Constraints
 
@@ -154,41 +154,45 @@ Tout le reste peut être repensé : structure, navigation, identité visuelle, t
 
 Navigation actuelle : Planning, Recettes, Courses, Enseignes, Historique.
 
-Pages de la V1 refondue, décidées au zoning le 19 novembre 2026 : **Cette semaine** (avec les semaines passées, c'est-à-dire l'historique, et l'action « Nouvelle semaine » en bas de la page), **Courses** (la liste de la semaine, par enseigne), **Recettes** (la bibliothèque, la fiche d'une recette et l'ajout d'une recette, à la main) et **Foyer** (les personnes du foyer, lues dans Authelia, les enseignes, les produits récurrents et le garde-manger). Navigation de la V1 refondue : ces quatre pages, et elles seules, dans cet ordre : Cette semaine, Courses, Recettes, Foyer. Au téléphone, une barre d'onglets en bas ; à l'ordinateur, une barre en haut. Les semaines passées s'ouvrent depuis « Cette semaine », la fiche et l'ajout d'une recette depuis « Recettes ». Le détail des zones est dans `DESIGN.md` (Pages et zoning).
+Pages de la V1 refondue, décidées au zoning le 19 novembre 2026 et revues aux wireframes le même jour : **Au menu** (les plats à cuisiner, les 6 derniers plats cuisinés et l'historique de tout ce qui a été cuisiné), **Courses** (la liste, par enseigne), **Recettes** (la bibliothèque, la fiche d'une recette et l'ajout d'une recette, à la main) et **Foyer** (les personnes du foyer, lues dans Authelia, les enseignes, les produits basiques et le garde-manger). Navigation de la V1 refondue : ces quatre pages, et elles seules, dans cet ordre : Au menu, Courses, Recettes, Foyer. Au téléphone, une barre d'onglets en bas ; à l'ordinateur, une barre en haut. L'historique s'ouvre depuis « Au menu », la fiche et l'ajout d'une recette depuis « Recettes ». Le détail des zones est dans `DESIGN.md` (Pages et zoning).
 
 | Fonction | Besoin | Priorité | Critères d'acceptation | Dépend de | État |
 |---|---|---|---|---|---|
-| **Planning des repas** | Choisir facilement ses plats de la semaine, pour gagner du temps. | Must | Liste simple de 7 à 10 plats, sans calendrier ni jour attribué ; ajout et retrait de plats ; marquer un plat cuisiné (tampon de la semaine) ; à la nouvelle semaine, les plats pas cuisinés restent ; sauvegarde automatique. | Bibliothèque | Fait, sauf marquer cuisiné et garder les plats pas cuisinés |
+| **Menu** | Choisir facilement ce qu'on va cuisiner, pour gagner du temps. | Must | Un menu continu, sans semaine, sans nombre de plats à atteindre, sans calendrier ni jour attribué ; ajout et retrait de plats ; marquer un plat cuisiné (tampon daté du jour) ; les 6 derniers plats cuisinés restent visibles ; sauvegarde automatique. | Bibliothèque | En partie : ajout et retrait (« Ma liste ») ; marquer cuisiné à faire |
 | **Suggestions de recettes** | Recevoir des idées de recettes, pour varier ses repas. | Won't | Écartées le 19 novembre 2026, avec ou sans IA : remplacées par le tri de la bibliothèque par dernière fois cuisinée. | — | Écarté |
-| **Bibliothèque de recettes** | Retrouver facilement ses recettes préférées. | Must | Une recette se résume à son nom et ses ingrédients ; sauvegarde persistante ; recherche par nom ou par ingrédient ; favoris ; suppression ; tri par ordre alphabétique ou par dernière fois cuisinée, chaque recette montrant la dernière semaine où elle a été cuisinée. | Historique (trace des semaines cuisinées) | Fait, avec la modification des ingrédients |
+| **Bibliothèque de recettes** | Retrouver facilement ses recettes préférées. | Must | Une recette se résume à son nom et ses ingrédients ; sauvegarde persistante ; recherche par nom ou par ingrédient ; suppression ; tri par ordre alphabétique ou par dernière fois cuisinée, chaque recette montrant la dernière date où elle a été cuisinée. | Historique (dates cuisinées) | Fait, avec la modification des ingrédients ; les favoris actuels sont à retirer |
 | **Ajout manuel de recettes** | Ajouter ses propres recettes. | Must | Formulaire nom et ingrédients ; saisie validée ; ajout à la bibliothèque. | Bibliothèque | Fait |
-| **Liste de courses générée** | Obtenir sa liste de courses automatiquement. | Must | Ingrédients de tous les plats choisis ; dédoublonnés ; une liste consolidée. | Planning | Fait, triée par ordre alphabétique |
-| **Produits récurrents** | Ne jamais oublier ses produits de chaque semaine. | Must | Liste modifiable ; cochés par défaut ; activation ou désactivation ponctuelle. | Liste de courses | Fait |
+| **Liste de courses** | Obtenir sa liste de courses sans la ressaisir. | Must | Mettre un plat au menu ajoute ses ingrédients, dédoublonnés, sauf ceux du garde-manger ; le retirer du menu retire ses ingrédients encore à prendre qui ne servent à aucun autre plat ; une seule liste, liée à aucune semaine ; « Retirer les articles pris » la vide de ce qui a été acheté, après confirmation, et garde le reste. | Menu | À refaire : la liste actuelle est recalculée à partir des plats choisis |
+| **Produits basiques** | Ne jamais oublier ses produits de tous les jours. | Must | Liste modifiable dans Foyer ; « Ajouter les basiques », dans Courses, ajoute ceux qui ne sont pas déjà à prendre ; dans la liste, un basique est surligné. | Liste de courses | À refaire : les produits récurrents actuels entrent d'office dans la liste, cochés par défaut |
 | **Ajout manuel d'articles** | Ajouter des articles hors recettes. | Must | Champ d'ajout rapide ; ajout à la liste existante. | Liste de courses | Fait |
-| **Cases à cocher** | Cocher ses articles au fil des achats. | Must | Une case par article ; compteur des articles cochés ; état sauvegardé. | Liste de courses | Fait |
-| **Foyers et comptes** | Ouvrir l'application à des foyers de proches, et préparer la semaine depuis plusieurs appareils. | Must | Un compte Authelia par personne, rattaché à un foyer hors de l'application ; foyers indépendants (recettes, enseignes, planning, liste) qui démarrent à vide ; tout est commun dans un foyer ; mises à jour en direct entre appareils, idéalement. | — | À faire (#5) |
+| **Articles pris** | Rayer ses articles au fil des achats. | Must | Toucher un article le raye (case à cocher pour les lecteurs d'écran) ; compteur des articles pris ; état sauvegardé et partagé. | Liste de courses | Fait, en cases à cocher |
+| **Foyers et comptes** | Ouvrir l'application à des foyers de proches, et choisir ses plats ou faire ses courses depuis plusieurs appareils. | Must | Un compte Authelia par personne, rattaché à un foyer hors de l'application ; foyers indépendants (recettes, enseignes, menu, liste) qui démarrent à vide ; le nom du foyer se saisit dans l'application ; tout est commun dans un foyer ; mises à jour en direct entre appareils, idéalement. | — | À faire (#5) |
 | **Import depuis une URL** | Importer facilement des recettes depuis ses sites préférés. | Won't (retiré de la V1 le 19 novembre 2026) | Champ URL ; nom et ingrédients extraits ; Pick Up Limes et Rainbow Plant Life au moins ; ajout à la bibliothèque. | Bibliothèque, backend | Fait pour tous les sites que reconnaît le backend ; ingrédients sans quantités (#15) et traduits (#16) à faire |
 | **Répartition par enseigne** | Organiser ses courses par magasin, pour optimiser ses déplacements. | Should | En magasin, la liste se lit d'abord par enseigne ; répartition automatique selon les produits rattachés à chaque enseigne ; ajustement au glisser-déposer ; enseignes du foyer modifiables. | Liste de courses, gestion des enseignes | Fait (#11) |
 | **Gestion des enseignes** | Personnaliser ses enseignes selon ses habitudes. | Should | Ajout, modification, suppression ; ordre de priorité ; spécialités par enseigne. | — | Fait (#11), sans ordre de priorité |
-| **Plats et desserts** | Distinguer les plats des desserts dans le planning et la bibliothèque. | Won't | Un type par recette ; bibliothèque séparée ou filtrée ; données existantes compatibles. | Bibliothèque | À faire (#2) |
+| **Plats et desserts** | Distinguer les plats des desserts dans le menu et la bibliothèque. | Won't | Un type par recette ; bibliothèque séparée ou filtrée ; données existantes compatibles. | Bibliothèque | À faire (#2) |
 | **Garde-manger** | Ne pas racheter ce qu'on a déjà. | Could, dans la V1 | Section dédiée ; ingrédients exclus de la liste. | Liste de courses | Fait (#12) |
-| **Historique des semaines** | Revoir et reprendre ses anciennes semaines. | Could, dans la V1 | Liste des semaines passées ; reprise rapide d'une semaine ; recettes les plus utilisées ; chaque recette garde la trace des semaines où elle a été cuisinée. | Stockage | En partie : archiver et reprendre (#14 ouverte) ; statistiques à faire |
+| **Historique** | Revoir tout ce qu'on a cuisiné et y reprendre des idées. | Could, dans la V1 | Tous les plats cuisinés, datés, du plus récent au plus ancien, rangés par mois ; remettre un plat au menu d'un geste ; chaque recette garde les dates où elle a été cuisinée ; recettes les plus cuisinées (plus tard). | Menu, stockage | À refaire : l'historique actuel archive des semaines (#14 ouverte) |
 | **Export PDF** | Emporter sa liste en magasin. | Won't | PDF organisé par enseigne ; adapté à l'impression et au téléphone. | Répartition par enseigne | À faire |
 
 ### Périmètre de la V1 refondue
 
-Tranché au zoning (étape 7), le 19 novembre 2026. La V1 refondue comprend toutes les fonctions Must et Should, plus deux Could : le garde-manger et l'historique des semaines. Les foyers et comptes passent en Must : stockage serveur, foyers indépendants, la même chose sur tous les appareils. Restent hors de la V1 : les suggestions de recettes (écartées), les plats et desserts (#2), l'export PDF, l'import depuis une URL, les suggestions de produits récurrents (phase 2). Les issues liées à l'import (#15, #16, #17) seront revues plus tard.
+Tranché au zoning (étape 7), le 19 novembre 2026. La V1 refondue comprend toutes les fonctions Must et Should, plus deux Could : le garde-manger et l'historique. Les foyers et comptes passent en Must : stockage serveur, foyers indépendants, la même chose sur tous les appareils. Restent hors de la V1 : les suggestions de recettes (écartées), les plats et desserts (#2), l'export PDF, l'import depuis une URL, les suggestions de produits basiques (phase 2). Les issues liées à l'import (#15, #16, #17) seront revues plus tard. Revu aux wireframes le même jour : la semaine disparaît (menu continu, liste vidée des articles pris après les courses, plats cuisinés datés au jour), et avec elle le nombre de plats visé et l'action « Nouvelle semaine ».
 
 ### Cas limites
 
-- **Moins de 7 plats** : un message suggère d'en ajouter, sans bloquer. Pas encore dans l'application.
-- **Plus de 10 plats** : un message informe, sans bloquer. Pas encore dans l'application.
+- **Retirer un plat du menu** : ses ingrédients déjà pris restent dans la liste jusqu'à ce qu'on retire les articles pris ; ceux qui servent à un autre plat au menu restent, comme ceux qui ont aussi été ajoutés à la main ou comme basique (décidé le 19 novembre 2026).
+- **Un ingrédient déjà à prendre** (d'un autre plat, basique ou ajouté à la main) : il n'est pas ajouté une seconde fois.
+- **Retirer les articles pris** : confirmation dans la page, qui dit combien d'articles partent et combien restent.
 - **Supprimer une recette** : confirmation avant la suppression définitive. Fait.
+- **Annuler la saisie d'une recette** : rien ne se confirme, la saisie est perdue, sans brouillon (19 novembre 2026).
+- **Une recette sans ingrédient** : permise (19 novembre 2026).
+- **Supprimer une enseigne** : confirmation dans la page ; ses produits repassent « À répartir » (19 novembre 2026).
 
 ### Phases
 
 - **MVP (v1.0), livré en mars 2026** : planning libre, recettes de départ, bibliothèque avec favoris, recherche et suppression, ajout manuel, liste générée et dédoublonnée, produits récurrents, cases à cocher et ajout d'articles, tout sauvegardé dans le navigateur. Critères : utilisable chaque semaine, gain de temps ressenti, repas plus variés. Jamais utilisé à ce jour.
-- **Phase 2 (v1.1), gagner du temps** : enseignes, répartition automatique et glisser-déposer faits. Suggestions de produits récurrents d'après l'historique et leur fréquence : à faire.
+- **Phase 2 (v1.1), gagner du temps** : enseignes, répartition automatique et glisser-déposer faits. Suggestions de produits basiques d'après l'historique et leur fréquence : à faire.
 - **Phase 3 (v1.2), gaspiller moins** : garde-manger fait ; historique en cours ; statistiques à faire. Les suggestions d'après le garde-manger sont écartées (19 novembre 2026).
 - **Phase 4 (v2.0), enrichir** : import depuis une URL fait, retiré de la V1 refondue le 19 novembre 2026. Écartées le 19 novembre 2026 : les suggestions par IA. À faire : export PDF, indicateurs de modification en cours quand plusieurs personnes travaillent ensemble, mesures avancées.
 - **Refonte, ouverte en novembre 2026** : design (#3), téléphone (#4), foyers et comptes (#5), logo (#6). Elle suit `methode-design-site-lila.md`.
@@ -209,7 +213,7 @@ Tranché au zoning (étape 7), le 19 novembre 2026. La V1 refondue comprend tout
 ### Données de départ
 
 - **Un nouveau foyer démarre à vide** : ni recettes, ni enseignes, ni rattachement des produits aux enseignes, qui se construit au fil de l'eau. Il ajoute ses recettes à la main.
-- **Le foyer d'origine** a déjà ses données : 26 recettes, dont 18 adaptées en végétarien (`recettes-import.csv`, chargées aujourd'hui depuis `src/data/demoData.js`) ; 6 enseignes (Maraîcher Wazemmes, Parents Primeurs, Asie Nord, Day by day, Naturalia/Biocoop, O'Tera) ; 4 produits récurrents (yaourts nature, œufs bio, pain au levain, lait d'avoine).
+- **Le foyer d'origine** a déjà ses données : 26 recettes, dont 18 adaptées en végétarien (`recettes-import.csv`, chargées aujourd'hui depuis `src/data/demoData.js`) ; 6 enseignes (Maraîcher Wazemmes, Parents Primeurs, Asie Nord, Day by day, Naturalia/Biocoop, O'Tera) ; 4 produits basiques (yaourts nature, œufs bio, pain au levain, lait d'avoine).
 
 ### Hors périmètre
 
@@ -222,11 +226,13 @@ Tranché au zoning (étape 7), le 19 novembre 2026. La V1 refondue comprend tout
 
 ### Vocabulaire
 
-- **Foyer** : les personnes qui partagent recettes, enseignes, planning et liste. Chaque foyer est indépendant des autres.
+- **Foyer** : les personnes qui partagent recettes, enseignes, menu et liste. Chaque foyer est indépendant des autres.
 - **Foyer d'origine** : le foyer pour qui l'application est née.
-- **Cette semaine** : les plats choisis pour la semaine, sans jour attribué : on y pioche au jour le jour. L'application actuelle l'appelle « Ma liste » (renommé le 19 novembre 2026, pour ne pas avoir deux listes).
-- **Liste de courses** : les articles à acheter, générés depuis les plats de la semaine.
-- **Produits récurrents** : les articles achetés chaque semaine (yaourts, œufs, pain…), cochés par défaut.
+- **Au menu** : les plats qu'on prévoit de cuisiner, sans jour ni semaine : on y pioche au jour le jour et on le complète quand on a le temps. On y voit aussi les 6 derniers plats cuisinés. Nommé « Cette semaine » au zoning, puis « Au menu » aux wireframes (19 novembre 2026) ; l'application actuelle l'appelle « Ma liste ».
+- **Plat** : une recette mise au menu.
+- **Historique** : tous les plats cuisinés, datés au jour.
+- **Liste de courses** : les articles à acheter : les ingrédients des plats au menu, les basiques et ce qu'on ajoute à la main. Après les courses, on en retire les articles pris.
+- **Produits basiques** (« les basiques ») : les articles qu'on rachète souvent (yaourts, œufs, pain…), qu'on ajoute à la liste d'un geste. Appelés « produits récurrents » jusqu'au 19 novembre 2026.
 - **Garde-manger** : les ingrédients déjà à la maison, exclus de la liste de courses. L'ancien PRD parlait d'inventaire « Ce que j'ai déjà ».
 - **Enseigne** : un magasin ou commerce habituel.
 - **Répartition par enseigne** : le rattachement d'un article à son magasin (par exemple, gingembre → Asie Nord).
@@ -240,13 +246,15 @@ Tranché au zoning (étape 7), le 19 novembre 2026. La V1 refondue comprend tout
 ### Écarté
 
 - **Une source de protéines obligatoire pour chaque recette** : retirée de l'interface le 9 mars 2026, puis des exigences le 17 novembre 2026.
-- **Un seul appareil, côte à côte, suffit au foyer** (ancienne hypothèse) : invalidée en novembre 2026. La semaine se prépare aussi chacun·e sur son appareil.
+- **Un seul appareil, côte à côte, suffit au foyer** (ancienne hypothèse) : invalidée en novembre 2026. Le menu se prépare aussi chacun·e sur son appareil.
 - **Des suggestions de recettes, et toute IA dans l'usage du produit** : écartées le 19 novembre 2026, au zoning. Même sans IA (recettes oubliées, favorites), la personne n'en veut pas : la bibliothèque se trie par dernière fois cuisinée.
-- **Attribuer chaque plat à un jour de la semaine** : écarté le 17 novembre 2026, au moodboard. Le foyer fait ses courses une fois par semaine, puis choisit chaque jour parmi les plats prévus.
+- **Attribuer chaque plat à un jour de la semaine** : écarté le 17 novembre 2026, au moodboard. Le foyer fait ses courses, puis choisit chaque jour parmi les plats prévus.
+- **Les favoris** : retirés le 19 novembre 2026, aux wireframes. L'historique et les tampons datés suffisent à savoir quelles recettes reviennent souvent.
+- **La semaine comme unité** (une semaine en cours, « Nouvelle semaine », les semaines passées, 7 à 10 plats visés, le tampon de la semaine) : écartée le 19 novembre 2026, aux wireframes. Le menu est un en-cours continu qu'on renouvelle quand on a le temps, la liste de courses se vide des articles pris après les courses, et un plat cuisiné est daté au jour.
 
 ### Questions ouvertes
 
-Aucune à ce jour. Tranchées au zoning (étape 7), le 19 novembre 2026 : le périmètre de la V1 refondue (voir Périmètre de la V1 refondue) et la façon de savoir qu'un plat a été cuisiné (on le marque dans « Cette semaine », voir le parcours Cuisiner et changer de semaine).
+Aucune à ce jour. Tranchées au zoning (étape 7), le 19 novembre 2026 : le périmètre de la V1 refondue (voir Périmètre de la V1 refondue) et la façon de savoir qu'un plat a été cuisiné (on le marque dans « Au menu », voir le parcours Cuisiner).
 
 ## Brand Commitments
 
@@ -266,7 +274,8 @@ Aucune à ce jour. Tranchées au zoning (étape 7), le 19 novembre 2026 : le pé
 | L'application actuelle | Les fonctions qui existent et leurs mots (Ma liste, récurrents, garde-manger, enseignes). |
 | `maquette-app-courses.jsx` | La maquette de janvier 2026 dont vient l'interface actuelle. |
 | Benchmark (17 novembre 2026, planche claude.ai, source dans `benchmark/`) | Six applis comparées d'après leurs fiches App Store France : Jow, Samsung Food, AnyList, Paprika 4, Menu de la Semaine, Bring!. Quatre pistes retenues le 18 novembre 2026 : des suggestions qui commencent par les recettes du foyer (AnyList « Make It Again »), une fiche recette minimale (aucune autre ne le fait), la liste par enseigne d'abord, pas de photos (seule Bring! s'en passe, avec des vignettes dessinées). |
-| Moodboard (novembre 2026, planche claude.ai) | Trois principes posés en triant les références : ce n'est pas une application de recettes (la vue recette reste très simple), aucune photo à gérer, aucun plat attribué à un jour. La trace des semaines où un plat a été cuisiné en découle. Les goûts visuels relevés sont dans `DESIGN.md`. |
+| Moodboard (novembre 2026, planche claude.ai) | Trois principes posés en triant les références : ce n'est pas une application de recettes (la vue recette reste très simple), aucune photo à gérer, aucun plat attribué à un jour. La trace des dates où un plat a été cuisiné en découle. Les goûts visuels relevés sont dans `DESIGN.md`. |
+| Wireframes (19 novembre 2026, planche claude.ai, source dans `wireframes/`) | Les composants, les gestes, les confirmations, les vrais textes ; l'abandon de la semaine pour un menu continu, une liste purgée après les courses et des plats cuisinés datés. |
 | Zoning (19 novembre 2026, planche claude.ai, source dans `zoning/`) | Le périmètre de la V1 refondue, les quatre pages et leur navigation, le contenu de chaque page (détail dans `DESIGN.md`), la façon de marquer un plat cuisiné. Les suggestions, toute IA et l'import depuis une URL en sortent. |
 
 À ne pas inventer :
@@ -281,11 +290,11 @@ Aucune à ce jour. Tranchées au zoning (étape 7), le 19 novembre 2026 : le pé
 Tirés de l'ancien PRD et des réponses de novembre 2026 ; validés le 17 novembre 2026. Le sixième vient du tri du moodboard, le même jour.
 
 1. **Varier sans repartir de zéro.** Les idées nouvelles se mêlent aux plats qu'on aime déjà et qu'on avait oubliés.
-2. **Rien à ressaisir.** Choisir ses plats suffit : la liste se fait, se dédoublonne, retire ce qu'on a déjà et ajoute les récurrents.
-3. **À plusieurs, sur n'importe quel appareil.** Une semaine se prépare côte à côte ou chacun·e de son côté, et tout le foyer voit la même chose, en direct si possible.
+2. **Rien à ressaisir.** Choisir ses plats suffit : la liste se remplit, se dédoublonne et laisse de côté ce qu'on a déjà ; les basiques s'ajoutent d'un geste.
+3. **À plusieurs, sur n'importe quel appareil.** Le menu se prépare côte à côte ou chacun·e de son côté, et tout le foyer voit la même chose, en direct si possible.
 4. **Utilisable sur le moment.** En magasin, la liste se lit et se coche vite ; en cuisine, on retrouve ce qui était prévu et on ajoute vite une recette qu'on vient d'inventer.
-5. **Suggérer, jamais bloquer.** L'application conseille (moins de 7 plats, plus de 10) sans rien interdire.
-6. **Une réserve, pas un calendrier.** Les plats de la semaine ne sont rattachés à aucun jour : on fait les courses une fois, puis on choisit chaque jour parmi ce qui a été prévu.
+5. **Suggérer, jamais bloquer.** L'application n'impose aucun nombre de plats et n'interdit rien.
+6. **Une réserve, pas un calendrier.** Les plats au menu ne sont rattachés à aucun jour ni à aucune semaine : on fait les courses, on choisit chaque jour parmi ce qui a été prévu, et on complète le menu quand on a le temps.
 
 ## Accessibility & Inclusion
 

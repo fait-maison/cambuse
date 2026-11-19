@@ -1,6 +1,6 @@
 ---
 name: Veggie Planner
-description: La boîte à fiches de la cuisine, pour choisir les plats de la semaine et faire les courses.
+description: La boîte à fiches de la cuisine, pour choisir ce qu'on va cuisiner et faire les courses.
 ---
 
 <!-- SEED: established with the user before implementation; re-run /impeccable document once there's code to capture the actual tokens and components. -->
@@ -15,11 +15,11 @@ description: La boîte à fiches de la cuisine, pour choisir les plats de la sem
 
 **Fil conducteur : « La boîte à fiches »**
 
-Veggie Planner est la boîte à fiches de la cuisine. Chaque recette est une fiche : un nom et ses ingrédients, sans place pour plus. La boîte range la bibliothèque. Chaque semaine, on sort 7 à 10 fiches et on les pose sur la table ; chaque soir, on y pioche. La liste de courses s'écrit d'après elles, sur un bloc qu'on emporte en magasin. Quand un plat est cuisiné, sa fiche reçoit un tampon daté et retourne dans la boîte.
+Veggie Planner est la boîte à fiches de la cuisine. Chaque recette est une fiche : un nom et ses ingrédients, sans place pour plus. La boîte range la bibliothèque. Quand on a le temps, on sort quelques fiches et on les pose sur la table ; chaque soir, on y pioche. La liste de courses s'écrit d'après elles, sur un bloc qu'on emporte en magasin et qu'on nettoie au retour. Quand un plat est cuisiné, sa fiche reçoit un tampon daté du jour et retourne dans la boîte ; les dernières restent un moment au bord de la table.
 
 Le papier est le support, la couleur est de l'encre posée dessus. Le texte est imprimé à l'encre, les recettes portent une tache d'encre, l'ambiance vient d'encres de risographie qui se superposent, avec du grain et des bords flous. La main se voit dans les gestes (surligner, barrer, tamponner), jamais dans une police manuscrite.
 
-C'est un outil qu'on utilise chaque semaine, souvent d'une main, en magasin ou en cuisine. On doit savoir où est tout avant de remarquer le monde. Le fil conducteur apporte la typographie, la couleur, la densité et quelques gestes signature ; il ne fournit ni la navigation ni les contrôles, qui restent ceux qu'on connaît.
+C'est un outil qu'on utilise presque chaque jour, souvent d'une main, en magasin ou en cuisine. On doit savoir où est tout avant de remarquer le monde. Le fil conducteur apporte la typographie, la couleur, la densité et quelques gestes signature ; il ne fournit ni la navigation ni les contrôles, qui restent ceux qu'on connaît.
 
 **Caractéristiques clés :**
 
@@ -27,10 +27,10 @@ C'est un outil qu'on utilise chaque semaine, souvent d'une main, en magasin ou e
 - **Flou pour l'ambiance, aplat doux pour les objets** : les halos et taches d'ambiance sont flous et granuleux ; les fiches, onglets et traits de stylo restent nets.
 - **À fond perdu** : les taches d'encre débordent des bords de l'écran, en haut et en bas, comme sur un imprimé ; la fiche ouverte garde son halo.
 - **Une pastille par recette** : une tache d'encre calculée à partir des ingrédients. Aucune photo.
-- **Rangé dans la boîte, posé sur la table** : la bibliothèque suit l'ordre alphabétique ; la semaine n'a ni jours ni ordre.
+- **Rangé dans la boîte, posé sur la table** : la bibliothèque suit l'ordre alphabétique ; la table n'a ni jours ni ordre.
 - **Une seule famille de caractères**, Bricolage Grotesque : grasse et étroite pour les titres, plus sage pour le texte.
 - **Le texte à l'encre de couleur**, jamais en noir ni en gris.
-- **Le papier net, les contrôles ronds** : fiches, rangées, bloc et onglets aux coins presque droits, comme du papier coupé ; boutons en pilule, champs et pastilles arrondis.
+- **Le papier net, les contrôles ronds** : fiches, feuilles et onglets aux coins presque droits, comme du papier coupé ; boutons en pilule, champs et pastilles arrondis.
 - **Les gestes signature** : l'onglet, le tampon daté, le surligneur, le trait qui barre.
 
 ### Mouvement
@@ -44,7 +44,7 @@ Un papier clair et des encres de risographie : une encre bleue pour le texte, de
 ### Encre (primary)
 
 - **Encre** `#26399A` : un bleu d'encre, pas du noir. Elle sert au texte, aux icônes, aux traits des fiches, aux gestes de stylo de la liste de courses, au bouton principal plein. 9,4:1 sur la fiche, 8,5:1 sur la table.
-- **Encre pâle** `#56629F` : la même encre, éclaircie, pour le texte secondaire posé sur le papier (nombre d'ingrédients, dernière semaine cuisinée, article pris). Jamais un gris neutre. 5,5:1 sur la fiche.
+- **Encre pâle** `#56629F` : la même encre, éclaircie, pour le texte secondaire posé sur le papier (dernière date cuisinée, compteurs d'une feuille, article pris). Jamais un gris neutre. 5,5:1 sur la fiche.
 
 ### Encres d'ambiance (secondary)
 
@@ -54,14 +54,14 @@ Un papier clair et des encres de risographie : une encre bleue pour le texte, de
 ### Encres de marque (tertiary)
 
 - **Tampon** `#C23744` : une seule encre pour tous les tampons. Elle ne sert à rien d'autre. 5,1:1 sur la fiche.
-- **Surligneur** : le jaune `#FFD21F` à 55 % d'opacité, qui marque les produits récurrents dans la liste de courses.
+- **Surligneur** : le jaune `#FFD21F` à 55 % d'opacité, posé sur le nom d'un produit basique dans la liste de courses. Il le marque seul, sans autre mention.
 - **Décalage d'encre** : le rose `#FF9CC2` (voir Typography).
-- **Intercalaires et onglets** : l'orange, le jaune et le rose mêlés au papier de la fiche (de 26 à 42 % d'encre), en aplat doux, pour les lettres de la boîte et les enseignes. Elles distinguent sans coder : la teinte d'un onglet n'a pas de sens en soi, mais une enseigne garde la sienne d'une semaine à l'autre.
+- **Intercalaires et onglets** : l'orange, le jaune et le rose mêlés au papier de la fiche (de 26 à 42 % d'encre), en aplat doux, pour les lettres de la boîte et les enseignes. Elles distinguent sans coder : la teinte d'un onglet n'a pas de sens en soi, mais une enseigne garde toujours la sienne.
 
 ### Papier (neutral)
 
 - **Table** `#EFEEE9` : le fond des écrans, un papier clair à peine soutenu. Blanc cassé neutre, ni crème ni beige.
-- **Fiche** `#FBFAF7` : le papier le plus clair, pour les fiches, le bloc de courses et les champs. Table et fiche ne se distinguent que par la clarté.
+- **Fiche** `#FBFAF7` : le papier le plus clair, pour les fiches, les feuilles et les champs. Table et fiche ne se distinguent que par la clarté.
 - **Filets** : l'encre à 18 %, pour les lignes d'une fiche et les séparations ; à 42 % pour le contour des champs et des boutons secondaires.
 
 ### États
@@ -86,12 +86,12 @@ L'erreur, l'avertissement et la confirmation ont leurs couleurs propres, distinc
 
 ### Hiérarchie
 
-- **Titre d'écran** : gras, étroit, serré ; le nom de l'écran (Recettes, Cette semaine, Liste de courses). Un seul par écran. **[valeurs : étape 10]**
+- **Titre d'écran** : gras, étroit, serré ; le nom de l'écran (Au menu, Courses, Recettes). Un seul par écran. **[valeurs : étape 10]**
 - **Nom de la recette ouverte** : le même registre que le titre d'écran, sur la fiche ouverte. **[étape 10]**
 - **Nom de recette en liste** : gras, plus petit, sur deux lignes au plus. **[étape 10]**
 - **Texte** : ingrédients, articles, messages. En magasin, les articles se lisent à bout de bras : ils sont plus grands que le texte courant. **[étape 10]**
-- **Étiquette** : compteurs, en-têtes de section, mention « chaque semaine ». Petite, souvent en capitales espacées. **[étape 10]**
-- **Lettrage de tampon** : capitales espacées pour « Semaine du », date en plus grand. **[étape 10]**
+- **Étiquette** : compteurs, en-têtes de section. Petite, souvent en capitales espacées. **[étape 10]**
+- **Lettrage de tampon** : capitales espacées ; la date (« 12 NOV. ») ou « AU MENU ». **[étape 10]**
 
 **La règle du décalage.** Le décalage d'encre (une seconde encre légèrement décalée sous les lettres, comme une impression mal repérée) est réservé aux grands titres : titre d'écran et nom de la recette ouverte. Jamais sur le texte courant, un bouton ou une étiquette. Retenu à l'étape 6 : l'encre rose, décalée de 2 px vers la droite et de 1,5 px vers le bas, sans flou.
 
@@ -103,7 +103,7 @@ L'erreur, l'avertissement et la confirmation ont leurs couleurs propres, distinc
 
 Un outil d'abord : la navigation, les contrôles et l'organisation des écrans restent standard. La navigation et le découpage des pages se décident au zoning (étape 7) ; le fil conducteur impose seulement ce qui suit.
 
-- **Deux lieux.** La boîte, rangée : la bibliothèque par ordre alphabétique, avec un intercalaire par lettre et, au téléphone, un index A–Z sur le bord. La table, posée : les plats de la semaine sans jours, sans ordre et sans grille de calendrier. **[forme exacte de la table : zoning et wireframes]**
+- **Deux lieux.** La boîte, rangée : la bibliothèque par ordre alphabétique, avec un intercalaire par lettre et, au téléphone, un index A–Z sur le bord. La table, posée : les plats au menu, sans jours, sans ordre et sans grille de calendrier. **[forme exacte de la table : zoning et wireframes]**
 - **Une fiche tient sur un écran.** La recette ouverte est une seule fiche : pastille, nom, ingrédients, tampons. Ni onglets, ni sections repliées, ni étapes. Avec 10 à 15 ingrédients, elle tient sur un écran de téléphone.
 - **Les courses se lisent par enseigne.** Au téléphone, une enseigne à la fois, choisie par des onglets ; à l'ordinateur, toutes les enseignes côte à côte, et on glisse un article d'une enseigne à l'autre.
 - **D'une main en magasin.** La ligne d'article entière se touche, l'action principale est à portée de pouce, en bas de l'écran.
@@ -115,7 +115,7 @@ Un outil d'abord : la navigation, les contrôles et l'organisation des écrans r
 
 Des feuilles de papier posées sur une table. La profondeur suit trois couches : la table, les fiches posées, la fiche ouverte qu'on vient de soulever. Les ombres sont courtes et douces, avec un léger décalage vers le bas, comme du papier sur un plan de travail.
 
-**La règle du papier posé.** Seuls les objets de papier (fiche, rangée de fiche, bloc de courses) ont une ombre. Les boutons, les champs, les onglets et les pastilles n'en ont pas.
+**La règle du papier posé.** Seuls les objets de papier (fiche, feuille) ont une ombre. Les boutons, les champs, les onglets et les pastilles n'en ont pas.
 
 **La règle de la feuille levée.** Une ombre plus marquée n'appartient qu'à ce qu'on tient en main : la fiche ouverte, une feuille qui glisse par-dessus l'écran, un article qu'on déplace.
 
@@ -125,55 +125,64 @@ Le halo d'encre n'est pas une ombre : c'est de la couleur posée sur la table, s
 
 **La règle du papier coupé.** Le papier a des coins nets, comme une fiche coupée au massicot ; ce qu'on touche est rond. Retenu à l'étape 6 : un rayon de 2 px pour le papier, 4 px en haut des onglets.
 
-- **Fiches, rangées et bloc** : des rectangles aux coins presque droits. Une fiche reste une fiche : pas de coins cornés, pas de bord dentelé, pas de texture de carton.
-- **Onglets** : la forme de l'intercalaire, coins à peine arrondis en haut, posé sur la fiche ou le bloc qu'il désigne. La même forme sert aux lettres de la boîte et aux enseignes.
+- **Fiches et feuilles** : des rectangles aux coins presque droits. Une fiche reste une fiche : pas de coins cornés, pas de bord dentelé, pas de texture de carton.
+- **Onglets** : la forme de l'intercalaire, coins à peine arrondis en haut, posé sur la feuille ou la lettre qu'il désigne. La même forme sert aux lettres de la boîte et aux enseignes.
 - **Boutons** : en pilule. Les boutons à icône seule sont ronds.
 - **Champs et filtres** : arrondis, comme les boutons ; l'index A–Z du téléphone est une pilule de papier.
 - **Pastilles** : rondes, aux bords flous et granuleux.
 - **Article pris** : barré d'un trait de stylo à l'encre, tracé à la main, qui déborde un peu du mot et change légèrement d'un article à l'autre. Rien devant l'article : ni case, ni puce.
 - **Tampons** : rectangulaires, comme dans la piste 1, avec un cadre à l'encre du tampon. Légèrement penchés, chacun d'un angle différent ; ce sont les seuls objets penchés.
-- **Lignes** : les ingrédients d'une fiche et les articles du bloc reposent sur des filets fins, comme un papier ligné. Le filet sous le nom de la recette est plus marqué.
+- **Lignes** : les ingrédients d'une fiche et les articles d'une feuille reposent sur des filets fins, comme un papier ligné. Le filet sous le nom de la recette est plus marqué.
 
 **[rayons des contrôles : étape 10]**
 
 ## Components
 
-Les noms sont provisoires : ils seront fixés aux wireframes (étape 8), puis gardés dans `DESIGN.md`, le design system et le code.
+Six composants, fixés aux wireframes (étape 8) : trois objets de papier (fiche, feuille, ligne) et trois contrôles (bouton, champ, navigation). Ces noms désignent des formes : ils servent dans `DESIGN.md`, le design system et le code, jamais à l'écran (voir Ton éditorial). La pastille, le tampon et l'onglet sont des parties de ces composants : ils gardent leur nom, mais n'ont pas d'états propres.
 
-### Fiche (la recette ouverte)
+### Fiche
 
-Le cœur de l'application. Pastille en haut, favori, nom de la recette, filet d'en-tête, ingrédients sur des lignes, puis « Cuisinée » et ses tampons datés. Actions : ajouter à la semaine (ou retirer), modifier, supprimer (avec une confirmation dans la page). La saisie d'une recette se fait sur une fiche vierge : un nom, puis un ingrédient par ligne.
+Une recette, toujours la même fiche, en quatre positions :
 
-### Rangée de fiche (dans la boîte)
+- **rangée** : dans la bibliothèque (Recettes), sous un onglet de lettre. Pastille, nom, puis une ligne d'encre pâle : la dernière fois où la recette a été cuisinée (« Cuisinée le 12 oct. », « Jamais cuisinée » ; avec le tri par dernière fois cuisinée, « Pas cuisinée depuis 9 semaines »). Le tampon « Au menu » se voit d'un coup d'œil, posé devant la date ; ajout au menu d'un geste. La même fiche rangée sert à l'historique ;
+- **posée** : sur la table (Au menu). Pastille et nom, sans ordre ; un plat cuisiné porte le tampon de sa date ;
+- **ouverte** : la recette en main, plein écran au téléphone, à côté de la liste à l'ordinateur. Pastille, nom, filet d'en-tête, ingrédients sur des lignes, puis « Cuisinée » et ses tampons, autant que l'écran en montre, les plus récents d'abord ; l'action du menu ;
+- **vierge** : la saisie d'une recette, un nom puis un ingrédient par ligne. Elle sert aussi à modifier une recette : « Modifier » ouvre la fiche vierge remplie avec son nom et ses ingrédients, sous le titre « Modifier la recette ».
 
-Pastille, nom, puis une ligne d'encre pâle : nombre d'ingrédients et dernière semaine cuisinée. Favori et état « cette semaine » (en tampon) visibles d'un coup d'œil. Une action pour ajouter à la semaine, à portée de pouce.
+Parties de la fiche :
 
-### Intercalaire et onglet
+- **Pastille (tache d'encre)** : une tache de deux encres, floue et granuleuse, calculée à partir des ingrédients de la recette : la même partout et sur tous les appareils. Elle change quand les ingrédients changent, pas quand la recette est renommée. Deux tailles : rangée ou posée, et ouverte. Elle n'est jamais remplacée par une photo, une illustration ou un emoji. **[calcul à définir au design system, y compris pour deux recettes aux ingrédients très proches]**
+- **Tampon daté** : un jour où le plat a été cuisiné, « 12 nov. », avec l'année quand ce n'est pas l'année en cours (« 13 juil. 2025 »). Rectangulaire, encre du tampon, capitales espacées, légèrement penché, avec le grain d'un tampon encreur. Le même tampon, avec « Au menu » à la place de la date, marque une recette rangée qui est au menu. Il se pose avec un petit mouvement, une seule fois.
 
-Une lettre de la boîte, ou une enseigne dans les courses, avec son nombre d'articles. L'onglet actif prend le papier de la fiche ou du bloc qu'il ouvre.
+### Feuille
 
-### Pastille (tache d'encre)
+Une feuille de lignes : une enseigne dans les courses, une section du Foyer (produits basiques, garde-manger, enseignes). Son onglet, son titre et son compteur, ses lignes, puis une ligne pour en ajouter une. Une feuille « À répartir », en pointillés, recueille les articles sans enseigne.
 
-Une tache de deux encres, floue et granuleuse, calculée à partir des ingrédients de la recette : la même partout et sur tous les appareils. Elle change quand les ingrédients changent, pas quand la recette est renommée. Deux tailles : en liste et sur la fiche ouverte. Elle n'est jamais remplacée par une photo, une illustration ou un emoji. **[calcul à définir au design system, y compris pour deux recettes aux ingrédients très proches]**
+Partie de la feuille et de la bibliothèque :
 
-### Tampon daté
+- **Onglet** : la forme de l'intercalaire, coins à peine arrondis en haut. Une lettre de la bibliothèque, ou une enseigne avec son nombre d'articles. L'onglet actif prend le papier de la feuille qu'il ouvre.
 
-Une semaine où le plat a été cuisiné : « Semaine du 9 novembre ». Rectangulaire, encre du tampon, capitales espacées, légèrement penché, avec le grain d'un tampon encreur. Le même tampon marque l'état « cette semaine » d'une recette posée sur la table. Il se pose avec un petit mouvement, une seule fois.
+### Ligne
 
-### Bloc de courses et ligne d'article
+Tout ce qui s'écrit sur un filet : un ingrédient sur la fiche ouverte, un article de courses, une entrée du Foyer (produit basique, garde-manger, enseigne). Variantes :
 
-Le bloc d'une enseigne : son nom, le nombre d'articles pris, les lignes d'articles, puis une ligne pour ajouter un article. Une ligne d'article : nom, mention « chaque semaine » au surligneur pour un produit récurrent. Toute la ligne se touche ; pour les lecteurs d'écran, elle reste une case à cocher. Un article pris est barré d'un trait de stylo et passe à l'encre pâle ; il reste à sa place. Le trait se trace avec un petit mouvement, de gauche à droite. À l'ordinateur, une poignée permet de le glisser vers une autre enseigne. Un bloc « À répartir », en pointillés, recueille les articles sans enseigne. Les ingrédients retirés grâce au garde-manger sont signalés en bas de la liste, en encre pâle.
+- **article** : son nom ; un produit basique est surligné au jaune, sans autre mention (les lecteurs d'écran entendent « basique » après le nom). Toute la ligne se touche ; pour les lecteurs d'écran, elle reste une case à cocher. Un article pris est barré d'un trait de stylo et passe à l'encre pâle ; il reste à sa place. Le trait se trace avec un petit mouvement, de gauche à droite. À l'ordinateur, une poignée permet de le glisser vers une autre enseigne ;
+- **ingrédient** : un nom sur son filet, sans action ;
+- **entrée** : un nom et une action pour le retirer (ou le modifier, pour une enseigne) ;
+- **d'ajout** : un champ sur le filet, en dernière ligne d'une feuille.
 
-### Boutons
+Les ingrédients retirés grâce au garde-manger sont signalés en bas de la liste de courses, en encre pâle.
 
-- **Principal** : plein, à l'encre, en pilule. Un seul par écran (ajouter à la semaine, ajouter une recette).
+### Bouton
+
+- **Principal** : plein, à l'encre, en pilule. Un seul par écran (ajouter des plats, ajouter une recette, ajouter au menu, enregistrer).
 - **Secondaire** : contour à l'encre, sur papier.
 - **Icône seule** : rond, avec un libellé accessible.
 - **États** : survol, appui, focus visible par un anneau d'encre, désactivé, en cours. **[valeurs : étape 10]**
 
-### Champs
+### Champ
 
-Recherche, ajout rapide d'un article, saisie d'une recette. Papier de la fiche, contour à l'encre, coins arrondis. Le message d'erreur s'écrit sous le champ et dit quoi faire.
+Recherche, ajout rapide d'un article, saisie d'une recette. Papier de la fiche, contour à l'encre, coins arrondis. Le message d'erreur s'écrit sous le champ et dit quoi faire. Aucun texte d'aide sous un champ.
 
 ### Navigation
 
@@ -189,13 +198,13 @@ Vide (un foyer qui démarre : la boîte vide mène à la première recette), cha
 
 ## Ton éditorial
 
-**Très peu de texte.** L'interface parle par ses libellés, ses compteurs et ses gestes (tampon, surligneur, trait qui barre). Pas de phrase d'accueil, pas d'explication de l'écran, pas de commentaire sur ce que la personne vient de faire. Ce qui reste écrit est simple, concret et bref : pas de jargon, pas de ton publicitaire, pas de point d'exclamation, pas d'emoji.
+**Très peu de texte.** L'interface parle par ses libellés, ses compteurs et ses gestes (tampon, surligneur, trait qui barre). Pas de phrase d'accueil, pas d'explication de l'écran ni d'aide sous un champ, pas de commentaire sur ce que la personne vient de faire : l'application doit se comprendre d'elle-même. Ce qui reste écrit est simple, concret et bref : pas de jargon, pas de ton publicitaire, pas de point d'exclamation, pas d'emoji.
 
 ### Ce qui s'écrit
 
-- **Libellés** (boutons, onglets, navigation) : un verbe à l'infinitif ou un nom court. « Ajouter à la semaine », « Ajouter une recette », « Liste de courses ».
+- **Libellés** (boutons, onglets, navigation) : un verbe à l'infinitif ou un nom court. « Ajouter au menu », « Ajouter une recette », « Ajouter les basiques ».
 - **Messages** (erreurs, écrans vides, confirmations quand elles sont nécessaires) : au présent impersonnel, une phrase courte qui dit ce qui s'est passé, puis ce qu'on peut faire. « La recette n'a pas été enregistrée. Il suffit de réessayer. » Un écran vide tient en une ligne et une action.
-- **Indications** (compteurs, dernière fois cuisinée) : un chiffre ou quelques mots, pas une phrase. « 5 plats », « 4 sur 47 », « Pas cuisinée depuis 9 semaines ». On propose, on n'interdit jamais (principe produit n° 5).
+- **Indications** (compteurs, dernière fois cuisinée) : un chiffre ou quelques mots, pas une phrase. « 4 à cuisiner », « 4 sur 47 », « Pas cuisinée depuis 9 semaines ». On propose, on n'interdit jamais (principe produit n° 5).
 
 ### Sans interpeller
 
@@ -203,22 +212,22 @@ Ni tutoiement ni vouvoiement : les libellés sont à l'infinitif, les messages a
 
 ### Vocabulaire unique
 
-Un mot par chose, le même partout (écrans, `DESIGN.md`, code). Les noms viennent du vocabulaire de `PRODUCT.md` ; la métaphore de la boîte à fiches reste dans le visuel et n'entre pas dans les libellés.
+Un mot par chose, le même partout (écrans, `DESIGN.md`, code). Les noms viennent du vocabulaire de `PRODUCT.md` ; la métaphore de la boîte à fiches reste dans le visuel et n'entre pas dans les libellés. Les noms des composants (fiche, feuille, ligne) désignent des formes, pas des choses : ils servent dans `DESIGN.md` et le code, jamais à l'écran.
 
 | On écrit | On n'écrit pas |
 |---|---|
-| recette (dans la bibliothèque), plat (une recette choisie pour la semaine) | fiche, boîte (la métaphore reste visuelle) |
-| la semaine ; « Cette semaine » pour les plats choisis | Ma liste (le nom actuel), le menu, le planning |
+| recette (dans la bibliothèque), plat (une recette mise au menu) | fiche, boîte (la métaphore reste visuelle) |
+| le menu ; « Au menu » pour les plats prévus | Ma liste (le nom actuel), Cette semaine, la semaine, le planning |
+| historique | semaines passées, journal |
 | liste de courses, courses (les articles à acheter) | panier, bon de commande |
-| produit récurrent, « chaque semaine » | habituel, favori (réservé aux recettes) |
+| produits basiques, « les basiques » | produits récurrents, habituel |
 | garde-manger | stock, inventaire, « ce que j'ai déjà » |
 | enseigne | magasin, boutique (sauf dans une phrase) |
 | cuisinée | faite, servie |
-| favorite | coup de cœur |
 
 ### Phrases et formats
 
-- **Dates** : par semaine, comme on fait les courses. « Semaine du 9 novembre » ; abrégé sur un tampon : « Sem. du 9 nov. ». Jamais de jour de la semaine attaché à un plat.
+- **Dates** : au jour, sans nom de jour. « 12 nov. » sur un tampon, « Cuisinée le 12 nov. » dans une ligne pâle ; l'année seulement quand ce n'est pas l'année en cours (« 13 juil. 2025 »). Les mois de l'historique en toutes lettres (« Novembre », « Décembre 2025 »). Jamais de semaine, et jamais de jour attaché à un plat à venir.
 - **Nombres** : en chiffres. « 10 ingrédients », « 4 sur 47 ».
 - **Écriture inclusive** : au point médian quand il faut (« chacun·e »), et des tournures épicènes quand c'est possible (« les personnes du foyer »).
 
@@ -230,7 +239,7 @@ Un mot par chose, le même partout (écrans, `DESIGN.md`, code). Les noms vienne
 - **Do** calculer une pastille tache d'encre par recette à partir de ses ingrédients, la même partout.
 - **Do** imprimer le texte à l'encre de couleur, l'encre pâle pour le secondaire (la règle de l'encre).
 - **Do** garder la couleur d'ambiance floue et granuleuse, à fond perdu aux bords de l'écran et derrière la fiche ouverte seulement (la règle du flou).
-- **Do** montrer chaque état par un geste et une forme, pas par la couleur seule : un trait de stylo pour un article pris, tampon pour un plat cuisiné, surligneur pour un produit récurrent.
+- **Do** montrer chaque état par un geste et une forme, pas par la couleur seule : un trait de stylo pour un article pris, tampon pour un plat cuisiné, surligneur pour un produit basique.
 - **Do** garder la navigation et les contrôles standard ; le fil conducteur se voit dans la typographie, la couleur, la densité et les gestes.
 - **Do** rendre la liste de courses lisible à bout de bras et utilisable d'une main, une enseigne à la fois au téléphone.
 - **Do** viser WCAG 2.1 AA : contraste du texte, focus visible, libellés accessibles sur les boutons à icône.
@@ -240,7 +249,7 @@ Un mot par chose, le même partout (écrans, `DESIGN.md`, code). Les noms vienne
 ### Don't:
 
 - **Don't** utiliser de photo, d'illustration de plat ni d'emoji, nulle part.
-- **Don't** attacher un plat à un jour : ni bandeau de semaine, ni calendrier, ni séquence entre les plats.
+- **Don't** attacher un plat à un jour : ni semaine, ni calendrier, ni séquence entre les plats.
 - **Don't** poser un aplat de couleur vive en fond, ni aligner beaucoup de couleurs vives en grille ou en éventail (les nuanciers ont été écartés).
 - **Don't** mettre de fond sombre dans le thème clair ; le mode sombre viendra du design system.
 - **Don't** imiter le papier : texture de carton, coins cornés, ombres réalistes, papier ligné en image.
@@ -261,34 +270,55 @@ Le zoning (étape 7) fixe les pages, la navigation et le contenu de chaque page,
 
 Quatre pages, et trois écrans qui s'ouvrent depuis elles :
 
-- **Cette semaine** : les plats choisis, sans jours ni ordre ; ceux qui restent à cuisiner, puis ceux déjà cuisinés, tamponnés. C'est la page d'arrivée. Elle ouvre **Semaines passées** (l'historique).
-- **Courses** : la liste de la semaine, par enseigne.
+- **Au menu** : les plats qu'on prévoit de cuisiner, sans jours ni ordre, puis les 6 derniers plats cuisinés, tamponnés de leur date. C'est la page d'arrivée. Elle ouvre l'**historique**.
+- **Courses** : la liste de courses, par enseigne. Elle n'a pas de fin : elle se remplit des ingrédients des plats au menu, des basiques et de ce qu'on ajoute, et se vide des articles pris après les courses.
 - **Recettes** : la bibliothèque, rangée par ordre alphabétique ou triée par dernière fois cuisinée. Elle ouvre la **fiche** d'une recette et la fiche vierge pour **ajouter une recette**.
-- **Foyer** : ce qui appartient au foyer et bouge peu : les produits récurrents, le garde-manger, les enseignes, les personnes du foyer (lues dans Authelia).
+- **Foyer** : ce qui appartient au foyer et bouge peu : les produits basiques, le garde-manger, les enseignes, les personnes du foyer (lues dans Authelia).
 
-Aucune page de suggestions : la bibliothèque se trie par dernière fois cuisinée.
+Aucune page de suggestions : la bibliothèque se trie par dernière fois cuisinée. Aucune semaine : le menu est un en-cours qu'on renouvelle quand on a le temps.
 
 ### Navigation
 
-Les quatre pages, dans cet ordre : Cette semaine, Courses, Recettes, Foyer. Au téléphone, une barre d'onglets en bas, à portée de pouce, sans entrée « Plus ». À l'ordinateur, une barre fine en haut : le nom de l'application, les quatre pages ; toute la largeur reste au contenu (les enseignes côte à côte, la fiche ouverte à côté de la bibliothèque).
+Les quatre pages, dans cet ordre : Au menu, Courses, Recettes, Foyer. Au téléphone, une barre d'onglets en bas, à portée de pouce, sans entrée « Plus ». À l'ordinateur, une barre fine en haut : le nom de l'application, les quatre pages ; toute la largeur reste au contenu (les enseignes côte à côte, la fiche ouverte à côté de la bibliothèque).
 
 ### Un plat cuisiné
 
-Dans Cette semaine, un geste « Cuisinée » pose le tampon de la semaine sur le plat, qui reste sur la table, à part des plats à cuisiner. Une nouvelle semaine range la semaine finie dans l'historique ; les plats cuisinés quittent la table, les autres y restent.
+Dans Au menu, un geste « Cuisinée » pose sur le plat le tampon du jour. Le plat quitte les plats à cuisiner et passe en tête des plats cuisinés ; au-delà des 6 derniers, il ne reste que dans l'historique.
+
+### Le menu et la liste
+
+Mettre un plat au menu ajoute ses ingrédients à la liste de courses, sauf ceux du garde-manger et ceux déjà à prendre. Le retirer du menu retire ses ingrédients encore à prendre, s'ils ne servent à aucun autre plat ; les articles déjà pris restent. Marquer un plat cuisiné ne touche pas la liste. « Ajouter les basiques » ajoute les produits basiques qui ne sont pas déjà à prendre. « Retirer les articles pris » vide la liste de ce qui a été acheté et garde le reste.
+
+### Gestes
+
+Les mêmes au téléphone et à l'ordinateur, tous par des boutons visibles : ni balayage ni appui long.
+
+- **Mettre une recette au menu** : sur sa fiche rangée, un bouton rond « + » (« Ajouter au menu »), sous le pouce, à droite. Une fois la recette ajoutée, il devient « ✓ » (« Retirer du menu ») et la fiche rangée porte le tampon « Au menu » ; le retoucher retire la recette.
+- **Marquer un plat cuisiné** : sur sa fiche posée, un bouton rond « Cuisinée » pose le tampon du jour ; le plat passe avec les plats cuisinés.
+- **Retirer un plat du menu** : sur sa fiche ouverte, « Retirer du menu » ; ou depuis sa fiche rangée, par le bouton « ✓ ».
+- **Enlever un tampon** : sur la fiche ouverte d'un plat qui figure parmi les 6 derniers cuisinés, « Enlever le tampon du 12 nov. » ; le plat revient avec les plats à cuisiner.
+- **Remettre un plat au menu** : depuis l'historique, par le bouton « + » de sa fiche rangée, ou depuis sa fiche ouverte.
+- **Ouvrir une recette** : toucher sa fiche, rangée ou posée, ailleurs que sur son bouton.
+- **Prendre un article** : toucher sa ligne, n'importe où sauf sur sa poignée ; le retoucher le reprend.
+- **Changer l'enseigne d'un article** : à l'ordinateur, une poignée à gauche de la ligne, visible au survol et au focus ; la ligne se lève et se dépose sur une autre feuille, qui se marque d'un contour. Sur les deux appareils, un article à répartir porte « Choisir l'enseigne », qui ouvre en place la liste des enseignes. L'enseigne choisie est retenue pour les fois suivantes : l'article rejoint « ce qu'on y achète » dans Foyer, où l'on corrige une répartition au téléphone.
+
+### Confirmations
+
+Trois actions se confirment : supprimer une recette, retirer les articles pris et supprimer une enseigne. La confirmation se fait en place, sans boîte de dialogue ni feuille par-dessus la page : le bouton touché laisse place, au même endroit, à une phrase qui dit ce qui va se passer et à deux boutons, l'action nommée en entier et « Garder » ou « Annuler ». Sur la fiche ouverte, la confirmation s'ouvre sous la barre du haut. Le focus va sur la phrase ; Échap ou « Garder » referment la confirmation sans rien changer.
 
 ### Zones, page par page
 
-Les numéros sont ceux de la planche, les mêmes au téléphone et à l'ordinateur. La zone 0 est partout la navigation. Le téléphone garde l'action principale en bas, au-dessus de la barre d'onglets ; l'ordinateur la place en haut à droite du contenu.
+Les numéros sont ceux de la planche de zoning, les mêmes au téléphone et à l'ordinateur ; la planche n'a pas été retouchée après l'abandon de la semaine, et les zones devenues inutiles gardent leur numéro, retiré. La zone 0 est partout la navigation. Le téléphone garde l'action principale en bas, au-dessus de la barre d'onglets ; l'ordinateur la place en haut à droite du contenu.
 
-- **Cette semaine** : 1 en-tête (titre, « 6 plats, 2 cuisinés ») ; 2 accès aux semaines passées ; 3 indication, selon les cas (moins de 7 ou plus de 10 plats) ; 4 plats à cuisiner, posés sans ordre, chacun ouvre sa fiche et reçoit le geste « Cuisinée » ; 5 plats cuisinés, tamponnés, à part ; 6 nouvelle semaine, en bas de la page, après les plats cuisinés, confirmée dans la page ; 7 « Ajouter des plats » (principal, mène à Recettes) ; 8 à l'ordinateur, la fiche du plat ouverte à côté.
-- **Semaines passées** : 1 retour ; 2 en-tête ; 3 liste des semaines, les plus récentes d'abord ; 4 une semaine ouverte (ses plats, cuisinés ou non) ; 5 « Reprendre cette semaine ».
-- **Courses** : 1 en-tête (titre, « 4 sur 47 ») ; 2 au téléphone, onglets des enseignes ; 3 bloc de l'enseigne, une enseigne à la fois au téléphone, toutes côte à côte à l'ordinateur ; 4 ajouter un article ; 5 à l'ordinateur, bloc « À répartir », selon les cas (au téléphone, c'est le dernier onglet) ; 6 garde-manger, en bas de la liste.
-- **Recettes** : 1 en-tête (titre, nombre de recettes) ; 2 recherche (nom ou ingrédient) ; 3 tri (ordre alphabétique, ou dernière fois cuisinée, les plus anciennes d'abord) et filtre « Favorites » ; 4 bibliothèque (intercalaires et rangées, ajout à la semaine d'un geste) ; 5 au téléphone, index A–Z sur le bord, sauf avec le tri par dernière fois cuisinée ; 6 « Ajouter une recette » (principal) ; 7 à l'ordinateur, la fiche ouverte à côté.
-- **Fiche d'une recette** : 1 barre du haut (retour ou fermer, favorite, modifier, supprimer avec confirmation dans la page) ; 2 pastille ; 3 nom ; 4 ingrédients (douze lignes tiennent sur un téléphone avec les tampons) ; 5 « Cuisinée » et ses tampons, absent si la recette n'a jamais été cuisinée ; 6 action de la semaine (« Ajouter à la semaine », ou « Cuisinée » et « Retirer de la semaine »). Au téléphone, plein écran ; à l'ordinateur, à côté de la bibliothèque.
-- **Ajouter une recette** : la fiche vierge, sans import. 1 annuler ; 2 nom ; 3 ingrédients, un par ligne ou séparés par des virgules ; 4 « Enregistrer ».
-- **Foyer** : 1 en-tête (titre, nom du foyer) ; 2 produits récurrents ; 3 garde-manger ; 4 enseignes, dans l'ordre où on les parcourt ; 5 personnes du foyer, lues dans Authelia, et « Se déconnecter ».
+- **Au menu** (« Cette semaine » au zoning) : 1 en-tête (titre, « 4 à cuisiner ») ; 4 plats à cuisiner, posés sans ordre, chacun ouvre sa fiche et reçoit le geste « Cuisinée » ; 5 les 6 derniers plats cuisinés, tamponnés de leur date, et « Tout l'historique », le seul accès à l'historique ; 7 « Ajouter des plats » (principal, mène à Recettes) ; 8 à l'ordinateur, la fiche du plat ouverte à côté. Retirées : 2 (le bouton de l'historique, en haut), 3 (l'indication de 7 à 10 plats) et 6 (« Nouvelle semaine »).
+- **Historique** (« Semaines passées » au zoning) : 1 retour ; 2 en-tête (titre, nombre de plats cuisinés) ; 3 les plats cuisinés, les plus récents d'abord, en fiches rangées sous un onglet par mois, chacune avec sa date et le bouton « + » ; 4 à l'ordinateur, la fiche du plat touché ouverte à côté, comme dans Recettes. Retirée : 5 (« Reprendre cette semaine »).
+- **Courses** : 1 en-tête (titre, « 4 sur 47 », « Retirer les articles pris », confirmé dans la page) ; 2 au téléphone, onglets des enseignes ; 3 feuille de l'enseigne, une enseigne à la fois au téléphone, toutes côte à côte à l'ordinateur ; 4 ajouter un article et « Ajouter les basiques » ; 5 à l'ordinateur, feuille « À répartir », selon les cas (au téléphone, c'est le dernier onglet) ; 6 garde-manger, en bas de la liste.
+- **Recettes** : 1 en-tête (titre, nombre de recettes) ; 2 recherche (nom ou ingrédient) ; 3 tri (ordre alphabétique, ou dernière fois cuisinée, les plus anciennes d'abord) ; 4 bibliothèque (intercalaires et rangées, ajout au menu d'un geste) ; 5 au téléphone, index A–Z sur le bord, sauf avec le tri par dernière fois cuisinée ; 6 « Ajouter une recette » (principal) ; 7 à l'ordinateur, la fiche ouverte à côté ; elle reste ouverte quand une recherche la retire de la liste (aucune fiche rangée n'est alors marquée) ; sans recette ouverte, la zone laisse voir la table nue.
+- **Fiche d'une recette** : 1 barre du haut (retour ou fermer, modifier, supprimer avec confirmation dans la page) ; 2 pastille ; 3 nom ; 4 ingrédients (douze lignes tiennent sur un téléphone avec les tampons) ; 5 « Cuisinée » et ses tampons datés, autant que l'écran en montre, absent si la recette n'a jamais été cuisinée ; 6 action du menu (« Ajouter au menu » ; au menu, « Cuisinée » et « Retirer du menu » ; parmi les 6 derniers cuisinés, « Enlever le tampon du 12 nov. » en plus). Au téléphone, plein écran ; à l'ordinateur, à côté de la bibliothèque.
+- **Ajouter une recette** : la fiche vierge, sans import. Le même écran sert à modifier une recette, rempli, sous le titre « Modifier la recette ». 1 annuler (sans confirmation : la saisie est perdue) ; 2 nom ; 3 ingrédients (une recette sans ingrédient est permise), un par ligne (une liste collée avec des virgules se découpe seule), sans texte d'aide ; 4 « Enregistrer ».
+- **Foyer** : 1 en-tête (titre, nom du foyer, saisi et modifié dans l'application) ; 2 produits basiques ; 3 garde-manger ; 4 enseignes, dans l'ordre où on les parcourt (supprimer une enseigne se confirme dans la page) ; 5 personnes du foyer, lues dans Authelia, et « Se déconnecter ».
 
-**États vides.** Cette semaine sans plat : une ligne et « Ajouter des plats ». Recettes d'un nouveau foyer : une ligne et « Ajouter une recette ». Courses sans plat : une ligne et un lien vers Recettes, les produits récurrents restent. Semaines passées sans semaine finie : une ligne.
+**États vides.** Au menu sans plat : une ligne et « Ajouter des plats » ; les plats cuisinés restent. Recettes d'un nouveau foyer : une ligne et « Ajouter une recette ». Courses vide : une ligne, « Ajouter les basiques » et un lien vers Recettes. Historique sans plat cuisiné : une ligne.
 
 ---
 
@@ -381,6 +411,14 @@ Sur la planche des pistes :
 - **Le tampon rond de « L'imprimé fait maison »** : le tampon rectangulaire de « La boîte à fiches » est gardé.
 - **La pastille calculée à partir du nom** : elle changeait quand on renommait une recette ; elle suit désormais les ingrédients.
 - **« Ma liste »** : le nom actuel des plats choisis, remplacé par « Cette semaine » pour ne pas avoir deux listes à côté de la liste de courses.
+
+Aux wireframes (étape 8) :
+
+- **Les favoris** (l'étoile sur la fiche, le filtre « Favorites » de la bibliothèque) : l'historique et les tampons datés disent assez quelles recettes reviennent.
+- **Les textes d'aide** (« Un par ligne, ou séparés par des virgules. » sous les ingrédients) : l'application doit se comprendre d'elle-même.
+- **Le bouton de l'historique** en haut d'Au menu : « Tout l'historique », sous les derniers plats cuisinés, suffit.
+- **La semaine** (« Cette semaine », « Nouvelle semaine », les semaines passées, le tampon « Sem. du 9 nov. », l'indication de 7 à 10 plats) : remplacée par un menu continu, « Au menu », des plats cuisinés datés au jour et une liste de courses qu'on vide des articles pris après les courses.
+- **La mention « chaque semaine »** à côté d'un produit récurrent : le surligneur jaune marque seul un produit basique.
 
 Sur le prototype de la piste (étape 6, planche https://claude.ai/artifact/9e6iUCBqz1je56St8J5gah) :
 
