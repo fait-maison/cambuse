@@ -1,0 +1,23 @@
+/* ==========================================================================
+   Ambiance : trois encres floues, superposées, avec du grain. Des taches à
+   fond perdu, coupées par les bords de l'écran (un groupe en haut à droite,
+   un autre en bas à gauche), et le halo derrière la fiche ouverte.
+   Elles restent en place ; la liste défile par-dessus. Jamais derrière du
+   texte courant posé sur la table à l'encre pâle.
+   L'écran qui les porte les coupe (overflow: clip) ; elles passent sous tout
+   le reste (z-index: -1 dans le contexte d'empilement de l'écran).
+   ========================================================================== */
+@layer composants {
+  .ambiance {
+    position: absolute;
+    z-index: -1;
+    width: var(--ambiance-taille);
+    height: var(--ambiance-taille);
+    pointer-events: none;
+  }
+  .ambiance[data-lieu="haut"] { top: var(--ambiance-debord); right: var(--ambiance-debord); }
+  .ambiance[data-lieu="bas"] { bottom: var(--ambiance-debord); left: var(--ambiance-debord); }
+  .ambiance svg, .halo svg { width: 100%; height: 100%; overflow: visible; }
+  .ambiance-encres { opacity: var(--opacite-ambiance); }
+  .halo-encres { opacity: var(--opacite-halo); }
+}

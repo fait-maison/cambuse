@@ -1,0 +1,16 @@
+/* Point d'entrée pour l'application : toutes les feuilles, dans l'ordre des couches.
+   Chaque fichier déclare lui-même sa couche (@layer reset, tokens, base, composants, utilitaires). */
+@import url("tokens.css");
+@import url("base.css");
+@import url("composants/icone.css");
+@import url("composants/bouton.css");
+@import url("composants/champ.css");
+@import url("composants/pastille.css");
+@import url("composants/tampon.css");
+@import url("composants/onglet.css");
+@import url("composants/ligne.css");
+@import url("composants/feuille.css");
+@import url("composants/fiche.css");
+@import url("composants/navigation.css");
+@import url("composants/message.css");
+@import url("composants/ambiance.css");

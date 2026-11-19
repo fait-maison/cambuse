@@ -1,0 +1,43 @@
+/* ==========================================================================
+   Tampon : un jour où le plat a été cuisiné (« 12 nov. »), ou « Au menu ».
+   Rectangulaire, encre du tampon, capitales espacées, légèrement penché
+   (les seuls objets penchés), avec le grain d'un tampon encreur.
+   Il se pose avec un petit mouvement, une seule fois (data-nouveau).
+   ========================================================================== */
+@layer composants {
+  .tampon {
+    --_angle: var(--angle-tampon-0);
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    padding: var(--espace-4) var(--espace-8) var(--espace-2);
+    border: var(--trait-tampon) solid currentColor;
+    border-radius: var(--rayon-papier);
+    color: var(--couleur-tampon);
+    font-size: var(--taille-tampon);
+    font-weight: var(--graisse-nom);
+    letter-spacing: var(--interlettrage-tampon);
+    line-height: var(--interligne-serre);
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    rotate: var(--_angle);
+    -webkit-mask-image: var(--grain-tampon);
+    mask-image: var(--grain-tampon);
+  }
+  .tampon[data-angle="1"] { --_angle: var(--angle-tampon-1); }
+  .tampon[data-angle="2"] { --_angle: var(--angle-tampon-2); }
+  .tampon[data-angle="3"] { --_angle: var(--angle-tampon-3); }
+  .tampon[data-angle="4"] { --_angle: var(--angle-tampon-4); }
+  .tampon[data-angle="5"] { --_angle: var(--angle-tampon-5); }
+
+  .tampon[data-taille="petit"] {
+    padding: var(--espace-2) var(--espace-6) 0;
+    font-size: var(--taille-tampon-petit);
+  }
+
+  .tampon[data-nouveau] { animation: vp-tampon-pose var(--duree-tampon) var(--courbe-sortie-expo) both; }
+  @keyframes vp-tampon-pose {
+    from { opacity: 0; scale: var(--mouvement-tampon-echelle); }
+  }
+}

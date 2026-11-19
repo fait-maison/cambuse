@@ -1,0 +1,51 @@
+<meta charset="utf-8">
+<title>Design system Veggie Planner</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/composants/icone.css">
+<link rel="stylesheet" href="styles/composants/bouton.css">
+<link rel="stylesheet" href="styles/composants/champ.css">
+<link rel="stylesheet" href="styles/composants/pastille.css">
+<link rel="stylesheet" href="styles/composants/tampon.css">
+<link rel="stylesheet" href="styles/composants/onglet.css">
+<link rel="stylesheet" href="styles/composants/ligne.css">
+<link rel="stylesheet" href="styles/composants/feuille.css">
+<link rel="stylesheet" href="styles/composants/fiche.css">
+<link rel="stylesheet" href="styles/composants/navigation.css">
+<link rel="stylesheet" href="styles/composants/message.css">
+<link rel="stylesheet" href="styles/composants/ambiance.css">
+<link rel="stylesheet" href="catalogue/catalogue.css">
+
+<div class="cat">
+  <header class="cat-tete">
+    <div class="cat-intro">
+      <p class="cat-sur">Veggie Planner · étape 10 de la refonte, close le 19 novembre 2026</p>
+      <h1>Design system</h1>
+      <p>Les valeurs et les six composants (fiche, feuille, ligne, bouton, champ, navigation) avec leurs parties, dans toutes leurs positions et tous leurs états. La source de vérité du développement : <code>styles/tokens.css</code>, <code>styles/composants/</code>, <code>js/composants.js</code>.</p>
+    </div>
+    <div class="cat-commandes">
+      <div class="cat-commande" role="group" aria-label="Appareil"><span>Appareil</span>
+        <button type="button" class="bouton" data-variante="puce" data-dev="m" aria-pressed="true">Téléphone</button>
+        <button type="button" class="bouton" data-variante="puce" data-dev="d" aria-pressed="false">Ordinateur</button>
+      </div>
+      <div class="cat-commande" role="group" aria-label="Thème"><span>Thème</span>
+        <button type="button" class="bouton" data-variante="puce" data-montrer="deux" aria-pressed="true">Clair et sombre</button>
+        <button type="button" class="bouton" data-variante="puce" data-montrer="clair" aria-pressed="false">Clair</button>
+        <button type="button" class="bouton" data-variante="puce" data-montrer="sombre" aria-pressed="false">Sombre</button>
+      </div>
+    </div>
+  </header>
+  <div class="cat-legende">
+    <span class="cat-statut" data-statut="retenu">Retenu</span><span>décidé : wireframes, étape 6, questions de l'étape 10</span>
+    <span class="cat-statut" data-statut="propose">Proposé</span><span>à valider</span>
+    <span class="cat-statut" data-statut="ajoute">Ajouté par le design system</span><span>absent des wireframes</span>
+  </div>
+  <nav class="cat-sections" aria-label="Sections du catalogue"></nav>
+  <main class="cat-vue" id="cat-vue" aria-live="polite"></main>
+</div>
+
+<script type="module" src="catalogue/catalogue.js"></script>

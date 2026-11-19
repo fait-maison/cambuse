@@ -1,0 +1,93 @@
+/* ==========================================================================
+   Base : remise à zéro, papier de la table, conteneur « ecran », utilitaires.
+   Ne lit que des jetons de rôle.
+   ========================================================================== */
+
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  :where(body, h1, h2, h3, h4, p, ul, ol, li, figure, dl, dd) { margin: 0; }
+  :where(ul, ol)[role="list"], :where(.liste-nue) { list-style: none; padding: 0; }
+  :where(button, input, textarea, select) { font: inherit; color: inherit; }
+  :where(button) { cursor: pointer; background: none; border: 0; padding: 0; }
+  :where(a) { color: inherit; }
+  :where(svg) { display: block; }
+}
+
+@layer base {
+  /* L'écran : le conteneur qui dit téléphone ou ordinateur (60rem et plus). */
+  :where(body, .ecran) {
+    container: ecran / inline-size;
+    isolation: isolate;
+    background: var(--couleur-table);
+    color: var(--couleur-encre);
+    font-family: var(--police);
+    font-size: var(--taille-texte);
+    font-weight: var(--graisse-texte);
+    line-height: var(--interligne-texte);
+    font-optical-sizing: auto;
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :where(h1, h2, h3) { text-wrap: balance; }
+
+  /* Le focus : un anneau d'encre, au clavier seulement */
+  :where(button, a, input, textarea, select, [tabindex]):focus-visible {
+    outline: var(--trait-focus) solid var(--couleur-focus);
+    outline-offset: var(--decalage-focus);
+  }
+  :where(input, textarea):focus-visible { outline: none; }
+
+  ::selection { background: var(--couleur-encre); color: var(--couleur-sur-encre); }
+
+  /* Le titre d'écran : un seul par écran, avec le décalage d'encre */
+  .titre-ecran {
+    font-size: var(--taille-titre);
+    font-weight: var(--graisse-titre);
+    font-stretch: var(--largeur-titre);
+    letter-spacing: var(--interlettrage-titre);
+    line-height: var(--interligne-titre);
+    text-shadow: var(--decalage-titre);
+  }
+  .compteur {
+    font-size: var(--taille-compteur);
+    font-variant-numeric: tabular-nums;
+    color: var(--couleur-encre); /* sur la table : encre pleine */
+  }
+  .etiquette {
+    font-size: var(--taille-etiquette);
+    font-weight: var(--graisse-nom);
+    letter-spacing: var(--interlettrage-etiquette);
+    text-transform: uppercase;
+  }
+
+  @container ecran (width >= 60rem) {
+    .titre-ecran { font-size: var(--taille-titre-ordinateur); }
+  }
+}
+
+@layer utilitaires {
+  /* Texte réservé aux lecteurs d'écran */
+  .masque {
+    position: absolute;
+    width: var(--taille-masque);
+    height: var(--taille-masque);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Un élément propre à un appareil (Retour au téléphone, Fermer à l'ordinateur) */
+  [data-seulement="ordinateur"] { display: none; }
+  @container ecran (width >= 60rem) {
+    [data-seulement="telephone"] { display: none; }
+    [data-seulement="ordinateur"] { display: revert-layer; }
+  }
+
+  /* Au-dessus du bouton principal collé en bas, la liste s'efface et laisse voir la table */
+  .effacement-bas {
+    -webkit-mask-image: linear-gradient(to top, transparent, var(--couleur-encre) var(--effacement-bas));
+    mask-image: linear-gradient(to top, transparent, var(--couleur-encre) var(--effacement-bas));
+  }
+}

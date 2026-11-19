@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Onglet : la forme de l'intercalaire, coins à peine arrondis en haut.
+   Une lettre de la boîte, une enseigne et son nombre d'articles, « À répartir ».
+   Les teintes distinguent sans coder ; une enseigne garde toujours la sienne.
+   Au téléphone, l'onglet actif prend le papier de la feuille qu'il ouvre.
+   ========================================================================== */
+@layer composants {
+  .onglet {
+    --_teinte: var(--couleur-fiche);
+    --_texte: var(--couleur-encre);
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--espace-6);
+    align-self: flex-start;
+    padding: var(--espace-6) var(--espace-12) var(--espace-4);
+    border-radius: var(--rayon-onglet);
+    background: var(--_teinte);
+    color: var(--_texte);
+    font-size: var(--taille-onglet);
+    font-weight: var(--graisse-forte);
+    font-stretch: var(--largeur-nom);
+    line-height: var(--interligne-serre);
+    white-space: nowrap;
+  }
+  .onglet[data-teinte="1"] { --_teinte: var(--couleur-onglet-1); --_texte: var(--couleur-sur-onglet); }
+  .onglet[data-teinte="2"] { --_teinte: var(--couleur-onglet-2); --_texte: var(--couleur-sur-onglet); }
+  .onglet[data-teinte="3"] { --_teinte: var(--couleur-onglet-3); --_texte: var(--couleur-sur-onglet); }
+  /* Le nombre garde l'encre du libellé : une encre pâle ne tiendrait pas 4,5:1 sur une teinte */
+  .onglet-compte { font-weight: var(--graisse-texte); font-variant-numeric: tabular-nums; }
+
+  .onglet[data-forme="lettre"] {
+    min-height: var(--hauteur-onglet-lettre);
+    align-items: center;
+    font-weight: var(--graisse-titre);
+    font-stretch: var(--largeur-titre);
+  }
+  .onglet[data-forme="repartir"] {
+    --_teinte: var(--couleur-fiche);
+    border: var(--trait-pointille) dashed var(--couleur-contour);
+    border-bottom: 0;
+  }
+
+  /* La rangée d'onglets des enseignes, au téléphone : elle défile de côté */
+  .onglets {
+    display: flex;
+    gap: var(--espace-4);
+    overflow-x: auto;
+    padding-inline: var(--gouttiere);
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .onglets::-webkit-scrollbar { display: none; }
+  .onglets .onglet {
+    flex: none;
+    align-items: center;
+    min-height: var(--hauteur-onglet);
+    padding-block: 0;
+    font-weight: var(--graisse-moyenne);
+    transition: background-color var(--duree-instant) var(--courbe-sortie-quart);
+  }
+  .onglets .onglet:where(:hover, [data-apercu="survol"]):not([aria-selected="true"]) {
+    background-image: linear-gradient(var(--couleur-trou), var(--couleur-trou));
+  }
+  .onglets .onglet[aria-selected="true"] { --_teinte: var(--couleur-fiche); --_texte: var(--couleur-encre); font-weight: var(--graisse-forte); }
+  .onglet[data-apercu="focus"] { outline: var(--trait-focus) solid var(--couleur-focus); outline-offset: calc(var(--trait-focus) * -1); }
+  .onglets .onglet:focus-visible { outline-offset: calc(var(--trait-focus) * -1); }
+}

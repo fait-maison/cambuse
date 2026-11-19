@@ -1,0 +1,610 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-19T16:51:45.601Z",
+  "title": "Design System: Veggie Planner",
+  "extensions": {
+    "colorMeta": {
+      "encre": {
+        "role": "primary",
+        "displayName": "Encre bleue",
+        "canonical": "oklch(39.5% 0.159 269.1)",
+        "tonalRamp": [
+          "#050A1C",
+          "#172247",
+          "#2D3D77",
+          "#435BAB",
+          "#5D7AE0",
+          "#85A1F5",
+          "#AFC7FF",
+          "#DCEEFF"
+        ]
+      },
+      "encre-pale": {
+        "role": "primary",
+        "displayName": "Encre pâle",
+        "canonical": "oklch(51.4% 0.098 274.0)",
+        "tonalRamp": [
+          "#080A15",
+          "#1F233A",
+          "#383F63",
+          "#535D8F",
+          "#707EBC",
+          "#96A2D6",
+          "#BDC7F1",
+          "#E6EDFF"
+        ]
+      },
+      "orange": {
+        "role": "secondary",
+        "displayName": "Orange risographie",
+        "canonical": "oklch(70.5% 0.193 40.7)",
+        "tonalRamp": [
+          "#1B0300",
+          "#451100",
+          "#742300",
+          "#A73600",
+          "#DB4C00",
+          "#F48054",
+          "#FFAF8E",
+          "#FFDDC6"
+        ]
+      },
+      "jaune": {
+        "role": "secondary",
+        "displayName": "Jaune risographie",
+        "canonical": "oklch(87.7% 0.174 92.5)",
+        "tonalRamp": [
+          "#120A00",
+          "#322300",
+          "#573E00",
+          "#7E5C00",
+          "#A77C00",
+          "#C4A221",
+          "#E1C876",
+          "#FFEEB7"
+        ]
+      },
+      "rose": {
+        "role": "secondary",
+        "displayName": "Rose risographie",
+        "canonical": "oklch(80.4% 0.126 355.8)",
+        "tonalRamp": [
+          "#15060C",
+          "#3A1926",
+          "#622E43",
+          "#8E4663",
+          "#BB6085",
+          "#D78AA7",
+          "#F3B5CB",
+          "#FFE1F0"
+        ]
+      },
+      "rouge": {
+        "role": "secondary",
+        "displayName": "Rouge risographie",
+        "canonical": "oklch(65.7% 0.196 18.8)",
+        "tonalRamp": [
+          "#1B0204",
+          "#460C14",
+          "#761B27",
+          "#A92C3B",
+          "#DE4052",
+          "#F7787E",
+          "#FFA9AB",
+          "#FFD9D9"
+        ]
+      },
+      "bleu-pastille": {
+        "role": "secondary",
+        "displayName": "Bleu de pastille",
+        "canonical": "oklch(46.7% 0.134 264.0)",
+        "tonalRamp": [
+          "#050B19",
+          "#162442",
+          "#2A406F",
+          "#415F9F",
+          "#597FD1",
+          "#83A4E8",
+          "#AEC9FF",
+          "#DCEFFF"
+        ]
+      },
+      "vert-pastille": {
+        "role": "secondary",
+        "displayName": "Vert de pastille",
+        "canonical": "oklch(64.5% 0.164 153.6)",
+        "tonalRamp": [
+          "#001004",
+          "#002F13",
+          "#005126",
+          "#00763B",
+          "#009D52",
+          "#5ABD7E",
+          "#95DDAB",
+          "#CCFDDA"
+        ]
+      },
+      "tampon": {
+        "role": "tertiary",
+        "displayName": "Encre du tampon",
+        "canonical": "oklch(54.8% 0.175 20.1)",
+        "tonalRamp": [
+          "#1A0304",
+          "#431115",
+          "#712328",
+          "#A3363E",
+          "#D64C55",
+          "#F07E80",
+          "#FFADAC",
+          "#FFDCDA"
+        ]
+      },
+      "table": {
+        "role": "neutral",
+        "displayName": "Table, papier à peine soutenu",
+        "canonical": "oklch(94.8% 0.007 97.4)",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#252523",
+          "#42423F",
+          "#62615E",
+          "#83827E",
+          "#A6A5A1",
+          "#CAC9C6",
+          "#EFEEEC"
+        ]
+      },
+      "fiche": {
+        "role": "neutral",
+        "displayName": "Fiche, le papier le plus clair",
+        "canonical": "oklch(98.5% 0.004 91.4)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252524",
+          "#424240",
+          "#62615F",
+          "#838280",
+          "#A6A5A3",
+          "#CAC9C7",
+          "#EFEEED"
+        ]
+      },
+      "erreur": {
+        "role": "tertiary",
+        "displayName": "Bordeaux d'erreur",
+        "canonical": "oklch(43.2% 0.151 359.3)",
+        "tonalRamp": [
+          "#17040B",
+          "#3E1524",
+          "#682941",
+          "#973E5F",
+          "#C65680",
+          "#E284A3",
+          "#FBB0C7",
+          "#FFDEED"
+        ]
+      },
+      "avertissement": {
+        "role": "tertiary",
+        "displayName": "Ocre d'avertissement",
+        "canonical": "oklch(47.1% 0.099 76.3)",
+        "tonalRamp": [
+          "#110A02",
+          "#31220A",
+          "#553D18",
+          "#7B5A26",
+          "#A37A38",
+          "#C19F6C",
+          "#E0C59E",
+          "#FFEBD1"
+        ]
+      },
+      "confirmation": {
+        "role": "tertiary",
+        "displayName": "Vert sapin de confirmation",
+        "canonical": "oklch(47.4% 0.085 167.2)",
+        "tonalRamp": [
+          "#030E09",
+          "#112B21",
+          "#224B3C",
+          "#356E59",
+          "#4B9278",
+          "#7BB39C",
+          "#AAD4C2",
+          "#D9F7EA"
+        ]
+      },
+      "table-nuit": {
+        "role": "neutral",
+        "displayName": "Table de nuit",
+        "canonical": "oklch(20.9% 0.040 278.1)",
+        "tonalRamp": [
+          "#0A0B0F",
+          "#23242E",
+          "#3F414F",
+          "#5D6074",
+          "#7C809A",
+          "#A0A4B9",
+          "#C5C8D9",
+          "#ECEEFA"
+        ]
+      },
+      "fiche-nuit": {
+        "role": "neutral",
+        "displayName": "Fiche de nuit",
+        "canonical": "oklch(26.5% 0.056 276.1)",
+        "tonalRamp": [
+          "#090B11",
+          "#222431",
+          "#3D4155",
+          "#5A5F7C",
+          "#7980A4",
+          "#9DA3C2",
+          "#C3C8E0",
+          "#EAEEFF"
+        ]
+      },
+      "fiche-levee-nuit": {
+        "role": "neutral",
+        "displayName": "Fiche levée de nuit",
+        "canonical": "oklch(29.9% 0.062 276.9)",
+        "tonalRamp": [
+          "#090B12",
+          "#222432",
+          "#3C4057",
+          "#5A5F7E",
+          "#797FA7",
+          "#9DA3C4",
+          "#C2C8E2",
+          "#EAEDFF"
+        ]
+      },
+      "encre-nuit": {
+        "role": "primary",
+        "displayName": "Encre claire de nuit",
+        "canonical": "oklch(91.5% 0.041 278.1)",
+        "tonalRamp": [
+          "#0A0B10",
+          "#23242E",
+          "#3E4150",
+          "#5C6075",
+          "#7C809B",
+          "#A0A3BA",
+          "#C5C8DA",
+          "#EBEEFA"
+        ]
+      },
+      "encre-pale-nuit": {
+        "role": "primary",
+        "displayName": "Encre pâle de nuit",
+        "canonical": "oklch(75.3% 0.064 276.7)",
+        "tonalRamp": [
+          "#090B12",
+          "#212433",
+          "#3C4058",
+          "#595F7F",
+          "#787FA8",
+          "#9CA3C6",
+          "#C2C7E3",
+          "#E9EDFF"
+        ]
+      },
+      "tampon-nuit": {
+        "role": "tertiary",
+        "displayName": "Tampon de nuit",
+        "canonical": "oklch(74.2% 0.158 16.0)",
+        "tonalRamp": [
+          "#190406",
+          "#411419",
+          "#6D272F",
+          "#9D3C47",
+          "#CF5362",
+          "#E9828A",
+          "#FFB0B4",
+          "#FFDDDF"
+        ]
+      },
+      "erreur-nuit": {
+        "role": "tertiary",
+        "displayName": "Orchidée d'erreur",
+        "canonical": "oklch(80.4% 0.115 337.1)",
+        "tonalRamp": [
+          "#130710",
+          "#341B2E",
+          "#5A3250",
+          "#834B75",
+          "#AD669B",
+          "#CB8FBA",
+          "#E8B8DA",
+          "#FFE3FA"
+        ]
+      },
+      "avertissement-nuit": {
+        "role": "tertiary",
+        "displayName": "Ocre clair",
+        "canonical": "oklch(80.9% 0.115 79.7)",
+        "tonalRamp": [
+          "#110A01",
+          "#322203",
+          "#563D09",
+          "#7D5A12",
+          "#A67921",
+          "#C49F60",
+          "#E2C596",
+          "#FFECCB"
+        ]
+      },
+      "confirmation-nuit": {
+        "role": "tertiary",
+        "displayName": "Vert d'eau",
+        "canonical": "oklch(81.0% 0.103 163.1)",
+        "tonalRamp": [
+          "#020E08",
+          "#0C2C1F",
+          "#1B4D38",
+          "#2B7053",
+          "#3E9571",
+          "#73B696",
+          "#A5D6BE",
+          "#D6F8E6"
+        ]
+      },
+      "surligneur": {
+        "role": "tertiary",
+        "displayName": "Surligneur jaune (45 % ; 16 % en sombre)",
+        "canonical": "color-mix(in srgb, #FFD21F 45%, transparent)"
+      },
+      "surligneur-nuit": {
+        "role": "tertiary",
+        "displayName": "Surligneur de nuit",
+        "canonical": "color-mix(in srgb, #FFD21F 16%, transparent)"
+      }
+    },
+    "typographyMeta": {
+      "titre-ecran": {
+        "displayName": "Titre d'écran",
+        "purpose": "Le nom de l'écran, un seul par écran, avec le décalage d'encre rose."
+      },
+      "titre-ecran-ordinateur": {
+        "displayName": "Titre d'écran (ordinateur)",
+        "purpose": "Le même à partir de 60rem de large."
+      },
+      "recette-ouverte": {
+        "displayName": "Nom de la recette ouverte",
+        "purpose": "Le registre du titre, sur la fiche ouverte ; 2,25rem à l'ordinateur."
+      },
+      "nom-en-liste": {
+        "displayName": "Nom de recette en liste",
+        "purpose": "Fiches rangées et posées, deux lignes au plus."
+      },
+      "article": {
+        "displayName": "Article de courses",
+        "purpose": "À bout de bras en magasin ; 1rem à l'ordinateur."
+      },
+      "texte": {
+        "displayName": "Texte",
+        "purpose": "Ingrédients, messages."
+      },
+      "ligne-pale": {
+        "displayName": "Ligne pâle",
+        "purpose": "Dernière fois cuisinée, à l'encre pâle sur le papier."
+      },
+      "etiquette": {
+        "displayName": "Étiquette",
+        "purpose": "En-têtes de section, en capitales espacées."
+      },
+      "tampon": {
+        "displayName": "Lettrage de tampon",
+        "purpose": "Dates et « Au menu », en capitales espacées."
+      }
+    },
+    "shadows": [
+      {
+        "name": "table",
+        "value": "none",
+        "purpose": "La table n'a pas d'ombre."
+      },
+      {
+        "name": "papier-pose",
+        "value": "0 1px 1px color-mix(in srgb, #26399A 9%, transparent), 0 3px 8px -2px color-mix(in srgb, #26399A 13%, transparent)",
+        "purpose": "Fiches rangées et posées, feuilles."
+      },
+      {
+        "name": "feuille-levee",
+        "value": "0 2px 3px color-mix(in srgb, #26399A 10%, transparent), 0 20px 40px -10px color-mix(in srgb, #26399A 28%, transparent)",
+        "purpose": "La fiche ouverte, une ligne qu'on déplace. En sombre, l'ombre devient nuit profonde (#05060F) et la fiche s'éclaircit."
+      }
+    ],
+    "motion": [
+      {
+        "name": "instant",
+        "value": "100ms cubic-bezier(0.25, 1, 0.5, 1)",
+        "purpose": "Survol, appui : la couleur seule."
+      },
+      {
+        "name": "confirmation",
+        "value": "120ms cubic-bezier(0.25, 1, 0.5, 1)",
+        "purpose": "La confirmation en place, en fondu croisé."
+      },
+      {
+        "name": "bandeau",
+        "value": "160ms cubic-bezier(0.25, 1, 0.5, 1)",
+        "purpose": "Le bandeau bref monte de 8px ; il reste 4s."
+      },
+      {
+        "name": "trait",
+        "value": "180ms cubic-bezier(0.25, 1, 0.5, 1)",
+        "purpose": "Le trait qui barre, de gauche à droite."
+      },
+      {
+        "name": "tampon",
+        "value": "200ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Le tampon se pose : échelle 1,12 → 1, une seule fois."
+      },
+      {
+        "name": "fiche-sortie",
+        "value": "240ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "La fiche sort de la boîte : monte de 24px (12px à l'ordinateur)."
+      },
+      {
+        "name": "fiche-retour",
+        "value": "180ms cubic-bezier(0.5, 0, 0.75, 0)",
+        "purpose": "La fiche y retourne, plus vite."
+      },
+      {
+        "name": "reduction",
+        "value": "0ms",
+        "purpose": "Moins d'animations : toutes les durées à 0, tout change d'un coup."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "ordinateur",
+        "value": "60rem (requête de conteneur « ecran »)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Bouton principal",
+      "kind": "button",
+      "refersTo": "bouton-principal",
+      "description": "Plein, à l'encre, en pilule ; un seul par écran.",
+      "html": "<button class=\"ds-bouton-principal\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg>Ajouter des plats</button>",
+      "css": ".ds-bouton-principal{font-family: var(--police, 'Bricolage Grotesque', system-ui, sans-serif);display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 24px;border:1.5px solid #26399A;border-radius:999px;background:#26399A;color:#FBFAF7;font-size:16px;font-weight:600;cursor:pointer;transition:background-color 100ms cubic-bezier(.25,1,.5,1)}.ds-bouton-principal:hover{background:color-mix(in srgb,#26399A 86%,#FBFAF7)}.ds-bouton-principal:active{translate:0 1px}.ds-bouton-principal:focus-visible{outline:2.5px solid #26399A;outline-offset:3px}"
+    },
+    {
+      "name": "Bouton secondaire",
+      "kind": "button",
+      "refersTo": "bouton-secondaire",
+      "description": "Contour à l'encre, sur papier.",
+      "html": "<button class=\"ds-bouton-secondaire\">Retirer du menu</button>",
+      "css": ".ds-bouton-secondaire{font-family: var(--police, 'Bricolage Grotesque', system-ui, sans-serif);min-height:48px;padding:0 20px;border:1.5px solid #26399A;border-radius:999px;background:#FBFAF7;color:#26399A;font-size:16px;font-weight:600;cursor:pointer}.ds-bouton-secondaire:hover{background:color-mix(in srgb,#26399A 5%,#FBFAF7)}.ds-bouton-secondaire:focus-visible{outline:2.5px solid #26399A;outline-offset:3px}"
+    },
+    {
+      "name": "Bouton à icône seule",
+      "kind": "button",
+      "refersTo": "bouton-icone",
+      "description": "Rond, libellé accessible ; « + » devient « ✓ » plein au menu.",
+      "html": "<button class=\"ds-bouton-icone\" aria-label=\"Ajouter au menu\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg></button>",
+      "css": ".ds-bouton-icone{display:grid;place-items:center;width:44px;height:44px;border:1.5px solid color-mix(in srgb,#26399A 42%,transparent);border-radius:50%;background:#FBFAF7;color:#26399A;cursor:pointer}.ds-bouton-icone:hover{background:color-mix(in srgb,#26399A 5%,#FBFAF7)}.ds-bouton-icone:focus-visible{outline:2.5px solid #26399A;outline-offset:3px}"
+    },
+    {
+      "name": "Champ de recherche",
+      "kind": "input",
+      "refersTo": "champ",
+      "description": "Papier de la fiche, contour à l'encre, en pilule ; aucun texte d'aide.",
+      "html": "<label class=\"ds-champ\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\"><circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M16 16l4 4\"/></svg><input placeholder=\"Nom ou ingrédient\" aria-label=\"Chercher une recette\"></label>",
+      "css": ".ds-champ{font-family: var(--police, 'Bricolage Grotesque', system-ui, sans-serif);display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border:1.5px solid color-mix(in srgb,#26399A 42%,transparent);border-radius:999px;background:#FBFAF7;color:#26399A}.ds-champ:focus-within{border-color:#26399A;outline:2.5px solid #26399A;outline-offset:3px}.ds-champ input{flex:1;border:0;background:none;font:inherit;font-size:16px;color:#26399A;outline:none}.ds-champ input::placeholder{color:#56629F}"
+    },
+    {
+      "name": "Fiche rangée",
+      "kind": "card",
+      "refersTo": "fiche-rangee",
+      "description": "Une recette dans la boîte : pastille, nom, ligne pâle, tampon « Au menu ».",
+      "html": "<article class=\"ds-fiche\"><span class=\"ds-pastille\"></span><div><h3>bo bun tofu</h3><p><span class=\"ds-tampon\">Au menu</span> Cuisinée le 26 oct.</p></div></article>",
+      "css": ".ds-fiche{font-family: var(--police, 'Bricolage Grotesque', system-ui, sans-serif);display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 12px;background:#FBFAF7;color:#26399A;border-radius:2px;box-shadow:0 1px 1px color-mix(in srgb,#26399A 9%,transparent),0 3px 8px -2px color-mix(in srgb,#26399A 13%,transparent)}.ds-fiche:hover{background:color-mix(in srgb,#26399A 5%,#FBFAF7)}.ds-fiche h3{margin:0;font-size:17px;font-weight:700;font-stretch:90%}.ds-fiche p{margin:2px 0 0;display:flex;gap:8px;align-items:center;font-size:13.5px;color:#56629F}.ds-pastille{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 60% 60%,#FFD21F 0 30%,transparent 31%),#FF9CC2;filter:blur(2px)}.ds-tampon{display:inline-block;padding:2px 6px 0;border:1.5px solid #C23744;border-radius:2px;color:#C23744;font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;rotate:2deg}"
+    },
+    {
+      "name": "Ligne d'article",
+      "kind": "custom",
+      "refersTo": "ligne-article",
+      "description": "Toute la ligne se touche ; pris : barré d'un trait de stylo, à l'encre pâle ; basique : surligné.",
+      "html": "<ul class=\"ds-feuille\"><li><label><input type=\"checkbox\">carottes</label></li><li class=\"ds-basique\"><label><input type=\"checkbox\"><span>yaourts nature</span></label></li><li><label><input type=\"checkbox\" checked><s>oignons</s></label></li></ul>",
+      "css": ".ds-feuille{font-family: var(--police, 'Bricolage Grotesque', system-ui, sans-serif);list-style:none;margin:0;padding:0;background:#FBFAF7;color:#26399A;border-radius:2px}.ds-feuille li{border-bottom:1px solid color-mix(in srgb,#26399A 18%,transparent)}.ds-feuille label{display:flex;align-items:center;min-height:48px;padding:0 14px;font-size:18px;cursor:pointer}.ds-feuille label:hover{background:color-mix(in srgb,#26399A 5%,#FBFAF7)}.ds-feuille input{position:absolute;opacity:0}.ds-feuille s{color:#56629F;text-decoration-color:#26399A;text-decoration-thickness:2px}.ds-basique span{background:linear-gradient(100deg,transparent 1%,color-mix(in srgb,#FFD21F 45%,transparent) 2% 97%,transparent 98%);padding:0 4px}"
+    },
+    {
+      "name": "Onglet d'enseigne",
+      "kind": "chip",
+      "refersTo": "onglet",
+      "description": "La forme de l'intercalaire ; une encre d'ambiance pleine par enseigne, texte à l'encre de nuit ; le papier quand il est actif.",
+      "html": "<div class=\"ds-onglets\"><span class=\"ds-onglet ds-actif\">Maraîcher Wazemmes 12</span><span class=\"ds-onglet\">Parents Primeurs 6</span></div>",
+      "css": ".ds-onglets{font-family: var(--police, 'Bricolage Grotesque', system-ui, sans-serif);display:flex;gap:4px}.ds-onglet{padding:12px 12px 10px;border-radius:4px 4px 0 0;background:#FFD21F;color:#14162A;font-size:14px;font-weight:600;font-stretch:90%}.ds-onglet.ds-actif{background:#FBFAF7;color:#26399A;font-weight:750}"
+    },
+    {
+      "name": "Navigation (téléphone)",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Quatre onglets en bas ; à l'ordinateur, une barre fine en haut.",
+      "html": "<nav class=\"ds-nav\"><a aria-current=\"page\">Au menu</a><a>Courses</a><a>Recettes</a><a>Foyer</a></nav>",
+      "css": ".ds-nav{font-family: var(--police, 'Bricolage Grotesque', system-ui, sans-serif);display:grid;grid-template-columns:repeat(4,1fr);background:#FBFAF7;border-top:1px solid color-mix(in srgb,#26399A 42%,transparent)}.ds-nav a{display:flex;justify-content:center;align-items:center;min-height:49px;font-size:12px;font-weight:600;color:#56629F;text-decoration:none}.ds-nav a:hover{color:#26399A}.ds-nav a[aria-current]{color:#26399A;font-weight:750}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La boîte à fiches",
+    "overview": "Veggie Planner est la boîte à fiches de la cuisine. Chaque recette est une fiche : un nom et ses ingrédients, sans place pour plus. Le papier est le support, la couleur est de l'encre posée dessus : texte à l'encre bleue, une tache d'encre par recette, des encres de risographie floues et granuleuses en marge. La main se voit dans les gestes (surligner, barrer, tamponner), jamais dans une police manuscrite. Un outil d'abord : la navigation et les contrôles restent standard.",
+    "keyCharacteristics": [
+      "Clair d'abord ; mode sombre « Nuit bleutée »",
+      "Flou pour l'ambiance, aplat doux pour les objets",
+      "À fond perdu",
+      "Une pastille par recette",
+      "Rangé dans la boîte, posé sur la table",
+      "Une seule famille de caractères, Bricolage Grotesque",
+      "Le texte à l'encre de couleur",
+      "Le papier net, les contrôles ronds",
+      "Les gestes signature : l'onglet, le tampon daté, le surligneur, le trait qui barre"
+    ],
+    "rules": [
+      {
+        "name": "La règle de l'encre",
+        "body": "Le texte est imprimé à l'encre : jamais noir pur, jamais gris neutre. Le texte secondaire est la même encre, éclaircie.",
+        "section": "colors"
+      },
+      {
+        "name": "L'encre pâle reste sur le papier",
+        "body": "Sur la table, où se posent les taches, le texte secondaire est à l'encre pleine.",
+        "section": "colors"
+      },
+      {
+        "name": "La règle du flou",
+        "body": "La couleur qui fait l'atmosphère a des bords flous et du grain ; un aplat vif ne sert jamais de fond.",
+        "section": "colors"
+      },
+      {
+        "name": "La règle des trois encres",
+        "body": "Hors pastilles, un écran n'imprime pas plus de trois encres d'ambiance à la fois.",
+        "section": "colors"
+      },
+      {
+        "name": "La règle du décalage",
+        "body": "Le décalage d'encre rose est réservé au titre d'écran et au nom de la recette ouverte.",
+        "section": "typography"
+      },
+      {
+        "name": "La règle de la main",
+        "body": "La main se voit dans les gestes, pas dans une police manuscrite ni dans une machine à écrire.",
+        "section": "typography"
+      },
+      {
+        "name": "La règle du papier posé",
+        "body": "Seuls les objets de papier ont une ombre.",
+        "section": "elevation"
+      },
+      {
+        "name": "La règle de la feuille levée",
+        "body": "Une ombre marquée n'appartient qu'à ce qu'on tient en main.",
+        "section": "elevation"
+      },
+      {
+        "name": "La règle du papier coupé",
+        "body": "Le papier a des coins nets (2px) ; ce qu'on touche est rond.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do réduire une recette à son nom, ses ingrédients et ses tampons datés.",
+      "Do calculer une pastille tache d'encre par recette à partir de ses ingrédients, la même partout.",
+      "Do imprimer le texte à l'encre de couleur, l'encre pâle pour le secondaire.",
+      "Do montrer chaque état par un geste et une forme, pas par la couleur seule.",
+      "Do viser WCAG 2.1 AA."
+    ],
+    "donts": [
+      "Don't utiliser de photo, d'illustration de plat ni d'emoji, nulle part.",
+      "Don't attacher un plat à un jour.",
+      "Don't poser un aplat de couleur vive en fond.",
+      "Don't imiter le papier : texture de carton, coins cornés, ombres réalistes.",
+      "Don't utiliser de police manuscrite, de machine à écrire ou de chasse fixe.",
+      "Don't utiliser d'ombre dure décalée, de verre dépoli, de texte en dégradé ni de bordure de couleur sur le côté d'une carte."
+    ]
+  }
+}

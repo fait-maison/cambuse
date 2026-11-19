@@ -1,0 +1,327 @@
+/* ==========================================================================
+   Veggie Planner : jetons du design system (étape 10)
+   --------------------------------------------------------------------------
+   Le SEUL fichier où s'écrit une valeur : couleurs, polices, tailles, espaces,
+   formes, matière, mouvement. Les autres feuilles ne lisent que des jetons
+   de rôle (outils/verifier-jetons.mjs le vérifie).
+
+   - Palette « Imprimé » (clair) et « Nuit bleutée » (sombre) : valeurs brutes,
+     préfixées --palette-, à ne pas lire dans un composant.
+   - Rôles de couleur : --couleur-…, chacun écrit avec light-dark(). Le thème
+     suit color-scheme : le réglage de l'appareil par défaut, ou celui d'un
+     ancêtre (color-scheme: light | dark).
+   - Le téléphone et l'ordinateur : les composants choisissent entre deux
+     jetons (…-ordinateur) avec @container ecran (width >= 60rem).
+   - Exception assumée : le flou et le grain des taches d'encre sont des
+     filtres SVG (js/composants.js, MATIERE) ; CSS ne sait pas les écrire.
+   ========================================================================== */
+
+@layer reset, tokens, base, composants, utilitaires;
+
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    /* ---------------------------------------------------------------- */
+    /* Palette « Imprimé » (clair)                                       */
+    /* ---------------------------------------------------------------- */
+    --palette-encre: #26399A;
+    --palette-encre-pale: #56629F;
+    --palette-table: #EFEEE9;
+    --palette-fiche: #FBFAF7;
+    --palette-tampon: #C23744;
+    --palette-orange: #FF6C2F;
+    --palette-jaune: #FFD21F;
+    --palette-rose: #FF9CC2;
+    --palette-rouge: #F15060;
+    --palette-bleu: #3255A4;
+    --palette-vert: #00A95C;
+    --palette-erreur: #8C1D4E;
+    --palette-avertissement: #7A5200;
+    --palette-confirmation: #1E6B52;
+
+    /* Palette « Nuit bleutée » (sombre), tirée de la claire */
+    --palette-nuit-table: #14162A;
+    --palette-nuit-fiche: #1E2240;
+    --palette-nuit-fiche-levee: #262A4C;
+    --palette-nuit-encre: #DCE1FF;
+    --palette-nuit-encre-pale: #A4ACD8;
+    --palette-nuit-tampon: #FF7D89;
+    --palette-nuit-erreur: #EFA2DA;
+    --palette-nuit-avertissement: #E8B865;
+    --palette-nuit-confirmation: #7FD6AE;
+    --palette-nuit-ombre: #05060F;
+
+    /* ---------------------------------------------------------------- */
+    /* Rôles de couleur                                                  */
+    /* ---------------------------------------------------------------- */
+    /* Papier */
+    --couleur-table: light-dark(var(--palette-table), var(--palette-nuit-table));
+    --couleur-fiche: light-dark(var(--palette-fiche), var(--palette-nuit-fiche));
+    --couleur-fiche-levee: light-dark(var(--palette-fiche), var(--palette-nuit-fiche-levee));
+
+    /* Encre : le texte, les icônes, les traits */
+    --couleur-encre: light-dark(var(--palette-encre), var(--palette-nuit-encre));
+    --couleur-encre-pale: light-dark(var(--palette-encre-pale), var(--palette-nuit-encre-pale));
+    --couleur-sur-encre: light-dark(var(--palette-fiche), var(--palette-nuit-fiche));
+    --couleur-filet: light-dark(color-mix(in srgb, var(--palette-encre) 18%, transparent), color-mix(in srgb, var(--palette-nuit-encre) 18%, transparent));
+    --couleur-contour: light-dark(color-mix(in srgb, var(--palette-encre) 42%, transparent), color-mix(in srgb, var(--palette-nuit-encre) 42%, transparent));
+    --couleur-focus: light-dark(var(--palette-encre), var(--palette-nuit-encre));
+
+    /* Interaction : survol, appui, désactivé (l'encre mêlée au papier, jamais un gris) */
+    --couleur-survol: light-dark(color-mix(in srgb, var(--palette-encre) 5%, var(--palette-fiche)), color-mix(in srgb, var(--palette-nuit-encre) 7%, var(--palette-nuit-fiche)));
+    --couleur-appui: light-dark(color-mix(in srgb, var(--palette-encre) 11%, var(--palette-fiche)), color-mix(in srgb, var(--palette-nuit-encre) 14%, var(--palette-nuit-fiche)));
+    --couleur-principal-survol: light-dark(color-mix(in srgb, var(--palette-encre) 86%, var(--palette-fiche)), color-mix(in srgb, var(--palette-nuit-encre) 86%, var(--palette-nuit-fiche)));
+    --couleur-principal-appui: light-dark(color-mix(in srgb, var(--palette-encre) 78%, var(--palette-nuit-table)), color-mix(in srgb, var(--palette-nuit-encre) 76%, var(--palette-nuit-table)));
+    --couleur-desactive-fond: light-dark(color-mix(in srgb, var(--palette-encre) 10%, var(--palette-fiche)), color-mix(in srgb, var(--palette-nuit-encre) 12%, var(--palette-nuit-fiche)));
+    --couleur-desactive-texte: light-dark(color-mix(in srgb, var(--palette-encre) 45%, var(--palette-fiche)), color-mix(in srgb, var(--palette-nuit-encre) 45%, var(--palette-nuit-fiche)));
+    --couleur-squelette: light-dark(color-mix(in srgb, var(--palette-encre) 9%, var(--palette-fiche)), color-mix(in srgb, var(--palette-nuit-encre) 10%, var(--palette-nuit-fiche)));
+    --couleur-trou: light-dark(color-mix(in srgb, var(--palette-encre) 7%, transparent), color-mix(in srgb, var(--palette-nuit-encre) 9%, transparent));
+
+    /* Encres de marque */
+    --couleur-tampon: light-dark(var(--palette-tampon), var(--palette-nuit-tampon));
+    --couleur-surligneur: light-dark(color-mix(in srgb, var(--palette-jaune) 45%, transparent), color-mix(in srgb, var(--palette-jaune) 16%, transparent));
+    --couleur-decalage: light-dark(var(--palette-rose), color-mix(in srgb, var(--palette-rose) 55%, transparent));
+
+    /* Intercalaires et onglets : les encres d'ambiance, pleines, dans les deux modes.
+       Le texte y est à l'encre de nuit : l'encre bleue ne garde que 3,5:1 sur l'orange. */
+    --couleur-onglet-1: light-dark(var(--palette-orange), var(--palette-orange));
+    --couleur-onglet-2: light-dark(var(--palette-jaune), var(--palette-jaune));
+    --couleur-onglet-3: light-dark(var(--palette-rose), var(--palette-rose));
+    --couleur-sur-onglet: light-dark(var(--palette-nuit-table), var(--palette-nuit-table));
+
+    /* Encres des pastilles : les mêmes dans les deux modes */
+    --couleur-pastille-orange: light-dark(var(--palette-orange), var(--palette-orange));
+    --couleur-pastille-jaune: light-dark(var(--palette-jaune), var(--palette-jaune));
+    --couleur-pastille-rose: light-dark(var(--palette-rose), var(--palette-rose));
+    --couleur-pastille-rouge: light-dark(var(--palette-rouge), var(--palette-rouge));
+    --couleur-pastille-bleu: light-dark(var(--palette-bleu), var(--palette-bleu));
+    --couleur-pastille-vert: light-dark(var(--palette-vert), var(--palette-vert));
+
+    /* Encres d'ambiance (taches à fond perdu, halo) : à moitié d'intensité en sombre */
+    --couleur-ambiance-orange: light-dark(var(--palette-orange), color-mix(in srgb, var(--palette-orange) 50%, transparent));
+    --couleur-ambiance-jaune: light-dark(var(--palette-jaune), color-mix(in srgb, var(--palette-jaune) 50%, transparent));
+    --couleur-ambiance-rose: light-dark(var(--palette-rose), color-mix(in srgb, var(--palette-rose) 50%, transparent));
+    --couleur-ambiance-rouge: light-dark(var(--palette-rouge), color-mix(in srgb, var(--palette-rouge) 50%, transparent));
+    --couleur-ambiance-bleu: light-dark(var(--palette-bleu), color-mix(in srgb, var(--palette-bleu) 50%, transparent));
+    --couleur-ambiance-vert: light-dark(var(--palette-vert), color-mix(in srgb, var(--palette-vert) 50%, transparent));
+
+    /* États : jamais seuls (icône, contour, texte) */
+    --couleur-erreur: light-dark(var(--palette-erreur), var(--palette-nuit-erreur));
+    --couleur-avertissement: light-dark(var(--palette-avertissement), var(--palette-nuit-avertissement));
+    --couleur-confirmation: light-dark(var(--palette-confirmation), var(--palette-nuit-confirmation));
+
+    /* Ombres : teintées d'encre en clair, nuit profonde en sombre */
+    --couleur-ombre-proche: light-dark(color-mix(in srgb, var(--palette-encre) 9%, transparent), color-mix(in srgb, var(--palette-nuit-ombre) 45%, transparent));
+    --couleur-ombre-loin: light-dark(color-mix(in srgb, var(--palette-encre) 13%, transparent), color-mix(in srgb, var(--palette-nuit-ombre) 55%, transparent));
+    --couleur-ombre-levee-proche: light-dark(color-mix(in srgb, var(--palette-encre) 10%, transparent), color-mix(in srgb, var(--palette-nuit-ombre) 50%, transparent));
+    --couleur-ombre-levee-loin: light-dark(color-mix(in srgb, var(--palette-encre) 28%, transparent), color-mix(in srgb, var(--palette-nuit-ombre) 70%, transparent));
+
+    /* ---------------------------------------------------------------- */
+    /* Typographie : Bricolage Grotesque, une seule famille              */
+    /* ---------------------------------------------------------------- */
+    --police: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    --graisse-texte: 400;
+    --graisse-moyenne: 600;
+    --graisse-nom: 700;
+    --graisse-forte: 750;
+    --graisse-titre: 800;
+
+    --largeur-titre: 78%;
+    --largeur-nom: 90%;
+    --largeur-texte: 100%;
+
+    --interlettrage-titre: -0.035em;
+    --interlettrage-nom: -0.005em;
+    --interlettrage-etiquette: 0.1em;
+    --interlettrage-tampon: 0.09em;
+
+    --interligne-titre: 1;
+    --interligne-nom: 1.2;
+    --interligne-texte: 1.4;
+    --interligne-serre: 1.15;
+
+    /* Échelle « affiche mesurée » : téléphone, puis ordinateur */
+    --taille-titre: 2.25rem;               /* 36 */
+    --taille-titre-ordinateur: 3rem;       /* 48 */
+    --taille-recette: 1.875rem;            /* 30, nom de la recette ouverte */
+    --taille-recette-ordinateur: 2.25rem;  /* 36 */
+    --taille-marque: 1.25rem;              /* 20, nom de l'application dans la barre */
+    --taille-feuille: 1.1875rem;           /* 19, titre d'une feuille */
+    --taille-nom: 1.0625rem;               /* 17, nom de recette en liste */
+    --taille-nom-petit: 0.9375rem;         /* 15, fiche posée petite */
+    --taille-article: 1.125rem;            /* 18, à bout de bras */
+    --taille-article-ordinateur: 1rem;     /* 16 */
+    --taille-texte: 1rem;                  /* 16, ingrédients, messages */
+    --taille-bouton: 1rem;                 /* 16 */
+    --taille-bouton-ordinateur: 0.9375rem; /* 15 */
+    --taille-bouton-petit: 0.875rem;       /* 14 */
+    --taille-compteur: 0.9375rem;          /* 15 */
+    --taille-ligne-pale: 0.84375rem;       /* 13,5 */
+    --taille-onglet: 0.875rem;             /* 14 */
+    --taille-etiquette: 0.75rem;           /* 12 */
+    --taille-tampon: 0.6875rem;            /* 11 */
+    --taille-tampon-petit: 0.625rem;       /* 10, dans une fiche rangée */
+    --taille-navigation: 0.75rem;          /* 12, sous l'icône */
+    --taille-navigation-ordinateur: 1rem;  /* 16 */
+    --taille-index: 0.65625rem;            /* 10,5, index A–Z */
+
+    /* ---------------------------------------------------------------- */
+    /* Espaces : serré dans un groupe, large entre les groupes           */
+    /* ---------------------------------------------------------------- */
+    --espace-2: 0.125rem;
+    --espace-4: 0.25rem;
+    --espace-6: 0.375rem;
+    --espace-8: 0.5rem;
+    --espace-10: 0.625rem;
+    --espace-12: 0.75rem;
+    --espace-14: 0.875rem;
+    --espace-16: 1rem;
+    --espace-20: 1.25rem;
+    --espace-24: 1.5rem;
+    --espace-32: 2rem;
+    --espace-40: 2.5rem;
+    --espace-48: 3rem;
+    --espace-64: 4rem;
+
+    --espace-groupe: var(--espace-12);
+    --espace-entre-groupes: var(--espace-24);
+    --espace-entre-groupes-ordinateur: var(--espace-32);
+    --gouttiere: var(--espace-16);
+    --gouttiere-ordinateur: var(--espace-48);
+
+    /* ---------------------------------------------------------------- */
+    /* Formes                                                            */
+    /* ---------------------------------------------------------------- */
+    --rayon-papier: 2px;
+    --rayon-onglet: 4px 4px 0 0;
+    --rayon-pilule: 999px;
+    --rayon-zone-texte: 1rem;
+    --rayon-rond: 50%;
+
+    --trait-filet: 1px;
+    --trait-contour: 1.5px;
+    --trait-marque: 2.5px;        /* filet sous le nom de la recette ouverte */
+    --trait-entete: 1.5px;        /* filet sous l'en-tête d'une feuille */
+    --trait-etat: 2px;            /* contour d'un message d'état */
+    --trait-champ-erreur: 2.5px;
+    --trait-focus: 2.5px;
+    --decalage-focus: 3px;
+    --trait-tampon: 1.5px;
+    --trait-stylo: 2.2px;         /* le trait qui barre */
+    --trait-icone: 1.75px;        /* grille 24, l'épaisseur reste la même à chaque taille */
+    --trait-icone-actif: 2.25px;
+    --trait-pointille: 1.5px;
+    --taille-masque: 1px;         /* texte réservé aux lecteurs d'écran */
+    --soulignement-decalage: 0.2em;
+    --soulignement-epaisseur: 1.5px;
+
+    /* Hauteurs des contrôles : téléphone, puis ordinateur */
+    --hauteur-principal: 3.25rem;            /* 52 */
+    --hauteur-principal-ordinateur: 2.75rem; /* 44 */
+    --hauteur-secondaire: 3rem;              /* 48 */
+    --hauteur-secondaire-ordinateur: 2.75rem;
+    --hauteur-petit: 2.5rem;                 /* 40 */
+    --hauteur-petit-ordinateur: 2.25rem;     /* 36 */
+    --hauteur-mini: 2rem;                    /* 32, « Choisir l'enseigne » à l'ordinateur */
+    --hauteur-tactile: 2.75rem;              /* 44, zone de toucher minimale */
+    --hauteur-icone-ligne: 2.25rem;          /* 36 visibles dans une ligne */
+    --hauteur-champ: 3rem;
+    --hauteur-champ-ordinateur: 2.75rem;
+    --hauteur-ligne: 3rem;                   /* article, entrée */
+    --hauteur-ligne-ordinateur: 2.625rem;    /* 42 */
+    --hauteur-ingredient: 2.125rem;          /* 34 */
+    --hauteur-ingredient-ordinateur: 2.375rem; /* 38 */
+    --hauteur-rangee: 4rem;                  /* 64 */
+    --hauteur-posee: 7.375rem;               /* 118 */
+    --hauteur-barre-fiche: 3.5rem;           /* 56 */
+    --hauteur-barre-fiche-ordinateur: 3rem;
+    --hauteur-onglet: 2.75rem;
+    --hauteur-onglet-lettre: 1.5rem;
+    --hauteur-navigation: 3.0625rem;         /* 49, sans l'indicateur d'accueil */
+    --hauteur-navigation-ordinateur: 4rem;   /* 64 */
+    --largeur-index: 1.5rem;
+    --largeur-poignee: 1.125rem;
+
+    /* Pastille */
+    --pastille-rangee: 2.25rem;              /* 36 */
+    --pastille-posee: 2.5rem;                /* 40 */
+    --pastille-petite: 1.75rem;              /* 28 */
+    --pastille-ouverte: 4.5rem;              /* 72 */
+    --pastille-ouverte-ordinateur: 5.625rem; /* 90 */
+
+    /* Icônes */
+    --icone: 1.375rem;        /* 22, boutons et navigation */
+    --icone-champ: 1.25rem;   /* 20 */
+    --icone-petite: 1.125rem; /* 18 */
+
+    /* ---------------------------------------------------------------- */
+    /* Matière : ombres, décalage d'encre, grain, ambiance               */
+    /* ---------------------------------------------------------------- */
+    --ombre-aucune: none;
+    --ombre-posee: 0 1px 1px var(--couleur-ombre-proche), 0 3px 8px -2px var(--couleur-ombre-loin);
+    --ombre-levee: 0 2px 3px var(--couleur-ombre-levee-proche), 0 20px 40px -10px var(--couleur-ombre-levee-loin);
+
+    --decalage-titre: 2px 1.5px 0 var(--couleur-decalage);
+
+    /* Le grain d'un tampon encreur : un masque de bruit */
+    --grain-tampon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.7 0 0 0 1.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+
+    --opacite-ambiance: 0.8;
+    --opacite-halo: 0.72;
+    --ambiance-taille: 20rem;
+    --ambiance-debord: -6rem;
+    --halo-debord: -3rem;
+    --effacement-bas: 9rem;    /* la liste s'efface au-dessus du bouton principal */
+
+    /* Angles des tampons : les seuls objets penchés */
+    --angle-tampon-0: -3deg;
+    --angle-tampon-1: 2deg;
+    --angle-tampon-2: -1.5deg;
+    --angle-tampon-3: 3.5deg;
+    --angle-tampon-4: -2.5deg;
+    --angle-tampon-5: 1.5deg;
+    --angle-ligne-levee: -1.5deg;
+    --angle-surligneur: 100deg;   /* les bouts du trait de surligneur, coupés en biais */
+    --angle-hachures: 45deg;      /* le creux d'une ligne qu'on déplace */
+
+    /* ---------------------------------------------------------------- */
+    /* Mouvement : bref et franc, sans rebond                            */
+    /* ---------------------------------------------------------------- */
+    --duree-instant: 100ms;       /* survol, appui */
+    --duree-confirmation: 120ms;  /* confirmation en place */
+    --duree-bandeau: 160ms;       /* bandeau bref, entrée et sortie */
+    --duree-trait: 180ms;         /* le trait qui barre */
+    --duree-tampon: 200ms;        /* le tampon qui se pose */
+    --duree-fiche-sortie: 240ms;  /* la fiche qui sort de la boîte */
+    --duree-fiche-retour: 180ms;  /* la fiche qui y retourne */
+    --duree-signal: 600ms;        /* une ligne déjà là qui se signale */
+    --duree-bandeau-visible: 4s;
+
+    --courbe-sortie-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --courbe-sortie-quart: cubic-bezier(0.25, 1, 0.5, 1);
+    --courbe-entree-quart: cubic-bezier(0.5, 0, 0.75, 0);
+
+    --mouvement-tampon-echelle: 1.12;
+    --mouvement-fiche: 1.5rem;
+    --mouvement-fiche-ordinateur: 0.75rem;
+    --mouvement-bandeau: 0.5rem;
+    --mouvement-appui: 1px;
+  }
+
+  /* Moins d'animations : tout change d'un coup */
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --duree-instant: 0ms;
+      --duree-confirmation: 0ms;
+      --duree-bandeau: 0ms;
+      --duree-trait: 0ms;
+      --duree-tampon: 0ms;
+      --duree-fiche-sortie: 0ms;
+      --duree-fiche-retour: 0ms;
+      --duree-signal: 0ms;
+      --mouvement-appui: 0px;
+    }
+  }
+}

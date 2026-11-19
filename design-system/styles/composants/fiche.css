@@ -1,0 +1,219 @@
+/* ==========================================================================
+   Fiche : une recette, toujours la même fiche, en quatre positions.
+   - rangée : dans la boîte (Recettes, historique), sous un onglet de lettre ;
+   - posée : sur la table (Au menu) ; petite : un plat cuisiné, tamponné ;
+   - ouverte : la recette en main, feuille levée, avec son halo ;
+   - vierge : la saisie ou la modification d'une recette.
+   Toute la fiche se touche pour l'ouvrir (le nom est le bouton, étendu),
+   sauf son bouton rond, posé par-dessus.
+   ========================================================================== */
+@layer composants {
+  .fiche { position: relative; min-width: 0; color: var(--couleur-encre); }
+
+  .fiche-nom {
+    font-size: var(--taille-nom);
+    font-weight: var(--graisse-nom);
+    font-stretch: var(--largeur-nom);
+    letter-spacing: var(--interlettrage-nom);
+    line-height: var(--interligne-nom);
+    overflow-wrap: anywhere;
+  }
+  .fiche-ouvrir { text-align: start; font: inherit; letter-spacing: inherit; color: inherit; outline: none; }
+  .fiche-ouvrir::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .fiche .bouton { z-index: 1; }
+  .fiche:has(.fiche-ouvrir:focus-visible), .fiche[data-apercu="focus"] {
+    outline: var(--trait-focus) solid var(--couleur-focus);
+    outline-offset: var(--decalage-focus);
+  }
+  /* Sa fiche est ouverte à côté (ordinateur) : un contour à l'encre */
+  .fiche[aria-current="true"] { box-shadow: 0 0 0 var(--trait-etat) var(--couleur-encre), var(--ombre-posee); }
+
+  .fiche-texte { display: flex; flex-direction: column; align-items: flex-start; gap: var(--espace-2); min-width: 0; }
+
+  /* --------------------------------------------------------------------
+     Rangée
+     -------------------------------------------------------------------- */
+  .fiche[data-position="rangee"] {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--espace-12);
+    min-height: var(--hauteur-rangee);
+    padding: var(--espace-8) var(--espace-8) var(--espace-8) var(--espace-12);
+    background: var(--couleur-fiche);
+    border-radius: var(--rayon-papier);
+    box-shadow: var(--ombre-posee);
+    transition: background-color var(--duree-instant) var(--courbe-sortie-quart);
+  }
+  .fiche[data-position="rangee"] .fiche-nom {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  .fiche-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--espace-8);
+    max-width: 100%;
+    color: var(--couleur-encre-pale);
+    font-size: var(--taille-ligne-pale);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--interligne-nom);
+  }
+  .fiche-meta > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fiche-meta strong { color: var(--couleur-encre); font-weight: var(--graisse-moyenne); }
+
+  .fiche:where([data-position="rangee"], [data-position="posee"]):where(:hover, [data-apercu="survol"]) { background: var(--couleur-survol); }
+  .fiche:where([data-position="rangee"], [data-position="posee"]):where(:has(.fiche-ouvrir:active), [data-apercu="appui"]) { background: var(--couleur-appui); }
+
+  /* La boîte : les rangées, un intercalaire par lettre */
+  .boite { display: flex; flex-direction: column; gap: var(--espace-6); }
+  .boite > .onglet { margin: var(--espace-10) 0 calc(var(--espace-6) * -1) var(--espace-12); }
+  .boite > .onglet:first-child { margin-top: 0; }
+
+  /* --------------------------------------------------------------------
+     Posée, et posée petite
+     -------------------------------------------------------------------- */
+  .fiche[data-position="posee"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-10);
+    min-height: var(--hauteur-posee);
+    padding: var(--espace-12) var(--espace-10) var(--espace-12) var(--espace-12);
+    background: var(--couleur-fiche);
+    border-radius: var(--rayon-papier);
+    box-shadow: var(--ombre-posee);
+    transition: background-color var(--duree-instant) var(--courbe-sortie-quart);
+  }
+  .fiche-tete { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--espace-8); }
+  .fiche[data-position="posee"] .fiche-nom {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+  .fiche[data-position="posee"][data-taille="petite"] {
+    flex-direction: row;
+    align-items: flex-start;
+    min-height: 0;
+    padding: var(--espace-8) var(--espace-10);
+  }
+  .fiche[data-taille="petite"] .fiche-texte { gap: var(--espace-6); }
+  .fiche[data-taille="petite"] .fiche-nom { font-size: var(--taille-nom-petit); }
+
+  /* La table : les plats posés, sans jours ni ordre */
+  .table { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espace-12); align-items: start; }
+
+  /* --------------------------------------------------------------------
+     Ouverte : la recette en main, feuille levée
+     -------------------------------------------------------------------- */
+  .fiche[data-position="ouverte"], .fiche[data-position="vierge"] {
+    --_distance: var(--mouvement-fiche);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 var(--espace-16) var(--espace-16);
+    background: var(--couleur-fiche-levee);
+    border-radius: var(--rayon-papier);
+    box-shadow: var(--ombre-levee);
+  }
+  .fiche[data-position="ouverte"] {
+    grid-template-areas: "barre" "confirmation" "entete" "ingredients" "cuisinee" "actions";
+  }
+  .fiche-barre {
+    grid-area: barre;
+    display: flex;
+    align-items: center;
+    gap: var(--espace-4);
+    min-height: var(--hauteur-barre-fiche);
+    margin-inline: calc(var(--espace-10) * -1);
+  }
+  .fiche-outils { display: flex; gap: var(--espace-4); margin-left: auto; }
+  .fiche-confirmation { grid-area: confirmation; }
+  /* Des marges plutôt qu'un écart de grille : une zone absente ne laisse pas de vide */
+  :where(.fiche-confirmation, .fiche-entete, .fiche-cuisinee, .fiche-actions) { margin-top: var(--espace-16); }
+  .fiche[data-position="vierge"] :where(.fiche-saisie, .fiche-actions) { margin-top: var(--espace-20); }
+  .fiche-entete {
+    grid-area: entete;
+    display: flex;
+    align-items: center;
+    gap: var(--espace-16);
+    padding-bottom: var(--espace-12);
+    border-bottom: var(--trait-marque) solid var(--couleur-encre);
+  }
+  .fiche-titre {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    font-size: var(--taille-recette);
+    font-weight: var(--graisse-titre);
+    font-stretch: var(--largeur-titre);
+    letter-spacing: var(--interlettrage-titre);
+    line-height: var(--interligne-titre);
+    text-shadow: var(--decalage-titre);
+    overflow-wrap: anywhere;
+  }
+  .fiche-ingredients { grid-area: ingredients; margin: 0; padding: 0; list-style: none; }
+  .fiche-cuisinee { grid-area: cuisinee; display: flex; flex-direction: column; gap: var(--espace-10); }
+  .fiche-tampons { display: flex; flex-wrap: wrap; gap: var(--espace-12) var(--espace-10); padding: var(--espace-2); }
+  .fiche-actions {
+    grid-area: actions;
+    position: sticky;
+    bottom: var(--espace-12);
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-10);
+  }
+  .fiche-boutons { display: flex; gap: var(--espace-10); }
+  .fiche-boutons > .bouton { flex: 1; }
+  .fiche-boutons[data-disposition="pile"] { flex-direction: column; }
+
+  /* Le halo : de la couleur posée sur la table, derrière la fiche */
+  .fiche > .halo { position: absolute; inset: var(--halo-debord); z-index: -1; pointer-events: none; }
+
+  /* La fiche qui sort de la boîte, et qui y retourne */
+  .fiche[data-mouvement="sortie"] { animation: vp-fiche-sortie var(--duree-fiche-sortie) var(--courbe-sortie-expo) both; }
+  .fiche[data-mouvement="retour"] { animation: vp-fiche-retour var(--duree-fiche-retour) var(--courbe-entree-quart) both; }
+  @keyframes vp-fiche-sortie { from { opacity: 0; translate: 0 var(--_distance); } }
+  @keyframes vp-fiche-retour { to { opacity: 0; translate: 0 var(--_distance); } }
+
+  /* --------------------------------------------------------------------
+     Vierge : la saisie d'une recette
+     -------------------------------------------------------------------- */
+  .fiche[data-position="vierge"] { grid-template-areas: "barre" "saisie" "actions"; }
+  .fiche-barre-titre {
+    flex: 1;
+    margin-right: var(--hauteur-tactile);
+    text-align: center;
+    font-size: var(--taille-compteur);
+    font-weight: var(--graisse-moyenne);
+  }
+  .fiche[data-position="vierge"] .fiche-barre { margin-inline: 0; gap: var(--espace-8); }
+  .fiche-saisie { grid-area: saisie; display: flex; flex-direction: column; gap: var(--espace-20); }
+
+  /* --------------------------------------------------------------------
+     Ordinateur
+     -------------------------------------------------------------------- */
+  @container ecran (width >= 60rem) {
+    .table { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--espace-16); }
+
+    .fiche[data-position="ouverte"], .fiche[data-position="vierge"] {
+      --_distance: var(--mouvement-fiche-ordinateur);
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: var(--espace-16);
+      padding: var(--espace-12) var(--espace-24) var(--espace-24);
+    }
+    .fiche[data-position="ouverte"] {
+      grid-template-areas: "barre actions" "confirmation confirmation" "entete entete" "ingredients ingredients" "cuisinee cuisinee";
+    }
+    .fiche[data-position="vierge"] { grid-template-areas: "barre actions" "saisie saisie"; }
+    .fiche-barre { min-height: var(--hauteur-barre-fiche-ordinateur); }
+    .fiche-titre { font-size: var(--taille-recette-ordinateur); }
+    .fiche-actions { position: static; flex-direction: row; align-items: center; align-self: center; margin-top: 0; }
+    .fiche[data-position="vierge"] .fiche-actions { margin-top: 0; }
+    .fiche-boutons[data-disposition="pile"] { flex-direction: row; }
+    .fiche-barre-titre { flex: none; margin-right: 0; text-align: start; }
+  }
+}

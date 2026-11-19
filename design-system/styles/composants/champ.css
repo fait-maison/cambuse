@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Champ : recherche, ajout rapide d'un article, nom, zone des ingrédients.
+   Papier de la fiche, contour à l'encre, en pilule. Le message d'erreur
+   s'écrit sous le champ et dit quoi faire ; aucun texte d'aide.
+   Texte à 16 px au moins : pas de zoom automatique au téléphone.
+   ========================================================================== */
+@layer composants {
+  .champ {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-6);
+    min-width: 0;
+  }
+  .champ-libelle {
+    font-size: var(--taille-bouton-petit);
+    font-weight: var(--graisse-moyenne);
+  }
+  .champ-boite {
+    display: flex;
+    align-items: center;
+    gap: var(--espace-10);
+    min-height: var(--hauteur-champ);
+    padding-inline: var(--espace-16) var(--espace-6);
+    border: var(--trait-contour) solid var(--couleur-contour);
+    border-radius: var(--rayon-pilule);
+    background: var(--couleur-fiche);
+    color: var(--couleur-encre);
+    transition: border-color var(--duree-instant) var(--courbe-sortie-quart);
+  }
+  .champ-boite:hover, .champ[data-apercu="survol"] .champ-boite { border-color: var(--couleur-encre); }
+  .champ-boite:focus-within, .champ[data-apercu="focus"] .champ-boite {
+    border-color: var(--couleur-encre);
+    outline: var(--trait-focus) solid var(--couleur-focus);
+    outline-offset: var(--decalage-focus);
+  }
+  .champ-saisie {
+    flex: 1;
+    min-width: 0;
+    min-height: inherit;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--couleur-encre);
+    font-size: var(--taille-texte);
+    outline: none;
+  }
+  .champ-saisie::placeholder { color: var(--couleur-encre-pale); opacity: 1; }
+  .champ-saisie::-webkit-search-cancel-button { display: none; }
+
+  /* Erreur : contour plus épais, repère « ! » et phrase ; jamais la couleur seule */
+  .champ[data-etat="erreur"] .champ-boite { border-color: var(--couleur-erreur); border-width: var(--trait-champ-erreur); }
+  .champ-erreur {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--espace-6);
+    color: var(--couleur-erreur);
+    font-size: var(--taille-bouton-petit);
+    font-weight: var(--graisse-moyenne);
+  }
+
+  /* Zone des ingrédients : une ligne par ingrédient, sur des filets */
+  .champ[data-forme="zone"] .champ-saisie {
+    --_ligne: var(--hauteur-ingredient);
+    min-height: calc(var(--hauteur-ingredient) * 6);
+    padding: var(--espace-4) var(--espace-16) var(--espace-10);
+    border: var(--trait-contour) solid var(--couleur-contour);
+    border-radius: var(--rayon-zone-texte);
+    /* Les filets dans la boîte de contenu ; le papier jusqu'au contour */
+    background:
+      linear-gradient(to bottom, transparent calc(100% - var(--trait-filet)), var(--couleur-filet) 0) 0 0 / 100% var(--_ligne) local content-box,
+      var(--couleur-fiche);
+    line-height: var(--_ligne);
+    resize: vertical;
+    field-sizing: content;
+  }
+  .champ[data-forme="zone"] .champ-saisie:hover { border-color: var(--couleur-encre); }
+  .champ[data-forme="zone"] .champ-saisie:focus-visible,
+  .champ[data-forme="zone"][data-apercu="focus"] .champ-saisie {
+    border-color: var(--couleur-encre);
+    outline: var(--trait-focus) solid var(--couleur-focus);
+    outline-offset: var(--decalage-focus);
+  }
+
+  @container ecran (width >= 60rem) {
+    .champ-boite { min-height: var(--hauteur-champ-ordinateur); }
+    .champ[data-forme="zone"] .champ-saisie { --_ligne: var(--hauteur-ingredient-ordinateur); }
+  }
+}

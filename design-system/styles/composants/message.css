@@ -1,0 +1,76 @@
+/* ==========================================================================
+   États communs : message (erreur, avertissement, confirmation brève),
+   confirmation en place, écran vide, chargement.
+   Un état ne s'exprime jamais par la couleur seule : icône, contour, texte.
+   ========================================================================== */
+@layer composants {
+  /* Message : posé sur le papier, contour et icône à l'encre de l'état, texte à l'encre */
+  .message {
+    --_ton: var(--couleur-encre);
+    display: flex;
+    align-items: center;
+    gap: var(--espace-12);
+    min-height: var(--hauteur-secondaire);
+    padding: var(--espace-8) var(--espace-8) var(--espace-8) var(--espace-14);
+    border: var(--trait-etat) solid var(--_ton);
+    border-radius: var(--rayon-papier);
+    background: var(--couleur-fiche);
+    color: var(--couleur-encre);
+    font-size: var(--taille-texte);
+    line-height: var(--interligne-nom);
+  }
+  .message[data-ton="erreur"] { --_ton: var(--couleur-erreur); }
+  .message[data-ton="avertissement"] { --_ton: var(--couleur-avertissement); }
+  .message[data-ton="confirmation"] { --_ton: var(--couleur-confirmation); }
+  .message > .icone { color: var(--_ton); }
+  .message-texte { flex: 1; min-width: 0; padding-block: var(--espace-4); }
+  .message-action { flex: none; }
+  .message[data-mouvement="arrivee"] { animation: vp-bandeau var(--duree-bandeau) var(--courbe-sortie-quart) both; }
+  .message[data-mouvement="depart"] { animation: vp-bandeau-depart var(--duree-bandeau) var(--courbe-entree-quart) both; }
+  @keyframes vp-bandeau { from { opacity: 0; translate: 0 var(--mouvement-bandeau); } }
+  @keyframes vp-bandeau-depart { to { opacity: 0; } }
+
+  /* Confirmation en place : à l'endroit du bouton touché */
+  .confirmation {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-12);
+    padding: var(--espace-14);
+    border: var(--trait-contour) solid var(--couleur-encre);
+    border-radius: var(--rayon-papier);
+    background: var(--couleur-fiche);
+    animation: vp-fondu-confirmation var(--duree-confirmation) var(--courbe-sortie-quart) both;
+  }
+  .confirmation-phrase { font-size: var(--taille-texte); line-height: var(--interligne-texte); outline: none; }
+  .confirmation-boutons { display: flex; flex-wrap: wrap; gap: var(--espace-10); }
+  .confirmation-boutons > .bouton { flex: 1; }
+  @keyframes vp-fondu-confirmation { from { opacity: 0; } }
+
+  /* Écran vide : une ligne et une action */
+  .vide { display: flex; flex-direction: column; align-items: flex-start; gap: var(--espace-14); padding-block: var(--espace-20); }
+  .vide-texte { font-size: var(--taille-texte); line-height: var(--interligne-texte); }
+
+  /* Chargement : la forme des fiches, immobile */
+  .squelette { display: flex; flex-direction: column; gap: var(--espace-8); }
+  .squelette-titre, .squelette-compte, .squelette-pastille, .squelette-lignes > span {
+    display: block;
+    background: var(--couleur-squelette);
+    border-radius: var(--rayon-papier);
+  }
+  .squelette-titre { width: 60%; height: var(--taille-titre); }
+  .squelette-compte { width: 30%; height: var(--taille-compteur); margin-bottom: var(--espace-16); }
+  .squelette-pile { display: flex; flex-direction: column; gap: var(--espace-6); }
+  .squelette-rangee {
+    display: flex;
+    align-items: center;
+    gap: var(--espace-12);
+    min-height: var(--hauteur-rangee);
+    padding: var(--espace-8) var(--espace-12);
+    border-radius: var(--rayon-papier);
+    background: var(--couleur-fiche);
+  }
+  .squelette-pastille { width: var(--pastille-rangee); height: var(--pastille-rangee); border-radius: var(--rayon-rond); }
+  .squelette-lignes { flex: 1; display: flex; flex-direction: column; gap: var(--espace-8); }
+  .squelette-lignes > span { width: 70%; height: var(--taille-nom); }
+  .squelette-lignes > span + span { width: 40%; height: var(--taille-ligne-pale); }
+}

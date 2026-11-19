@@ -1,0 +1,158 @@
+/* ==========================================================================
+   Bouton : principal (plein, à l'encre, un seul par écran), secondaire
+   (contour à l'encre, sur papier), lien, icône seule (rond), puce ; et le
+   segment du tri. Pas d'ombre : seuls les objets de papier en ont une.
+   États : survol, appui, focus (anneau d'encre), désactivé, en cours.
+   ========================================================================== */
+@layer composants {
+  .bouton {
+    --_hauteur: var(--hauteur-secondaire);
+    --_fond: var(--couleur-fiche);
+    --_texte: var(--couleur-encre);
+    --_bord: var(--couleur-encre);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espace-8);
+    min-height: var(--_hauteur);
+    min-width: max-content; /* jamais plus étroit que son libellé */
+    padding-inline: var(--espace-20);
+    border: var(--trait-contour) solid var(--_bord);
+    border-radius: var(--rayon-pilule);
+    background: var(--_fond);
+    color: var(--_texte);
+    font-size: var(--taille-bouton);
+    font-weight: var(--graisse-moyenne);
+    line-height: var(--interligne-serre);
+    white-space: nowrap;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--duree-instant) var(--courbe-sortie-quart),
+      color var(--duree-instant) var(--courbe-sortie-quart),
+      translate var(--duree-instant) var(--courbe-sortie-quart);
+  }
+
+  /* Principal */
+  .bouton[data-variante="principal"] {
+    --_hauteur: var(--hauteur-principal);
+    --_fond: var(--couleur-encre);
+    --_texte: var(--couleur-sur-encre);
+    --_bord: var(--couleur-encre);
+    padding-inline: var(--espace-24);
+  }
+
+  /* Tailles et largeur */
+  .bouton[data-taille="petit"] { --_hauteur: var(--hauteur-petit); font-size: var(--taille-bouton-petit); padding-inline: var(--espace-14); }
+  .bouton[data-taille="mini"] { --_hauteur: var(--hauteur-mini); font-size: var(--taille-bouton-petit); padding-inline: var(--espace-12); }
+  .bouton[data-largeur="pleine"] { width: 100%; }
+
+  /* Lien : un bouton sans bord, souligné */
+  .bouton[data-variante="lien"] {
+    --_fond: transparent;
+    --_bord: transparent;
+    --_hauteur: var(--hauteur-tactile);
+    padding-inline: 0;
+    text-decoration: underline;
+    text-decoration-thickness: var(--trait-filet);
+    text-underline-offset: var(--soulignement-decalage);
+  }
+
+  /* Puce : un choix parmi d'autres (« Choisir l'enseigne ») */
+  .bouton[data-variante="puce"] {
+    --_hauteur: var(--hauteur-petit-ordinateur);
+    --_bord: var(--couleur-contour);
+    font-size: var(--taille-bouton-petit);
+    padding-inline: var(--espace-14);
+  }
+  .bouton[data-variante="puce"][aria-pressed="true"] { --_fond: var(--couleur-encre); --_texte: var(--couleur-sur-encre); --_bord: var(--couleur-encre); }
+
+  /* Icône seule : rond, 44 px ; 36 px visibles dans une ligne, la zone tactile reste de 44 */
+  .bouton[data-variante="icone"] {
+    --_hauteur: var(--hauteur-tactile);
+    width: var(--_hauteur);
+    padding: 0;
+    border-radius: var(--rayon-rond);
+    flex: none;
+  }
+  .bouton[data-variante="icone"][data-trait="contour"] { --_bord: var(--couleur-contour); }
+  .bouton[data-variante="icone"][data-trait="nu"] { --_fond: transparent; --_bord: transparent; }
+  .bouton[data-variante="icone"][data-trait="plein"] { --_fond: var(--couleur-encre); --_texte: var(--couleur-sur-encre); --_bord: var(--couleur-encre); }
+  .bouton[data-variante="icone"][data-trait="plein"] .icone { stroke-width: var(--trait-icone-actif); }
+  .bouton[data-variante="icone"][data-taille="petit"] { --_hauteur: var(--hauteur-icone-ligne); }
+  .bouton[data-variante="icone"][data-taille="petit"]::before {
+    content: "";
+    position: absolute;
+    inset: calc((var(--hauteur-icone-ligne) - var(--hauteur-tactile)) / 2);
+  }
+
+  /* Survol */
+  .bouton:where(:hover, [data-apercu="survol"]):not([aria-disabled="true"]) { --_fond: var(--couleur-survol); }
+  .bouton[data-variante="principal"]:where(:hover, [data-apercu="survol"]):not([aria-disabled="true"]),
+  .bouton[data-trait="plein"]:where(:hover, [data-apercu="survol"]):not([aria-disabled="true"]),
+  .bouton[aria-pressed="true"]:where(:hover, [data-apercu="survol"]) { --_fond: var(--couleur-principal-survol); --_bord: var(--couleur-principal-survol); }
+  .bouton[data-variante="lien"]:where(:hover, [data-apercu="survol"]) { --_fond: transparent; text-decoration-thickness: var(--soulignement-epaisseur); }
+
+  /* Appui : le bouton s'enfonce d'1 px ; au téléphone, c'est le seul retour du toucher */
+  .bouton:where(:active, [data-apercu="appui"]):not([aria-disabled="true"]) { --_fond: var(--couleur-appui); translate: 0 var(--mouvement-appui); }
+  .bouton[data-variante="principal"]:where(:active, [data-apercu="appui"]):not([aria-disabled="true"]),
+  .bouton[data-trait="plein"]:where(:active, [data-apercu="appui"]):not([aria-disabled="true"]) { --_fond: var(--couleur-principal-appui); --_bord: var(--couleur-principal-appui); }
+  .bouton[data-variante="lien"]:where(:active, [data-apercu="appui"]) { --_fond: transparent; }
+
+  /* Focus forcé (catalogue) : le même anneau que :focus-visible */
+  .bouton[data-apercu="focus"] { outline: var(--trait-focus) solid var(--couleur-focus); outline-offset: var(--decalage-focus); }
+
+  /* Désactivé et en cours : sans contraste d'action, toujours atteignable au clavier */
+  .bouton[aria-disabled="true"] {
+    --_fond: var(--couleur-desactive-fond);
+    --_bord: var(--couleur-desactive-fond);
+    --_texte: var(--couleur-desactive-texte);
+    cursor: not-allowed;
+  }
+  .bouton[data-variante="lien"][aria-disabled="true"], .bouton[data-trait="nu"][aria-disabled="true"] { --_fond: transparent; --_bord: transparent; }
+  .bouton[data-etat="en-cours"] { cursor: progress; }
+
+  /* Ordinateur */
+  @container ecran (width >= 60rem) {
+    .bouton { --_hauteur: var(--hauteur-secondaire-ordinateur); font-size: var(--taille-bouton-ordinateur); }
+    .bouton[data-variante="principal"] { --_hauteur: var(--hauteur-principal-ordinateur); }
+    .bouton[data-taille="petit"] { --_hauteur: var(--hauteur-petit-ordinateur); }
+    .bouton[data-taille="mini"] { --_hauteur: var(--hauteur-mini); }
+    .bouton[data-variante="lien"] { --_hauteur: var(--hauteur-tactile); }
+    .bouton[data-variante="icone"] { --_hauteur: var(--hauteur-tactile); }
+    .bouton[data-variante="icone"][data-taille="petit"] { --_hauteur: var(--hauteur-icone-ligne); }
+    .bouton[data-largeur="pleine"] { width: auto; }
+  }
+
+  /* --------------------------------------------------------------------
+     Segment : le tri de la bibliothèque (« A à Z », « Dernière fois cuisinée »)
+     -------------------------------------------------------------------- */
+  .segment {
+    display: inline-flex;
+    align-self: flex-start;
+    width: max-content;
+    max-width: 100%;
+    min-height: var(--hauteur-petit);
+    border: var(--trait-contour) solid var(--couleur-encre);
+    border-radius: var(--rayon-pilule);
+    background: var(--couleur-fiche);
+    overflow: hidden;
+  }
+  .segment-choix {
+    display: flex;
+    align-items: center;
+    padding-inline: var(--espace-14);
+    font-size: var(--taille-bouton-petit);
+    font-weight: var(--graisse-texte);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--duree-instant) var(--courbe-sortie-quart);
+  }
+  .segment-choix:hover:not(:has(:checked)) { background: var(--couleur-survol); }
+  .segment-choix:has(:checked) { background: var(--couleur-encre); color: var(--couleur-sur-encre); font-weight: var(--graisse-moyenne); }
+  .segment:has(:focus-visible), .segment[data-apercu="focus"] { outline: var(--trait-focus) solid var(--couleur-focus); outline-offset: var(--decalage-focus); }
+  @container ecran (width >= 60rem) {
+    .segment { min-height: var(--hauteur-petit-ordinateur); }
+  }
+}

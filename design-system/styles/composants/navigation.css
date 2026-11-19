@@ -1,0 +1,94 @@
+/* ==========================================================================
+   Navigation : les quatre pages, Au menu, Courses, Recettes, Foyer.
+   Au téléphone, une barre d'onglets en bas, à portée de pouce ; à l'ordinateur,
+   une barre fine en haut, avec le nom de l'application. L'entrée active prend
+   l'encre et une graisse plus forte. Et l'index A–Z du téléphone.
+   ========================================================================== */
+@layer composants {
+  .navigation {
+    background: var(--couleur-fiche);
+    border-top: var(--trait-filet) solid var(--couleur-contour);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .navigation-marque { display: none; }
+  .navigation-liste {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+    padding: 0 var(--espace-8);
+    list-style: none;
+  }
+  .navigation-lien {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espace-2);
+    min-height: var(--hauteur-navigation);
+    color: var(--couleur-encre-pale);
+    font-size: var(--taille-navigation);
+    font-weight: var(--graisse-moyenne);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: color var(--duree-instant) var(--courbe-sortie-quart);
+  }
+  .navigation-lien:where(:hover, [data-apercu="survol"]) { color: var(--couleur-encre); }
+  .navigation-lien[aria-current="page"] { color: var(--couleur-encre); font-weight: var(--graisse-forte); }
+  .navigation-lien[aria-current="page"] .icone { stroke-width: var(--trait-icone-actif); }
+  .navigation-lien:focus-visible, .navigation-lien[data-apercu="focus"] {
+    outline: var(--trait-focus) solid var(--couleur-focus);
+    outline-offset: calc(var(--trait-focus) * -1);
+  }
+
+  @container ecran (width >= 60rem) {
+    .navigation {
+      display: flex;
+      align-items: center;
+      gap: var(--espace-64);
+      min-height: var(--hauteur-navigation-ordinateur);
+      padding: 0 var(--gouttiere-ordinateur);
+      border-top: 0;
+      border-bottom: var(--trait-filet) solid var(--couleur-contour);
+    }
+    .navigation-marque {
+      display: block;
+      font-size: var(--taille-marque);
+      font-weight: var(--graisse-titre);
+      font-stretch: var(--largeur-titre);
+      letter-spacing: var(--interlettrage-titre);
+      white-space: nowrap;
+    }
+    .navigation-liste { display: flex; gap: var(--espace-40); padding: 0; }
+    .navigation-lien {
+      flex-direction: row;
+      min-height: var(--hauteur-tactile);
+      border-bottom: var(--trait-marque) solid transparent;
+      font-size: var(--taille-navigation-ordinateur);
+    }
+    .navigation-lien .icone { display: none; }
+    .navigation-lien[aria-current="page"] { border-bottom-color: var(--couleur-encre); }
+    .navigation-lien:focus-visible, .navigation-lien[data-apercu="focus"] { outline-offset: var(--decalage-focus); }
+  }
+
+  /* --------------------------------------------------------------------
+     Index A–Z : une pilule de papier sur le bord, au téléphone
+     -------------------------------------------------------------------- */
+  .index-az {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: var(--largeur-index);
+    padding-block: var(--espace-6);
+    border: var(--trait-filet) solid var(--couleur-contour);
+    border-radius: var(--rayon-pilule);
+    background: var(--couleur-fiche);
+    font-size: var(--taille-index);
+    font-weight: var(--graisse-nom);
+    line-height: var(--interligne-texte);
+  }
+  .index-az-lettre { display: block; width: 100%; text-align: center; color: var(--couleur-encre); text-decoration: none; }
+  .index-az-lettre[aria-disabled="true"] { color: var(--couleur-desactive-texte); font-weight: var(--graisse-texte); }
+  @container ecran (width >= 60rem) {
+    .index-az { display: none; }
+  }
+}

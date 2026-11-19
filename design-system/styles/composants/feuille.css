@@ -1,0 +1,49 @@
+/* ==========================================================================
+   Feuille : une feuille de lignes (une enseigne, une section du Foyer).
+   Son onglet (à l'ordinateur) ou son en-tête, son compteur, ses lignes, puis
+   la ligne d'ajout. « À répartir » : en pointillés, sans ombre.
+   ========================================================================== */
+@layer composants {
+  .feuille { display: flex; flex-direction: column; min-width: 0; }
+  .feuille-papier {
+    background: var(--couleur-fiche);
+    border-radius: var(--rayon-papier);
+    box-shadow: var(--ombre-posee);
+  }
+  .feuille > .onglet { margin-left: var(--espace-12); }
+  .feuille-tete {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--espace-12);
+    padding: var(--espace-12) var(--espace-14) var(--espace-10);
+    border-bottom: var(--trait-entete) solid var(--couleur-encre);
+  }
+  .feuille-titre {
+    font-size: var(--taille-feuille);
+    font-weight: var(--graisse-titre);
+    font-stretch: var(--largeur-nom);
+    letter-spacing: var(--interlettrage-nom);
+    line-height: var(--interligne-serre);
+  }
+  .feuille-compte {
+    margin-left: auto;
+    color: var(--couleur-encre-pale);
+    font-size: var(--taille-onglet);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .feuille-lignes { margin: 0; padding: 0; list-style: none; }
+
+  /* À répartir : en pointillés, sur le papier de la fiche, sans ombre */
+  .feuille[data-forme="pointilles"] .feuille-papier {
+    box-shadow: var(--ombre-aucune);
+    border: var(--trait-pointille) dashed var(--couleur-contour);
+  }
+
+  /* La feuille où va se déposer une ligne qu'on glisse */
+  .feuille[data-etat="cible"] .feuille-papier {
+    outline: var(--trait-focus) dashed var(--couleur-encre);
+    outline-offset: var(--espace-4);
+  }
+}

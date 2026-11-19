@@ -1,13 +1,164 @@
 ---
 name: Veggie Planner
 description: La boîte à fiches de la cuisine, pour choisir ce qu'on va cuisiner et faire les courses.
+# Jetons capturés depuis design-system/styles/tokens.css (étape 10), qui fait foi.
+# Clair « Imprimé » ; les valeurs « Nuit bleutée » (sombre) portent le suffixe -nuit.
+colors:
+  encre: "#26399A"
+  encre-pale: "#56629F"
+  table: "#EFEEE9"
+  fiche: "#FBFAF7"
+  tampon: "#C23744"
+  orange: "#FF6C2F"
+  jaune: "#FFD21F"
+  rose: "#FF9CC2"
+  rouge: "#F15060"
+  bleu-pastille: "#3255A4"
+  vert-pastille: "#00A95C"
+  surligneur: "color-mix(in srgb, #FFD21F 45%, transparent)"
+  erreur: "#8C1D4E"
+  avertissement: "#7A5200"
+  confirmation: "#1E6B52"
+  table-nuit: "#14162A"
+  fiche-nuit: "#1E2240"
+  fiche-levee-nuit: "#262A4C"
+  encre-nuit: "#DCE1FF"
+  encre-pale-nuit: "#A4ACD8"
+  tampon-nuit: "#FF7D89"
+  surligneur-nuit: "color-mix(in srgb, #FFD21F 16%, transparent)"
+  erreur-nuit: "#EFA2DA"
+  avertissement-nuit: "#E8B865"
+  confirmation-nuit: "#7FD6AE"
+typography:
+  titre-ecran:
+    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "2.25rem"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "-0.035em"
+    fontVariation: "'wdth' 78"
+  titre-ecran-ordinateur:
+    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "3rem"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "-0.035em"
+    fontVariation: "'wdth' 78"
+  recette-ouverte:
+    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.875rem"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "-0.035em"
+    fontVariation: "'wdth' 78"
+  nom-en-liste:
+    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: "-0.005em"
+    fontVariation: "'wdth' 90"
+  article:
+    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.4
+  texte:
+    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.4
+  ligne-pale:
+    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.84375rem"
+    fontWeight: 400
+    lineHeight: 1.2
+    fontFeature: "'tnum'"
+  etiquette:
+    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 700
+    letterSpacing: "0.1em"
+  tampon:
+    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.6875rem"
+    fontWeight: 700
+    lineHeight: 1.15
+    letterSpacing: "0.09em"
+rounded:
+  papier: "2px"
+  onglet: "4px 4px 0 0"
+  zone-texte: "1rem"
+  pilule: "999px"
+  rond: "50%"
+spacing:
+  "2": "0.125rem"
+  "4": "0.25rem"
+  "8": "0.5rem"
+  "12": "0.75rem"
+  "16": "1rem"
+  "20": "1.25rem"
+  "24": "1.5rem"
+  "32": "2rem"
+  "40": "2.5rem"
+  "48": "3rem"
+  "64": "4rem"
+components:
+  bouton-principal:
+    backgroundColor: "{colors.encre}"
+    textColor: "{colors.fiche}"
+    rounded: "{rounded.pilule}"
+    height: "3.25rem"
+    padding: "0 1.5rem"
+  bouton-secondaire:
+    backgroundColor: "{colors.fiche}"
+    textColor: "{colors.encre}"
+    rounded: "{rounded.pilule}"
+    height: "3rem"
+    padding: "0 1.25rem"
+  bouton-icone:
+    backgroundColor: "{colors.fiche}"
+    textColor: "{colors.encre}"
+    rounded: "{rounded.rond}"
+    size: "2.75rem"
+  champ:
+    backgroundColor: "{colors.fiche}"
+    textColor: "{colors.encre}"
+    rounded: "{rounded.pilule}"
+    height: "3rem"
+    padding: "0 1rem"
+  fiche-rangee:
+    backgroundColor: "{colors.fiche}"
+    textColor: "{colors.encre}"
+    rounded: "{rounded.papier}"
+    height: "4rem"
+    padding: "0.5rem 0.5rem 0.5rem 0.75rem"
+  fiche-posee:
+    backgroundColor: "{colors.fiche}"
+    textColor: "{colors.encre}"
+    rounded: "{rounded.papier}"
+    height: "7.375rem"
+    padding: "0.75rem"
+  ligne-article:
+    textColor: "{colors.encre}"
+    typography: "{typography.article}"
+    height: "3rem"
+    padding: "0 0.875rem"
+  tampon:
+    textColor: "{colors.tampon}"
+    typography: "{typography.tampon}"
+    rounded: "{rounded.papier}"
+    padding: "0.25rem 0.5rem 0.125rem"
+  onglet:
+    backgroundColor: "{colors.orange}"
+    textColor: "{colors.table-nuit}"
+    rounded: "{rounded.onglet}"
+    padding: "0.375rem 0.75rem 0.25rem"
 ---
-
-<!-- SEED: established with the user before implementation; re-run /impeccable document once there's code to capture the actual tokens and components. -->
 
 # Veggie Planner : règles visuelles et éditoriales
 
-> Les guidelines de l'étape 5 (`methode-design-site-lila.md`), rédigées à partir de `PRODUCT.md`, du benchmark, du moodboard et de la planche des pistes. Les choix de l'étape 6 (palette, police, décalage d'encre, coins du papier, habillage du fond de page, marque d'un article pris) y sont reportés ; elles ont été comparées sur un prototype de la piste (`prototype/`). Les autres valeurs (tailles, espacements, ombres, rayons des contrôles) viendront au design system (étape 10). Les marques entre crochets renvoient aux étapes suivantes.
+> Les guidelines de l'étape 5 (`methode-design-site-lila.md`), rédigées à partir de `PRODUCT.md`, du benchmark, du moodboard et de la planche des pistes. Les choix de l'étape 6 (palette, police, décalage d'encre, coins du papier, habillage du fond de page, marque d'un article pris) y sont reportés ; elles ont été comparées sur un prototype de la piste (`prototype/`). Les autres valeurs (tailles, espacements, ombres, rayons des contrôles, couleurs d'états, mode sombre, mouvement, icônes) ont été fixées au design system (étape 10), dans `design-system/` : `styles/tokens.css` est le seul fichier où s'écrit une valeur, et le catalogue (`design-system/index.html`) montre chaque composant dans toutes ses positions et tous ses états. Les marques entre crochets renvoient aux étapes suivantes.
 
 ---
 
@@ -23,7 +174,7 @@ C'est un outil qu'on utilise presque chaque jour, souvent d'une main, en magasin
 
 **Caractéristiques clés :**
 
-- **Clair** : un papier clair. Un mode sombre, tiré de la palette claire, viendra avec le design system (étape 10).
+- **Clair d'abord** : un papier clair. Le mode sombre, « Nuit bleutée », est tiré de la palette claire et suit le réglage de l'appareil (voir Colors).
 - **Flou pour l'ambiance, aplat doux pour les objets** : les halos et taches d'ambiance sont flous et granuleux ; les fiches, onglets et traits de stylo restent nets.
 - **À fond perdu** : les taches d'encre débordent des bords de l'écran, en haut et en bas, comme sur un imprimé ; la fiche ouverte garde son halo.
 - **Une pastille par recette** : une tache d'encre calculée à partir des ingrédients. Aucune photo.
@@ -35,7 +186,19 @@ C'est un outil qu'on utilise presque chaque jour, souvent d'une main, en magasin
 
 ### Mouvement
 
-Le mouvement vient des gestes du fil conducteur, un seul par action : une fiche qui sort de la boîte ou y retourne, un tampon qui se pose, un trait qui barre un article. Il est bref, part d'un état déjà visible et se coupe quand l'appareil demande moins d'animations. Aucune animation d'entrée répétée sur chaque bloc.
+Le mouvement vient des gestes du fil conducteur, un seul par action : une fiche qui sort de la boîte ou y retourne, un tampon qui se pose, un trait qui barre un article. Il est bref, part d'un état déjà visible et se coupe quand l'appareil demande moins d'animations. Aucune animation d'entrée répétée sur chaque bloc. Ni rebond, ni effet élastique.
+
+| Geste | Durée | Courbe | Ce qui bouge |
+|---|---|---|---|
+| Le tampon qui se pose | 200 ms | sortie expo | échelle 1,12 → 1, opacité 0 → 1, l'angle déjà penché ; une seule fois |
+| Le trait qui barre | 180 ms | sortie quart | tracé de gauche à droite ; le mot pâlit en même temps |
+| La fiche qui sort de la boîte | 240 ms | sortie expo | monte de 24 px et apparaît ; 12 px à l'ordinateur, à côté de la liste |
+| La fiche qui y retourne | 180 ms | entrée quart | le chemin inverse, plus vite |
+| La confirmation en place | 120 ms | sortie quart | fondu croisé avec le bouton qu'elle remplace |
+| Le bandeau bref | 160 ms | sortie quart | monte de 8 px et apparaît ; reste 4 s, s'efface en 160 ms |
+| Survol, appui | 100 ms | sortie quart | la couleur seule |
+
+Courbes : sortie expo `cubic-bezier(.16, 1, .3, 1)`, sortie quart `cubic-bezier(.25, 1, .5, 1)`, entrée quart `cubic-bezier(.5, 0, .75, 0)`. Quand l'appareil demande moins d'animations, tout change d'un coup : aucun déplacement, aucun tracé, aucun fondu.
 
 ## Colors
 
@@ -54,9 +217,9 @@ Un papier clair et des encres de risographie : une encre bleue pour le texte, de
 ### Encres de marque (tertiary)
 
 - **Tampon** `#C23744` : une seule encre pour tous les tampons. Elle ne sert à rien d'autre. 5,1:1 sur la fiche.
-- **Surligneur** : le jaune `#FFD21F` à 55 % d'opacité, posé sur le nom d'un produit basique dans la liste de courses. Il le marque seul, sans autre mention.
+- **Surligneur** : le jaune `#FFD21F` à 45 % d'opacité (55 % au prototype de l'étape 6, baissé au design system pour la marge de contraste), posé sur le nom d'un produit basique dans la liste de courses. Il le marque seul, sans autre mention, et reste sur un basique pris. Contrastes : encre dessus 8,0:1, encre pâle (basique pris) 4,7:1. En sombre, un jaune à 16 % sur la fiche (`#423E3B`) : encre 8,2:1, encre pâle 4,8:1. Le surligneur lui-même reste sous 3:1 avec le papier (1,2:1 en clair, 1,5:1 en sombre) : accepté, car être basique est une indication secondaire, annoncée aussi aux lecteurs d'écran.
 - **Décalage d'encre** : le rose `#FF9CC2` (voir Typography).
-- **Intercalaires et onglets** : l'orange, le jaune et le rose mêlés au papier de la fiche (de 26 à 42 % d'encre), en aplat doux, pour les lettres de la boîte et les enseignes. Elles distinguent sans coder : la teinte d'un onglet n'a pas de sens en soi, mais une enseigne garde toujours la sienne.
+- **Intercalaires et onglets** : l'orange, le jaune et le rose, les encres d'ambiance pleines, en aplat, dans les deux modes, pour les lettres de la boîte et les enseignes (des encres mêlées au papier, plus pâles, ont été jugées trop ternes). Leur texte est à l'encre de nuit `#14162A`, un bleu-noir de la palette : 6,3:1 sur l'orange, 12,3:1 sur le jaune, 9,2:1 sur le rose (l'encre bleue ne garde que 3,5:1 sur l'orange). Au téléphone, l'onglet actif prend le papier de la feuille et l'encre bleue. Elles distinguent sans coder : la teinte d'un onglet n'a pas de sens en soi, mais une enseigne garde toujours la sienne.
 
 ### Papier (neutral)
 
@@ -66,15 +229,43 @@ Un papier clair et des encres de risographie : une encre bleue pour le texte, de
 
 ### États
 
-L'erreur, l'avertissement et la confirmation ont leurs couleurs propres, distinctes du tampon et des encres d'ambiance, et ne s'expriment jamais par la couleur seule. **[étape 10]**
+L'erreur, l'avertissement et la confirmation ont leurs couleurs propres, distinctes du tampon et des encres d'ambiance, et ne s'expriment jamais par la couleur seule : chaque message porte une icône, un contour de 2 px et un texte.
+
+- **Erreur** `#8C1D4E` : un bordeaux, plus sombre et plus violacé que le tampon. Icône « ! » dans un rond. 8,4:1 sur la fiche, 7,5:1 sur la table.
+- **Avertissement** `#7A5200` : un ocre sombre. Icône triangle. 6,6:1 sur la fiche, 6,0:1 sur la table.
+- **Confirmation** `#1E6B52` : un vert sapin, loin du vert vif des pastilles. Icône coche. 6,1:1 sur la fiche, 5,5:1 sur la table.
+
+Le message se pose sur le papier de la fiche ; le contour et l'icône prennent l'encre de l'état, le texte reste à l'encre. Sous un champ en erreur, le message est à l'encre de l'erreur et le contour du champ s'épaissit.
+
+### Mode sombre : « Nuit bleutée »
+
+Tiré de la palette claire, il suit le réglage de l'appareil. La table et la fiche prennent un bleu nuit tiré de l'encre, le texte une encre très claire, légèrement bleue : la règle de l'encre tient, jamais de blanc ni de gris neutre. Le papier se distingue de la table par la clarté, comme en clair.
+
+| Rôle | Clair | Sombre | Contraste en sombre (fiche / table) |
+|---|---|---|---|
+| Table | `#EFEEE9` | `#14162A` | |
+| Fiche | `#FBFAF7` | `#1E2240` | |
+| Fiche levée | `#FBFAF7` | `#262A4C` | |
+| Encre | `#26399A` | `#DCE1FF` | 12,0 / 13,8 |
+| Encre pâle | `#56629F` | `#A4ACD8` | 7,0 / 8,0 |
+| Tampon | `#C23744` | `#FF7D89` | 6,3 / 7,3 |
+| Erreur | `#8C1D4E` | `#EFA2DA` (orchidée, loin du rose d'ambiance) | 8,0 / 9,2 |
+| Avertissement | `#7A5200` | `#E8B865` | 8,4 / 9,7 |
+| Confirmation | `#1E6B52` | `#7FD6AE` | 8,9 / 10,3 |
+| Onglets | orange, jaune, rose pleins, texte `#14162A` | les mêmes | 6,3 à 12,3 |
+| Surligneur | `#FFD21F` à 45 % | `#FFD21F` à 16 % (`#423E3B` sur la fiche) | encre 8,2, encre pâle 4,8 |
+
+- **Encres d'ambiance et des pastilles** : les mêmes, à moitié d'intensité dans les taches et le halo ; les pastilles gardent leurs encres.
+- **Profondeur** : la fiche levée s'éclaircit un peu (`#262A4C`) au lieu de compter sur l'ombre, qui devient noire et plus dense.
+- **Bouton principal** : plein à l'encre claire, libellé au bleu de la fiche.
 
 **La règle de l'encre.** Le texte est imprimé à l'encre : jamais noir pur, jamais gris neutre. Le texte secondaire est la même encre, éclaircie.
 
-**L'encre pâle reste sur le papier.** Sur la table, où se posent les taches, le texte secondaire (compteurs, garde-manger, navigation) est à l'encre pleine : l'encre pâle n'y garde pas 4,5:1 sous une tache.
+**L'encre pâle reste sur le papier.** Sur la table, où se posent les taches, le texte secondaire (compteurs, garde-manger, navigation) est à l'encre pleine : l'encre pâle n'y garde pas 4,5:1 sous une tache (3,1:1 sous la plus dense, 5,0:1 sur la table nue). L'encre pleine garde 4,8:1 sous la tache la plus dense, en clair comme en sombre (4,7:1).
 
 **La règle du flou.** La couleur qui fait l'atmosphère a des bords flous et du grain. Un aplat de couleur vive ne sert jamais de fond ; les aplats restent doux et réservés aux objets qu'on manipule.
 
-**La règle des trois encres.** Hors pastilles, un écran n'imprime pas plus de trois encres d'ambiance à la fois, comme un tirage en risographie. Les pastilles restent petites pour que la bibliothèque ne devienne pas un nuancier.
+**La règle des trois encres.** Hors pastilles, un écran n'imprime pas plus de trois encres d'ambiance à la fois, comme un tirage en risographie. Les pastilles restent petites pour que la bibliothèque ne devienne pas un nuancier. Les onglets comptent parmi ces encres : là où ils sont à l'écran (Courses, la boîte), les taches à fond perdu reprennent l'orange, le jaune et le rose, sans le rouge.
 
 ## Typography
 
@@ -86,12 +277,16 @@ L'erreur, l'avertissement et la confirmation ont leurs couleurs propres, distinc
 
 ### Hiérarchie
 
-- **Titre d'écran** : gras, étroit, serré ; le nom de l'écran (Au menu, Courses, Recettes). Un seul par écran. **[valeurs : étape 10]**
-- **Nom de la recette ouverte** : le même registre que le titre d'écran, sur la fiche ouverte. **[étape 10]**
-- **Nom de recette en liste** : gras, plus petit, sur deux lignes au plus. **[étape 10]**
-- **Texte** : ingrédients, articles, messages. En magasin, les articles se lisent à bout de bras : ils sont plus grands que le texte courant. **[étape 10]**
-- **Étiquette** : compteurs, en-têtes de section. Petite, souvent en capitales espacées. **[étape 10]**
-- **Lettrage de tampon** : capitales espacées ; la date (« 12 NOV. ») ou « AU MENU ». **[étape 10]**
+L'échelle « affiche mesurée » : la police étroite paraît plus petite qu'une grotesque de largeur pleine, les titres grandissent d'autant. Tailles au téléphone / à l'ordinateur, écrites en rem dans les jetons pour suivre le réglage de taille de l'appareil.
+
+- **Titre d'écran** : gras, étroit, serré ; le nom de l'écran (Au menu, Courses, Recettes). Un seul par écran. 36 / 48 px, graisse 800, largeur 78 %, interlettrage −0,035 em, interligne 1.
+- **Nom de la recette ouverte** : le même registre que le titre d'écran, sur la fiche ouverte. 30 / 36 px, trois lignes au plus.
+- **Nom de recette en liste** : gras, plus petit, sur deux lignes au plus. 17 px, graisse 700, largeur 90 % ; 15 px sur une fiche posée petite.
+- **Texte** : ingrédients, messages, 16 px. En magasin, les articles se lisent à bout de bras : ils sont plus grands que le texte courant, 18 px au téléphone, 16 px à l'ordinateur.
+- **Ligne pâle** : la dernière fois cuisinée, à l'encre pâle, 13,5 px. **Compteur** : 15 px, chiffres tabulaires.
+- **Étiquette** : en-têtes de section (« Cuisinée », « Cuisinés »). 12 px, capitales, interlettrage +0,1 em, graisse 700.
+- **Lettrage de tampon** : capitales espacées ; la date (« 12 NOV. ») ou « AU MENU ». 11 px, interlettrage +0,09 em, graisse 700 ; 10 px dans une fiche rangée.
+- **Navigation** : 12 px sous l'icône au téléphone, 16 px à l'ordinateur.
 
 **La règle du décalage.** Le décalage d'encre (une seconde encre légèrement décalée sous les lettres, comme une impression mal repérée) est réservé aux grands titres : titre d'écran et nom de la recette ouverte. Jamais sur le texte courant, un bouton ou une étiquette. Retenu à l'étape 6 : l'encre rose, décalée de 2 px vers la droite et de 1,5 px vers le bas, sans flou.
 
@@ -103,13 +298,14 @@ L'erreur, l'avertissement et la confirmation ont leurs couleurs propres, distinc
 
 Un outil d'abord : la navigation, les contrôles et l'organisation des écrans restent standard. La navigation et le découpage des pages se décident au zoning (étape 7) ; le fil conducteur impose seulement ce qui suit.
 
-- **Deux lieux.** La boîte, rangée : la bibliothèque par ordre alphabétique, avec un intercalaire par lettre et, au téléphone, un index A–Z sur le bord. La table, posée : les plats au menu, sans jours, sans ordre et sans grille de calendrier. **[forme exacte de la table : zoning et wireframes]**
+- **Deux lieux.** La boîte, rangée : la bibliothèque par ordre alphabétique, avec un intercalaire par lettre et, au téléphone, un index A–Z sur le bord. La table, posée : les plats au menu, sans jours, sans ordre et sans grille de calendrier : deux colonnes de fiches posées au téléphone, trois à l'ordinateur.
 - **Une fiche tient sur un écran.** La recette ouverte est une seule fiche : pastille, nom, ingrédients, tampons. Ni onglets, ni sections repliées, ni étapes. Avec 10 à 15 ingrédients, elle tient sur un écran de téléphone.
 - **Les courses se lisent par enseigne.** Au téléphone, une enseigne à la fois, choisie par des onglets ; à l'ordinateur, toutes les enseignes côte à côte, et on glisse un article d'une enseigne à l'autre.
 - **D'une main en magasin.** La ligne d'article entière se touche, l'action principale est à portée de pouce, en bas de l'écran.
 - **Le téléphone et l'ordinateur comptent autant.** Mêmes lieux, mêmes noms, mêmes gestes. À l'ordinateur, la fiche s'ouvre à côté de la boîte sans la quitter.
-- **L'ambiance reste en marge, à fond perdu.** Les taches d'encre débordent des bords de l'écran, coupées par le cadre : un groupe en haut, un autre en bas, dans le coin opposé. Elles restent en place et la liste défile par-dessus. Elles se placent loin des textes posés sur la table (compteurs, garde-manger) ; au-dessus du bouton principal, la liste s'efface et laisse voir la table. La fiche ouverte garde son halo. **[placement exact par écran : wireframes]**
-- **Rythme.** Serré à l'intérieur d'un groupe (les lignes d'une fiche, les articles d'une enseigne), large entre les groupes. **[espacements : étape 10]**
+- **L'ambiance reste en marge, à fond perdu.** Les taches d'encre débordent des bords de l'écran, coupées par le cadre : un groupe en haut, un autre en bas, dans le coin opposé. Elles restent en place et la liste défile par-dessus. Elles se placent loin des textes posés sur la table (compteurs, garde-manger) ; au-dessus du bouton principal, la liste s'efface et laisse voir la table. La fiche ouverte garde son halo. Chaque groupe tient dans un carré de 20 rem qui déborde de 6 rem du coin de l'écran (en haut à droite, en bas à gauche) ; le placement fin par écran se règle dans l'application.
+- **Rythme.** Serré à l'intérieur d'un groupe (les lignes d'une fiche, les articles d'une enseigne), large entre les groupes. Échelle d'espaces : 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64 px ; 8 à 12 px dans un groupe, 24 à 32 px entre les groupes. Gouttière de 16 px au téléphone ; à l'ordinateur, 12 colonnes, marges de 48 px, gouttières de 24 px.
+- **Hauteurs des contrôles.** Bouton principal 52 px au téléphone, 44 px à l'ordinateur ; secondaire 48 / 44 px ; petit 40 / 36 px ; bouton à icône seule 44 px (36 px visibles dans une ligne, la zone tactile reste de 44 px). Ligne d'article 48 px au moins au téléphone, 42 px à l'ordinateur.
 
 ## Elevation & Depth
 
@@ -119,7 +315,13 @@ Des feuilles de papier posées sur une table. La profondeur suit trois couches :
 
 **La règle de la feuille levée.** Une ombre plus marquée n'appartient qu'à ce qu'on tient en main : la fiche ouverte, une feuille qui glisse par-dessus l'écran, un article qu'on déplace.
 
-Le halo d'encre n'est pas une ombre : c'est de la couleur posée sur la table, sans effet de relief. Ni verre dépoli, ni ombre dure décalée, ni lueur colorée autour des objets. **[valeurs des ombres : étape 10]**
+Le halo d'encre n'est pas une ombre : c'est de la couleur posée sur la table, sans effet de relief. Ni verre dépoli, ni ombre dure décalée, ni lueur colorée autour des objets.
+
+Les trois couches, teintées de l'encre plutôt que de noir :
+
+- **Table** : aucune ombre.
+- **Papier posé** (fiche rangée ou posée, feuille) : `0 1px 1px` encre à 9 %, puis `0 3px 8px -2px` encre à 13 %.
+- **Feuille levée** (fiche ouverte, article qu'on déplace) : `0 2px 3px` encre à 10 %, puis `0 20px 40px -10px` encre à 28 %.
 
 ## Shapes
 
@@ -134,7 +336,7 @@ Le halo d'encre n'est pas une ombre : c'est de la couleur posée sur la table, s
 - **Tampons** : rectangulaires, comme dans la piste 1, avec un cadre à l'encre du tampon. Légèrement penchés, chacun d'un angle différent ; ce sont les seuls objets penchés.
 - **Lignes** : les ingrédients d'une fiche et les articles d'une feuille reposent sur des filets fins, comme un papier ligné. Le filet sous le nom de la recette est plus marqué.
 
-**[rayons des contrôles : étape 10]**
+**Rayons des contrôles** : boutons, champs d'une ligne, filtres et index A–Z en pilule ; la zone de texte des ingrédients, sur plusieurs lignes, 16 px ; boutons à icône seule et pastilles ronds.
 
 ## Components
 
@@ -151,7 +353,9 @@ Une recette, toujours la même fiche, en quatre positions :
 
 Parties de la fiche :
 
-- **Pastille (tache d'encre)** : une tache de deux encres, floue et granuleuse, calculée à partir des ingrédients de la recette : la même partout et sur tous les appareils. Elle change quand les ingrédients changent, pas quand la recette est renommée. Deux tailles : rangée ou posée, et ouverte. Elle n'est jamais remplacée par une photo, une illustration ou un emoji. **[calcul à définir au design system, y compris pour deux recettes aux ingrédients très proches]**
+- **Pastille (tache d'encre)** : une tache de deux encres, floue et granuleuse, calculée à partir des ingrédients de la recette : la même partout et sur tous les appareils. Elle change quand les ingrédients changent, pas quand la recette est renommée. Tailles : 36 px rangée, 40 px posée, 28 px posée petite, 72 px ouverte au téléphone, 90 px à l'ordinateur. Elle n'est jamais remplacée par une photo, une illustration ou un emoji.
+  - **Calcul** : les ingrédients sont normalisés (minuscules, sans accents, espaces réduits, pluriel simple retiré, doublons fusionnés), triés, puis hachés ; le hachage tire, de façon déterministe, l'encre du grand rond (une des six encres des pastilles), celle du petit rond (une des cinq autres, soit 30 paires), la position du grand rond, la place et la taille du petit, et le grain du flou. Le nom et l'identifiant de la recette n'entrent pas dans le calcul.
+  - **Deux recettes aux ingrédients très proches** : un seul ingrédient d'écart suffit à un tirage indépendant ; elles ont une chance sur 30 de partager leur paire d'encres, et leurs formes diffèrent. Deux recettes aux ingrédients identiques, et toutes les recettes sans ingrédient, partagent la même pastille : c'est accepté.
 - **Tampon daté** : un jour où le plat a été cuisiné, « 12 nov. », avec l'année quand ce n'est pas l'année en cours (« 13 juil. 2025 »). Rectangulaire, encre du tampon, capitales espacées, légèrement penché, avec le grain d'un tampon encreur. Le même tampon, avec « Au menu » à la place de la date, marque une recette rangée qui est au menu. Il se pose avec un petit mouvement, une seule fois.
 
 ### Feuille
@@ -178,7 +382,8 @@ Les ingrédients retirés grâce au garde-manger sont signalés en bas de la lis
 - **Principal** : plein, à l'encre, en pilule. Un seul par écran (ajouter des plats, ajouter une recette, ajouter au menu, enregistrer).
 - **Secondaire** : contour à l'encre, sur papier.
 - **Icône seule** : rond, avec un libellé accessible.
-- **États** : survol, appui, focus visible par un anneau d'encre, désactivé, en cours. **[valeurs : étape 10]**
+- **Lien** : souligné, sans bord (« Tout l'historique », « Annuler »). **Puce** : un choix parmi d'autres (« Choisir l'enseigne »), pleine à l'encre une fois choisie.
+- **États** : survol (l'encre mêlée au papier à 5 %, le principal un peu plus clair), appui (11 %, le bouton s'enfonce d'1 px ; au téléphone, le seul retour du toucher), focus visible par un anneau d'encre de 2,5 px décalé de 3 px, désactivé (l'encre à 10 % en fond, à 45 % pour le libellé, `aria-disabled` : il reste atteignable au clavier), en cours (désactivé, libellé au présent, « Enregistrement… »). Jamais un gris neutre.
 
 ### Champ
 
@@ -188,13 +393,34 @@ Recherche, ajout rapide d'un article, saisie d'une recette. Papier de la fiche, 
 
 Standard pour chaque appareil, décidée au zoning (étape 7). L'entrée active prend l'encre et une graisse plus forte. Icônes dessinées au trait, d'une seule épaisseur, aux extrémités arrondies ; jamais d'emoji (l'application actuelle utilise ❤️ pour les favoris).
 
+### Icônes
+
+Une grille de 24 × 24 (zone utile de 20, marges de 2), un trait de 1,75, des extrémités et des jonctions arrondies, un tracé net : la main reste dans les gestes, pas dans les icônes. L'entrée active de la navigation passe à 2,25. Affichées en 22 px (boutons, navigation), 20 px (champs) et 18 px (petits boutons, lignes) ; l'épaisseur reste visuellement la même à chaque taille. La liste : Au menu (deux fiches posées), Courses (une liste), Recettes (une boîte), Foyer (une maison), plus, coche, tampon, crayon, corbeille, retour, fermer, poignée, recherche, monter, descendre, sortie ; et pour les états, « ! » dans un rond, un triangle, une coche dans un rond. Décoratives (`aria-hidden`) : le libellé est porté par le bouton.
+
 ### Halo d'encre
 
 Trois encres d'ambiance, floues, superposées, avec du grain. Sur chaque écran, des taches à fond perdu, aux bords ; derrière la fiche ouverte, un halo. Les couleurs du halo d'une fiche viennent de sa pastille ; quand la fiche est ouverte à l'écran, ce sont les trois encres de tout l'écran.
 
 ### États communs
 
-Vide (un foyer qui démarre : la boîte vide mène à la première recette), chargement, erreur (enregistrement qui échoue), confirmation brève après une action. **[forme exacte : wireframes]**
+Vide (un foyer qui démarre : la boîte vide mène à la première recette), chargement, erreur (enregistrement qui échoue), confirmation brève après une action. Formes fixées aux wireframes et dessinées au design system :
+
+- **Vide** : une ligne à l'encre et une action.
+- **Chargement** : la forme des fiches, immobile, à l'encre mêlée au papier ; aucune animation tournante.
+- **Message** (erreur, avertissement, confirmation brève) : posé sur le papier, contour de 2 px et icône à l'encre de l'état, texte à l'encre (voir Colors, États). La confirmation brève reste 4 secondes ; elle remplace le bandeau plein à l'encre des wireframes.
+- **Confirmation en place** : un cadre d'encre sur le papier, la phrase, l'action nommée en entier (principal) et « Garder » ou « Annuler ».
+- **Échec d'enregistrement** : « La recette n'a pas été enregistrée. Merci de réessayer. » (« Il suffit de réessayer. » sur la planche figée des wireframes).
+- **Nombre d'un onglet d'enseigne** : à l'encre du libellé, en graisse normale ; l'encre pâle des wireframes ne garderait pas 4,5:1 sur une teinte.
+
+### Tranché au design system
+
+Proposés au catalogue, puis validés à la clôture de l'étape 10.
+
+- **Fiche rangée ouverte à côté** (ordinateur) : un contour d'encre de 2 px autour de la fiche, à la place du trait à gauche des wireframes, que la règle « pas de bordure de couleur sur le côté d'une carte » écarte.
+- **Recherche par ingrédient** : l'ingrédient trouvé (« Avec **lentilles vertes** ») est en gras à l'encre ; le surligneur reste réservé aux basiques.
+- **La poignée au clavier** : c'est un bouton « Déplacer gingembre » ; Entrée ouvre « Choisir l'enseigne » en place, comme au téléphone. Pas de glisser au clavier.
+- **Un article déjà à prendre, saisi une seconde fois** : il n'est pas ajouté ; sa ligne revient en vue et se signale une fois (un fond qui s'efface en 600 ms), et les lecteurs d'écran entendent « carottes : déjà dans la liste ».
+- **Avertissement** : aucun écran n'en montre encore ; la forme est prête pour la synchronisation (étape 9).
 
 ## Ton éditorial
 
@@ -203,7 +429,7 @@ Vide (un foyer qui démarre : la boîte vide mène à la première recette), cha
 ### Ce qui s'écrit
 
 - **Libellés** (boutons, onglets, navigation) : un verbe à l'infinitif ou un nom court. « Ajouter au menu », « Ajouter une recette », « Ajouter les basiques ».
-- **Messages** (erreurs, écrans vides, confirmations quand elles sont nécessaires) : au présent impersonnel, une phrase courte qui dit ce qui s'est passé, puis ce qu'on peut faire. « La recette n'a pas été enregistrée. Il suffit de réessayer. » Un écran vide tient en une ligne et une action.
+- **Messages** (erreurs, écrans vides, confirmations quand elles sont nécessaires) : au présent impersonnel, une phrase courte qui dit ce qui s'est passé, puis ce qu'on peut faire. « La recette n'a pas été enregistrée. Merci de réessayer. » Un écran vide tient en une ligne et une action.
 - **Indications** (compteurs, dernière fois cuisinée) : un chiffre ou quelques mots, pas une phrase. « 4 à cuisiner », « 4 sur 47 », « Pas cuisinée depuis 9 semaines ». On propose, on n'interdit jamais (principe produit n° 5).
 
 ### Sans interpeller
@@ -229,6 +455,7 @@ Un mot par chose, le même partout (écrans, `DESIGN.md`, code). Les noms vienne
 
 - **Dates** : au jour, sans nom de jour. « 12 nov. » sur un tampon, « Cuisinée le 12 nov. » dans une ligne pâle ; l'année seulement quand ce n'est pas l'année en cours (« 13 juil. 2025 »). Les mois de l'historique en toutes lettres (« Novembre », « Décembre 2025 »). Jamais de semaine, et jamais de jour attaché à un plat à venir.
 - **Nombres** : en chiffres. « 10 ingrédients », « 4 sur 47 ».
+- **Minuscules** : les noms de recettes et les ingrédients (articles, produits basiques, garde-manger compris) s'écrivent en minuscules, mis ainsi à l'enregistrement, noms propres compris : « bourguignon aux champignons et lentilles », « champignons de paris ». Les titres d'écran, les libellés, les enseignes et le nom du foyer gardent leur capitale initiale.
 - **Écriture inclusive** : au point médian quand il faut (« chacun·e »), et des tournures épicènes quand c'est possible (« les personnes du foyer »).
 
 ## Do's and Don'ts
@@ -251,7 +478,7 @@ Un mot par chose, le même partout (écrans, `DESIGN.md`, code). Les noms vienne
 - **Don't** utiliser de photo, d'illustration de plat ni d'emoji, nulle part.
 - **Don't** attacher un plat à un jour : ni semaine, ni calendrier, ni séquence entre les plats.
 - **Don't** poser un aplat de couleur vive en fond, ni aligner beaucoup de couleurs vives en grille ou en éventail (les nuanciers ont été écartés).
-- **Don't** mettre de fond sombre dans le thème clair ; le mode sombre viendra du design system.
+- **Don't** mettre de fond sombre dans le thème clair ; le mode sombre a ses propres rôles de couleur.
 - **Don't** imiter le papier : texture de carton, coins cornés, ombres réalistes, papier ligné en image.
 - **Don't** utiliser de police manuscrite, de machine à écrire ou de chasse fixe.
 - **Don't** utiliser d'ombre dure décalée, de verre dépoli, de texte en dégradé ni de bordure de couleur sur le côté d'une carte.
@@ -410,6 +637,10 @@ Sur la planche des pistes :
 
 - **Le tampon rond de « L'imprimé fait maison »** : le tampon rectangulaire de « La boîte à fiches » est gardé.
 - **La pastille calculée à partir du nom** : elle changeait quand on renommait une recette ; elle suit désormais les ingrédients.
+
+Au design system (étape 10) :
+
+- **L'identifiant de la recette dans le calcul de la pastille**, pour que deux recettes aux mêmes ingrédients (ou sans ingrédient) restent distinctes, et **l'air de famille** (l'encre principale votée par les ingrédients) : la pastille reste calculée à partir des seuls ingrédients.
 - **« Ma liste »** : le nom actuel des plats choisis, remplacé par « Cette semaine » pour ne pas avoir deux listes à côté de la liste de courses.
 
 Aux wireframes (étape 8) :

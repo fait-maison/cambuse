@@ -28,7 +28,7 @@ La refonte (issues #3 à #6) suit `methode-design-site-lila.md`, une conversatio
 | 7. Navigation et zoning | Close le 19 novembre 2026 : périmètre tranché (foyers et comptes en Must ; garde-manger et historique dans la V1 ; plats et desserts, export PDF hors V1 ; import depuis une URL retiré de la V1 ; suggestions et IA écartées, Recettes se trie par dernière fois cuisinée) ; quatre pages dans l'ordre Cette semaine, Courses, Recettes, Foyer, onglets en bas au téléphone, barre en haut à l'ordinateur ; un plat cuisiné se marque dans Cette semaine. planche figée dans `zoning/` ; issues #15 à #17 (import) à revoir plus tard |
 | 8. Wireframes | Close le 19 novembre 2026, planche figée dans `wireframes/` : composants fixés (fiche, feuille, ligne, bouton, champ, navigation), gestes par boutons visibles, confirmations en place, modification sur la fiche vierge, poignée à l'ordinateur ; les vrais textes s'écrivent dans les wireframes. La semaine est abandonnée : « Au menu » (plats à cuisiner, 6 derniers cuisinés), historique daté au jour, liste de courses continue vidée des articles pris, produits récurrents renommés « produits basiques ». Retirés ensuite : les favoris, tout texte d'aide à l'écran, le bouton Historique en haut d'Au menu. Zoning non retouché : les zones retirées gardent leur numéro |
 | 9. Cadrage technique | Stockage serveur, foyers, synchronisation (voir `architecture.md`) |
-| 10. Design system | |
+| 10. Design system | Close le 19 novembre 2026 (l'étape 9 est remise à plus tard) : échelle « affiche mesurée », couleurs d'états, mode sombre « Nuit bleutée », pastille calculée sur l'ensemble des ingrédients seul, mouvement « bref et franc », icônes grille 24 trait 1,75, surligneur à 45 %, onglets aux encres d'ambiance pleines (texte à l'encre de nuit) ; noms de recettes et ingrédients en minuscules à l'enregistrement (`PRODUCT.md`) ; styles en feuilles avec jetons (`architecture.md` point 5). Code dans `design-system/` (source vivante) ; catalogue publié puis figé |
 | 11. Contenus éditoriaux | Abandonnée : les libellés et messages s'écrivent dans les wireframes (étape 8), d'après le Ton éditorial de `DESIGN.md` |
 | 12. Prototype assemblé | Sans doute remplacé par la refonte directement dans l'app |
 
@@ -39,12 +39,13 @@ Planches publiées (artifacts privés claude.ai) :
 - Pistes (étape 4 rattrapée) : https://claude.ai/artifact/WMC6coyTWwVDTHeqwqveKq — source dans `pistes/index.html` (page autonome : recettes du foyer d'origine, trois pistes, téléphone et ordinateur)
 - Boîte à fiches (étape 6) : https://claude.ai/artifact/9e6iUCBqz1je56St8J5gah — source dans `prototype/index.html` (prototype de la piste avec tous les choix de l'étape 6, base des étapes suivantes ; planches de comparaison Palettes, Typo et effets, Fond de page, Liste de courses, choix marqués « Retenu »)
 - Zoning (étape 7, figé, ne plus republier) : https://claude.ai/artifact/BodF5BTQGvY7Y81uNQ6Urj — source dans `zoning/index.html` (zones dans l'objet `ZONING` du script)
+- Design system (étape 10, catalogue figé, ne plus republier) : https://claude.ai/artifact/6RZsXgPX6f78Dn6CyCMrNm — source dans `design-system/` (`styles/tokens.css` seul fichier de valeurs, `styles/composants/`, `js/composants.js`, `js/formats.js`, `js/icones.js`, `js/pastille.js`, catalogue `index.html` + `catalogue/`) ; vérifier avec `node design-system/outils/verifier-jetons.mjs` ; en local, `python3 -m http.server` dans `design-system/` (modules ES). Les fichiers de `design-system/` restent la source vivante : un manque trouvé ensuite s'y ajoute et se note dans `DESIGN.md`, sans republier le catalogue
 - Wireframes (étape 8, figé, ne plus republier) : https://claude.ai/artifact/Vz5YGXPmibETUxZMumLhtn — source dans `wireframes/index.html` (données d'exemple en tête du script, composants dans `C`, pages, zones et notes dans `PAGES`, onglet États dans `ETATS`, points ouverts dans `OUVERTS`)
 
 ## Stack
 
 - **Frontend** : React 18 + Vite 5, sans routeur (la page courante est un état de `App.jsx`)
-- **Styles** : CSS-in-JS avec design tokens (`src/tokens.js`)
+- **Styles** : CSS-in-JS avec design tokens (`src/tokens.js`) dans l'app actuelle ; la refonte passe aux feuilles de style avec jetons de `design-system/` (`architecture.md` point 5)
 - **Backend d'import** : `veggie-planner-api/` (FastAPI + recipe-scrapers), sert uniquement à importer une recette depuis une URL (`POST /api/import`)
 - **Runtime** : Nginx (image Docker multi-stage) ; API sur le port 8000
 - **CI/CD** : GitHub Actions → GHCR (`ghcr.io/fait-maison/veggie-planner`). L'image `veggie-planner-api` n'est pas construite par la CI
@@ -71,6 +72,7 @@ src/
 ├── utils/        # generateShoppingList (dédoublonnage, tri fr), distributeByEnseigne
 ├── tokens.js     # design tokens (couleurs, spacing, radius, shadows)
 └── App.jsx       # navigation, état partagé (recettes, plats choisis, récurrents, enseignes, garde-manger, historique)
+design-system/        # jetons, composants, catalogue (étape 10)
 veggie-planner-api/   # backend d'import de recettes
 helm/veggie-planner/  # chart Helm (frontend + backend)
 ```

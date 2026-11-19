@@ -1,0 +1,176 @@
+/* ==========================================================================
+   Ligne : tout ce qui s'écrit sur un filet. Article (case à cocher pour les
+   lecteurs d'écran, toute la ligne se touche), ingrédient, entrée du Foyer,
+   ligne d'ajout ; et le choix de l'enseigne, ouvert en place.
+   Un article pris est barré d'un trait de stylo et passe à l'encre pâle ;
+   un basique est surligné au jaune.
+   ========================================================================== */
+@layer composants {
+  .ligne {
+    --_hauteur: var(--hauteur-ligne);
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--espace-10);
+    min-height: var(--_hauteur);
+    padding-inline: var(--espace-14);
+    border-bottom: var(--trait-filet) solid var(--couleur-filet);
+    font-size: var(--taille-texte);
+    list-style: none;
+    transition: background-color var(--duree-instant) var(--courbe-sortie-quart);
+  }
+  .ligne:last-child { border-bottom: 0; }
+
+  .ligne-mot { position: relative; min-width: 0; overflow-wrap: anywhere; }
+  .ligne-meta {
+    margin-left: auto;
+    color: var(--couleur-encre-pale);
+    font-size: var(--taille-ligne-pale);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .ligne-droite { margin-left: auto; display: flex; align-items: center; gap: var(--espace-8); flex: none; }
+  .ligne-meta + .ligne-droite { margin-left: 0; }
+
+  /* ---------------- Article ---------------- */
+  .ligne[data-variante="article"] { padding-inline: 0 var(--espace-10); font-size: var(--taille-article); }
+  .ligne-cible {
+    flex: 1;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: var(--_hauteur);
+    padding-inline: var(--espace-14);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ligne[data-variante="article"]:where(:hover, [data-apercu="survol"]) { background: var(--couleur-survol); }
+  .ligne[data-variante="article"]:where(:has(.ligne-cible:active), [data-apercu="appui"]) { background: var(--couleur-appui); }
+  .ligne:has(.ligne-cible input:focus-visible), .ligne[data-apercu="focus"] {
+    outline: var(--trait-focus) solid var(--couleur-focus);
+    outline-offset: calc(var(--trait-focus) * -1);
+    z-index: 1;
+  }
+  .ligne-mot { transition: color var(--duree-trait) var(--courbe-sortie-quart); }
+
+  /* Basique : surligné, sans autre mention */
+  .ligne[data-basique] .ligne-mot {
+    padding-inline: var(--espace-4);
+    margin-inline: calc(var(--espace-4) * -1);
+    border-radius: var(--rayon-papier);
+    background: linear-gradient(var(--angle-surligneur), transparent 1%, var(--couleur-surligneur) 2%, var(--couleur-surligneur) 97%, transparent 98%);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  /* Pris : le trait se trace de gauche à droite, le mot pâlit */
+  .ligne-trait {
+    position: absolute;
+    left: calc(var(--espace-4) * -1);
+    top: 50%;
+    width: calc(100% + var(--espace-8));
+    height: var(--espace-10);
+    translate: 0 -40%;
+    overflow: visible;
+    fill: none;
+    stroke: var(--couleur-encre);
+    stroke-width: var(--trait-stylo);
+    stroke-linecap: round;
+    pointer-events: none;
+    clip-path: inset(-50% 100% -50% 0);
+    transition: clip-path var(--duree-trait) var(--courbe-sortie-quart);
+  }
+  .ligne-trait path { vector-effect: non-scaling-stroke; }
+  .ligne:has(.ligne-cible input:checked) .ligne-mot { color: var(--couleur-encre-pale); }
+  .ligne:has(.ligne-cible input:checked) .ligne-trait { clip-path: inset(-50% -10% -50% -10%); }
+
+  /* Poignée (ordinateur) : visible au survol et au focus */
+  .ligne-poignee {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--largeur-poignee);
+    align-self: stretch;
+    margin-left: var(--espace-6);
+    color: var(--couleur-encre-pale);
+    cursor: grab;
+    opacity: 0;
+    transition: opacity var(--duree-instant) var(--courbe-sortie-quart);
+  }
+  .ligne-poignee::before { content: ""; position: absolute; inset: 0 calc((var(--largeur-poignee) - var(--hauteur-tactile)) / 2); }
+  .ligne:where(:hover, :focus-within, [data-apercu="survol"], [data-etat="leve"]) .ligne-poignee { opacity: 1; }
+  .ligne[data-variante="article"]:has(.ligne-poignee) .ligne-cible { padding-left: var(--espace-6); }
+
+  /* Levé : la ligne qu'on déplace, tenue en main */
+  .ligne[data-etat="leve"] {
+    z-index: 2;
+    background: var(--couleur-fiche-levee);
+    border: var(--trait-filet) solid var(--couleur-contour);
+    border-radius: var(--rayon-papier);
+    box-shadow: var(--ombre-levee);
+    rotate: var(--angle-ligne-levee);
+    cursor: grabbing;
+  }
+  /* Le creux qu'elle laisse */
+  .ligne[data-etat="trou"] { background: repeating-linear-gradient(var(--angle-hachures), transparent 0 var(--espace-6), var(--couleur-trou) var(--espace-6) var(--espace-12)); }
+  .ligne[data-etat="trou"] > * { visibility: hidden; }
+
+  /* Signal : un article déjà à prendre, saisi une seconde fois, se signale une fois */
+  .ligne[data-etat="signal"] { animation: vp-signal var(--duree-signal) var(--courbe-sortie-quart) both; }
+  @keyframes vp-signal {
+    from { background-color: var(--couleur-appui); }
+    to { background-color: transparent; }
+  }
+
+  /* ---------------- Ingrédient ---------------- */
+  .ligne[data-variante="ingredient"] {
+    --_hauteur: var(--hauteur-ingredient);
+    align-items: flex-end;
+    padding: 0 0 var(--espace-6);
+  }
+
+  /* ---------------- Entrée du Foyer ---------------- */
+  .ligne[data-variante="entree"] { padding-inline: var(--espace-14) var(--espace-4); }
+  .ligne[data-variante="entree"]:has(.ligne-poignee) { padding-left: 0; }
+
+  /* ---------------- Ligne d'ajout ---------------- */
+  .ligne[data-variante="ajout"] { gap: var(--espace-8); color: var(--couleur-encre-pale); }
+  .ligne-saisie {
+    flex: 1;
+    min-width: 0;
+    min-height: var(--_hauteur);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--couleur-encre);
+    font-size: var(--taille-texte);
+    outline: none;
+  }
+  .ligne-saisie::placeholder { color: var(--couleur-encre-pale); opacity: 1; }
+  .ligne[data-variante="ajout"]:where(:focus-within, [data-apercu="focus"]) {
+    color: var(--couleur-encre);
+    outline: var(--trait-focus) solid var(--couleur-focus);
+    outline-offset: calc(var(--trait-focus) * -1);
+  }
+
+  /* ---------------- Choix de l'enseigne, ouvert en place ---------------- */
+  .ligne-choix {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-8);
+    padding: var(--espace-10) var(--espace-14) var(--espace-14);
+    border-bottom: var(--trait-filet) solid var(--couleur-filet);
+    background: var(--couleur-survol);
+    list-style: none;
+    animation: vp-fondu var(--duree-confirmation) var(--courbe-sortie-quart) both;
+  }
+
+  @container ecran (width >= 60rem) {
+    .ligne { --_hauteur: var(--hauteur-ligne-ordinateur); }
+    .ligne[data-variante="article"] { font-size: var(--taille-article-ordinateur); }
+    .ligne[data-variante="ingredient"] { --_hauteur: var(--hauteur-ingredient-ordinateur); }
+  }
+
+  @keyframes vp-fondu { from { opacity: 0; } }
+}

@@ -1,0 +1,18 @@
+/* Icônes au trait : une seule épaisseur, quelle que soit la taille affichée. */
+@layer composants {
+  .icone {
+    flex: none;
+    width: var(--icone);
+    height: var(--icone);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--trait-icone);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    overflow: visible;
+  }
+  .icone * { vector-effect: non-scaling-stroke; }
+  .icone .icone-point { fill: currentColor; stroke: none; }
+  .icone[data-taille="champ"] { width: var(--icone-champ); height: var(--icone-champ); }
+  .icone[data-taille="petite"] { width: var(--icone-petite); height: var(--icone-petite); }
+}

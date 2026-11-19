@@ -1,0 +1,17 @@
+/* Pastille : la tache d'encre d'une recette, ronde, floue et granuleuse.
+   Décorative pour les lecteurs d'écran. */
+@layer composants {
+  .pastille {
+    --_taille: var(--pastille-rangee);
+    flex: none;
+    width: var(--_taille);
+    height: var(--_taille);
+    overflow: visible;
+  }
+  .pastille[data-taille="posee"] { --_taille: var(--pastille-posee); }
+  .pastille[data-taille="petite"] { --_taille: var(--pastille-petite); }
+  .pastille[data-taille="ouverte"] { --_taille: var(--pastille-ouverte); }
+  @container ecran (width >= 60rem) {
+    .pastille[data-taille="ouverte"] { --_taille: var(--pastille-ouverte-ordinateur); }
+  }
+}
