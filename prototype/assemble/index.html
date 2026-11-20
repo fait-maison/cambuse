@@ -1,0 +1,79 @@
+<meta charset="utf-8">
+<title>Prototype Veggie Planner</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap">
+<link rel="stylesheet" href="ds/styles/tokens.css">
+<link rel="stylesheet" href="ds/styles/base.css">
+<link rel="stylesheet" href="ds/styles/composants/icone.css">
+<link rel="stylesheet" href="ds/styles/composants/bouton.css">
+<link rel="stylesheet" href="ds/styles/composants/champ.css">
+<link rel="stylesheet" href="ds/styles/composants/pastille.css">
+<link rel="stylesheet" href="ds/styles/composants/tampon.css">
+<link rel="stylesheet" href="ds/styles/composants/onglet.css">
+<link rel="stylesheet" href="ds/styles/composants/ligne.css">
+<link rel="stylesheet" href="ds/styles/composants/feuille.css">
+<link rel="stylesheet" href="ds/styles/composants/fiche.css">
+<link rel="stylesheet" href="ds/styles/composants/navigation.css">
+<link rel="stylesheet" href="ds/styles/composants/message.css">
+<link rel="stylesheet" href="ds/styles/composants/ambiance.css">
+<link rel="stylesheet" href="style.css">
+
+<div class="vis">
+  <header class="vis-tete">
+    <div class="vis-intro">
+      <p class="vis-sur">Veggie Planner · étape 12 de la refonte</p>
+      <h1>Prototype assemblé</h1>
+      <p>Les pages des wireframes, assemblées avec le design system tel quel, sur les recettes du foyer d'origine. Tout se touche : mettre au menu, cuisiner, prendre un article, ajouter une recette, régler le foyer. Les données restent dans ce navigateur.</p>
+    </div>
+    <div class="vis-commandes">
+      <div class="vis-commande" role="group" aria-label="Appareil"><span>Appareil</span>
+        <button type="button" class="bouton" data-variante="puce" data-vue="d" data-valeur="m">Téléphone</button>
+        <button type="button" class="bouton" data-variante="puce" data-vue="d" data-valeur="d">Ordinateur</button>
+      </div>
+      <div class="vis-commande" role="group" aria-label="Thème de l'écran"><span>Thème</span>
+        <button type="button" class="bouton" data-variante="puce" data-vue="schema" data-valeur="clair">Clair</button>
+        <button type="button" class="bouton" data-variante="puce" data-vue="schema" data-valeur="sombre">Sombre</button>
+      </div>
+      <div class="vis-commande" role="group" aria-label="Données"><span>Données</span>
+        <button type="button" class="bouton" data-variante="puce" data-vue="jeu" data-valeur="origine">Foyer d'origine</button>
+        <button type="button" class="bouton" data-variante="puce" data-vue="jeu" data-valeur="vide">Nouveau foyer</button>
+        <button type="button" class="bouton" data-variante="lien" data-vue="reinitialiser">Réinitialiser</button>
+      </div>
+      <div class="vis-commande" role="group" aria-label="Simuler"><span>Simuler</span>
+        <button type="button" class="bouton" data-variante="puce" data-vue="echec">Échec au prochain enregistrement</button>
+        <button type="button" class="bouton" data-variante="puce" data-vue="chargement">Chargement</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="vis-scene" id="scene">
+    <div class="vis-echelle" id="echelle">
+      <div class="ecran proto" id="ecran" data-schema="clair">
+        <div class="proto-ambiance" id="ambiance" aria-hidden="true"></div>
+        <div class="proto-haut" id="haut"></div>
+        <main class="proto-defile" id="defile"></main>
+        <div class="proto-index" id="index"></div>
+        <div class="proto-bas" id="bas"></div>
+        <p class="masque" id="annonce" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <section class="vis-notes" aria-labelledby="notes-t">
+    <h2 id="notes-t">Tranché en assemblant</h2>
+    <ul>
+      <li>Les composants portent des crochets pour l'application : <code>data-cle</code> sur leur racine, <code>data-action</code> sur leurs boutons (en React : des props de rappel). Ajouté au design system.</li>
+      <li>Deux noms sont le même article quand ils se normalisent pareil : « carotte » et « carottes » ne font qu'une ligne.</li>
+      <li>« Enlever le tampon » remet le plat au menu sans toucher la liste de courses, comme « Cuisinée » ne la touche pas.</li>
+      <li>Supprimer une recette au menu retire aussi ses ingrédients encore à prendre.</li>
+      <li>À l'ordinateur, seules les enseignes qui ont des articles ont leur feuille ; « Choisir l'enseigne » mène aux autres. Glisser vers « À répartir » ne fait rien.</li>
+      <li>Ouvrir une autre page referme la fiche ouverte et la saisie en cours.</li>
+      <li>Quand une fiche est ouverte, les taches de l'écran prennent les encres de son halo.</li>
+      <li>La confirmation brève s'affiche en bas à droite à l'ordinateur, au-dessus de la navigation au téléphone.</li>
+    </ul>
+  </section>
+</div>
+
+<script type="module" src="prototype.js"></script>

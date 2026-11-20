@@ -12,6 +12,12 @@
 
    data-apercu="survol|appui|focus" force un état d'interaction : réservé
    au catalogue, jamais posé par l'application.
+
+   Les crochets pour l'application (ajoutés en assemblant, étape 12) :
+   cle → data-cle sur la racine du composant (l'identifiant de la recette,
+   de l'article, de l'enseigne…) ; chaque bouton interne porte data-action
+   (« ouvrir », « ajouter-menu », « cuisinee »…). En React, ce seront des
+   props de rappel (onOuvrir, onAjouterAuMenu…).
    ========================================================================== */
 
 import { icone } from "./icones.js";
@@ -111,7 +117,7 @@ export function champ({ id, libelle, libelleMasque, icone: ic, valeur = "", indi
     + `<label class="champ-libelle${libelleMasque ? " masque" : ""}" for="${esc(id)}">${t(libelle)}</label>`
     + `<div class="champ-boite">${ic ? icone(ic, { taille: "champ" }) : ""}`
     + `<input class="champ-saisie" id="${esc(id)}" type="${type}" value="${esc(valeur)}"${attr("placeholder", indication)} autocomplete="off"${attr("aria-invalid", erreur && "true")}${attr("aria-describedby", idErreur)}>`
-    + `${effacer && valeur ? boutonIcone({ icone: "fermer", libelle: "Effacer la recherche", trait: "nu", petit: true }) : ""}</div>`
+    + `${effacer && valeur ? boutonIcone({ icone: "fermer", libelle: "Effacer la recherche", trait: "nu", petit: true, attributs: 'data-action="effacer"' }) : ""}</div>`
     + `${erreur ? `<p class="champ-erreur" id="${idErreur}">${icone("erreur", { taille: "petite" })}<span>${t(erreur)}</span></p>` : ""}</div>`;
 }
 
@@ -165,10 +171,10 @@ export const tamponDate = ({ date, aujourdhui, angle, petit, nouveau }) => tampo
  * @param {boolean} [p.actif]      prend le papier de la feuille qu'il ouvre
  * @param {"tab"|"titre"} [p.role="titre"]
  */
-export function onglet({ texte, compte, teinte, forme = "enseigne", actif, role = "titre", id, apercu: a }) {
+export function onglet({ texte, compte, teinte, forme = "enseigne", actif, role = "titre", id, cle, apercu: a }) {
   const contenu = `<span class="onglet-texte">${t(texte)}</span>${compte !== undefined ? `<span class="onglet-compte">${compte}</span>` : ""}`;
-  const commun = ` class="onglet" data-forme="${forme}"${attr("data-teinte", teinte)}${attr("id", id)}${apercu(a)}`;
-  if (role === "tab") return `<button type="button" role="tab"${commun} aria-selected="${!!actif}"${actif ? "" : ' tabindex="-1"'}>${contenu}</button>`;
+  const commun = ` class="onglet" data-forme="${forme}"${attr("data-teinte", teinte)}${attr("id", id)}${attr("data-cle", cle)}${apercu(a)}`;
+  if (role === "tab") return `<button type="button" role="tab" data-action="onglet"${commun} aria-selected="${!!actif}"${actif ? "" : ' tabindex="-1"'}>${contenu}</button>`;
   return `<h2${commun}${attr("data-actif", actif)}>${contenu}</h2>`;
 }
 
@@ -182,7 +188,7 @@ export function onglets({ libelle = "Enseignes", liste }) {
    Une recette : { id, nom, ingredients, derniere (date), auMenu, tampons }
    ========================================================================== */
 
-const ouvrir = (nom, idNom) => `<h3 class="fiche-nom"${attr("id", idNom)}><button type="button" class="fiche-ouvrir">${t(nom)}</button></h3>`;
+const ouvrir = (nom, idNom) => `<h3 class="fiche-nom"${attr("id", idNom)}><button type="button" class="fiche-ouvrir" data-action="ouvrir">${t(nom)}</button></h3>`;
 
 /**
  * Dans la bibliothèque (Recettes) et l'historique.
@@ -195,11 +201,12 @@ const ouvrir = (nom, idNom) => `<h3 class="fiche-nom"${attr("id", idNom)}><butto
  * @param {boolean} [p.ouverte]    sa fiche est ouverte à côté (ordinateur)
  */
 export function ficheRangee({ recette: r, aujourdhui, tri, avec, meta, ouverte, apercu: a }) {
+  const cle = r.id;
   const ligne = avec ? `Avec <strong>${t(avec)}</strong>` : t(meta ?? derniereFois(r.derniere, { aujourdhui, tri, auMenu: r.auMenu }));
   const action = r.auMenu
-    ? boutonIcone({ icone: "coche", libelle: "Retirer du menu", trait: "plein" })
-    : boutonIcone({ icone: "plus", libelle: "Ajouter au menu" });
-  return `<article class="fiche" data-position="rangee"${attr("data-etat", r.auMenu && "au-menu")}${attr("aria-current", ouverte && "true")}${apercu(a)}>`
+    ? boutonIcone({ icone: "coche", libelle: "Retirer du menu", trait: "plein", attributs: 'data-action="retirer-menu"' })
+    : boutonIcone({ icone: "plus", libelle: "Ajouter au menu", attributs: 'data-action="ajouter-menu"' });
+  return `<article class="fiche" data-position="rangee"${attr("data-cle", cle)}${attr("data-etat", r.auMenu && "au-menu")}${attr("aria-current", ouverte && "true")}${apercu(a)}>`
     + pastille({ ingredients: r.ingredients, taille: "rangee" })
     + `<div class="fiche-texte">${ouvrir(r.nom)}<p class="fiche-meta">${r.auMenu ? tampon({ texte: "Au menu", angle: 1, petit: true }) : ""}<span>${ligne}</span></p></div>`
     + action + `</article>`;
@@ -216,12 +223,12 @@ export function ficheRangee({ recette: r, aujourdhui, tri, avec, meta, ouverte, 
  */
 export function fichePosee({ recette: r, petite, date, aujourdhui, nouveau, ouverte, angle, apercu: a }) {
   if (petite) {
-    return `<article class="fiche" data-position="posee" data-taille="petite" data-etat="cuisinee"${attr("aria-current", ouverte && "true")}${apercu(a)}>`
+    return `<article class="fiche" data-position="posee" data-taille="petite" data-etat="cuisinee"${attr("data-cle", r.id)}${attr("aria-current", ouverte && "true")}${apercu(a)}>`
       + pastille({ ingredients: r.ingredients, taille: "petite" })
       + `<div class="fiche-texte">${ouvrir(r.nom)}${tamponDate({ date, aujourdhui, angle, nouveau })}</div></article>`;
   }
-  return `<article class="fiche" data-position="posee"${attr("aria-current", ouverte && "true")}${apercu(a)}>`
-    + `<div class="fiche-tete">${pastille({ ingredients: r.ingredients, taille: "posee" })}${boutonIcone({ icone: "tampon", libelle: `Cuisinée : ${r.nom}` })}</div>`
+  return `<article class="fiche" data-position="posee"${attr("data-cle", r.id)}${attr("aria-current", ouverte && "true")}${apercu(a)}>`
+    + `<div class="fiche-tete">${pastille({ ingredients: r.ingredients, taille: "posee" })}${boutonIcone({ icone: "tampon", libelle: `Cuisinée : ${r.nom}`, attributs: 'data-action="cuisinee"' })}</div>`
     + ouvrir(r.nom) + `</article>`;
 }
 
@@ -229,11 +236,11 @@ export function fichePosee({ recette: r, petite, date, aujourdhui, nouveau, ouve
 export const ligneIngredient = ({ nom }) => `<li class="ligne" data-variante="ingredient">${t(nom)}</li>`;
 
 function actionsMenu(statut, { aujourdhui, dernier }) {
-  if (statut === "hors") return bouton({ libelle: "Ajouter au menu", variante: "principal", icone: "plus", pleine: true });
+  if (statut === "hors") return bouton({ libelle: "Ajouter au menu", variante: "principal", icone: "plus", pleine: true, attributs: 'data-action="ajouter-menu"' });
   if (statut === "cuite") {
-    return `<div class="fiche-boutons" data-disposition="pile">${bouton({ libelle: "Ajouter au menu", variante: "principal", icone: "plus" })}${bouton({ libelle: enleverTampon(dernier, aujourdhui) })}</div>`;
+    return `<div class="fiche-boutons" data-disposition="pile">${bouton({ libelle: "Ajouter au menu", variante: "principal", icone: "plus", attributs: 'data-action="ajouter-menu"' })}${bouton({ libelle: enleverTampon(dernier, aujourdhui), attributs: 'data-action="enlever-tampon"' })}</div>`;
   }
-  return `<div class="fiche-boutons">${bouton({ libelle: "Cuisinée", variante: "principal", icone: "tampon" })}${bouton({ libelle: "Retirer du menu" })}</div>`;
+  return `<div class="fiche-boutons">${bouton({ libelle: "Cuisinée", variante: "principal", icone: "tampon", attributs: 'data-action="cuisinee"' })}${bouton({ libelle: "Retirer du menu", attributs: 'data-action="retirer-menu"' })}</div>`;
 }
 
 /**
@@ -250,12 +257,12 @@ function actionsMenu(statut, { aujourdhui, dernier }) {
 export function ficheOuverte({ recette: r, statut = "menu", aujourdhui, maxTampons = 6, nouveau, confirmation: conf, halo: avecHalo = true, mouvement }) {
   const idNom = idUnique("recette");
   const tampons = (r.tampons || []).slice(0, maxTampons);
-  return `<article class="fiche" data-position="ouverte" aria-labelledby="${idNom}"${attr("data-mouvement", mouvement)}>`
+  return `<article class="fiche" data-position="ouverte"${attr("data-cle", r.id)} aria-labelledby="${idNom}"${attr("data-mouvement", mouvement)}>`
     + (avecHalo ? halo({ ingredients: r.ingredients }) : "")
     + `<div class="fiche-barre">`
-    + `<span data-seulement="telephone">${boutonIcone({ icone: "retour", libelle: "Retour", trait: "nu" })}</span>`
-    + `<span data-seulement="ordinateur">${boutonIcone({ icone: "fermer", libelle: "Fermer", trait: "nu" })}</span>`
-    + `<span class="fiche-outils">${boutonIcone({ icone: "crayon", libelle: "Modifier", trait: "nu" })}${boutonIcone({ icone: "corbeille", libelle: "Supprimer", trait: "nu" })}</span></div>`
+    + `<span data-seulement="telephone">${boutonIcone({ icone: "retour", libelle: "Retour", trait: "nu", attributs: 'data-action="fermer"' })}</span>`
+    + `<span data-seulement="ordinateur">${boutonIcone({ icone: "fermer", libelle: "Fermer", trait: "nu", attributs: 'data-action="fermer"' })}</span>`
+    + `<span class="fiche-outils">${boutonIcone({ icone: "crayon", libelle: "Modifier", trait: "nu", attributs: 'data-action="modifier"' })}${boutonIcone({ icone: "corbeille", libelle: "Supprimer", trait: "nu", attributs: 'data-action="supprimer"' })}</span></div>`
     + (conf ? `<div class="fiche-confirmation">${conf}</div>` : "")
     + `<header class="fiche-entete">${pastille({ ingredients: r.ingredients, taille: "ouverte" })}<h1 class="fiche-titre" id="${idNom}">${t(r.nom)}</h1></header>`
     + `<ul class="fiche-ingredients" role="list" aria-label="Ingrédients">${r.ingredients.map((nom) => ligneIngredient({ nom })).join("")}</ul>`
@@ -271,15 +278,16 @@ export function ficheOuverte({ recette: r, statut = "menu", aujourdhui, maxTampo
  * @param {string[]} [p.ingredients]
  * @param {string} [p.erreurNom]
  * @param {"vierge"|"saisie"|"en-cours"|"echec"} [p.etat]
+ * @param {string} [p.id]            préfixe stable des champs (le focus survit à un nouveau rendu)
  */
-export function ficheVierge({ titre = "Ajouter une recette", nom = "", ingredients = [], erreurNom, etat = "saisie" }) {
-  const id = idUnique("saisie");
+export function ficheVierge({ titre = "Ajouter une recette", nom = "", ingredients = [], erreurNom, etat = "saisie", cle, id: idFixe }) {
+  const id = idFixe ?? idUnique("saisie");
   const vierge = !nom && !ingredients.length;
   const enregistrer = etat === "en-cours"
     ? bouton({ libelle: "Enregistrement…", variante: "principal", enCours: true, pleine: true })
-    : bouton({ libelle: etat === "echec" ? "Réessayer" : "Enregistrer", variante: "principal", desactive: vierge, pleine: true, type: "submit" });
-  return `<form class="fiche" data-position="vierge" novalidate aria-labelledby="${id}-titre">`
-    + `<div class="fiche-barre">${bouton({ libelle: "Annuler", variante: "lien" })}<h1 class="fiche-barre-titre" id="${id}-titre">${t(titre)}</h1></div>`
+    : bouton({ libelle: etat === "echec" ? "Réessayer" : "Enregistrer", variante: "principal", desactive: vierge, pleine: true, type: "submit", attributs: 'data-action="enregistrer"' });
+  return `<form class="fiche" data-position="vierge"${attr("data-cle", cle)} novalidate aria-labelledby="${id}-titre">`
+    + `<div class="fiche-barre">${bouton({ libelle: "Annuler", variante: "lien", attributs: 'data-action="annuler"' })}<h1 class="fiche-barre-titre" id="${id}-titre">${t(titre)}</h1></div>`
     + `<div class="fiche-saisie">${champ({ id: `${id}-nom`, libelle: "Nom", valeur: nom, erreur: erreurNom })}${zoneIngredients({ id: `${id}-ingredients`, ingredients })}</div>`
     + `<div class="fiche-actions">${etat === "echec" ? message({ ton: "erreur", texte: "La recette n'a pas été enregistrée. Merci de réessayer." }) : ""}${enregistrer}</div></form>`;
 }
@@ -298,10 +306,10 @@ export function ficheVierge({ titre = "Ajouter une recette", nom = "", ingredien
  * @param {boolean} [p.pointilles]  « À répartir »
  * @param {boolean} [p.cible]       une ligne glissée va s'y déposer
  */
-export function feuille({ titre, compte, onglet: o, lignes = "", pointilles, cible }) {
+export function feuille({ titre, compte, onglet: o, lignes = "", pointilles, cible, cle }) {
   const id = idUnique("feuille");
   const tete = titre ? `<h2 class="feuille-titre" id="${id}">${t(titre)}</h2>` : "";
-  return `<section class="feuille"${attr("data-forme", pointilles && "pointilles")}${attr("data-etat", cible && "cible")} aria-labelledby="${id}">`
+  return `<section class="feuille"${attr("data-cle", cle)}${attr("data-forme", pointilles && "pointilles")}${attr("data-etat", cible && "cible")} aria-labelledby="${id}">`
     + (o ? onglet({ ...o, id }) : "")
     + `<div class="feuille-papier">${tete || compte ? `<header class="feuille-tete">${tete}${compte ? `<span class="feuille-compte">${t(compte)}</span>` : ""}</header>` : ""}`
     + `<ul class="feuille-lignes" role="list">${lignes}</ul></div></section>`;
@@ -329,9 +337,9 @@ export function trait(graine) {
  * @param {"leve"|"trou"|"signal"} [p.etat]
  * @param {string} [p.droite]        HTML à droite (« Choisir l'enseigne »)
  */
-export function ligneArticle({ id, nom, pris, basique, poignee, etat, droite, apercu: a }) {
-  return `<li class="ligne" data-variante="article"${attr("data-basique", basique)}${attr("data-etat", etat)}${apercu(a)}>`
-    + (poignee ? `<button type="button" class="ligne-poignee" aria-label="Déplacer ${esc(nom)}" title="Déplacer ${esc(nom)}">${icone("poignee", { taille: "petite" })}</button>` : "")
+export function ligneArticle({ id, nom, pris, basique, poignee, etat, droite, cle, apercu: a }) {
+  return `<li class="ligne" data-variante="article"${attr("data-cle", cle)}${attr("data-basique", basique)}${attr("data-etat", etat)}${apercu(a)}>`
+    + (poignee ? `<button type="button" class="ligne-poignee" data-action="deplacer" draggable="true" aria-label="Déplacer ${esc(nom)}" title="Déplacer ${esc(nom)}">${icone("poignee", { taille: "petite" })}</button>` : "")
     + `<label class="ligne-cible" for="${esc(id)}"><input class="masque" type="checkbox" id="${esc(id)}"${attr("checked", pris)}>`
     + `<span class="ligne-mot">${t(nom)}${basique ? '<span class="masque">, basique</span>' : ""}${trait(nom)}</span></label>`
     + (droite ? `<span class="ligne-droite">${droite}</span>` : "") + `</li>`;
@@ -342,27 +350,27 @@ export function ligneArticle({ id, nom, pris, basique, poignee, etat, droite, ap
  * @param {object} p
  * @param {string} p.nom
  * @param {string} [p.meta]                 « 14 produits »
- * @param {"retirer"|"modifier"} [p.action="retirer"]
+ * @param {"retirer"|"modifier"|"aucune"} [p.action="retirer"]  « aucune » : une entrée lue ailleurs (personnes du foyer)
  * @param {boolean} [p.poignee]             réordonner (ordinateur)
  */
-export function ligneEntree({ nom, meta, action = "retirer", poignee, apercu: a }) {
-  const b = action === "modifier"
-    ? boutonIcone({ icone: "crayon", libelle: `Modifier ${nom}`, trait: "nu", petit: true })
-    : boutonIcone({ icone: "fermer", libelle: `Retirer ${nom}`, trait: "nu", petit: true });
-  return `<li class="ligne" data-variante="entree"${apercu(a)}>`
-    + (poignee ? `<button type="button" class="ligne-poignee" aria-label="Déplacer ${esc(nom)}">${icone("poignee", { taille: "petite" })}</button>` : "")
-    + `<span class="ligne-mot">${t(nom)}</span>${meta ? `<span class="ligne-meta">${t(meta)}</span>` : ""}<span class="ligne-droite">${b}</span></li>`;
+export function ligneEntree({ nom, meta, action = "retirer", poignee, cle, apercu: a }) {
+  const b = action === "aucune" ? "" : action === "modifier"
+    ? boutonIcone({ icone: "crayon", libelle: `Modifier ${nom}`, trait: "nu", petit: true, attributs: 'data-action="modifier"' })
+    : boutonIcone({ icone: "fermer", libelle: `Retirer ${nom}`, trait: "nu", petit: true, attributs: 'data-action="retirer"' });
+  return `<li class="ligne" data-variante="entree"${attr("data-cle", cle)}${apercu(a)}>`
+    + (poignee ? `<button type="button" class="ligne-poignee" data-action="deplacer" draggable="true" aria-label="Déplacer ${esc(nom)}">${icone("poignee", { taille: "petite" })}</button>` : "")
+    + `<span class="ligne-mot">${t(nom)}</span>${meta ? `<span class="ligne-meta">${t(meta)}</span>` : ""}${b ? `<span class="ligne-droite">${b}</span>` : ""}</li>`;
 }
 
 /** La dernière ligne d'une feuille : un champ sur le filet. */
-export function ligneAjout({ id, indication, valeur = "", apercu: a }) {
-  return `<li class="ligne" data-variante="ajout"${apercu(a)}><label class="masque" for="${esc(id)}">${t(indication)}</label>${icone("plus", { taille: "petite" })}`
+export function ligneAjout({ id, indication, valeur = "", cle, apercu: a }) {
+  return `<li class="ligne" data-variante="ajout"${attr("data-cle", cle)}${apercu(a)}><label class="masque" for="${esc(id)}">${t(indication)}</label>${icone("plus", { taille: "petite" })}`
     + `<input class="ligne-saisie" id="${esc(id)}" type="text" value="${esc(valeur)}" placeholder="${esc(indication)}" autocomplete="off" enterkeyhint="done"></li>`;
 }
 
 /** « Choisir l'enseigne » ouvert en place, sous l'article. */
 export function choixEnseigne({ article, enseignes }) {
-  return `<li class="ligne-choix" role="group" aria-label="${esc(`Enseigne pour ${article}`)}">${enseignes.map((e) => bouton({ libelle: e, variante: "puce" })).join("")}</li>`;
+  return `<li class="ligne-choix" role="group" aria-label="${esc(`Enseigne pour ${article}`)}">${enseignes.map((e) => typeof e === "string" ? bouton({ libelle: e, variante: "puce" }) : bouton({ libelle: e.nom, variante: "puce", attributs: `data-action="choisir-enseigne" data-valeur="${esc(e.cle)}"` })).join("")}</li>`;
 }
 
 /* ==========================================================================
@@ -410,10 +418,10 @@ export function message({ ton, texte, action, mouvement }) {
  * La confirmation en place : à l'endroit du bouton touché, sans boîte par-dessus.
  * Le focus va sur la phrase ; Échap ou « Garder » referment.
  */
-export function confirmation({ phrase, oui, non = "Garder" }) {
+export function confirmation({ phrase, oui, non = "Garder", cle }) {
   const id = idUnique("confirmation");
-  return `<div class="confirmation" role="group" aria-labelledby="${id}"><p class="confirmation-phrase" id="${id}" tabindex="-1">${t(phrase)}</p>`
-    + `<div class="confirmation-boutons">${bouton({ libelle: oui, variante: "principal" })}${bouton({ libelle: non })}</div></div>`;
+  return `<div class="confirmation" role="group"${attr("data-cle", cle)} aria-labelledby="${id}"><p class="confirmation-phrase" id="${id}" tabindex="-1">${t(phrase)}</p>`
+    + `<div class="confirmation-boutons">${bouton({ libelle: oui, variante: "principal", attributs: 'data-action="confirmer"' })}${bouton({ libelle: non, attributs: 'data-action="garder"' })}</div></div>`;
 }
 
 /** Un écran vide : une ligne et une action. */

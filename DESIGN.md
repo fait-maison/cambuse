@@ -547,6 +547,18 @@ Les numéros sont ceux de la planche de zoning, les mêmes au téléphone et à 
 
 **États vides.** Au menu sans plat : une ligne et « Ajouter des plats » ; les plats cuisinés restent. Recettes d'un nouveau foyer : une ligne et « Ajouter une recette ». Courses vide : une ligne, « Ajouter les basiques » et un lien vers Recettes. Historique sans plat cuisiné : une ligne.
 
+### Tranché au prototype assemblé (étape 12)
+
+Prototype : `prototype/assemble/`, les pages des wireframes assemblées avec le design system importé tel quel (lien `ds` vers `design-system/`). Les planches du zoning et des wireframes restent figées ; les écarts sont notés ici.
+
+- **Crochets des composants** (ajoutés au design system) : `data-cle` sur la racine d'un composant (recette, article, enseigne), `data-action` sur ses boutons internes (« ouvrir », « ajouter-menu », « cuisinee »…). En React, ce seront des props de rappel. Ajoutés aussi : un préfixe d'identifiant stable pour la fiche vierge (le focus survit à un nouveau rendu), une entrée sans action pour les personnes du foyer.
+- **Halo de la fiche ouverte** : le papier de la fiche passe sur un pseudo-élément, le halo dessous ; sans cela, l'animation de sortie faisait passer le halo par-dessus le papier.
+- **Ouvrir une autre page** referme la fiche ouverte et la saisie en cours.
+- **Quand une fiche est ouverte**, les taches à fond perdu de l'écran prennent les encres de son halo.
+- **Courses à l'ordinateur** : seules les enseignes qui ont des articles ont leur feuille ; « Choisir l'enseigne » mène aux autres. Glisser un article vers « À répartir » ne fait rien. Au téléphone, l'article saisi sur la ligne d'ajout d'une enseigne y est rattaché.
+- **Confirmation brève** : en bas à droite à l'ordinateur, au-dessus du bouton principal et de la navigation au téléphone.
+- **Prendre un article** : le trait se trace d'abord, les compteurs suivent juste après.
+
 ---
 
 ## Annexes : d'où viennent ces règles

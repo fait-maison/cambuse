@@ -119,6 +119,20 @@
   }
   .fiche[data-position="ouverte"] {
     grid-template-areas: "barre" "confirmation" "entete" "ingredients" "cuisinee" "actions";
+    /* Le papier sur un pseudo-élément, le halo dessous : l'ordre tient même quand
+       l'animation de sortie fait de la fiche un contexte d'empilement. */
+    isolation: isolate;
+    background: transparent;
+    box-shadow: var(--ombre-aucune);
+  }
+  .fiche[data-position="ouverte"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--couleur-fiche-levee);
+    box-shadow: var(--ombre-levee);
   }
   .fiche-barre {
     grid-area: barre;
@@ -171,7 +185,7 @@
   .fiche-boutons[data-disposition="pile"] { flex-direction: column; }
 
   /* Le halo : de la couleur posée sur la table, derrière la fiche */
-  .fiche > .halo { position: absolute; inset: var(--halo-debord); z-index: -1; pointer-events: none; }
+  .fiche > .halo { position: absolute; inset: var(--halo-debord); z-index: -2; pointer-events: none; }
 
   /* La fiche qui sort de la boîte, et qui y retourne */
   .fiche[data-mouvement="sortie"] { animation: vp-fiche-sortie var(--duree-fiche-sortie) var(--courbe-sortie-expo) both; }

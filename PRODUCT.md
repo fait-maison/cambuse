@@ -189,6 +189,9 @@ Tranché au zoning (étape 7), le 19 novembre 2026. La V1 refondue comprend tout
 - **Une recette sans ingrédient** : permise (19 novembre 2026).
 - **Casse** : les noms de recettes, les ingrédients, et donc les articles de courses, les produits basiques et le garde-manger, sont mis en minuscules à l'enregistrement et s'affichent tels quels, noms propres compris (« champignons de paris »). Une seule forme dans les données : « Oignon » et « oignon » sont le même article. Les enseignes et le nom du foyer gardent la casse saisie (19 novembre 2026).
 - **Supprimer une enseigne** : confirmation dans la page ; ses produits repassent « À répartir » (19 novembre 2026).
+- **Un même article sous deux formes** : « carotte » et « carottes » sont le même article ; le dédoublonnage compare les noms sans pluriel simple ni accents (20 novembre 2026, prototype assemblé).
+- **Enlever un tampon** : le plat revient au menu sans toucher la liste de courses, comme « Cuisinée » ne la touche pas (20 novembre 2026).
+- **Supprimer une recette au menu** : ses ingrédients encore à prendre quittent la liste, comme quand on la retire du menu (20 novembre 2026).
 
 ### Phases
 
