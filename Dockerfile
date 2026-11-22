@@ -1,21 +1,22 @@
-# Stage 1 — Build
-FROM node:20-alpine AS builder
+# Une seule image Node (ADR 0008) : Fastify sert l'API, le flux SSE et le build de app/.
+# Les tests, qui demandent une base PostgreSQL, tournent dans la CI avant la construction.
 
+FROM node:24-bookworm-slim AS construction
 WORKDIR /app
-
-COPY package*.json ./
+COPY package.json package-lock.json ./
 RUN npm ci
-
 COPY . .
-ARG VITE_API_URL=/api
-ENV VITE_API_URL=$VITE_API_URL
-RUN npm run build
+RUN npm run jetons && npm run build && npm prune --omit=dev
 
-# Stage 2 — Serve
-FROM nginx:alpine
-
-COPY --from=builder /app/dist /usr/share/nginx/html
-
-EXPOSE 80
-
-CMD ["nginx", "-g", "daemon off;"]
+FROM node:24-bookworm-slim
+ENV NODE_ENV=production PORT=8080
+WORKDIR /app
+COPY --from=construction /app/package.json ./
+COPY --from=construction /app/node_modules ./node_modules
+COPY --from=construction /app/serveur ./serveur
+COPY --from=construction /app/regles ./regles
+COPY --from=construction /app/design-system/js ./design-system/js
+COPY --from=construction /app/dist ./dist
+USER node
+EXPOSE 8080
+CMD ["node", "serveur/index.js"]
