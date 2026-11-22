@@ -11,7 +11,8 @@ Application web de planification des repas et de gestion des courses, née pour 
 - `architecture.md` : la carte technique de la refonte (étape 9) : décisions, briques, dépendances, ordre de construction, conventions communes ; en fin de document, l'état constaté avant la refonte.
 - `specs/` : une spec par brique (`regles`, `donnees`, `identite`, `api`, `synchro`, `composants`, `etat-client`, `pages`, `deploiement`).
 - `docs/adr/` : une ADR par choix structurant (0001 à 0008).
-- `taches-refonte.md` : le découpage en tâches (T1 à T28, points de contrôle), suivi dans ce fichier (pas d'issues GitHub pour l'instant).
+- `taches-refonte.md` : le découpage en tâches (T1 à T28, points de contrôle), suivi dans ce fichier (pas d'issues GitHub pour l'instant) ; T1 à T25 faites.
+- `README.md` : démarrer, commandes, tester avec Authelia en local, foyers, déployer et restaurer.
 - `methode-design-site-lila.md` : la méthode de design suivie pour la refonte.
 
 Toute décision prise en conversation est reportée au fil de l'eau dans `PRODUCT.md`, `DESIGN.md` ou `architecture.md` (et sa spec ou son ADR).
@@ -48,62 +49,62 @@ Planches publiées (artifacts privés claude.ai) :
 
 ## Stack
 
-Actuelle, jusqu'à la bascule (tâche T28) ; la cible de la refonte est dans `architecture.md` : React et Vite dans `app/` avec wouter, Fastify et PostgreSQL (`pg`, CloudNativePG sur le NAS, `compose.yaml` en local) dans `serveur/`, règles partagées dans `regles/`, Vitest, une seule image Node 24.
+La refonte est codée (tâches T1 à T25, 22 novembre 2026) et tourne à côté de l'ancienne application, qui reste jusqu'à la bascule (T28). Détail dans `architecture.md`, `specs/` et `README.md`.
 
-- **Frontend** : React 18 + Vite 5, sans routeur (la page courante est un état de `App.jsx`)
-- **Styles** : CSS-in-JS avec design tokens (`src/tokens.js`) dans l'app actuelle ; la refonte passe aux feuilles de style avec jetons de `design-system/` (`architecture.md` point 5)
-- **Backend d'import** : `veggie-planner-api/` (FastAPI + recipe-scrapers), sert uniquement à importer une recette depuis une URL (`POST /api/import`) ; sorti de la V1, retiré du dépôt à la bascule
-- **Runtime** : Nginx (image Docker multi-stage) ; API sur le port 8000
-- **CI/CD** : GitHub Actions → GHCR (`ghcr.io/fait-maison/veggie-planner`). L'image `veggie-planner-api` n'est pas construite par la CI
+- **Client** (`app/`) : React 19 + Vite 7, wouter pour les adresses ; le design system porté en React dans `app/src/composants/` (même HTML que `design-system/js/composants.js`, vérifié par `equivalence.test.jsx`) ; état du foyer dans `app/src/etat/` (gestes appliqués tout de suite, confirmés par le serveur, flux SSE) ; pages dans `app/src/pages/` ; mise en page dans `app/src/mise-en-page.css` (jetons seulement)
+- **Règles** (`regles/`) : les gestes et lectures du menu et de la liste, purs, partagés par le client et le serveur
+- **Serveur** (`serveur/`) : Fastify 5 ; PostgreSQL par `pg` (migrations SQL numérotées dans `serveur/donnees/migrations/`), identité par `Remote-User` et `foyers.yaml`, une route par geste, flux SSE `/api/flux`, sert `dist/`
+- **Styles** : les feuilles de `design-system/` importées telles quelles ; police Bricolage Grotesque servie par l'application (Fontsource)
+- **Tests** : Vitest partout (règles, base sur un schéma jetable, API, flux, équivalence des composants, parcours avec Testing Library)
+- **Runtime** : une image Node 24 (`Dockerfile`), port 8080 ; CI : jetons, tests (service PostgreSQL), build et `helm lint` avant l'image (`.github/workflows/`)
+- **Ancienne application** (jusqu'à la bascule) : `src/` (React, CSS-in-JS, localStorage), `npm run ancienne` ; `veggie-planner-api/` (import d'URL, hors V1)
 
 ## Commandes
 
-Celles de l'application actuelle ; la tâche T1 les remplace par `npm run dev` (Vite et serveur), `npm test`, `npm run jetons`, `npm run build`, `npm start` (`architecture.md`, conventions communes).
-
 ```bash
-npm run dev      # dev server sur http://localhost:5173
-npm run build    # build de production dans dist/
-npm run preview  # prévisualiser le build
-
-# backend d'import, sur http://localhost:8000
-cd veggie-planner-api && pip3 install -r requirements.txt && python3 -m uvicorn main:app --reload
+npm run base                 # PostgreSQL 18 local (compose.yaml)
+npm run dev                  # Vite (http://localhost:5173) et le serveur (http://localhost:3000, VP_DEV_USER=alex)
+npm test                     # Vitest, tout le dépôt (demande la base locale)
+npm run jetons               # aucune couleur, police ni taille hors des jetons
+npm run build                # build de app/ dans dist/
+npm start                    # le serveur, qui sert dist/
+npm run authelia:preparer    # pile locale Traefik + Authelia, puis : docker compose --profile authelia up -d --build --force-recreate → https://vp.localhost
+npm run ancienne             # l'ancienne application
 ```
 
 ## Structure
 
 ```
-src/
-├── components/   # Header, Card, Button, Panel
-├── pages/        # PlanningPage, RecettesPage, CoursesPage, EnseignesPage, HistoriquePage
-├── data/         # demoData.js, defaultEnseignes.js (seed localStorage au premier lancement)
-├── hooks/        # useLocalStorage
-├── utils/        # generateShoppingList (dédoublonnage, tri fr), distributeByEnseigne
-├── tokens.js     # design tokens (couleurs, spacing, radius, shadows)
-└── App.jsx       # navigation, état partagé (recettes, plats choisis, récurrents, enseignes, garde-manger, historique)
-design-system/        # jetons, composants, catalogue (étape 10)
-specs/                # une spec par brique de la refonte (étape 9)
-docs/adr/             # décisions d'architecture (étape 9)
-prototype/assemble/   # prototype assemblé (étape 12, figé) ; etat.js = règles du menu et de la liste
-veggie-planner-api/   # backend d'import de recettes
-helm/veggie-planner/  # chart Helm (frontend + backend)
+app/                  # client React (Vite) : composants/, etat/, coquille/, pages/, mise-en-page.css
+serveur/              # Fastify : donnees/ (PostgreSQL, migrations, départ), identite/, synchro/, gestes.js, app.js
+regles/               # règles du menu et de la liste (ex-prototype/assemble/etat.js), partagées
+design-system/        # jetons, composants, catalogue (étape 10) : source des styles
+helm/veggie-planner/  # chart : une image, Cluster CloudNativePG, middlewares Traefik, ConfigMap des foyers
+authelia/             # Traefik de la pile locale ; authelia/local/ généré (hors du dépôt)
+compose.yaml          # PostgreSQL de développement ; pile locale (profils authelia, nas)
+foyers.dev.yaml       # foyers de développement (Alex et Sam, Lou)
+specs/, docs/adr/     # specs des briques et décisions (étape 9)
+prototype/assemble/   # prototype assemblé (étape 12, figé)
+src/, veggie-planner-api/, index.html, vite.config.js   # ancienne application, retirée à la bascule
 ```
 
 ## Déploiement
 
-- **Docker** : frontend sur le port 80 (Nginx), backend sur le port 8000
-- **Helm chart** : `helm/veggie-planner/` (ClusterIP, ingress désactivé par défaut ; l'ingress envoie `/api` au backend)
-- **Hébergement** : le cluster du NAS, ingress Traefik, derrière Authelia ; la refonte y ajoute une base PostgreSQL par l'opérateur CloudNativePG
+- **Image** : `ghcr.io/fait-maison/veggie-planner`, une seule (Node 24), construite par la CI après les tests
+- **Helm chart** : `helm/veggie-planner/` (une réplique, Recreate ; ingress Traefik avec un middleware qui efface `Remote-User` puis Authelia ; `Cluster` CloudNativePG et sauvegarde de nuit ; foyers en values, hors du dépôt public)
+- **Hébergement** : le cluster du NAS, ingress Traefik, derrière Authelia, opérateur CloudNativePG. Pas encore déployé (T26) ; l'adresse de déconnexion d'Authelia reste à fournir
 
 ```bash
 helm lint helm/veggie-planner/
 helm template veggie-planner helm/veggie-planner/
-helm install veggie-planner helm/veggie-planner/ --set ingress.enabled=true
+helm upgrade --install veggie-planner helm/veggie-planner/ -f values-nas.yaml   # values hors du dépôt
 ```
 
 ## État de l'application (novembre 2026)
 
-- En place : planning (« Ma liste »), bibliothèque (recherche, favoris, ajout manuel, import d'URL, édition des ingrédients, suppression), liste de courses (dédoublonnage, récurrents, ajout manuel, cases à cocher, répartition par enseigne au glisser-déposer), garde-manger, enseignes, historique (archiver, reprendre).
-- Pas encore : foyers et comptes (#5), version téléphone (#4), marquer un plat cuisiné et trier la bibliothèque par dernière fois cuisinée. La refonte remplace la semaine par un menu continu et une liste de courses stockée (voir `architecture.md`) : la liste, les récurrents (devenus basiques) et l'historique sont à refaire. Les suggestions de recettes sont écartées (novembre 2026) : pas d'IA dans l'usage du produit.
+- Refonte codée le 22 novembre 2026 (T1 à T25) : Au menu, historique, Courses, Recettes, Foyer, foyers et comptes par Authelia, téléphone et ordinateur, synchronisation en direct. Restent la mise en ligne sur le NAS (T26), l'audit (T27) et la bascule (T28).
+- Ancienne application, en place jusqu'à la bascule : planning (« Ma liste »), bibliothèque (recherche, favoris, ajout manuel, import d'URL, édition des ingrédients, suppression), liste de courses (dédoublonnage, récurrents, ajout manuel, cases à cocher, répartition par enseigne au glisser-déposer), garde-manger, enseignes, historique (archiver, reprendre).
+- La refonte remplace la semaine par un menu continu et une liste de courses stockée (voir `architecture.md`). Les suggestions de recettes sont écartées (novembre 2026) : pas d'IA dans l'usage du produit.
 - L'application n'a encore jamais servi au quotidien : aucune donnée réelle à migrer.
 - Le détail fonction par fonction est dans `PRODUCT.md` (section Capabilities and Constraints).
 
@@ -117,9 +118,9 @@ helm install veggie-planner helm/veggie-planner/ --set ingress.enabled=true
 
 ## Notes
 
-- Données en localStorage, par navigateur, dans l'application actuelle ; la refonte passe à PostgreSQL côté serveur, foyers déclarés dans `foyers.yaml` (`architecture.md`)
-- `demoData.js` sert uniquement de seed au premier lancement (si localStorage vide) : ce sont les recettes du foyer d'origine. Un nouveau foyer démarrera à vide
+- Données : PostgreSQL côté serveur dans la refonte, foyers déclarés dans `foyers.yaml` ; localStorage par navigateur dans l'ancienne application
+- Les recettes de départ (`src/data/demoData.js`) sont devenues `serveur/donnees/depart/origine.json` (minuscules), semées une fois dans le foyer `depart: origine`. Un nouveau foyer démarre à vide
 - Source de protéines : retirée de l'interface (mars 2026) puis des exigences (novembre 2026) ; le champ `protein` subsiste dans les recettes de départ
 - Saisonnalité et fonctionnement hors connexion : hors périmètre
-- Clés localStorage : `veggie-recipes`, `veggie-selected`, `veggie-recurring`, `veggie-checked`, `veggie-enseignes`, `veggie-pantry`, `veggie-history`
+- Clés localStorage de l'ancienne application : `veggie-recipes`, `veggie-selected`, `veggie-recurring`, `veggie-checked`, `veggie-enseignes`, `veggie-pantry`, `veggie-history`
 - Écriture inclusive (point médian)

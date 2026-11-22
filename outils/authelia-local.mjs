@@ -171,7 +171,7 @@ const profil = mode === "local" ? "authelia" : "nas";
 console.log(`
 Prêt. Ensuite :
 
-  docker compose --profile ${profil} up -d --build
+  docker compose --profile ${profil} up -d --build --force-recreate
   puis ouvrir https://${hote}/
 ${mode === "local" ? `
   Chrome et Firefox trouvent seuls vp.localhost et auth.vp.localhost. Pour Safari, ajouter à /etc/hosts :

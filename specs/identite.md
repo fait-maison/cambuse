@@ -24,7 +24,7 @@ foyers:
         prenom: Sam
 ```
 
-Chemin : `VP_FOYERS` (par défaut `/config/foyers.yaml` ; `foyers.dev.yaml` à la racine en développement). Bibliothèque : `yaml`.
+L'annuaire (personne → foyer, personnes de chaque foyer dans l'ordre du fichier) est tenu en mémoire depuis le fichier ; la base en garde le miroir (tables `foyer` et `personne`). Chemin : `VP_FOYERS` (par défaut `/config/foyers.yaml` ; `foyers.dev.yaml` à la racine en développement). Bibliothèque : `yaml`.
 
 ## Au démarrage
 
@@ -41,7 +41,7 @@ Un crochet Fastify `onRequest` :
 | Situation | Réponse |
 |---|---|
 | Pas d'en-tête `Remote-User` (et pas de `VP_DEV_USER` hors production) | `401 { erreur: "non-authentifie" }` |
-| Personne inconnue ou inactive | `403 { erreur: "aucun-foyer" }` ; l'interface affiche « Aucun foyer » |
+| Personne inconnue ou inactive | `403 { erreur: "aucun-foyer", deconnexion }` ; l'interface affiche « Aucun foyer » et « Se déconnecter » |
 | Personne active | `request.personne = { identifiant, prenom }`, `request.foyer = id` |
 
 `/api/sante` et `/api/pret` ne sont pas soumis au crochet (sondes Kubernetes).

@@ -4,8 +4,8 @@
 #
 # Tester comme sur le NAS, derrière Traefik et Authelia (README.md, « Tester avec Authelia ») :
 #   npm run authelia:preparer                          une fois : compte, foyer, configuration
-#   docker compose --profile authelia up -d --build    https://vp.localhost (Authelia local)
-#   docker compose --profile nas up -d --build         Authelia du NAS (mode « nas » du script)
+#   docker compose --profile authelia up -d --build --force-recreate    https://vp.localhost (Authelia local)
+#   docker compose --profile nas up -d --build --force-recreate         Authelia du NAS (mode « nas » du script)
 name: veggie-planner
 
 services:

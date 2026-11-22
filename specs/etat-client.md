@@ -15,7 +15,8 @@ affiche    = enAttente rejoués sur confirme (avec mon contexte deviné)
 ```
 
 - **Un geste** : `faire(nom, params)` tire un `id` (`crypto.randomUUID()`), l'ajoute à `enAttente`, recalcule `affiche`, puis envoie `POST /api/gestes/:nom`.
-- **Un événement `geste` du flux** : s'il suit la version de `confirme`, il y est appliqué avec le contexte du serveur ; s'il est à moi, il quitte `enAttente`. S'il ne suit pas (version sautée), l'état est relu (`GET /api/etat`) et `enAttente` rejoué dessus.
+- **Une confirmation** : la réponse de `POST /api/gestes/:nom` (version et contexte du serveur) ou l'événement `geste` du flux, le premier arrivé. Les confirmations avancent `confirme` dans l'ordre strict des versions ; un geste à moi quitte alors `enAttente`. Ma réponse peut arriver avant l'événement d'un autre appareil de version plus petite : elle attend. Le flux, lui, livre dans l'ordre : un trou dans le flux veut dire des gestes manqués, l'état est relu (`GET /api/etat`) et `enAttente` rejoué dessus.
+- **Un geste sans effet** (déjà au menu, article déjà à prendre) n'est pas envoyé ; son résultat local (`deja`…) suffit à l'interface.
 - **Un refus** (`4xx`, `5xx` ou réseau coupé après un nouvel essai) : le geste quitte `enAttente`, l'affichage revient en arrière, et un message d'erreur s'affiche (texte dans `DESIGN.md`, « Tranché au cadrage technique »). Un nouvel essai réutilise le même `id` : le serveur ne l'applique pas deux fois.
 - **Le contexte deviné** : jour local du navigateur (`AAAA-MM-JJ`) et personne connectée ; le contexte du serveur le remplace à la confirmation.
 - **Résultats** : `faire` rend une promesse du `resultat` local (par exemple `deja` pour un article déjà à prendre, `ajoutes` pour les basiques), pour que l'interface réagisse sans attendre.

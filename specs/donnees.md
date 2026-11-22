@@ -19,28 +19,15 @@ Au démarrage, le serveur attend la base (un nouvel essai toutes les 2 s, 60 s a
 
 ## Schéma (migration `001-initial.sql`)
 
-```sql
-CREATE TABLE foyer     (id text PRIMARY KEY, version integer NOT NULL DEFAULT 0, depart text, cree_le timestamptz NOT NULL DEFAULT now());
-CREATE TABLE personne  (identifiant text PRIMARY KEY, foyer text NOT NULL REFERENCES foyer(id), prenom text NOT NULL, actif boolean NOT NULL DEFAULT true);
-CREATE TABLE recette   (id text PRIMARY KEY, foyer text NOT NULL REFERENCES foyer(id), nom text NOT NULL, ingredients jsonb NOT NULL DEFAULT '[]', cree_le timestamptz NOT NULL, modifie_le timestamptz NOT NULL);
-CREATE TABLE menu      (foyer text NOT NULL REFERENCES foyer(id), recette text NOT NULL REFERENCES recette(id) ON DELETE CASCADE, rang integer NOT NULL, PRIMARY KEY (foyer, recette));
-CREATE TABLE cuisine   (id text PRIMARY KEY, foyer text NOT NULL REFERENCES foyer(id), recette text NOT NULL REFERENCES recette(id) ON DELETE CASCADE, jour date NOT NULL, personne text REFERENCES personne(identifiant));
-CREATE TABLE enseigne  (id text PRIMARY KEY, foyer text NOT NULL REFERENCES foyer(id), nom text NOT NULL, teinte integer NOT NULL, rang integer NOT NULL);
-CREATE TABLE produit   (foyer text NOT NULL REFERENCES foyer(id), cle text NOT NULL, nom text NOT NULL, enseigne text NOT NULL REFERENCES enseigne(id) ON DELETE CASCADE, PRIMARY KEY (foyer, cle));
-CREATE TABLE article   (id text PRIMARY KEY, foyer text NOT NULL REFERENCES foyer(id), nom text NOT NULL, cle text NOT NULL, pris boolean NOT NULL DEFAULT false, enseigne text REFERENCES enseigne(id) ON DELETE SET NULL, rang integer NOT NULL);
-CREATE TABLE origine   (article text NOT NULL REFERENCES article(id) ON DELETE CASCADE, type text NOT NULL CHECK (type IN ('recette','basique','main')), recette text, UNIQUE NULLS NOT DISTINCT (article, type, recette));
-CREATE TABLE basique   (foyer text NOT NULL REFERENCES foyer(id), cle text NOT NULL, nom text NOT NULL, rang integer NOT NULL, PRIMARY KEY (foyer, cle));
-CREATE TABLE garde     (foyer text NOT NULL REFERENCES foyer(id), cle text NOT NULL, nom text NOT NULL, PRIMARY KEY (foyer, cle));
-CREATE TABLE geste     (id text PRIMARY KEY, foyer text NOT NULL REFERENCES foyer(id), version integer NOT NULL, nom text NOT NULL, params jsonb NOT NULL, personne text, jour date NOT NULL, recu_le timestamptz NOT NULL DEFAULT now(), UNIQUE (foyer, version));
-CREATE INDEX cuisine_recette ON cuisine (foyer, recette, jour);
-CREATE INDEX article_foyer ON article (foyer, cle);
-```
+Le schéma fait foi dans `serveur/donnees/migrations/001-initial.sql`. Une table par entité, chaque ligne rattachée à son foyer : `foyer` (version), `personne` (identifiant Authelia, prénom, actif), `recette` (ingrédients en `jsonb`), `menu`, `cuisine` (jour en `date`, personne), `enseigne` (teinte de 1 à 6), `produit`, `article` (pris, enseigne), `origine`, `basique`, `garde`, et le journal `geste`.
 
-- `cle` = `normaliserIngredient(nom)`. Un produit appartient à une seule enseigne du foyer, un basique et un ingrédient du garde-manger n'existent qu'une fois. Un article pris et un article à prendre de même clé peuvent coexister : la règle « déjà à prendre » vit dans `regles`, pas dans une contrainte.
-- `UNIQUE NULLS NOT DISTINCT` (PostgreSQL 15 et plus) : une origine « basique » ou « main », sans recette, ne se compte qu'une fois par article.
-- `rang` garde l'ordre d'ajout (menu, articles, basiques) et l'ordre de parcours (enseignes).
+- **`rang`** sur chaque liste de l'état (recettes, plats cuisinés, menu, enseignes, produits d'une enseigne, articles, origines d'un article, basiques, garde-manger) : relire un foyer rend les listes dans l'ordre exact où les règles les ont laissées. Le journal des plats cuisinés et l'ordre d'ajout en dépendent.
+- `cle` = `normaliserIngredient(nom)` : clé primaire `(foyer, cle)` des produits, basiques et ingrédients du garde-manger. Un article pris et un article à prendre de même clé peuvent coexister : la règle « déjà à prendre » vit dans `regles`, pas dans une contrainte.
+- **`origine`** : clé `(article, rang)`, type `recette`, `basique` ou `main` ; l'unicité des origines d'un article est garantie par les règles.
+- **`geste`** : identifiant (UUID du client), version (unique par foyer), nom, paramètres et **résultat** en `jsonb`, personne, jour : un geste renvoyé rend sa réponse d'origine (version et contexte compris), sans être rejoué.
 - `jour` est une date (`AAAA-MM-JJ`, jour de Paris fourni par le contexte du geste) ; `pg` est réglé pour la rendre telle quelle, en chaîne, sans la convertir en `Date` (pas de décalage de fuseau). Les horodatages sont en UTC.
-- `personne.actif = false` : retirée de `foyers.yaml` ; ses plats cuisinés gardent son prénom.
+- `personne.actif = false` : retirée de `foyers.yaml` ; ses plats cuisinés gardent sa trace.
+- Les identifiants des données de départ sont préfixés par le foyer (`wazemmes:origine-01`) : ils sont uniques dans la base.
 
 ## Un geste, dans l'ordre
 
@@ -66,7 +53,8 @@ await db.chargerFoyer("wazemmes");                     // → { version, etat } 
 await db.appliquerGeste("wazemmes", geste, contexte, regle);
 // une transaction (voir plus haut) → { version, resultat } ; un geste déjà inscrit (même id) n'est pas rejoué
 await db.gestesDepuis("wazemmes", version);            // → [{ version, id, nom, params, contexte }] ou null si le journal ne remonte pas si loin
-await db.semerOrigine("wazemmes");                     // si le foyer est vide
+await db.accorderFoyers(foyers);                       // foyers.yaml : foyers, personnes, semis du foyer d'origine s'il est vide
+await db.personne("alex");                             // la personne active et son foyer, ou null
 await db.estPrete();                                   // SELECT 1, pour la sonde de disponibilité
 await db.fermer();
 ```
@@ -93,8 +81,8 @@ Aucune dans l'application : CNPG archive les journaux en continu et fait une sau
 
 ```
 serveur/donnees/
-  index.js           ouvrir(), chargerFoyer, appliquerGeste, gestesDepuis, estPrete, fermer
-  difference.js      ecrireDifference(client, avant, apres)
+  index.js           ouvrir(), chargerFoyer, appliquerGeste, gestesDepuis, accorderFoyers, estPrete, fermer
+  difference.js      chargerEtat(client, foyer), ecrireDifference(client, foyer, avant, apres)
   migrations.js      lecture et application des migrations
   migrations/001-initial.sql
   depart/origine.json, depart.js

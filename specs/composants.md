@@ -41,6 +41,7 @@ Règles du portage :
 - `idUnique` devient `useId` ; l'identifiant stable de la fiche vierge reste stable.
 - Les filtres SVG d'encre (`MATIERE`) restent dans le JSX, avec des identifiants tirés de `useId`.
 - `data-apercu` n'est pas porté : réservé au catalogue.
+- Ajouts du portage, sans effet sur le HTML : `Navigation` reçoit `adresse(cle)` et `Lien` (le `Link` de wouter) ; `Onglets` se parcourt aux flèches ; les champs sont contrôlés (`valeur`, `onChange`) ; `FicheVierge` prend le texte saisi (`texte`) et un `avertissement` (ajouté d'abord à `ficheVierge`, voir `DESIGN.md`).
 - Un manque découvert en portant (un état, une variante) s'ajoute d'abord à `design-system/` (fonction, feuille, catalogue non republié) et se note dans `DESIGN.md`, puis se porte.
 
 ## Test d'équivalence

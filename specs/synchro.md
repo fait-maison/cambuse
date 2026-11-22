@@ -19,11 +19,11 @@ Qu'un geste fait sur un appareil apparaisse en direct sur tous les autres appare
 
 ## Rattrapage
 
-`EventSource` renvoie de lui-même l'en-tête `Last-Event-ID` à la reconnexion. Le serveur rejoue alors les gestes du journal dont la version suit (`donnees.gestesDepuis`), puis envoie `bonjour`. Si le journal ne permet pas de combler l'écart, ou si `Last-Event-ID` est plus grand que la version du foyer, il envoie `recharger` : le client relit `GET /api/etat`.
+À la première ouverture, le client passe `?depuis=<version>` (la version de l'état qu'il vient de lire) : rien ne se perd entre `GET /api/etat` et l'ouverture du flux. À la reconnexion, `EventSource` renvoie de lui-même l'en-tête `Last-Event-ID`, qui passe avant `?depuis=`. Le serveur rejoue alors les gestes du journal dont la version suit (`donnees.gestesDepuis`), puis envoie `bonjour`. Si le journal ne permet pas de combler l'écart, ou si `Last-Event-ID` est plus grand que la version du foyer, il envoie `recharger` : le client relit `GET /api/etat`.
 
 ## Diffusion
 
-Un registre en mémoire : foyer → ensemble des connexions ouvertes. Après chaque geste `ok` (`specs/api.md`), l'événement est écrit sur chaque connexion du foyer. Une connexion fermée (`close` sur la requête) quitte le registre. Une seule réplique : le registre en mémoire suffit (ADR 0005). Plusieurs répliques passeraient par `LISTEN/NOTIFY` de PostgreSQL ; ce n'est pas prévu.
+Un registre en mémoire : foyer → ensemble des connexions ouvertes. Une connexion entre au registre dès l'ouverture ; les gestes qui arrivent pendant le rattrapage attendent, puis passent dans l'ordre, sans doublon. Après chaque geste `ok` (`specs/api.md`), l'événement est écrit sur chaque connexion du foyer. Une connexion fermée (`close` sur la requête) quitte le registre. Une seule réplique : le registre en mémoire suffit (ADR 0005). Plusieurs répliques passeraient par `LISTEN/NOTIFY` de PostgreSQL ; ce n'est pas prévu.
 
 ## Côté client (rappel, détaillé dans `specs/etat-client.md`)
 

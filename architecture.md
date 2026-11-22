@@ -48,7 +48,7 @@ design-system
 4. **Client** : `etat-client`, puis `pages` en tranches verticales, une page de bout en bout à la fois (Recettes et la saisie d'abord, qui nourrissent les autres ; puis Au menu et l'historique, Courses, Foyer).
 5. **Mise en ligne** : `deploiement` (image, chart, Authelia), vérification sur le NAS, puis la bascule.
 
-Le détail, tâche par tâche, avec critères d'acceptation et points de contrôle : `taches-refonte.md`.
+Le détail, tâche par tâche, avec critères d'acceptation et points de contrôle : `taches-refonte.md`. Fait le 22 novembre 2026 : T1 à T25 (tout sauf la mise en ligne sur le NAS, l'audit et la bascule).
 
 ## Arborescence cible
 
@@ -61,7 +61,8 @@ helm/veggie-planner/  chart : une image, Cluster CNPG, middlewares Traefik, Conf
 docs/adr/             décisions
 specs/                une spec par brique
 foyers.dev.yaml       foyers de développement
-compose.yaml          PostgreSQL de développement et de test
+compose.yaml          PostgreSQL de développement et de test ; la pile locale Traefik + Authelia (profils)
+authelia/             Traefik de la pile locale ; authelia/local/ généré par npm run authelia:preparer
 package.json          un seul
 ```
 
@@ -78,6 +79,7 @@ npm test          # Vitest, tout le dépôt (demande la base locale) ; npm test 
 npm run jetons    # node design-system/outils/verifier-jetons.mjs
 npm run build     # build Vite dans dist/
 npm start         # le serveur, qui sert dist/ (comme dans l'image)
+npm run authelia:preparer   # la pile locale Traefik + Authelia (README.md)
 ```
 
 **Style** : JavaScript en modules ES, sans TypeScript ; noms en français (fonctions à l'infinitif, comme `etat.js` et `composants.js`) ; commentaires qui disent la règle ou la raison, pas le code ; textes de l'interface uniquement d'après `DESIGN.md`.

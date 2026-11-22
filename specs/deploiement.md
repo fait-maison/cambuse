@@ -24,12 +24,12 @@ Aucun module natif : l'image se construit à l'identique pour amd64 et arm64. `.
 | `ingress.yaml` | une seule règle `/`, `ingressClassName: traefik` ; l'annotation `traefik.ingress.kubernetes.io/router.middlewares` enchaîne les deux middlewares ci-dessous ; plus de règle `/api` |
 | `middlewares.yaml` | deux `Middleware` Traefik : `sans-remote-user` (`headers.customRequestHeaders: { Remote-User: "" }`, qui efface l'en-tête venu du navigateur), puis l'authentification d'Authelia (`forwardAuth`, `authResponseHeaders: [Remote-User]`), ou le middleware Authelia déjà présent sur le NAS, nommé en value |
 | `postgres.yaml` | un `Cluster` CNPG (`postgresql.cnpg.io/v1`) : base `veggie`, propriétaire `veggie`, `instances` et `storage.size` en values, classe de stockage par défaut du cluster ; CNPG crée le secret `<release>-postgres-app` (clé `uri`) ; sauvegardes vers le stockage d'objets en values |
-| `postgres-sauvegarde.yaml` | une `ScheduledBackup` CNPG chaque nuit à 3 h (heure de Paris), rétention 14 jours (`retentionPolicy: "14d"` sur le `Cluster`) |
+| (dans `postgres.yaml`) | une `ScheduledBackup` CNPG chaque nuit (cron à six champs, en UTC : 2 h, soit 3 h à Paris en hiver), rétention 14 jours (sur l'`ObjectStore` du plugin Barman Cloud, ou `retentionPolicy` avec `barmanObjectStore`) |
 | `configmap-foyers.yaml` | `foyers.yaml` depuis `.Values.foyers`, monté sur `/config` ; une annotation de somme de contrôle redémarre le pod quand il change |
-| `networkpolicy.yaml` | le pod de l'application n'accepte que le trafic du contrôleur Traefik ; la base n'accepte que le pod de l'application (et l'opérateur CNPG) |
+| `networkpolicy.yaml` | le pod de l'application n'accepte que le trafic du contrôleur Traefik (espace de noms et étiquettes en values : `kube-system`, `app.kubernetes.io/name: traefik` par défaut) ; en option (`networkPolicy.postgres.enabled`), la base n'accepte que le pod de l'application, ses propres instances et l'opérateur CNPG |
 | supprimés | `backend-deployment.yaml`, `backend-service.yaml`, `hpa.yaml`, tout volume de l'application |
 
-Values nouvelles : `foyers` (la liste, voir `specs/identite.md`), `deconnexionUrl`, `postgres.{instances,size,sauvegarde}` (`sauvegarde` : destination et identifiants du stockage d'objets, par un secret existant), `postgres.existingSecret` (pour pointer une base déjà en place au lieu de créer le `Cluster`), `ingress.{host,tls}`, `authelia.middleware` (nom du middleware existant) ou `authelia.adresse` (pour en créer un). `backend.*` et `autoscaling.*` disparaissent.
+Values nouvelles : `foyers` (la liste, voir `specs/identite.md`), `deconnexionUrl`, `postgres.{instances,taille,storageClass,imageName,sauvegarde}` (`sauvegarde` : `active`, `planning`, `methode` « plugin » avec `objectStore`, ou « barmanObjectStore » avec sa description), `postgres.existingSecret` (pour pointer une base déjà en place au lieu de créer le `Cluster`), `ingress.{host,tlsSecretName,annotations}`, `authelia.middleware` (nom du middleware existant) ou `authelia.adresse` (pour en créer un ; le rendu échoue sans l'un des deux), `networkPolicy`. `backend.*` et `autoscaling.*` disparaissent. Le déploiement a aussi une sonde de démarrage (le serveur attend la base jusqu'à 60 s).
 
 ## Derrière Traefik et Authelia
 
@@ -46,9 +46,13 @@ Values nouvelles : `foyers` (la liste, voir `specs/identite.md`), `deconnexionUr
 - Restaurer (procédure dans `README.md`) : déclarer un nouveau `Cluster` dont le `bootstrap.recovery` pointe la sauvegarde et l'instant voulu, puis faire pointer l'application dessus (`postgres.existingSecret`) ou le renommer.
 - La version majeure de PostgreSQL suit l'image du `Cluster` ; `compose.yaml` et la CI utilisent la même.
 
+## La pile locale
+
+`compose.yaml` reproduit le chemin du NAS sur un poste : l'image de production, Traefik et Authelia (profil `authelia`), ou Traefik seul devant l'Authelia du NAS (profil `nas`). `npm run authelia:preparer` écrit la configuration dans `authelia/local/` (hors du dépôt) : routes et middlewares Traefik identiques à ceux du chart, compte Authelia local, foyers, adresse de déconnexion. Mode d'emploi dans `README.md`.
+
 ## CI (`.github/workflows/`)
 
-- `ci.yml`, sur chaque push et pull request : `npm ci`, `npm run jetons`, `npm test` (avec un service `postgres` de la même version majeure, `VP_BASE` pointé dessus), `npm run build`, `helm lint helm/veggie-planner`. Mis en place dès la première tâche de la refonte (au début, sans service `postgres` ni `helm lint` du nouveau chart).
+- `ci.yml`, appelé par `docker-build.yml` (push sur `main`, tags, pull requests) : `npm ci`, `npm run jetons`, `npm test` (avec un service `postgres` de la même version majeure, `VP_BASE` pointé dessus), `npm run build`, `helm lint helm/veggie-planner`. Mis en place dès la première tâche de la refonte (au début, sans service `postgres` ni `helm lint` du nouveau chart).
 - `docker-build.yml` : dépend du job de test ; construit et pousse `ghcr.io/fait-maison/veggie-planner` (amd64, arm64) sur `main` et les tags ; publie le chart sur les tags `v*.*.*` (inchangé).
 - Plus aucune image `veggie-planner-api`.
 

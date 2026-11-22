@@ -577,6 +577,15 @@ Décisions techniques qui touchent l'interface (détail dans `architecture.md`).
 - **Adresses** : chaque page, l'historique, la fiche d'une recette et la fiche vierge ont leur adresse ; le retour du téléphone ferme la fiche. Une adresse de recette inconnue montre une ligne, « Recette introuvable », et un lien vers Recettes.
 - **Aucun foyer** : une personne connectée par Authelia mais rattachée à aucun foyer voit une ligne, « Aucun foyer », et « Se déconnecter ».
 
+### Tranché en codant la refonte (22 novembre 2026)
+
+- **Fiche vierge** : une ligne d'avertissement sous la barre, pour « Modifiée sur un autre appareil. » et « Supprimée sur un autre appareil. » (option `avertissement` de `ficheVierge`, zone `confirmation` de la grille). Ajouté au design system.
+- **Police** : servie par l'application (paquet Fontsource, famille « Bricolage Grotesque Variable ») ; `--police` nomme les deux familles, celle de Google Fonts d'abord pour le catalogue et le prototype.
+- **Jetons** : `npm run jetons` vérifie aussi `app/src` (couleurs, polices et tailles de texte ; les longueurs de mise en page y restent permises).
+- **Écran d'erreur de chargement** : le titre « Veggie Planner », un message d'erreur « Le foyer n'a pas pu être chargé. Merci de réessayer. » et « Réessayer » (proposé, à valider). L'écran « Aucun foyer » garde le même titre au-dessus de sa ligne.
+- **Changement d'adresse** : le titre du document suit l'écran (« Recettes · Veggie Planner ») et le focus va sur le titre de l'écran ; au téléphone, l'écran revient en haut.
+- **Se déconnecter** n'apparaît que si l'adresse de déconnexion d'Authelia est configurée.
+
 ---
 
 ## Annexes : d'où viennent ces règles
