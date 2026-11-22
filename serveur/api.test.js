@@ -56,7 +56,7 @@ describe("api", () => {
     const { etat } = (await app.inject({ url: "/api/etat", headers: comme("alex") })).json();
     const r = await geste("ajouter-au-menu", { recette: etat.recettes[0].id });
     expect(r.statusCode).toBe(200);
-    expect(r.json()).toEqual({ version: 1, resultat: { ok: true } });
+    expect(r.json()).toEqual({ version: 1, resultat: { ok: true }, contexte: { jour: "2026-11-23", personne: "alex" } });
     const relu = (await app.inject({ url: "/api/etat", headers: comme("sam") })).json();
     expect(relu.version).toBe(1);
     expect(relu.etat.menu).toEqual([etat.recettes[0].id]);

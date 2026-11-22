@@ -83,10 +83,12 @@ export async function ouvrir(adresse, { schema, attente = 60000, journal } = {})
         const f = await client.query("SELECT version FROM foyer WHERE id = $1 FOR UPDATE", [foyer]);
         if (!f.rows.length) throw new Error(`Foyer inconnu : ${foyer}`);
         const version = f.rows[0].version;
-        const deja = await client.query("SELECT foyer, version, resultat FROM geste WHERE id = $1", [geste.id]);
+        const deja = await client.query("SELECT foyer, version, resultat, personne, jour FROM geste WHERE id = $1", [geste.id]);
         if (deja.rows.length) {
           const d = deja.rows[0];
-          return { annuler: true, version, resultat: d.foyer === foyer ? d.resultat : { ok: false, erreur: "invalide" }, rejoue: true };
+          if (d.foyer !== foyer) return { annuler: true, version, resultat: { ok: false, erreur: "invalide" } };
+          /* La réponse d'origine : sa version et son contexte, rien n'est rejoué. */
+          return { annuler: true, version: d.version, resultat: d.resultat, contexte: { jour: d.jour, personne: d.personne }, rejoue: true };
         }
         const avant = await chargerEtat(client, foyer);
         const { etat: apres, resultat } = appliquer(avant, geste, contexte);

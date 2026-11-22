@@ -104,7 +104,7 @@ describe("donnees", () => {
     const g = geste("ajouter-article", { nom: "riz" });
     const a = await db.appliquerGeste("fives", g, ctx("lou"));
     const b2 = await db.appliquerGeste("fives", g, ctx("lou"));
-    expect(b2).toEqual({ version: a.version, resultat: a.resultat, rejoue: true });
+    expect(b2).toEqual({ version: a.version, resultat: a.resultat, contexte: { jour: "2026-11-22", personne: "lou" }, rejoue: true });
     expect((await db.chargerFoyer("fives")).etat.articles).toHaveLength(1);
   });
 

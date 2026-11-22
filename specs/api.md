@@ -14,7 +14,7 @@ Un seul serveur Node qui rend l'état du foyer, reçoit les gestes (une route pa
 | `GET /api/pret` | `200 { ok: true }` si la base répond (`donnees.estPrete`), sinon `503 { erreur: "base" }` ; sans identité (sonde de disponibilité) |
 | `GET /api/moi` | voir `specs/identite.md` |
 | `GET /api/etat` | `200 { version, jour, etat }` : l'état du foyer (forme de `specs/regles.md`) et le jour du serveur (heure de Paris) |
-| `POST /api/gestes/:nom` | corps `{ id, ...params }` → `200 { version, resultat }` |
+| `POST /api/gestes/:nom` | corps `{ id, ...params }` → `200 { version, resultat, contexte }` (le contexte du serveur : jour, personne) |
 | `GET /api/flux` | flux SSE, voir `specs/synchro.md` |
 | `GET /*` (hors `/api`) | un fichier du build s'il existe, sinon `index.html` |
 

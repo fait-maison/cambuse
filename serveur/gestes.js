@@ -22,7 +22,8 @@ export function brancherGestes(app, { db, registre, maintenant = () => new Date(
       const contexte = { jour: jourDeParis(maintenant()), personne: request.personne.identifiant };
       const r = await db.appliquerGeste(request.foyer, { id, nom, params: p }, contexte);
       if (r.evenement) registre.diffuser(request.foyer, r.evenement);
-      if (r.resultat.ok) return { version: r.version, resultat: r.resultat };
+      /* Le contexte du serveur (jour, personne) permet au client de confirmer sans attendre le flux. */
+      if (r.resultat.ok) return { version: r.version, resultat: r.resultat, contexte: r.evenement?.contexte ?? r.contexte };
       const code = r.resultat.erreur === "introuvable" ? 404 : 400;
       return reply.code(code).send({ erreur: r.resultat.erreur, version: r.version });
     });
