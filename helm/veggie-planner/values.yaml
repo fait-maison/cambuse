@@ -1,15 +1,29 @@
-replicaCount: 1
+# Veggie Planner : une image Node, une base PostgreSQL tenue par CloudNativePG, derrière
+# Traefik et Authelia (specs/deploiement.md, ADR 0008).
+# Les values de production (foyers, déconnexion, sauvegardes) restent hors du dépôt public.
 
 image:
   repository: ghcr.io/fait-maison/veggie-planner
   pullPolicy: IfNotPresent
-  # Overrides the image tag. Defaults to the chart's appVersion.
+  # Par défaut, l'appVersion du chart.
   tag: ""
 
 imagePullSecrets: []
-
 nameOverride: ""
 fullnameOverride: ""
+
+# Les foyers et leurs personnes (foyers.yaml, specs/identite.md). identifiant : le nom
+# d'utilisateur Authelia (Remote-User) ; une personne n'appartient qu'à un foyer.
+foyers: []
+#  - id: wazemmes
+#    depart: origine        # sème les recettes de départ dans ce foyer s'il est vide
+#    personnes:
+#      - identifiant: alex
+#        prenom: Alex
+
+# L'adresse de déconnexion d'Authelia, avec retour vers l'application
+# (https://auth.exemple.fr/logout?rd=https://veggie.exemple.fr). Vide : pas de bouton « Se déconnecter ».
+deconnexionUrl: ""
 
 service:
   type: ClusterIP
@@ -17,52 +31,63 @@ service:
 
 ingress:
   enabled: false
-  className: ""
+  className: traefik
+  host: veggie-planner.local
+  # Un secret TLS existant ; vide : le certificat par défaut de Traefik.
+  tlsSecretName: ""
   annotations: {}
-    # kubernetes.io/ingress.class: nginx
-    # cert-manager.io/cluster-issuer: letsencrypt-prod
-  hosts:
-    - host: veggie-planner.local
-      paths:
-        - path: /
-          pathType: Prefix
-  tls: []
-  #  - secretName: veggie-planner-tls
-  #    hosts:
-  #      - veggie-planner.local
+
+# L'authentification déléguée à Authelia (forwardAuth de Traefik). Soit le middleware déjà en
+# place sur le cluster (« <namespace>-<nom>@kubernetescrd »), soit l'adresse d'Authelia pour
+# que le chart crée le sien.
+authelia:
+  middleware: ""
+  adresse: ""          # http://authelia.authelia.svc.cluster.local:9091
+
+postgres:
+  # Le chart déclare son Cluster CloudNativePG (l'opérateur doit être installé).
+  # existingSecret : un secret qui porte la clé « uri » d'une base déjà en place, au lieu du Cluster.
+  existingSecret: ""
+  instances: 1
+  # Vide : l'image par défaut de l'opérateur ; même version majeure que compose.yaml et la CI (18).
+  imageName: ""
+  taille: 2Gi
+  storageClass: ""
+  sauvegarde:
+    active: false
+    # Cron à six champs (secondes d'abord), en UTC : 2 h UTC, soit 3 h à Paris en hiver.
+    planning: "0 0 2 * * *"
+    # "plugin" : le plugin Barman Cloud (CNPG 1.26 et plus), avec un ObjectStore existant ;
+    # "barmanObjectStore" : la méthode intégrée, décrite dans barmanObjectStore.
+    methode: plugin
+    objectStore: ""
+    retention: "14d"
+    barmanObjectStore: {}
+    #  destinationPath: s3://sauvegardes/veggie-planner
+    #  endpointURL: https://s3.nas.local
+    #  s3Credentials:
+    #    accessKeyId: { name: veggie-s3, key: ACCESS_KEY_ID }
+    #    secretAccessKey: { name: veggie-s3, key: ACCESS_SECRET_KEY }
+
+# Seul Traefik joint l'application ; la base, seulement l'application et l'opérateur.
+networkPolicy:
+  enabled: true
+  traefik:
+    namespaceSelector:
+      kubernetes.io/metadata.name: kube-system
+    podSelector:
+      app.kubernetes.io/name: traefik
+  postgres:
+    enabled: false
+    operateurNamespace: cnpg-system
 
 resources:
   limits:
-    cpu: 100m
-    memory: 128Mi
+    memory: 256Mi
   requests:
     cpu: 50m
-    memory: 64Mi
-
-backend:
-  enabled: true
-  image:
-    repository: ghcr.io/fait-maison/veggie-planner-api
-    pullPolicy: IfNotPresent
-    tag: ""
-  service:
-    port: 8000
-  resources:
-    limits:
-      cpu: 500m
-      memory: 256Mi
-    requests:
-      cpu: 100m
-      memory: 128Mi
-
-autoscaling:
-  enabled: false
-  minReplicas: 1
-  maxReplicas: 5
-  targetCPUUtilizationPercentage: 80
+    memory: 96Mi
 
 nodeSelector: {}
-
 tolerations: []
-
 affinity: {}

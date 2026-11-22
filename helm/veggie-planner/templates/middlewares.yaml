@@ -1,0 +1,32 @@
+{{- /* Traefik efface tout Remote-User venu du navigateur, puis délègue l'authentification à
+       Authelia, qui pose le sien (specs/deploiement.md). */ -}}
+{{- if .Values.ingress.enabled }}
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: {{ include "veggie-planner.fullname" . }}-sans-remote-user
+  labels:
+    {{- include "veggie-planner.labels" . | nindent 4 }}
+spec:
+  headers:
+    customRequestHeaders:
+      Remote-User: ""
+{{- if and (not .Values.authelia.middleware) .Values.authelia.adresse }}
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: {{ include "veggie-planner.fullname" . }}-authelia
+  labels:
+    {{- include "veggie-planner.labels" . | nindent 4 }}
+spec:
+  forwardAuth:
+    address: {{ printf "%s/api/authz/forward-auth" (trimSuffix "/" .Values.authelia.adresse) | quote }}
+    trustForwardHeader: true
+    authResponseHeaders:
+      - Remote-User
+      - Remote-Groups
+      - Remote-Name
+      - Remote-Email
+{{- end }}
+{{- end }}

@@ -54,3 +54,18 @@ Image reference
 {{- define "veggie-planner.image" -}}
 {{- printf "%s:%s" .Values.image.repository (.Values.image.tag | default .Chart.AppVersion) }}
 {{- end }}
+
+{{/*
+Le Cluster CloudNativePG et le secret qui porte l'adresse de la base (clé « uri »).
+*/}}
+{{- define "veggie-planner.postgres" -}}
+{{- printf "%s-postgres" (include "veggie-planner.fullname" .) | trunc 50 | trimSuffix "-" }}
+{{- end }}
+
+{{- define "veggie-planner.secretBase" -}}
+{{- if .Values.postgres.existingSecret }}
+{{- .Values.postgres.existingSecret }}
+{{- else }}
+{{- printf "%s-app" (include "veggie-planner.postgres" .) }}
+{{- end }}
+{{- end }}

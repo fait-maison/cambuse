@@ -1,0 +1,55 @@
+{{- /* La base PostgreSQL, tenue par CloudNativePG (ADR 0001) : volumes, bascule, sauvegardes. */ -}}
+{{- if not .Values.postgres.existingSecret }}
+{{- $s := .Values.postgres.sauvegarde }}
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: {{ include "veggie-planner.postgres" . }}
+  labels:
+    {{- include "veggie-planner.labels" . | nindent 4 }}
+spec:
+  instances: {{ .Values.postgres.instances }}
+  {{- with .Values.postgres.imageName }}
+  imageName: {{ . }}
+  {{- end }}
+  bootstrap:
+    initdb:
+      database: veggie
+      owner: veggie
+  storage:
+    size: {{ .Values.postgres.taille }}
+    {{- with .Values.postgres.storageClass }}
+    storageClass: {{ . }}
+    {{- end }}
+  {{- if and $s.active (eq $s.methode "plugin") }}
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: {{ required "postgres.sauvegarde.objectStore est requis avec la méthode plugin" $s.objectStore }}
+  {{- else if and $s.active (eq $s.methode "barmanObjectStore") }}
+  backup:
+    retentionPolicy: {{ $s.retention | quote }}
+    barmanObjectStore:
+      {{- toYaml (required "postgres.sauvegarde.barmanObjectStore est requis" $s.barmanObjectStore) | nindent 6 }}
+  {{- end }}
+{{- if $s.active }}
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: ScheduledBackup
+metadata:
+  name: {{ include "veggie-planner.postgres" . }}-nuit
+  labels:
+    {{- include "veggie-planner.labels" . | nindent 4 }}
+spec:
+  schedule: {{ $s.planning | quote }}
+  backupOwnerReference: self
+  cluster:
+    name: {{ include "veggie-planner.postgres" . }}
+  {{- if eq $s.methode "plugin" }}
+  method: plugin
+  pluginConfiguration:
+    name: barman-cloud.cloudnative-pg.io
+  {{- end }}
+{{- end }}
+{{- end }}

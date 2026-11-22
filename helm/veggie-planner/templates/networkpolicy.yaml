@@ -1,0 +1,54 @@
+{{- /* Le service n'est joignable que par Traefik : Remote-User n'est cru qu'à cette condition
+       (specs/identite.md). La base, seulement par l'application et l'opérateur. */ -}}
+{{- if .Values.networkPolicy.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "veggie-planner.fullname" . }}
+  labels:
+    {{- include "veggie-planner.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "veggie-planner.selectorLabels" . | nindent 6 }}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              {{- toYaml .Values.networkPolicy.traefik.namespaceSelector | nindent 14 }}
+          podSelector:
+            matchLabels:
+              {{- toYaml .Values.networkPolicy.traefik.podSelector | nindent 14 }}
+      ports:
+        - port: http
+{{- if and .Values.networkPolicy.postgres.enabled (not .Values.postgres.existingSecret) }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "veggie-planner.postgres" . }}
+  labels:
+    {{- include "veggie-planner.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      cnpg.io/cluster: {{ include "veggie-planner.postgres" . }}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              {{- include "veggie-planner.selectorLabels" . | nindent 14 }}
+      ports:
+        - port: 5432
+    - from:
+        - podSelector:
+            matchLabels:
+              cnpg.io/cluster: {{ include "veggie-planner.postgres" . }}
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ .Values.networkPolicy.postgres.operateurNamespace }}
+{{- end }}
+{{- end }}
