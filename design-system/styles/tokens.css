@@ -124,7 +124,7 @@
     /* ---------------------------------------------------------------- */
     /* Typographie : Bricolage Grotesque, une seule famille              */
     /* ---------------------------------------------------------------- */
-    --police: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --police: "Bricolage Grotesque", "Bricolage Grotesque Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
     --graisse-texte: 400;
     --graisse-moyenne: 600;

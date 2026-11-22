@@ -1,0 +1,25 @@
+# PostgreSQL de développement et de test (specs/donnees.md).
+#   npm run base            démarre la base (docker compose up -d --wait base)
+#   docker compose down     l'arrête ; ses données restent dans le volume « veggie-base »
+# La pile Authelia locale (Traefik, Authelia, l'application) est dans authelia/compose.yaml.
+name: veggie-planner
+
+services:
+  base:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: veggie
+      POSTGRES_PASSWORD: veggie
+      POSTGRES_DB: veggie
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - veggie-base:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U veggie -d veggie"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  veggie-base:

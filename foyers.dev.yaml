@@ -1,0 +1,14 @@
+# Foyers de développement (specs/identite.md). En production, foyers.yaml vient
+# des values Helm, hors du dépôt public.
+foyers:
+  - id: wazemmes
+    depart: origine
+    personnes:
+      - identifiant: alex
+        prenom: Alex
+      - identifiant: sam
+        prenom: Sam
+  - id: fives
+    personnes:
+      - identifiant: lou
+        prenom: Lou

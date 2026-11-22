@@ -1,0 +1,39 @@
+name: CI
+
+# Appelé par docker-build.yml (push sur main, tags, pull requests) : l'image n'est
+# construite qu'après ces vérifications.
+on:
+  workflow_call:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      base:
+        image: postgres:18
+        env:
+          POSTGRES_USER: veggie
+          POSTGRES_PASSWORD: veggie
+          POSTGRES_DB: veggie
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U veggie -d veggie"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 30
+    env:
+      VP_BASE: postgres://veggie:veggie@localhost:5432/veggie
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run jetons
+      - run: npm test
+      - run: npm run build
+      - uses: azure/setup-helm@v4
+      - run: helm lint helm/veggie-planner
