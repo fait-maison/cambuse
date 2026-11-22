@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Foyer : ce qui appartient au foyer et bouge peu (specs/pages.md) : les
+   produits basiques, le garde-manger, les enseignes et ce qu'on y achète,
+   les personnes du foyer (déclarées dans foyers.yaml) et « Se déconnecter ».
+   ========================================================================== */
+import { useState } from "react";
+import * as F from "@ds/js/formats.js";
+import { encresEcran } from "@ds/js/pastille.js";
+import { Bouton, BoutonIcone, Champ, Confirmation, Feuille, LigneEntree, LigneAjout, Personne } from "../composants/index.js";
+import { useFoyer } from "../etat/FoyerProvider.jsx";
+import { Coquille } from "../coquille/Coquille.jsx";
+import { useOrdinateur } from "../coquille/outils.js";
+
+/** La phrase qui confirme la suppression d'une enseigne. */
+function phraseSupprimer(x) {
+  const n = x.produits.length, de = /^[aeiouyàâéèêëîïôöùûüœh]/i.test(x.nom) ? "d'" : "de ";
+  if (n === 0) return `${x.nom} quitte les enseignes ; aucun produit n'y est rattaché.`;
+  if (n === 1) return `Le produit ${de}${x.nom} repasse « À répartir ».`;
+  return `Les ${n} produits ${de}${x.nom} repassent « À répartir ».`;
+}
+
+/** Une enseigne ouverte en place : son nom, ce qu'on y achète, son rang, la supprimer. */
+function EditionEnseigne({ x, faire, onFermer }) {
+  const [nom, setNom] = useState(x.nom);
+  const [confirmer, setConfirmer] = useState(false);
+  const renommer = () => { if (nom.trim() && nom.trim() !== x.nom) faire("renommer-enseigne", { enseigne: x.id, nom }); else setNom(x.nom); };
+  return (
+    <li className="app-edition-enseigne" data-cle={x.id}>
+      <Champ id={`ens-nom-${x.id}`} libelle="Nom" valeur={nom} onChange={setNom} autoFocus
+        onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); e.currentTarget.blur(); } if (e.key === "Escape") { setNom(x.nom); onFermer(); } }}
+        onBlur={renommer} />
+      <div className="app-pile">
+        <p className="etiquette">Ce qu'on y achète</p>
+        <Feuille cle={`produits-${x.id}`}>
+          {x.produits.map((p) => <LigneEntree key={p} nom={p} cle={p} onRetirer={() => faire("retirer-produit", { enseigne: x.id, nom: p })} />)}
+          <LigneAjout id={`ajout-produit-${x.id}`} cle={x.id} indication="Ajouter un produit" onAjouter={(v) => faire("ajouter-produit", { enseigne: x.id, nom: v })} />
+        </Feuille>
+      </div>
+      <div className="app-rang">
+        <BoutonIcone icone="monter" libelle="Monter" action="monter" valeur={x.id} onClick={() => faire("deplacer-enseigne", { enseigne: x.id, sens: -1 })} />
+        <BoutonIcone icone="descendre" libelle="Descendre" action="descendre" valeur={x.id} onClick={() => faire("deplacer-enseigne", { enseigne: x.id, sens: 1 })} />
+        <span className="app-espace" />
+        {confirmer ? null : <Bouton libelle="Supprimer l'enseigne" variante="lien" action="enseigne-supprimer" valeur={x.id} onClick={() => setConfirmer(true)} />}
+      </div>
+      {confirmer
+        ? <Confirmation phrase={phraseSupprimer(x)} oui="Supprimer l'enseigne" cle="enseigne"
+            onConfirmer={() => { faire("supprimer-enseigne", { enseigne: x.id }); onFermer(); }}
+            onGarder={() => { setConfirmer(false); requestAnimationFrame(() => document.querySelector(`[data-action="enseigne-supprimer"][data-valeur="${CSS.escape(x.id)}"]`)?.focus()); }} />
+        : <Bouton libelle="Fermer" action="enseigne-fermer" onClick={onFermer} />}
+    </li>
+  );
+}
+
+export function Foyer() {
+  const { etat, faire, moi, deconnexion } = useFoyer();
+  const ordinateur = useOrdinateur();
+  const [edition, setEdition] = useState(null);
+
+  const basiques = (
+    <Feuille cle="basiques" titre="Produits basiques" compte={String(etat.basiques.length)}>
+      {etat.basiques.map((b) => <LigneEntree key={b} nom={b} cle={b} onRetirer={() => faire("retirer-basique", { nom: b })} />)}
+      <LigneAjout id="ajout-basique" cle="basiques" indication="Ajouter un produit basique" onAjouter={(v) => faire("ajouter-basique", { nom: v })} />
+    </Feuille>
+  );
+  const garde = (
+    <Feuille cle="garde" titre="Garde-manger" compte={String(etat.garde.length)}>
+      {etat.garde.map((g) => <LigneEntree key={g} nom={g} cle={g} onRetirer={() => faire("retirer-garde", { nom: g })} />)}
+      <LigneAjout id="ajout-garde" cle="garde" indication="Ajouter au garde-manger" onAjouter={(v) => faire("ajouter-garde", { nom: v })} />
+    </Feuille>
+  );
+  const fermerEdition = (id) => { setEdition(null); requestAnimationFrame(() => document.querySelector(`li[data-cle="${CSS.escape(id)}"] [data-action="modifier"]`)?.focus()); };
+  const enseignes = (
+    <Feuille cle="enseignes" titre="Enseignes" compte={String(etat.enseignes.length)}>
+      {etat.enseignes.map((x) => (edition === x.id
+        ? <EditionEnseigne key={x.id} x={x} faire={faire} onFermer={() => fermerEdition(x.id)} />
+        : <LigneEntree key={x.id} nom={x.nom} cle={x.id} meta={F.nombreProduits(x.produits.length)} action="modifier" onModifier={() => setEdition(x.id)} />))}
+      <LigneAjout id="ajout-enseigne" cle="enseignes" indication="Ajouter une enseigne" onAjouter={(v) => faire("ajouter-enseigne", { nom: v })} />
+    </Feuille>
+  );
+
+  /* Les personnes du foyer (pas de nom de foyer : elles suffisent) ; se déconnecter */
+  const personnes = (
+    <div className="app-personnes" role="group" aria-label="Personnes du foyer">
+      {(moi?.foyer.personnes ?? []).map((p) => <Personne key={p.identifiant} nom={p.prenom} />)}
+      {deconnexion ? <BoutonIcone icone="sortie" libelle="Se déconnecter" trait="nu" action="deconnecter" onClick={() => { window.location.href = deconnexion; }} /> : null}
+    </div>
+  );
+
+  if (ordinateur) {
+    /* À l'ordinateur, les personnes en haut à droite, sur la table unie : les taches passent à mi-hauteur */
+    return (
+      <Coquille titre="Foyer" encres={encresEcran("foyer")} lieux={["droite", "bas"]} graine="foyer">
+        <header className="app-entete"><div className="app-titre"><h1 className="titre-ecran">Foyer</h1></div>{personnes}</header>
+        <div className="app-grille" data-gauche="8">
+          <div className="app-gauche"><div className="app-deux">{basiques}{garde}</div></div>
+          <div className="app-droite app-droite-libre">{enseignes}</div>
+        </div>
+      </Coquille>
+    );
+  }
+  return (
+    <Coquille titre="Foyer" encres={encresEcran("foyer")} graine="foyer">
+      <header className="app-entete"><div className="app-titre"><h1 className="titre-ecran">Foyer</h1>{personnes}</div></header>
+      <div className="app-pile app-pile-large">{basiques}{garde}{enseignes}</div>
+    </Coquille>
+  );
+}

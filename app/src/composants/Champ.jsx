@@ -6,7 +6,7 @@ import { t } from "./outils.jsx";
  * Un champ contrôlé : valeur et onChange(texte). effacer : une croix vide la recherche (onEffacer).
  * erreur : dit quoi faire, sous le champ.
  */
-export function Champ({ id, libelle, libelleMasque, icone, valeur = "", indication, erreur, effacer, type = "text", role, onChange, onEffacer, onKeyDown, refSaisie, autoFocus }) {
+export function Champ({ id, libelle, libelleMasque, icone, valeur = "", indication, erreur, effacer, type = "text", role, onChange, onEffacer, onKeyDown, onBlur, refSaisie, autoFocus }) {
   const idErreur = erreur ? `${id}-erreur` : undefined;
   return (
     <div className="champ" data-etat={erreur ? "erreur" : undefined} role={role}>
@@ -16,7 +16,7 @@ export function Champ({ id, libelle, libelleMasque, icone, valeur = "", indicati
         <input
           className="champ-saisie" id={id} type={type} value={valeur} placeholder={indication} autoComplete="off"
           aria-invalid={erreur ? "true" : undefined} aria-describedby={idErreur}
-          onChange={(e) => onChange?.(e.target.value)} onKeyDown={onKeyDown} ref={refSaisie} autoFocus={autoFocus}
+          onChange={(e) => onChange?.(e.target.value)} onKeyDown={onKeyDown} onBlur={onBlur} ref={refSaisie} autoFocus={autoFocus}
         />
         {effacer && valeur ? <BoutonIcone icone="fermer" libelle="Effacer la recherche" trait="nu" petit action="effacer" onClick={onEffacer} /> : null}
       </div>

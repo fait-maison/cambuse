@@ -1,0 +1,106 @@
+/* ==========================================================================
+   L'application : de la mise en page seulement (specs/pages.md), d'après
+   prototype/assemble/style.css. Couleurs, polices, tailles de texte et
+   espaces viennent des jetons du design system (@ds/styles/veggie.css).
+   ========================================================================== */
+:root { color-scheme: light dark; }
+html, body { height: 100%; }
+body { overflow: hidden; background: var(--couleur-table); }
+
+/* ---------------- L'écran : toute la fenêtre ---------------- */
+.app {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.app-ambiance { display: contents; }
+.app-haut { flex: none; position: relative; z-index: 2; }
+.app-defile {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-entre-groupes);
+  padding: var(--espace-48) var(--gouttiere) calc(var(--hauteur-principal) + var(--hauteur-navigation) + var(--espace-64) + env(safe-area-inset-bottom));
+  padding-left: max(var(--gouttiere), env(safe-area-inset-left));
+  padding-right: max(var(--gouttiere), env(safe-area-inset-right));
+}
+.app-defile:focus { outline: none; }
+.app-bas { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; flex-direction: column; gap: var(--espace-10); pointer-events: none; }
+.app-bas > * { pointer-events: auto; }
+.app-principal, .app-message { padding-inline: var(--gouttiere); }
+.app-index { position: absolute; right: var(--espace-4); top: 13rem; z-index: 2; }
+
+/* En-têtes et groupes */
+.app-entete { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--espace-12); }
+.app-titre { display: flex; flex-direction: column; gap: var(--espace-4); min-width: 0; }
+.app-titre .titre-ecran:focus { outline: none; }
+.app-entete-action { padding-top: var(--espace-4); }
+.app-pile { display: flex; flex-direction: column; gap: var(--espace-16); min-width: 0; }
+.app-pile-large { gap: var(--espace-entre-groupes); }
+.app-groupe { display: flex; flex-direction: column; gap: var(--espace-12); }
+/* Un bouton garde sa largeur dans une pile */
+:where(.app-pile, .app-groupe, .app-gauche) > .bouton { align-self: flex-start; }
+.app-rang { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espace-8); }
+.app-espace { flex: 1; }
+.app-retour { margin-bottom: calc(var(--espace-16) * -1); }
+.app-personnes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espace-8) var(--espace-16); margin-top: var(--espace-8); }
+
+/* Courses */
+/* La rangée d'onglets ne dépasse pas de la feuille ; elle défile de côté */
+.app-onglets { min-width: 0; margin-bottom: calc(var(--espace-entre-groupes) * -1); }
+.app-onglets + .feuille .feuille-papier { border-top-left-radius: 0; }
+.app-basiques { margin-top: calc(var(--espace-8) * -1); }
+.app-garde { margin: 0; color: var(--couleur-encre); font-size: var(--taille-ligne-pale); line-height: var(--interligne-texte); }
+.app-garde .bouton { min-height: 0; vertical-align: baseline; }
+.app-confirmation { margin-top: calc(var(--espace-12) * -1); }
+
+/* Fiche pleine page (téléphone) */
+.app-fiche { padding-top: var(--espace-8); }
+
+/* Recettes au téléphone : une marge entre la boîte et l'index A–Z */
+.app-defile[data-index] .boite { margin-right: calc(var(--largeur-index) + var(--espace-4)); }
+.boite .onglet[data-forme="lettre"] { scroll-margin-top: var(--espace-16); }
+
+/* Foyer : une enseigne ouverte en place */
+.app-edition-enseigne {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-12);
+  padding: var(--espace-12) var(--espace-14) var(--espace-14);
+  background: var(--couleur-survol);
+  border-bottom: var(--trait-filet) solid var(--couleur-filet);
+}
+
+/* Le chargement et les écrans sans foyer */
+.app-seul { max-width: 36rem; }
+
+/* ---------------- À l'ordinateur ---------------- */
+@container ecran (width >= 60rem) {
+  .app-defile { padding: var(--espace-32) var(--gouttiere-ordinateur) var(--espace-64); gap: var(--espace-entre-groupes-ordinateur); }
+  .app-bas { left: auto; right: var(--gouttiere-ordinateur); bottom: var(--espace-24); width: 26rem; }
+  .app-principal { display: none; }
+  .app-grille { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--espace-24); align-items: start; }
+  .app-gauche { grid-column: span 5; display: flex; flex-direction: column; gap: var(--espace-entre-groupes); min-width: 0; position: relative; z-index: 1; } /* le halo de la fiche ouverte passe sous la liste */
+  /* La fiche ouverte reste en vue (son « top » suit sa hauteur, voir useCollerFiche) */
+  .app-droite { grid-column: span 7; position: sticky; top: var(--espace-24); z-index: 0; min-width: 0; }
+  .app-personnes { margin-top: 0; }
+  .app-personnes .bouton { margin-right: calc(var(--espace-10) * -1); }
+  .app-grille[data-gauche="7"] .app-gauche { grid-column: span 7; }
+  .app-grille[data-gauche="7"] .app-droite { grid-column: span 5; }
+  .app-grille[data-gauche="8"] .app-gauche { grid-column: span 8; }
+  .app-grille[data-gauche="8"] .app-droite { grid-column: span 4; }
+  .app-droite-libre { position: static; }
+  .app-courses-tete { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: var(--espace-24); align-items: start; }
+  .app-ajout { display: flex; flex-direction: column; align-items: flex-start; gap: var(--espace-10); }
+  .app-ajout .champ { align-self: stretch; }
+  .app-feuilles .feuille-papier { min-height: var(--hauteur-ligne-ordinateur); }
+  .app-feuilles { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: var(--espace-24); align-items: start; }
+  .app-deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espace-24); align-items: start; }
+}
