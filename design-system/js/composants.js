@@ -295,8 +295,10 @@ export function ficheOuverte({ recette: r, statut = "menu", aujourdhui, maxTampo
  * @param {string} [p.erreurNom]
  * @param {"vierge"|"saisie"|"en-cours"|"echec"} [p.etat]
  * @param {string} [p.id]            préfixe stable des champs (le focus survit à un nouveau rendu)
+ * @param {string} [p.avertissement] la recette a changé sur un autre appareil pendant la saisie
+ *                                   (« Modifiée sur un autre appareil. ») : sous la barre, la saisie reste
  */
-export function ficheVierge({ titre = "Ajouter une recette", nom = "", ingredients = [], erreurNom, etat = "saisie", cle, id: idFixe }) {
+export function ficheVierge({ titre = "Ajouter une recette", nom = "", ingredients = [], erreurNom, etat = "saisie", cle, id: idFixe, avertissement }) {
   const id = idFixe ?? idUnique("saisie");
   const vierge = !nom && !ingredients.length;
   const enregistrer = etat === "en-cours"
@@ -304,6 +306,7 @@ export function ficheVierge({ titre = "Ajouter une recette", nom = "", ingredien
     : bouton({ libelle: etat === "echec" ? "Réessayer" : "Enregistrer", variante: "principal", desactive: vierge, pleine: true, type: "submit", attributs: 'data-action="enregistrer"' });
   return `<form class="fiche" data-position="vierge"${attr("data-cle", cle)} novalidate aria-labelledby="${id}-titre">`
     + `<div class="fiche-barre">${bouton({ libelle: "Annuler", variante: "lien", attributs: 'data-action="annuler"' })}<h1 class="fiche-barre-titre" id="${id}-titre">${t(titre)}</h1></div>`
+    + (avertissement ? `<div class="fiche-confirmation">${message({ ton: "avertissement", texte: avertissement })}</div>` : "")
     + `<div class="fiche-saisie">${champ({ id: `${id}-nom`, libelle: "Nom", valeur: nom, erreur: erreurNom })}${zoneIngredients({ id: `${id}-ingredients`, ingredients })}</div>`
     + `<div class="fiche-actions">${etat === "echec" ? message({ ton: "erreur", texte: "La recette n'a pas été enregistrée. Merci de réessayer." }) : ""}${enregistrer}</div></form>`;
 }

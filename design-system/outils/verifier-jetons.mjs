@@ -12,6 +12,7 @@
      0 et les pourcentages restent permis. Aucun prefers-color-scheme.
    - js/ (le design system) : aucune longueur avec unité dans le HTML produit.
    - tokens.css : chaque rôle de couleur (--couleur-…) s'écrit avec light-dark().
+   - app/src (l'application) : les règles « Partout », sans les longueurs.
    Le catalogue (catalogue/, index.html) peut poser ses propres longueurs de
    mise en page : ce n'est pas un composant.
    ========================================================================== */
@@ -114,6 +115,24 @@ for (const f of catalogue) {
   const propre = sansCommentairesCSS(css);
   if (/prefers-color-scheme/.test(propre)) signaler(f, 1, "prefers-color-scheme : passer par color-scheme et light-dark()", "prefers-color-scheme");
   verifierDeclarations(f, propre, { longueurs: false });
+}
+
+/* ---------- 5. L'application (app/src) : règles « Partout », sans les longueurs de mise en page ---------- */
+for (const f of fichiers(join(RACINE, "..", "app", "src"), [".css", ".js", ".jsx"])) {
+  const texte = readFileSync(f, "utf8");
+  if (f.endsWith(".css")) {
+    const css = sansCommentairesCSS(texte);
+    if (/prefers-color-scheme/.test(css)) signaler(f, ligneDe(css, css.indexOf("prefers-color-scheme")), "prefers-color-scheme : passer par color-scheme et light-dark()", "prefers-color-scheme");
+    verifierDeclarations(f, css, { longueurs: false });
+    continue;
+  }
+  const js = sansCommentairesJS(texte);
+  js.split("\n").forEach((l, i) => {
+    if (COULEUR_LITTERALE.test(l)) signaler(f, i + 1, "couleur littérale", l);
+    COULEUR_LITTERALE.lastIndex = 0;
+    if (POLICES_NOMMEES.test(l) && !/^\s*import\b/.test(l)) signaler(f, i + 1, "police nommée", l);
+    if (/(fontSize|fontFamily|letterSpacing|lineHeight)\s*:/.test(l)) signaler(f, i + 1, "typographie hors jeton", l);
+  });
 }
 
 /* ---------- Bilan ---------- */

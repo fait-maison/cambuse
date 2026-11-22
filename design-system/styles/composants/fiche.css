@@ -193,7 +193,7 @@
   /* --------------------------------------------------------------------
      Vierge : la saisie d'une recette
      -------------------------------------------------------------------- */
-  .fiche[data-position="vierge"] { grid-template-areas: "barre" "saisie" "actions"; }
+  .fiche[data-position="vierge"] { grid-template-areas: "barre" "confirmation" "saisie" "actions"; }
   .fiche-barre-titre {
     flex: 1;
     margin-right: var(--hauteur-tactile);
