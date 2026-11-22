@@ -29,7 +29,7 @@ L'application s'ouvre à des proches. Chaque foyer est **indépendant** : ses re
 
 ### Qui fait vivre l'application
 
-Une seule personne développe l'application, la maintient et l'héberge sur le NAS. Un membre du foyer d'origine crée les comptes des proches dans Authelia et rattache chaque personne à son foyer, hors de l'application.
+Une seule personne développe l'application, la maintient et l'héberge sur le NAS. Un membre du foyer d'origine crée les comptes des proches dans Authelia et rattache chaque personne à son foyer dans la configuration de l'application (un fichier, sans écran pour le faire ; décidé au cadrage technique, 22 novembre 2026).
 
 ### Hors cible
 
@@ -154,7 +154,7 @@ Tout le reste peut être repensé : structure, navigation, identité visuelle, t
 
 Navigation actuelle : Planning, Recettes, Courses, Enseignes, Historique.
 
-Pages de la V1 refondue, décidées au zoning le 19 novembre 2026 et revues aux wireframes le même jour : **Au menu** (les plats à cuisiner, les 6 derniers plats cuisinés et l'historique de tout ce qui a été cuisiné), **Courses** (la liste, par enseigne), **Recettes** (la bibliothèque, la fiche d'une recette et l'ajout d'une recette, à la main) et **Foyer** (les personnes du foyer, lues dans Authelia, les enseignes, les produits basiques et le garde-manger). Navigation de la V1 refondue : ces quatre pages, et elles seules, dans cet ordre : Au menu, Courses, Recettes, Foyer. Au téléphone, une barre d'onglets en bas ; à l'ordinateur, une barre en haut. L'historique s'ouvre depuis « Au menu », la fiche et l'ajout d'une recette depuis « Recettes ». Le détail des zones est dans `DESIGN.md` (Pages et zoning).
+Pages de la V1 refondue, décidées au zoning le 19 novembre 2026 et revues aux wireframes le même jour : **Au menu** (les plats à cuisiner, les 6 derniers plats cuisinés et l'historique de tout ce qui a été cuisiné), **Courses** (la liste, par enseigne), **Recettes** (la bibliothèque, la fiche d'une recette et l'ajout d'une recette, à la main) et **Foyer** (les personnes du foyer, déclarées dans la configuration de l'application, les enseignes, les produits basiques et le garde-manger). Navigation de la V1 refondue : ces quatre pages, et elles seules, dans cet ordre : Au menu, Courses, Recettes, Foyer. Au téléphone, une barre d'onglets en bas ; à l'ordinateur, une barre en haut. L'historique s'ouvre depuis « Au menu », la fiche et l'ajout d'une recette depuis « Recettes ». Le détail des zones est dans `DESIGN.md` (Pages et zoning).
 
 | Fonction | Besoin | Priorité | Critères d'acceptation | Dépend de | État |
 |---|---|---|---|---|---|
@@ -166,7 +166,7 @@ Pages de la V1 refondue, décidées au zoning le 19 novembre 2026 et revues aux 
 | **Produits basiques** | Ne jamais oublier ses produits de tous les jours. | Must | Liste modifiable dans Foyer ; « Ajouter les basiques », dans Courses, ajoute ceux qui ne sont pas déjà à prendre ; dans la liste, un basique est surligné. | Liste de courses | À refaire : les produits récurrents actuels entrent d'office dans la liste, cochés par défaut |
 | **Ajout manuel d'articles** | Ajouter des articles hors recettes. | Must | Champ d'ajout rapide ; ajout à la liste existante. | Liste de courses | Fait |
 | **Articles pris** | Rayer ses articles au fil des achats. | Must | Toucher un article le raye (case à cocher pour les lecteurs d'écran) ; compteur des articles pris ; état sauvegardé et partagé. | Liste de courses | Fait, en cases à cocher |
-| **Foyers et comptes** | Ouvrir l'application à des foyers de proches, et choisir ses plats ou faire ses courses depuis plusieurs appareils. | Must | Un compte Authelia par personne, rattaché à un foyer hors de l'application ; foyers indépendants (recettes, enseignes, menu, liste) qui démarrent à vide ; le foyer n'a pas de nom : les personnes qui le composent suffisent (20 novembre 2026) ; tout est commun dans un foyer ; mises à jour en direct entre appareils, idéalement. | — | À faire (#5) |
+| **Foyers et comptes** | Ouvrir l'application à des foyers de proches, et choisir ses plats ou faire ses courses depuis plusieurs appareils. | Must | Un compte Authelia par personne, rattaché à un foyer dans la configuration de l'application, sans écran pour le faire ; toutes les personnes du foyer s'affichent, même avant leur première visite ; foyers indépendants (recettes, enseignes, menu, liste) qui démarrent à vide ; le foyer n'a pas de nom : les personnes qui le composent suffisent (20 novembre 2026) ; tout est commun dans un foyer ; mises à jour en direct entre appareils, idéalement. | — | À faire (#5) |
 | **Import depuis une URL** | Importer facilement des recettes depuis ses sites préférés. | Won't (retiré de la V1 le 19 novembre 2026) | Champ URL ; nom et ingrédients extraits ; Pick Up Limes et Rainbow Plant Life au moins ; ajout à la bibliothèque. | Bibliothèque, backend | Fait pour tous les sites que reconnaît le backend ; ingrédients sans quantités (#15) et traduits (#16) à faire |
 | **Répartition par enseigne** | Organiser ses courses par magasin, pour optimiser ses déplacements. | Should | En magasin, la liste se lit d'abord par enseigne ; répartition automatique selon les produits rattachés à chaque enseigne ; ajustement au glisser-déposer ; enseignes du foyer modifiables. | Liste de courses, gestion des enseignes | Fait (#11) |
 | **Gestion des enseignes** | Personnaliser ses enseignes selon ses habitudes. | Should | Ajout, modification, suppression ; ordre de priorité ; spécialités par enseigne. | — | Fait (#11), sans ordre de priorité |
@@ -194,6 +194,8 @@ Tranché au zoning (étape 7), le 19 novembre 2026. La V1 refondue comprend tout
 - **Ajouter un produit basique** : il rejoint aussi la liste de courses, s'il n'y est pas déjà à prendre (20 novembre 2026).
 - **Répartir un article à l'ordinateur** : au glisser-déposer seulement ; « Choisir l'enseigne » reste au téléphone (20 novembre 2026).
 - **Supprimer une recette au menu** : ses ingrédients encore à prendre quittent la liste, comme quand on la retire du menu (20 novembre 2026).
+- **Deux personnes modifient la même recette** : le dernier enregistrement gagne ; la saisie de l'une n'est jamais effacée par ce que l'autre enregistre, et un avertissement la prévient que la recette a changé ou a été supprimée entre-temps (22 novembre 2026, cadrage technique).
+- **Deux personnes rayent le même article** : il reste pris ; deux ajouts du même article n'en font qu'un (22 novembre 2026).
 
 ### Phases
 
@@ -225,7 +227,7 @@ Tranché au zoning (étape 7), le 19 novembre 2026. La V1 refondue comprend tout
 
 - **Les recettes de cuisine** : pas d'étapes, de quantités ni de pas-à-pas. Veggie Planner planifie les repas et gère les courses ; ce n'est pas une application de recettes, et la vue d'une recette reste très simple.
 - **Les photos** : aucune photo ni image à fournir ou à gérer, ni par recette ni par ingrédient. L'application doit rester agréable à regarder sans (voir `DESIGN.md`).
-- **La gestion des comptes** : la création des comptes dans Authelia et le rattachement de chaque personne à son foyer se font hors de l'application, par un membre du foyer d'origine.
+- **La gestion des comptes** : la création des comptes dans Authelia et le rattachement de chaque personne à son foyer se font hors de l'interface, par un membre du foyer d'origine (le rattachement, dans un fichier de configuration de l'application).
 - **La saisonnalité** : l'application ne porte pas de calendrier des produits de saison.
 - **Le fonctionnement sans connexion** : pas nécessaire.
 - **L'IA** : ni suggestions, ni génération de recettes ou de listes (19 novembre 2026).

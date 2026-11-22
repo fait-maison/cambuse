@@ -420,7 +420,7 @@ Proposés au catalogue, puis validés à la clôture de l'étape 10.
 - **Recherche par ingrédient** : l'ingrédient trouvé (« Avec **lentilles vertes** ») est en gras à l'encre ; le surligneur reste réservé aux basiques.
 - **La poignée** : elle se glisse, sans alternative au clavier à l'ordinateur (retouché à l'étape 12 : « Choisir l'enseigne » y est retiré).
 - **Un article déjà à prendre, saisi une seconde fois** : il n'est pas ajouté ; sa ligne revient en vue et se signale une fois (un fond qui s'efface en 600 ms), et les lecteurs d'écran entendent « carottes : déjà dans la liste ».
-- **Avertissement** : aucun écran n'en montre encore ; la forme est prête pour la synchronisation (étape 9).
+- **Avertissement** : un seul écran en montre, la fiche vierge d'une recette modifiée ou supprimée sur un autre appareil pendant la saisie (voir « Tranché au cadrage technique »).
 
 ## Ton éditorial
 
@@ -500,7 +500,7 @@ Quatre pages, et trois écrans qui s'ouvrent depuis elles :
 - **Au menu** : les plats qu'on prévoit de cuisiner, sans jours ni ordre, puis les 6 derniers plats cuisinés, tamponnés de leur date. C'est la page d'arrivée. Elle ouvre l'**historique**.
 - **Courses** : la liste de courses, par enseigne. Elle n'a pas de fin : elle se remplit des ingrédients des plats au menu, des basiques et de ce qu'on ajoute, et se vide des articles pris après les courses.
 - **Recettes** : la bibliothèque, rangée par ordre alphabétique ou triée par dernière fois cuisinée. Elle ouvre la **fiche** d'une recette et la fiche vierge pour **ajouter une recette**.
-- **Foyer** : ce qui appartient au foyer et bouge peu : les produits basiques, le garde-manger, les enseignes, les personnes du foyer (lues dans Authelia).
+- **Foyer** : ce qui appartient au foyer et bouge peu : les produits basiques, le garde-manger, les enseignes, les personnes du foyer (déclarées dans la configuration de l'application, voir `architecture.md`).
 
 Aucune page de suggestions : la bibliothèque se trie par dernière fois cuisinée. Aucune semaine : le menu est un en-cours qu'on renouvelle quand on a le temps.
 
@@ -543,7 +543,7 @@ Les numéros sont ceux de la planche de zoning, les mêmes au téléphone et à 
 - **Recettes** : 1 en-tête (titre, nombre de recettes) ; 2 recherche (nom ou ingrédient) ; 3 tri (ordre alphabétique, ou dernière fois cuisinée, les plus anciennes d'abord) ; 4 bibliothèque (intercalaires et rangées, ajout au menu d'un geste) ; 5 au téléphone, index A–Z sur le bord, sauf avec le tri par dernière fois cuisinée ; 6 « Ajouter une recette » (principal) ; 7 à l'ordinateur, la fiche ouverte à côté ; elle reste ouverte quand une recherche la retire de la liste (aucune fiche rangée n'est alors marquée) ; sans recette ouverte, la zone laisse voir la table nue.
 - **Fiche d'une recette** : 1 barre du haut (retour ou fermer, modifier, supprimer avec confirmation dans la page) ; 2 pastille ; 3 nom ; 4 ingrédients (douze lignes tiennent sur un téléphone avec les tampons) ; 5 « Cuisinée » et ses tampons datés, autant que l'écran en montre, absent si la recette n'a jamais été cuisinée ; 6 action du menu (« Ajouter au menu » ; au menu, « Cuisinée » et « Retirer du menu » ). Au téléphone, plein écran, les actions sous les tampons, dans le flux de la fiche (plus collées en bas : elles recouvraient la fiche) ; à l'ordinateur, à côté de la bibliothèque, les actions à droite de la barre du haut, ou dessous quand la place manque. Les tampons s'enlèvent par leur croix.
 - **Ajouter une recette** : la fiche vierge, sans import. Le même écran sert à modifier une recette, rempli, sous le titre « Modifier la recette ». 1 annuler (sans confirmation : la saisie est perdue) ; 2 nom ; 3 ingrédients (une recette sans ingrédient est permise), un par ligne (une liste collée avec des virgules se découpe seule), sans texte d'aide ; 4 « Enregistrer ».
-- **Foyer** : 1 en-tête (titre ; le nom du foyer est retiré au prototype assemblé : les personnes suffisent) ; 2 produits basiques ; 3 garde-manger ; 4 enseignes, dans l'ordre où on les parcourt (supprimer une enseigne se confirme dans la page) ; 5 personnes du foyer, lues dans Authelia, et « Se déconnecter » (au prototype assemblé, en haut à droite de l'en-tête, avec un avatar en tache).
+- **Foyer** : 1 en-tête (titre ; le nom du foyer est retiré au prototype assemblé : les personnes suffisent) ; 2 produits basiques ; 3 garde-manger ; 4 enseignes, dans l'ordre où on les parcourt (supprimer une enseigne se confirme dans la page) ; 5 personnes du foyer, toutes celles de la configuration de l'application, et « Se déconnecter » (au prototype assemblé, en haut à droite de l'en-tête, avec un avatar en tache).
 
 **États vides.** Au menu sans plat : une ligne et « Ajouter des plats » ; les plats cuisinés restent. Recettes d'un nouveau foyer : une ligne et « Ajouter une recette ». Courses vide : une ligne, « Ajouter les basiques » et un lien vers Recettes. Historique sans plat cuisiné : une ligne.
 
@@ -566,6 +566,16 @@ Prototype : `prototype/assemble/`, les pages des wireframes assemblées avec le 
 - **Ajouter un article à l'ordinateur** : le champ seul, Entrée ajoute ; plus de bouton « Ajouter ».
 - **Confirmation brève** : en bas à droite à l'ordinateur, au-dessus du bouton principal et de la navigation au téléphone.
 - **Prendre un article** : le trait se trace d'abord, les compteurs suivent juste après.
+
+### Tranché au cadrage technique (étape 9)
+
+Décisions techniques qui touchent l'interface (détail dans `architecture.md`). Les planches restent figées. Les trois textes nouveaux (geste refusé, recette introuvable, aucun foyer) ont été validés à la clôture de l'étape.
+
+- **Modifications simultanées** : tout ce qu'une autre personne du foyer change arrive en direct, sans rechargement. Une saisie ouverte (fiche vierge) n'est jamais écrasée : si la recette est modifiée ou supprimée sur un autre appareil pendant la saisie, un avertissement s'affiche en haut de la fiche vierge, « Modifiée sur un autre appareil. » ou « Supprimée sur un autre appareil. » ; « Enregistrer » garde la version saisie (une recette supprimée est alors recréée). Deux personnes qui rayent le même article ne l'annulent pas.
+- **Personnes du foyer** : toutes celles que déclare la configuration de l'application, même avant leur première visite.
+- **Un geste s'affiche tout de suite**, avant la réponse du serveur. S'il est refusé, l'écran revient en arrière et un message d'erreur s'affiche : « Le changement n'a pas été enregistré. Merci de réessayer. » (« La recette n'a pas été enregistrée. Merci de réessayer. » reste pour la fiche vierge).
+- **Adresses** : chaque page, l'historique, la fiche d'une recette et la fiche vierge ont leur adresse ; le retour du téléphone ferme la fiche. Une adresse de recette inconnue montre une ligne, « Recette introuvable », et un lien vers Recettes.
+- **Aucun foyer** : une personne connectée par Authelia mais rattachée à aucun foyer voit une ligne, « Aucun foyer », et « Se déconnecter ».
 
 ---
 

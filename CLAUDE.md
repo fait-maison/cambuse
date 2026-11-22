@@ -8,10 +8,13 @@ Application web de planification des repas et de gestion des courses, née pour 
 
 - `PRODUCT.md` : **seule référence produit** (gabarit impeccable) : publics, objectifs, fonctions et priorités, parcours, contraintes, hors périmètre. Ne pas recréer de PRD séparé : l'ancien (`food-planner-prd.md`, dans l'historique git) y a été fusionné.
 - `DESIGN.md` : règles visuelles et éditoriales, au format impeccable. Fil conducteur « La boîte à fiches » et guidelines sans valeurs (étape 5) ; les valeurs viendront aux étapes 6 et 10. En annexe, les constats (pistes, moodboard, point de départ).
-- `architecture.md` : état technique constaté, ce que la refonte change, questions techniques ouvertes.
+- `architecture.md` : la carte technique de la refonte (étape 9) : décisions, briques, dépendances, ordre de construction, conventions communes ; en fin de document, l'état constaté avant la refonte.
+- `specs/` : une spec par brique (`regles`, `donnees`, `identite`, `api`, `synchro`, `composants`, `etat-client`, `pages`, `deploiement`).
+- `docs/adr/` : une ADR par choix structurant (0001 à 0008).
+- `taches-refonte.md` : le découpage en tâches (T1 à T28, points de contrôle), suivi dans ce fichier (pas d'issues GitHub pour l'instant).
 - `methode-design-site-lila.md` : la méthode de design suivie pour la refonte.
 
-Toute décision prise en conversation est reportée au fil de l'eau dans `PRODUCT.md` ou `DESIGN.md`.
+Toute décision prise en conversation est reportée au fil de l'eau dans `PRODUCT.md`, `DESIGN.md` ou `architecture.md` (et sa spec ou son ADR).
 
 ## Refonte en cours
 
@@ -27,7 +30,7 @@ La refonte (issues #3 à #6) suit `methode-design-site-lila.md`, une conversatio
 | 6. Une piste, palette, typo | Close le 19 novembre 2026 : prototype « La boîte à fiches » d'après `DESIGN.md` (`prototype/`), comparaisons sur ses écrans ; retenus et reportés dans `DESIGN.md` : palette « Imprimé », Bricolage Grotesque, décalage rose léger, coins nets, taches à fond perdu, article pris barré d'un trait. Le prototype n'est pas figé : il sert de base aux étapes suivantes |
 | 7. Navigation et zoning | Close le 19 novembre 2026 : périmètre tranché (foyers et comptes en Must ; garde-manger et historique dans la V1 ; plats et desserts, export PDF hors V1 ; import depuis une URL retiré de la V1 ; suggestions et IA écartées, Recettes se trie par dernière fois cuisinée) ; quatre pages dans l'ordre Cette semaine, Courses, Recettes, Foyer, onglets en bas au téléphone, barre en haut à l'ordinateur ; un plat cuisiné se marque dans Cette semaine. planche figée dans `zoning/` ; issues #15 à #17 (import) à revoir plus tard |
 | 8. Wireframes | Close le 19 novembre 2026, planche figée dans `wireframes/` : composants fixés (fiche, feuille, ligne, bouton, champ, navigation), gestes par boutons visibles, confirmations en place, modification sur la fiche vierge, poignée à l'ordinateur ; les vrais textes s'écrivent dans les wireframes. La semaine est abandonnée : « Au menu » (plats à cuisiner, 6 derniers cuisinés), historique daté au jour, liste de courses continue vidée des articles pris, produits récurrents renommés « produits basiques ». Retirés ensuite : les favoris, tout texte d'aide à l'écran, le bouton Historique en haut d'Au menu. Zoning non retouché : les zones retirées gardent leur numéro |
-| 9. Cadrage technique | Stockage serveur, foyers, synchronisation (voir `architecture.md`) |
+| 9. Cadrage technique | Close le 22 novembre 2026 : backend Node (Fastify) et PostgreSQL tenu par CloudNativePG (SQLite d'abord retenu, puis remplacé), modèle en tables, règles partagées (`regles/`, ex-`etat.js`) avec gestes appliqués tout de suite et serveur qui fait foi, foyers déclarés dans `foyers.yaml` (seul `Remote-User` est lu), synchro SSE, dernier enregistrement gagne avec avertissement, adresses avec wouter, nouvelle arborescence en un package (`app/`, `serveur/`, `regles/`), une seule image Node derrière Traefik et Authelia, sauvegardes par CNPG. Carte dans `architecture.md`, specs dans `specs/`, ADR dans `docs/adr/`, tâches dans `taches-refonte.md` (pas d'issues GitHub pour l'instant) ; textes d'erreur proposés validés |
 | 10. Design system | Close le 19 novembre 2026 (l'étape 9 est remise à plus tard) : échelle « affiche mesurée », couleurs d'états, mode sombre « Nuit bleutée », pastille calculée sur l'ensemble des ingrédients seul, mouvement « bref et franc », icônes grille 24 trait 1,75, surligneur à 45 %, onglets aux six encres d'ambiance pleines (complétés à l'étape 12) ; noms de recettes et ingrédients en minuscules à l'enregistrement (`PRODUCT.md`) ; styles en feuilles avec jetons (`architecture.md` point 5). Code dans `design-system/` (source vivante) ; catalogue publié puis figé |
 | 11. Contenus éditoriaux | Abandonnée : les libellés et messages s'écrivent dans les wireframes (étape 8), d'après le Ton éditorial de `DESIGN.md` |
 | 12. Prototype assemblé | Close le 22 novembre 2026, prototype figé : prototype statique et interactif dans `prototype/assemble/` (le design system importé tel quel par le lien `ds`), pas encore la refonte de l'app, qui attend le cadrage technique (étape 9). Décisions validées, dans `DESIGN.md` (« Tranché au prototype assemblé »), `PRODUCT.md` (cas limites, foyer sans nom) et `architecture.md` (point 8) ; trois séries de retours intégrées (tampon enlevé par une croix, glisser-déposer seul à l'ordinateur, onglets aux six encres, personnes du foyer en avatars, fiche longue qui défile avec la page) |
@@ -45,13 +48,17 @@ Planches publiées (artifacts privés claude.ai) :
 
 ## Stack
 
+Actuelle, jusqu'à la bascule (tâche T28) ; la cible de la refonte est dans `architecture.md` : React et Vite dans `app/` avec wouter, Fastify et PostgreSQL (`pg`, CloudNativePG sur le NAS, `compose.yaml` en local) dans `serveur/`, règles partagées dans `regles/`, Vitest, une seule image Node 24.
+
 - **Frontend** : React 18 + Vite 5, sans routeur (la page courante est un état de `App.jsx`)
 - **Styles** : CSS-in-JS avec design tokens (`src/tokens.js`) dans l'app actuelle ; la refonte passe aux feuilles de style avec jetons de `design-system/` (`architecture.md` point 5)
-- **Backend d'import** : `veggie-planner-api/` (FastAPI + recipe-scrapers), sert uniquement à importer une recette depuis une URL (`POST /api/import`)
+- **Backend d'import** : `veggie-planner-api/` (FastAPI + recipe-scrapers), sert uniquement à importer une recette depuis une URL (`POST /api/import`) ; sorti de la V1, retiré du dépôt à la bascule
 - **Runtime** : Nginx (image Docker multi-stage) ; API sur le port 8000
 - **CI/CD** : GitHub Actions → GHCR (`ghcr.io/fait-maison/veggie-planner`). L'image `veggie-planner-api` n'est pas construite par la CI
 
 ## Commandes
+
+Celles de l'application actuelle ; la tâche T1 les remplace par `npm run dev` (Vite et serveur), `npm test`, `npm run jetons`, `npm run build`, `npm start` (`architecture.md`, conventions communes).
 
 ```bash
 npm run dev      # dev server sur http://localhost:5173
@@ -74,6 +81,8 @@ src/
 ├── tokens.js     # design tokens (couleurs, spacing, radius, shadows)
 └── App.jsx       # navigation, état partagé (recettes, plats choisis, récurrents, enseignes, garde-manger, historique)
 design-system/        # jetons, composants, catalogue (étape 10)
+specs/                # une spec par brique de la refonte (étape 9)
+docs/adr/             # décisions d'architecture (étape 9)
 prototype/assemble/   # prototype assemblé (étape 12, figé) ; etat.js = règles du menu et de la liste
 veggie-planner-api/   # backend d'import de recettes
 helm/veggie-planner/  # chart Helm (frontend + backend)
@@ -83,7 +92,7 @@ helm/veggie-planner/  # chart Helm (frontend + backend)
 
 - **Docker** : frontend sur le port 80 (Nginx), backend sur le port 8000
 - **Helm chart** : `helm/veggie-planner/` (ClusterIP, ingress désactivé par défaut ; l'ingress envoie `/api` au backend)
-- **Hébergement** : le NAS, derrière Authelia
+- **Hébergement** : le cluster du NAS, ingress Traefik, derrière Authelia ; la refonte y ajoute une base PostgreSQL par l'opérateur CloudNativePG
 
 ```bash
 helm lint helm/veggie-planner/
@@ -104,11 +113,11 @@ helm install veggie-planner helm/veggie-planner/ --set ingress.enabled=true
 - Projet GitHub : `https://github.com/orgs/fait-maison/projects/1`
 - `gh` est authentifié avec le compte `ClementineYadro`
 - Un workflow GitHub ajoute automatiquement toute nouvelle issue au projet — **ne pas faire `gh project item-add` manuellement**
-- Authentification : Authelia (SSO sur le NAS) — pour toute feature nécessitant de l'auth ou de l'isolation par utilisateur, s'appuyer sur Authelia via reverse proxy plutôt que de réimplémenter un système d'auth. La création des comptes et leur rattachement à un foyer se font hors de l'application
+- Authentification : Authelia (SSO sur le NAS) — pour toute feature nécessitant de l'auth ou de l'isolation par utilisateur, s'appuyer sur Authelia via reverse proxy plutôt que de réimplémenter un système d'auth. La création des comptes se fait dans Authelia ; le rattachement à un foyer, dans `foyers.yaml` (values Helm, hors du dépôt public en production), sans écran dans l'application
 
 ## Notes
 
-- Données en localStorage, par navigateur ; les foyers partagés demanderont un stockage côté serveur (voir `architecture.md`)
+- Données en localStorage, par navigateur, dans l'application actuelle ; la refonte passe à PostgreSQL côté serveur, foyers déclarés dans `foyers.yaml` (`architecture.md`)
 - `demoData.js` sert uniquement de seed au premier lancement (si localStorage vide) : ce sont les recettes du foyer d'origine. Un nouveau foyer démarrera à vide
 - Source de protéines : retirée de l'interface (mars 2026) puis des exigences (novembre 2026) ; le champ `protein` subsiste dans les recettes de départ
 - Saisonnalité et fonctionnement hors connexion : hors périmètre

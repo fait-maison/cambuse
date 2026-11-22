@@ -1,8 +1,129 @@
 # Architecture technique — Veggie Planner
 
-> La carte technique de Veggie Planner : l'état constaté dans le dépôt en novembre 2026, ce que prévoyait l'ancien PRD (`food-planner-prd.md`, dans l'historique git), et les questions que la refonte ouvre. Le cadrage complet (briques, specs, ADR) viendra à l'étape 9 de la méthode (`methode-design-site-lila.md`).
+> La carte technique de la refonte, tranchée à l'étape 9 de la méthode (`methode-design-site-lila.md`), le 22 novembre 2026 : les décisions, les briques, leurs dépendances et l'ordre de construction. Chaque brique a sa spec dans `specs/`, chaque choix structurant son ADR dans `docs/adr/`, et le découpage en tâches est dans `taches-refonte.md`. En fin de document, l'état constaté avant la refonte, qui reste vrai jusqu'à la bascule.
 
-## État actuel (constaté dans le dépôt, novembre 2026)
+## Décisions
+
+| # | Sujet | Décision | ADR |
+|---|---|---|---|
+| 1 | Stockage serveur | Backend Node (Fastify, JavaScript) et PostgreSQL, tenu par CloudNativePG sur le cluster du NAS (`pg` côté serveur). `veggie-planner-api/` sort du chart et du dépôt jusqu'au retour de l'import d'URL. | [0001](docs/adr/0001-node-fastify-postgresql.md) |
+| 2 | Modèle de données | Une table par entité, chaque ligne rattachée à son foyer ; clé normalisée des noms pour le dédoublonnage ; ingrédients d'une recette en liste JSON ordonnée. | [0002](docs/adr/0002-modele-en-tables.md) |
+| 3 | Règles du menu et de la liste | `etat.js` devient `regles/`, partagé, en fonctions pures. Le client envoie des gestes (une route par geste) et les applique tout de suite ; le serveur les applique dans une transaction, sous le verrou de la ligne du foyer, et fait foi. | [0003](docs/adr/0003-regles-partagees.md) |
+| 4 | Identité et foyer | Authelia authentifie, l'application lit `Remote-User`. Le rattachement des personnes aux foyers vit dans `foyers.yaml` (ConfigMap). `VP_DEV_USER` en local. | [0004](docs/adr/0004-identite-foyers-yaml.md) |
+| 5 | Synchronisation | Flux SSE par foyer, rattrapage par `Last-Event-ID`. Gestes à l'état voulu (« prendre », jamais « basculer ») ; pour une recette, le dernier enregistrement gagne, la saisie ouverte est avertie. | [0005](docs/adr/0005-synchro-sse.md) |
+| 6 | Adresses | De vrais chemins avec wouter : `/menu`, `/menu/historique`, `/courses`, `/recettes`, `/recettes/:recette`, `/recettes/nouvelle`, `/recettes/:recette/modifier`, `/foyer`. La fiche a sa propre adresse, le retour la ferme. | [0006](docs/adr/0006-adresses-wouter.md) |
+| 7 | Arborescence et portage | Un seul `package.json` : `app/`, `serveur/`, `regles/`, `design-system/` inchangé (`@ds`). Chaque fonction de `composants.js` devient un composant React au même HTML, vérifié par un test d'équivalence. | [0007](docs/adr/0007-arborescence-et-portage.md) |
+| 8 | Déploiement | Une image Node 24 sert API, flux et build. Chart : une réplique, Recreate, ingress Traefik derrière Authelia, ConfigMap des foyers, `Cluster` CNPG avec sauvegarde chaque nuit et archivage continu (14 jours). Migrations au démarrage. CI : jetons, tests (service PostgreSQL), build, puis image. | [0008](docs/adr/0008-une-image-node.md) |
+
+## Carte des briques
+
+| Brique | Rôle | Dépend de | Spec |
+|---|---|---|---|
+| `regles` | Forme de l'état d'un foyer, lectures, un geste par action (ex-`etat.js`), pures et déterministes | `design-system` (`formats.js`, `pastille.js`) | [specs/regles.md](specs/regles.md) |
+| `donnees` | Schéma PostgreSQL, migrations, charger un foyer, écrire la différence d'un geste sous le verrou du foyer, journal des gestes, données de départ | `regles` | [specs/donnees.md](specs/donnees.md) |
+| `identite` | `foyers.yaml`, `Remote-User`, personnes du foyer, `/api/moi`, `VP_DEV_USER` | `donnees` | [specs/identite.md](specs/identite.md) |
+| `api` | Fastify : `/api/etat`, une route par geste, fichiers du build et repli `index.html`, en-têtes de sécurité | `regles`, `donnees`, `identite` | [specs/api.md](specs/api.md) |
+| `synchro` | Flux SSE `/api/flux`, diffusion par foyer, rattrapage | `api` | [specs/synchro.md](specs/synchro.md) |
+| `composants` | Le design system porté en React, au même HTML, avec le test d'équivalence | `design-system` | [specs/composants.md](specs/composants.md) |
+| `etat-client` | État du foyer dans le navigateur, gestes appliqués tout de suite, confirmation, gestes des autres appareils | `regles`, `api`, `synchro` | [specs/etat-client.md](specs/etat-client.md) |
+| `pages` | Routeur, coquille, Au menu, Historique, Courses, Recettes (fiche, saisie), Foyer | `composants`, `etat-client` | [specs/pages.md](specs/pages.md) |
+| `deploiement` | Image, chart, ingress Traefik derrière Authelia, base CNPG et ses sauvegardes, CI, bascule (retrait de `src/` et de `veggie-planner-api/`) | toutes | [specs/deploiement.md](specs/deploiement.md) |
+
+```
+design-system
+ ├─► composants ──────────────────────────────────┐
+ └─► regles                                       │
+      ├─► donnees ─► identite ─► api ─► synchro   │
+      │                                    │      │
+      └───────────────► etat-client ◄──────┘      │
+                             └────────► pages ◄───┘
+                                          └─► deploiement
+```
+
+### Ordre de construction
+
+1. **Socle** : l'arborescence, Vitest et la CI (`npm run jetons`, `npm test`, `npm run build`) ; puis `regles`, tous ses scénarios verts.
+2. **Serveur** : `donnees`, `identite`, `api`, `synchro`, chacun testé seul ; à la fin, un foyer se lit et se modifie par `curl`, et deux flux reçoivent les gestes.
+3. **En parallèle dès le socle** : `composants`, composant par composant, chacun avec son test d'équivalence.
+4. **Client** : `etat-client`, puis `pages` en tranches verticales, une page de bout en bout à la fois (Recettes et la saisie d'abord, qui nourrissent les autres ; puis Au menu et l'historique, Courses, Foyer).
+5. **Mise en ligne** : `deploiement` (image, chart, Authelia), vérification sur le NAS, puis la bascule.
+
+Le détail, tâche par tâche, avec critères d'acceptation et points de contrôle : `taches-refonte.md`.
+
+## Arborescence cible
+
+```
+app/                  client React (Vite) : composants, pages, état du foyer
+serveur/              Fastify : donnees/ (PostgreSQL, migrations, départ), identite/, synchro/, routes
+regles/               règles du menu et de la liste, partagées
+design-system/        inchangé, source vivante (alias @ds)
+helm/veggie-planner/  chart : une image, Cluster CNPG, middlewares Traefik, ConfigMap des foyers
+docs/adr/             décisions
+specs/                une spec par brique
+foyers.dev.yaml       foyers de développement
+compose.yaml          PostgreSQL de développement et de test
+package.json          un seul
+```
+
+`src/`, `veggie-planner-api/`, `index.html` et `vite.config.js` (racine) restent jusqu'à la bascule.
+
+## Conventions communes aux briques
+
+**Commandes** (après la mise en place du socle) :
+
+```bash
+docker compose up -d base   # PostgreSQL local (compose.yaml), une fois par session
+npm run dev       # Vite (app/, http://localhost:5173) et le serveur (http://localhost:3000, VP_DEV_USER=alex) ensemble
+npm test          # Vitest, tout le dépôt (demande la base locale) ; npm test -- regles pour une brique
+npm run jetons    # node design-system/outils/verifier-jetons.mjs
+npm run build     # build Vite dans dist/
+npm start         # le serveur, qui sert dist/ (comme dans l'image)
+```
+
+**Style** : JavaScript en modules ES, sans TypeScript ; noms en français (fonctions à l'infinitif, comme `etat.js` et `composants.js`) ; commentaires qui disent la règle ou la raison, pas le code ; textes de l'interface uniquement d'après `DESIGN.md`.
+
+**Tests** : Vitest partout ; tests à côté du code (`*.test.js`) ; une règle qui change commence par son scénario ; les tests du serveur tournent sur un vrai PostgreSQL, un schéma jetable par fichier.
+
+**Limites** :
+
+- **Toujours** : tests verts et `npm run jetons` vert avant un commit ; reporter dans `PRODUCT.md`, `DESIGN.md` ou ici une décision prise en codant.
+- **Demander d'abord** : une dépendance nouvelle, un changement de schéma ou de geste, toute modification de la CI, du chart ou du NAS.
+- **Jamais** : de secret, d'adresse de base ni de `foyers.yaml` de production dans le dépôt (il est public) ; de valeur visuelle hors des jetons ; d'IA dans l'usage du produit.
+
+## Ce que la technique porte des décisions produit
+
+- **Foyers indépendants** : chacun ses recettes, ses enseignes, son menu et sa liste ; tout est commun dans un foyer et identique sur tous ses appareils, en direct. Un nouveau foyer démarre à vide ; les données de départ (26 recettes, 6 enseignes, 4 basiques) deviennent celles du foyer d'origine, en minuscules, semées une fois. Le foyer n'a pas de nom : ses personnes suffisent. Plus tard : consulter les recettes des autres foyers (le modèle en tables le permet).
+- **Téléphone et ordinateur à égalité** (#4) ; pas de fonctionnement sans connexion.
+- **Menu continu, plats cuisinés datés, liste stockée** (wireframes, 19 novembre 2026) :
+  - **Menu** : les recettes au menu, sans semaine. Marquer un plat cuisiné l'en retire et enregistre un plat cuisiné daté (recette, jour, personne). L'historique est le journal de ces plats cuisinés ; la dernière date d'une recette sert au tri de la bibliothèque ; les 6 derniers s'affichent dans Au menu. **Enlever un tampon** supprime ce plat cuisiné ; la recette ne revient au menu que si c'était son dernier tampon et qu'il compte parmi les 6 derniers plats cuisinés ; sinon seule la date disparaît. La liste ne bouge pas (`PRODUCT.md`, cas limites).
+  - **Liste de courses** : une donnée stockée et partagée, plus calculée à partir des plats choisis. Des articles avec leur état (à prendre, pris), leur enseigne et leurs origines (un ou plusieurs plats, basique, ajout à la main). Mettre un plat au menu ajoute ses ingrédients absents de la liste et du garde-manger ; le retirer retire ceux encore à prendre qui ne servent à rien d'autre ; « Ajouter les basiques » ajoute les basiques absents ; « Retirer les articles pris » supprime les articles pris.
+  - **Casse** : noms de recettes et ingrédients (articles, basiques, garde-manger) en minuscules à l'enregistrement ; « carotte » et « carottes » sont le même article (`normaliserIngredient`). Enseignes en casse saisie.
+- **Styles** (design system, étape 10) : des feuilles de style avec jetons, à la place des styles en ligne et de `src/tokens.js`, qui ne permettaient ni survol, ni focus visible, ni requêtes de conteneur, ni mode sombre par `light-dark()`, ni réduction des animations. L'application importe les feuilles de `design-system/` sans les recopier.
+- **Import depuis une URL** : hors de la V1 (`PRODUCT.md`, 19 novembre 2026). `veggie-planner-api/` est retiré à la bascule ; s'il revient, ce sera une route du serveur Node ou un service à part, à décider alors.
+- **Pas d'IA** dans l'usage du produit : les dates des plats cuisinés suffisent au tri de la bibliothèque.
+
+## Exigences de `PRODUCT.md` qui pèsent sur la technique
+
+- Affichage initial en moins de 2 secondes ; interactions en moins de 500 ms (d'où les gestes appliqués tout de suite côté client).
+- WCAG 2.1 AA.
+- Chrome, Firefox, Safari et Edge, dernières versions stables.
+- Quelques foyers de proches, chacun utilisé par plusieurs personnes en même temps.
+
+## Questions ouvertes
+
+- **Adresse de déconnexion d'Authelia** (`VP_DECONNEXION_URL`) : donnée plus tard.
+- **Middleware Authelia de Traefik** : réutiliser celui du NAS (son nom) ou en créer un (l'adresse d'Authelia).
+- **Sauvegardes CNPG** : le stockage d'objets qui les reçoit et le secret de ses identifiants.
+- **Values de production** (`foyers`, déconnexion, sauvegardes) : hors du dépôt public, dans un fichier sur le NAS (proposé).
+- **Durée de vie du journal des gestes** : tout garder, proposé (`specs/donnees.md`).
+
+Réglées : l'ingress du NAS (Traefik) ; la base, son volume et ses sauvegardes (PostgreSQL tenu par CloudNativePG, à la place de SQLite, le 22 novembre 2026) ; le backend d'import sans CORS (même domaine, et il sort de la V1) ; les limites du `localStorage` (données côté serveur) ; le coût des suggestions IA (écartées) ; les modifications simultanées, dernier point ouvert des wireframes (ADR 0005).
+
+---
+
+## État constaté avant la refonte (novembre 2026)
+
+Vrai jusqu'à la bascule (`specs/deploiement.md`).
 
 ### Frontend
 
@@ -42,31 +163,3 @@
 | Hébergement | Statique (Vercel, Netlify ou GitHub Pages) | Docker sur le NAS |
 | CI/CD | Déploiement automatique à chaque push (Vercel, Netlify) | GitHub Actions vers GHCR, chart Helm |
 | Charge | Non critique, usage limité à un couple | Ouverture à des foyers de proches |
-
-## Exigences de `PRODUCT.md` qui pèsent sur la technique
-
-- Affichage initial en moins de 2 secondes, interactions en moins de 500 ms.
-- WCAG 2.1 AA.
-- Chrome, Firefox, Safari et Edge, dernières versions stables.
-
-## Ce que la refonte change (à trancher à l'étape 9)
-
-1. **Comptes de proches** : l'authentification passe par Authelia en reverse proxy, qui transmet l'identité de la personne dans un en-tête (`Remote-User`). Pas d'authentification propre à l'application (issue #5). Les comptes sont créés, et chaque personne rattachée à son foyer, hors de l'application, par un membre du foyer d'origine : l'application lit ce rattachement, sans doute via les groupes Authelia (en-tête `Remote-Groups`).
-2. **Données partagées entre appareils** : le menu se prépare aussi chacun·e sur son appareil, et les courses aussi. Le `localStorage`, même préfixé par personne comme le propose l'issue #5, ne le permet pas : il faut un stockage côté serveur. Le modèle est décidé (novembre 2026) : des **foyers indépendants**, chacun avec ses recettes, ses enseignes, son menu et sa liste ; dans un foyer, tout est commun, idéalement mis à jour en direct sur tous les appareils. Un nouveau foyer démarre à vide : les données de départ actuelles (26 recettes, 6 enseignes, 4 produits basiques) deviennent celles du foyer d'origine. À trancher : le stockage, la synchronisation en direct, la lecture du foyer d'une personne, et plus tard la consultation des recettes des autres foyers.
-3. **Téléphone** : l'application doit marcher aussi bien sur téléphone qu'à l'ordinateur (issue #4). Pas besoin de fonctionner sans connexion.
-4. **Adresses** : sans routeur, aucune page n'a d'adresse propre. Le zoning (étape 7) fixe quatre pages (Cette semaine, devenue Au menu aux wireframes, Courses, Recettes, Foyer) et trois écrans qui s'ouvrent depuis elles (Semaines passées, devenues l'historique, la fiche d'une recette, l'ajout d'une recette). Chacun gagnerait une adresse, ne serait-ce que pour le bouton retour du téléphone ou pour envoyer une fiche à l'autre personne du foyer : à trancher à l'étape 9.
-6. **Menu continu, plats cuisinés datés, liste stockée** (décidé aux wireframes, 19 novembre 2026, à la place de la semaine) :
-   - **Menu** : l'ensemble des recettes au menu, sans semaine. Marquer un plat cuisiné l'en retire et enregistre un événement daté (recette, jour, personne). L'historique est le journal de ces événements ; la dernière date d'une recette sert au tri de la bibliothèque ; les 6 derniers s'affichent dans Au menu. Enlever le tampon supprime l'événement et remet la recette au menu.
-   - **Liste de courses** : elle n'est plus calculée à partir des plats choisis (`generateShoppingList` aujourd'hui), elle devient une donnée stockée et partagée : des articles avec leur état (à prendre, pris), leur enseigne et leur origine (un ou plusieurs plats, basique, ajout à la main). L'origine sert à retirer, quand un plat quitte le menu, ses ingrédients encore à prendre qui ne servent à aucun autre plat ; un article qui a aussi été ajouté à la main ou comme basique reste. Mettre un plat au menu ajoute ses ingrédients absents de la liste et du garde-manger ; « Ajouter les basiques » ajoute les basiques absents ; « Retirer les articles pris » supprime les articles pris.
-   - **Casse** (décidée au design system, 19 novembre 2026) : les noms de recettes et les ingrédients (donc articles, basiques, garde-manger) sont mis en minuscules à l'enregistrement, côté application ; le dédoublonnage compare alors des formes identiques. Les données de départ du foyer d'origine sont à passer en minuscules.
-   - **Clés actuelles** : `veggie-selected` (plats choisis), `veggie-checked` (cases cochées) et `veggie-history` (semaines archivées) changent de sens ; `veggie-recurring` devient la liste des basiques ; le champ favori des recettes disparaît. Le foyer n'a pas de nom (20 novembre 2026) : les personnes qui le composent, lues dans Authelia, suffisent. Aucune donnée réelle à migrer.
-7. **Backend d'import** : l'import d'une recette depuis une URL sort de la V1 refondue (`PRODUCT.md`, 19 novembre 2026). `veggie-planner-api/` ne sert plus à la V1 ; le garder pour plus tard ou le retirer du chart Helm et du dépôt : à trancher à l'étape 9. Les issues #15, #16 et #17, qui portent sur l'import, sont sans objet pour la V1.
-8. **Logique du menu et de la liste** (prototype assemblé, 20 novembre 2026) : `prototype/assemble/etat.js` écrit les règles de `DESIGN.md` (« Le menu et la liste ») en fonctions qui modifient un état : origines des articles, garde-manger, basiques, rattachements aux enseignes, journal des plats cuisinés. Il ne tranche ni le stockage ni la synchronisation (étape 9), mais peut servir de spécification exécutable pour le serveur ou pour l'application.
-5. **Styles** (décidé au design system, étape 10) : des **feuilles de style avec jetons**, à la place des styles en ligne et de `src/tokens.js`. Les styles en ligne ne permettent ni le survol, ni le focus visible, ni les requêtes de conteneur, ni le mode sombre par `light-dark()`, ni la réduction des animations. Le design system vit dans `design-system/`, selon la structure de la méthode : `styles/tokens.css` (le seul fichier où s'écrit une valeur), `styles/base.css`, un fichier par composant dans `styles/composants/`, `js/composants.js` (une fonction par composant), `js/formats.js`, `js/icones.js`, `outils/verifier-jetons.mjs`, et le catalogue `index.html`, autonome, sans build. L'application importera ces feuilles telles quelles, sans les recopier ; chaque fonction de `composants.js` deviendra un composant React qui produit le même HTML (mêmes classes, mêmes attributs d'état).
-
-## Questions techniques ouvertes
-
-- **Backend d'import sans problème de CORS** (question de l'ancien PRD) : réglée par le backend FastAPI servi sous `/api`, sur le même domaine que le frontend.
-- **Limites du `localStorage`, environ 5 Mo** (question de l'ancien PRD) : sans objet une fois les données côté serveur.
-- **Coût des suggestions IA** (question de l'ancien PRD) : sans objet. Les suggestions, et toute IA dans l'usage du produit, sont écartées (`PRODUCT.md`, 19 novembre 2026). Il faut seulement garder, pour chaque recette, les dates où elle a été cuisinée, pour trier la bibliothèque.
-- **Issues ouvertes** : ingrédients importés sans quantités (#15), traduits en français (#16), limite de débit sur le backend (#17), audit de sécurité (#18).
