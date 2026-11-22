@@ -36,6 +36,29 @@
     font-size: var(--taille-tampon-petit);
   }
 
+  /* La croix qui enlève un tampon daté : en haut à droite, au survol et au focus */
+  .tampon-groupe { position: relative; display: inline-flex; align-self: flex-start; }
+  .tampon-retirer {
+    position: absolute;
+    top: calc(var(--espace-8) * -1);
+    right: calc(var(--espace-8) * -1);
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: var(--tampon-retirer);
+    height: var(--tampon-retirer);
+    border: var(--trait-filet) solid var(--couleur-tampon);
+    border-radius: var(--rayon-rond);
+    background: var(--couleur-fiche);
+    color: var(--couleur-tampon);
+    opacity: 0;
+    transition: opacity var(--duree-instant) var(--courbe-sortie-quart);
+  }
+  .tampon-retirer::before { content: ""; position: absolute; inset: calc((var(--tampon-retirer) - var(--hauteur-tactile)) / 2); }
+  .tampon-retirer .icone { stroke-width: var(--trait-icone-actif); }
+  .tampon-groupe:where(:hover, :focus-within, [data-apercu="survol"]) .tampon-retirer { opacity: 1; }
+  .tampon-retirer:hover { background: var(--couleur-tampon); color: var(--couleur-fiche); }
+
   .tampon[data-nouveau] { animation: vp-tampon-pose var(--duree-tampon) var(--courbe-sortie-expo) both; }
   @keyframes vp-tampon-pose {
     from { opacity: 0; scale: var(--mouvement-tampon-echelle); }

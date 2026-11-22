@@ -11,6 +11,10 @@
   .pastille[data-taille="posee"] { --_taille: var(--pastille-posee); }
   .pastille[data-taille="petite"] { --_taille: var(--pastille-petite); }
   .pastille[data-taille="ouverte"] { --_taille: var(--pastille-ouverte); }
+  .pastille[data-taille="avatar"] { --_taille: var(--avatar); }
+
+  /* Une personne du foyer : l'avatar en tache et le prénom */
+  .personne { display: inline-flex; align-items: center; gap: var(--espace-8); font-size: var(--taille-texte); font-weight: var(--graisse-moyenne); }
   @container ecran (width >= 60rem) {
     .pastille[data-taille="ouverte"] { --_taille: var(--pastille-ouverte-ordinateur); }
   }

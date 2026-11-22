@@ -115,12 +115,15 @@ export function marquerCuisinee(e, id) {
   e.menu = e.menu.filter((x) => x !== id);
   e.cuisines.push({ recette: id, date: e.aujourdhui });
 }
-/** « Enlever le tampon » : le plat revient au menu, à cuisiner ; la liste ne bouge pas. */
-export function enleverTampon(e, id) {
-  const c = derniers(e).find((x) => x.recette === id);
+/** La croix d'un tampon l'enlève. Si c'était le dernier tampon de la recette et qu'il compte
+    parmi les 6 derniers plats cuisinés (un « Cuisinée » à corriger), le plat revient au menu.
+    La liste de courses ne bouge pas. */
+export function enleverTampon(e, id, date) {
+  const c = e.cuisines.find((x) => x.recette === id && x.date === date);
   if (!c) return;
+  const remettre = tampons(e, id)[0] === date && derniers(e).includes(c);
   e.cuisines.splice(e.cuisines.indexOf(c), 1);
-  if (!auMenu(e, id)) e.menu.push(id);
+  if (remettre && !auMenu(e, id)) e.menu.push(id);
 }
 
 /** « Ajouter les basiques » : ceux qui ne sont pas déjà à prendre. Rend le nombre ajouté. */
@@ -187,7 +190,14 @@ export function supprimerRecette(e, id) {
 /* ---------- Foyer ---------- */
 export function nommerFoyer(e, nom) { e.foyer.nom = String(nom).trim().replace(/\s+/g, " "); }
 function ajouterA(liste, saisie) { const nom = minuscules(saisie); if (nom && !liste.some((x) => meme(x, nom))) liste.push(nom); }
-export const ajouterBasique = (e, s) => ajouterA(e.basiques, s);
+/** Un nouveau produit basique rejoint aussi la liste de courses, s'il n'y est pas déjà à prendre. */
+export function ajouterBasique(e, s) {
+  const nom = minuscules(s);
+  if (!nom || e.basiques.some((x) => meme(x, nom))) return;
+  e.basiques.push(nom);
+  const a = aPrendre(e, nom);
+  if (a) { if (!a.origines.includes("basique")) a.origines.push("basique"); } else nouvelArticle(e, nom, "basique");
+}
 export const retirerBasique = (e, nom) => { e.basiques = e.basiques.filter((x) => x !== nom); };
 export const ajouterGarde = (e, s) => ajouterA(e.garde, s);
 export const retirerGarde = (e, nom) => { e.garde = e.garde.filter((x) => x !== nom); };
@@ -196,7 +206,7 @@ export function ajouterEnseigne(e, saisie) {
   const nom = String(saisie).trim().replace(/\s+/g, " ");
   if (!nom) return null;
   const id = `e${Date.now().toString(36)}`;
-  e.enseignes.push({ id, nom, teinte: (e.enseignes.length % 3) + 1, produits: [] });
+  e.enseignes.push({ id, nom, teinte: (e.enseignes.length % 6) + 1, produits: [] });
   return id;
 }
 export function renommerEnseigne(e, id, nom) { const x = enseigne(e, id); if (x && nom.trim()) x.nom = nom.trim().replace(/\s+/g, " "); }

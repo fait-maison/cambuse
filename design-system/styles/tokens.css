@@ -83,12 +83,16 @@
     --couleur-surligneur: light-dark(color-mix(in srgb, var(--palette-jaune) 45%, transparent), color-mix(in srgb, var(--palette-jaune) 16%, transparent));
     --couleur-decalage: light-dark(var(--palette-rose), color-mix(in srgb, var(--palette-rose) 55%, transparent));
 
-    /* Intercalaires et onglets : les encres d'ambiance, pleines, dans les deux modes.
-       Le texte y est à l'encre de nuit : l'encre bleue ne garde que 3,5:1 sur l'orange. */
+    /* Intercalaires et onglets : les six encres d'ambiance, pleines, dans les deux modes.
+       Le texte y est à l'encre de nuit (5,1 à 12,3:1) ; sur le bleu, au papier (6,8:1). */
     --couleur-onglet-1: light-dark(var(--palette-orange), var(--palette-orange));
     --couleur-onglet-2: light-dark(var(--palette-jaune), var(--palette-jaune));
     --couleur-onglet-3: light-dark(var(--palette-rose), var(--palette-rose));
+    --couleur-onglet-4: light-dark(var(--palette-rouge), var(--palette-rouge));
+    --couleur-onglet-5: light-dark(var(--palette-bleu), var(--palette-bleu));
+    --couleur-onglet-6: light-dark(var(--palette-vert), var(--palette-vert));
     --couleur-sur-onglet: light-dark(var(--palette-nuit-table), var(--palette-nuit-table));
+    --couleur-sur-onglet-bleu: light-dark(var(--palette-fiche), var(--palette-fiche));
 
     /* Encres des pastilles : les mêmes dans les deux modes */
     --couleur-pastille-orange: light-dark(var(--palette-orange), var(--palette-orange));
@@ -255,6 +259,9 @@
     --icone: 1.375rem;        /* 22, boutons et navigation */
     --icone-champ: 1.25rem;   /* 20 */
     --icone-petite: 1.125rem; /* 18 */
+    --icone-mini: 0.75rem;    /* 12, la croix d'un tampon */
+    --tampon-retirer: 1.25rem; /* 20 visibles, 44 tactiles */
+    --avatar: 2.5rem;         /* 40, une personne du foyer */
 
     /* ---------------------------------------------------------------- */
     /* Matière : ombres, décalage d'encre, grain, ambiance               */

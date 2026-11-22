@@ -590,7 +590,7 @@ export const DONNEES = {
   {
    "id": "e4",
    "nom": "Day by day",
-   "teinte": 1,
+   "teinte": 4,
    "produits": [
     "lentilles vertes",
     "pois chiches",
@@ -605,7 +605,7 @@ export const DONNEES = {
   {
    "id": "e5",
    "nom": "Naturalia/Biocoop",
-   "teinte": 2,
+   "teinte": 5,
    "produits": [
     "yaourts nature",
     "pâte brisée",
@@ -619,7 +619,7 @@ export const DONNEES = {
   {
    "id": "e6",
    "nom": "O'Tera",
-   "teinte": 3,
+   "teinte": 6,
    "produits": [
     "œufs",
     "œufs bio",

@@ -25,6 +25,9 @@
   .onglet[data-teinte="1"] { --_teinte: var(--couleur-onglet-1); --_texte: var(--couleur-sur-onglet); }
   .onglet[data-teinte="2"] { --_teinte: var(--couleur-onglet-2); --_texte: var(--couleur-sur-onglet); }
   .onglet[data-teinte="3"] { --_teinte: var(--couleur-onglet-3); --_texte: var(--couleur-sur-onglet); }
+  .onglet[data-teinte="4"] { --_teinte: var(--couleur-onglet-4); --_texte: var(--couleur-sur-onglet); }
+  .onglet[data-teinte="5"] { --_teinte: var(--couleur-onglet-5); --_texte: var(--couleur-sur-onglet-bleu); }
+  .onglet[data-teinte="6"] { --_teinte: var(--couleur-onglet-6); --_texte: var(--couleur-sur-onglet); }
   /* Le nombre garde l'encre du libellé : une encre pâle ne tiendrait pas 4,5:1 sur une teinte */
   .onglet-compte { font-weight: var(--graisse-texte); font-variant-numeric: tabular-nums; }
 
@@ -40,12 +43,12 @@
     border-bottom: 0;
   }
 
-  /* La rangée d'onglets des enseignes, au téléphone : elle défile de côté */
+  /* La rangée d'onglets des enseignes, au téléphone : à la largeur de la feuille, elle défile de côté */
   .onglets {
     display: flex;
     gap: var(--espace-4);
     overflow-x: auto;
-    padding-inline: var(--gouttiere);
+    padding-inline: 0;
     scrollbar-width: none;
     overscroll-behavior-x: contain;
   }

@@ -46,7 +46,8 @@ function saisie(c) {
 }
 /** À côté de la liste, à l'ordinateur : la saisie, la fiche ouverte, ou la table nue. */
 const aCote = (c) => (c.ui.saisie ? saisie(c) : c.ui.fiche ? ficheOuverte(c, c.ui.fiche) : "");
-const encresAvecFiche = (c, sinon) => { const r = c.ui.fiche && E.recette(c.e, c.ui.fiche); return r && (ordi(c) || c.ui.page === "fiche") ? encresHalo(r.ingredients) : sinon; };
+/* Quand une fiche est ouverte à l'écran, les taches prennent les encres de son halo (règle des trois encres) */
+const encresAvecFiche = (c, sinon) => { const r = !c.ui.saisie && c.ui.fiche && E.recette(c.e, c.ui.fiche); return r ? encresHalo(r.ingredients) : sinon; };
 
 /* ============================== AU MENU ============================== */
 export function auMenu(c) {
@@ -73,7 +74,7 @@ export function historique(c) {
   let liste = "", mois = "", n = 0;
   for (const x of j) {
     const m = x.date.slice(0, 7);
-    if (m !== mois) { mois = m; liste += C.onglet({ texte: F.moisHistorique(x.date, e.aujourdhui), forme: "lettre", teinte: (n++ % 3) + 1 }); }
+    if (m !== mois) { mois = m; liste += C.onglet({ texte: F.moisHistorique(x.date, e.aujourdhui), forme: "lettre", teinte: (n++ % 6) + 1 }); }
     liste += C.ficheRangee({ recette: E.pourAffichage(e, E.recette(e, x.recette)), meta: `Cuisinée le ${F.dateCourte(x.date, e.aujourdhui)}`, ouverte: ordi(c) && ui.fiche === x.recette });
   }
   const gauche = `<div class="proto-retour">${C.bouton({ libelle: "Au menu", variante: "lien", icone: "retour", attributs: act("aller", "au-menu") })}</div>`
@@ -83,15 +84,17 @@ export function historique(c) {
 }
 
 /* ============================== COURSES ============================== */
-function groupes(e) {
+/* Au téléphone, les enseignes qui ont des articles ; à l'ordinateur, toutes : on y glisse les articles */
+function groupes(e, { toutes } = {}) {
   const l = e.enseignes.map((x) => ({ cle: x.id, nom: x.nom, teinte: x.teinte, art: e.articles.filter((a) => a.enseigne === x.id) }));
   l.push({ cle: "repartir", nom: "À répartir", repartir: true, art: e.articles.filter((a) => !a.enseigne || !E.enseigne(e, a.enseigne)) });
-  return l.filter((g) => g.art.length);
+  return l.filter((g) => g.art.length || (toutes && !g.repartir));
 }
 function lignesGroupe(c, g, { poignee } = {}) {
   const { e, ui } = c;
   return g.art.map((a) => {
-    const droite = g.repartir ? C.bouton({ libelle: "Choisir l'enseigne", taille: ordi(c) ? "mini" : "petit", attributs: `${act("choisir-ouvrir", a.id)} aria-expanded="${ui.choix === a.id}"` }) : undefined;
+    /* « Choisir l'enseigne » au téléphone ; à l'ordinateur, on glisse l'article */
+    const droite = g.repartir && !ordi(c) ? C.bouton({ libelle: "Choisir l'enseigne", taille: ordi(c) ? "mini" : "petit", attributs: `${act("choisir-ouvrir", a.id)} aria-expanded="${ui.choix === a.id}"` }) : undefined;
     return C.ligneArticle({ id: `art-${a.id}`, cle: a.id, nom: a.nom, pris: a.pris, basique: E.estBasique(e, a), poignee, etat: ui.signal === a.id ? "signal" : undefined, droite })
       + (ui.choix === a.id ? C.choixEnseigne({ article: a.nom, enseignes: e.enseignes.filter((x) => x.id !== a.enseigne).map((x) => ({ cle: x.id, nom: x.nom })) }) : "");
   }).join("");
@@ -99,7 +102,7 @@ function lignesGroupe(c, g, { poignee } = {}) {
 export function courses(c) {
   const { e, ui } = c;
   const total = e.articles.length, pris = e.articles.filter((a) => a.pris).length;
-  const gs = groupes(e);
+  const gs = groupes(e, { toutes: ordi(c) });
   const purge = ui.confirmation?.type === "pris";
   const tete = entete("Courses", F.surTotal(pris, total), purge ? "" : C.bouton({ libelle: "Retirer les articles pris", taille: "petit", desactive: !pris, attributs: act("retirer-pris") }))
     + (purge ? (() => { const p = F.retirerPris(pris, total); return `<div class="proto-confirmation">${C.confirmation({ phrase: p.phrase, oui: p.action, non: "Annuler", cle: "pris" })}</div>`; })() : "");
@@ -116,10 +119,11 @@ export function courses(c) {
   if (ordi(c)) {
     const feuilles = gs.map((g) => C.feuille({
       cle: g.cle, onglet: g.repartir ? undefined : { texte: g.nom, teinte: g.teinte }, titre: g.repartir ? "À répartir" : undefined,
-      compte: F.surTotal(g.art.filter((a) => a.pris).length, g.art.length), pointilles: g.repartir, cible: ui.cible === g.cle,
+      compte: g.art.length ? F.surTotal(g.art.filter((a) => a.pris).length, g.art.length) : undefined, pointilles: g.repartir, cible: ui.cible === g.cle,
       lignes: lignesGroupe(c, g, { poignee: true }),
     })).join("");
-    const ajout = `<div class="proto-ajout"><div class="proto-rang proto-rang-plein">${champAjout}${C.bouton({ libelle: "Ajouter", attributs: act("ajouter-article") })}</div>${basiques}</div>`;
+    /* Entrée ajoute l'article : pas de bouton « Ajouter » */
+    const ajout = `<div class="proto-ajout">${champAjout}${basiques}</div>`;
     return { contenu: `<div class="proto-courses-tete">${tete}${ajout}</div><div class="proto-feuilles">${feuilles}</div>${garde}`, encres: CHAUDES_ONGLETS };
   }
   const actif = gs.find((g) => g.cle === ui.enseigneActive) ?? gs[0];
@@ -147,7 +151,7 @@ export function recettes(c) {
     else {
       let h = "", lettre = "", k = 0;
       for (const { r, avec } of liste) {
-        if (ui.tri === "az") { const L = lettreDe(r.nom); if (L !== lettre) { lettre = L; h += C.onglet({ texte: L, forme: "lettre", teinte: (k++ % 3) + 1, id: `lettre-${L}` }); } }
+        if (ui.tri === "az") { const L = lettreDe(r.nom); if (L !== lettre) { lettre = L; h += C.onglet({ texte: L, forme: "lettre", teinte: (k++ % 6) + 1, id: `lettre-${L}` }); } }
         h += C.ficheRangee({ recette: E.pourAffichage(e, r), aujourdhui: e.aujourdhui, tri: ui.tri === "date", avec, ouverte: ordi(c) && ui.fiche === r.id });
       }
       corps += `<div class="boite">${h}</div>`;
@@ -188,19 +192,20 @@ function lignesEnseignes(c) {
   }).join("") + C.ligneAjout({ id: "ajout-enseigne", cle: "enseignes", indication: "Ajouter une enseigne" });
 }
 export function foyer(c) {
-  const { e, ui } = c;
-  const nom = ui.edition === "foyer"
-    ? `<div class="proto-pile">${C.champ({ id: "foyer-nom", libelle: "Nom du foyer", valeur: e.foyer.nom })}<div class="proto-rang">${C.bouton({ libelle: "Enregistrer", variante: "principal", taille: "petit", attributs: act("foyer-enregistrer") })}${C.bouton({ libelle: "Annuler", taille: "petit", attributs: act("foyer-annuler") })}</div></div>`
-    : e.foyer.nom
-      ? `<div class="proto-nom-foyer"><span class="compteur">${C.esc(e.foyer.nom)}</span>${C.boutonIcone({ icone: "crayon", libelle: "Modifier le nom du foyer", trait: "nu", petit: true, attributs: act("foyer-modifier") })}</div>`
-      : C.bouton({ libelle: "Nommer le foyer", variante: "lien", attributs: act("foyer-modifier") });
+  const { e } = c;
   const basiques = C.feuille({ cle: "basiques", titre: "Produits basiques", compte: String(e.basiques.length), lignes: e.basiques.map((b) => C.ligneEntree({ nom: b, cle: b })).join("") + C.ligneAjout({ id: "ajout-basique", cle: "basiques", indication: "Ajouter un produit basique" }) });
   const garde = C.feuille({ cle: "garde", titre: "Garde-manger", compte: String(e.garde.length), lignes: e.garde.map((g) => C.ligneEntree({ nom: g, cle: g })).join("") + C.ligneAjout({ id: "ajout-garde", cle: "garde", indication: "Ajouter au garde-manger" }) });
   const enseignes = C.feuille({ cle: "enseignes", titre: "Enseignes", compte: String(e.enseignes.length), lignes: lignesEnseignes(c) });
-  const personnes = `<section class="proto-pile" aria-labelledby="t-personnes"><h2 class="etiquette" id="t-personnes">Personnes du foyer</h2>${C.feuille({ lignes: e.foyer.personnes.map((p) => C.ligneEntree({ nom: p, action: "aucune" })).join("") })}<div>${C.bouton({ libelle: "Se déconnecter", icone: "sortie", attributs: act("deconnecter") })}</div></section>`;
-  const tete = `<header class="proto-entete"><div class="proto-titre"><h1 class="titre-ecran">Foyer</h1>${nom}</div></header>`;
-  if (ordi(c)) return { contenu: tete + `<div class="proto-grille" data-gauche="8"><div class="proto-gauche"><div class="proto-deux">${basiques}${garde}</div>${personnes}</div><div class="proto-droite proto-droite-libre">${enseignes}</div></div>`, encres: encresEcran("foyer") };
-  return { contenu: tete + `<div class="proto-pile proto-pile-large">${basiques}${garde}${enseignes}${personnes}</div>`, encres: encresEcran("foyer") };
+  /* Les personnes du foyer (pas de nom de foyer : elles suffisent) ; se déconnecter */
+  const personnes = `<div class="proto-personnes" role="group" aria-label="Personnes du foyer">${e.foyer.personnes.map((p) => C.personne({ nom: p })).join("")}${C.boutonIcone({ icone: "sortie", libelle: "Se déconnecter", trait: "nu", attributs: act("deconnecter") })}</div>`;
+  if (ordi(c)) {
+    /* À l'ordinateur, les personnes en haut à droite, sur la table unie : les taches passent à mi-hauteur */
+    const tete = `<header class="proto-entete"><div class="proto-titre"><h1 class="titre-ecran">Foyer</h1></div>${personnes}</header>`;
+    return { contenu: tete + `<div class="proto-grille" data-gauche="8"><div class="proto-gauche"><div class="proto-deux">${basiques}${garde}</div></div><div class="proto-droite proto-droite-libre">${enseignes}</div></div>`, encres: encresEcran("foyer"), lieux: ["droite", "bas"] };
+  }
+  /* Au téléphone, les personnes sous le titre ; la tache reste en face */
+  const tete = `<header class="proto-entete"><div class="proto-titre"><h1 class="titre-ecran">Foyer</h1>${personnes}</div></header>`;
+  return { contenu: tete + `<div class="proto-pile proto-pile-large">${basiques}${garde}${enseignes}</div>`, encres: encresEcran("foyer") };
 }
 
 export const PAGES = { "au-menu": auMenu, historique, courses, recettes, fiche, ajouter, foyer };

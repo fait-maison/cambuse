@@ -17,6 +17,8 @@
   }
   .ambiance[data-lieu="haut"] { top: var(--ambiance-debord); right: var(--ambiance-debord); }
   .ambiance[data-lieu="bas"] { bottom: var(--ambiance-debord); left: var(--ambiance-debord); }
+  /* À mi-hauteur sur le bord droit : quand le coin du haut doit rester uni (les personnes du foyer) */
+  .ambiance[data-lieu="droite"] { top: 35%; right: var(--ambiance-debord); }
   .ambiance svg, .halo svg { width: 100%; height: 100%; overflow: visible; }
   .ambiance-encres { opacity: var(--opacite-ambiance); }
   .halo-encres { opacity: var(--opacite-halo); }

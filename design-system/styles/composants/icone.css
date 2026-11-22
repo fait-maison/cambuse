@@ -15,4 +15,5 @@
   .icone .icone-point { fill: currentColor; stroke: none; }
   .icone[data-taille="champ"] { width: var(--icone-champ); height: var(--icone-champ); }
   .icone[data-taille="petite"] { width: var(--icone-petite); height: var(--icone-petite); }
+  .icone[data-taille="mini"] { width: var(--icone-mini); height: var(--icone-mini); }
 }

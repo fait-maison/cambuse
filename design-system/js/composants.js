@@ -136,7 +136,7 @@ export function zoneIngredients({ id, libelle = "Ingrédients", ingredients = []
  * La tache d'encre d'une recette, calculée à partir de ses ingrédients.
  * @param {object} p
  * @param {string[]} p.ingredients
- * @param {"rangee"|"posee"|"petite"|"ouverte"} [p.taille="rangee"]
+ * @param {"rangee"|"posee"|"petite"|"ouverte"|"avatar"} [p.taille="rangee"]
  */
 export function pastille({ ingredients = [], taille = "rangee" }) {
   const p = tiragePastille(ingredients);
@@ -153,20 +153,28 @@ export function pastille({ ingredients = [], taille = "rangee" }) {
  * @param {number} [p.angle=0]     0 à 5 : --angle-tampon-0 … 5
  * @param {boolean} [p.petit]      dans une fiche rangée
  * @param {boolean} [p.nouveau]    il vient d'être posé : il se pose avec un petit mouvement, une fois
+ * @param {string} [p.retirer]     libellé de la petite croix qui l'enlève (« Enlever le tampon du 12 nov. ») ;
+ *                                 elle s'affiche au survol et au focus, data-action="enlever-tampon"
+ * @param {string} [p.valeur]      data-valeur de la croix (la date du tampon)
  */
-export function tampon({ texte, angle = 0, petit, nouveau }) {
-  return `<span class="tampon" data-angle="${((angle % 6) + 6) % 6}"${attr("data-taille", petit && "petit")}${attr("data-nouveau", nouveau)}>${t(texte)}</span>`;
+export function tampon({ texte, angle = 0, petit, nouveau, retirer, valeur }) {
+  const t0 = `<span class="tampon" data-angle="${((angle % 6) + 6) % 6}"${attr("data-taille", petit && "petit")}${attr("data-nouveau", nouveau)}>${t(texte)}</span>`;
+  if (!retirer) return t0;
+  return `<span class="tampon-groupe">${t0}<button type="button" class="tampon-retirer" data-action="enlever-tampon"${attr("data-valeur", valeur)} aria-label="${esc(retirer)}" title="${esc(retirer)}">${icone("fermer", { taille: "mini" })}</button></span>`;
 }
 
-/** Le tampon d'un jour où le plat a été cuisiné. */
-export const tamponDate = ({ date, aujourdhui, angle, petit, nouveau }) => tampon({ texte: dateCourte(date, aujourdhui), angle: angle ?? hacher(date) % 6, petit, nouveau });
+/** Le tampon d'un jour où le plat a été cuisiné ; retirable : la croix au survol l'enlève. */
+export const tamponDate = ({ date, aujourdhui, angle, petit, nouveau, retirable }) => tampon({
+  texte: dateCourte(date, aujourdhui), angle: angle ?? hacher(date) % 6, petit, nouveau,
+  retirer: retirable ? enleverTampon(date, aujourdhui) : undefined, valeur: retirable ? date : undefined,
+});
 
 /**
  * L'onglet : une lettre de la boîte, une enseigne (avec son nombre d'articles), « À répartir ».
  * @param {object} p
  * @param {string} p.texte
  * @param {number} [p.compte]
- * @param {1|2|3} [p.teinte]       une enseigne garde toujours la sienne
+ * @param {1|2|3|4|5|6} [p.teinte] une des six encres d'ambiance ; une enseigne garde toujours la sienne
  * @param {"lettre"|"enseigne"|"repartir"} [p.forme="enseigne"]
  * @param {boolean} [p.actif]      prend le papier de la feuille qu'il ouvre
  * @param {"tab"|"titre"} [p.role="titre"]
@@ -181,6 +189,16 @@ export function onglet({ texte, compte, teinte, forme = "enseigne", actif, role 
 /** Les onglets des enseignes au téléphone : une enseigne à la fois. */
 export function onglets({ libelle = "Enseignes", liste }) {
   return `<div class="onglets" role="tablist" aria-label="${esc(libelle)}">${liste.map((o) => onglet({ ...o, role: "tab" })).join("")}</div>`;
+}
+
+/**
+ * Une personne du foyer : un avatar en tache d'encre, tiré de son prénom (comme une pastille), et son prénom.
+ * @param {object} p
+ * @param {string} p.nom
+ * @param {boolean} [p.nomMasque]  le prénom pour les lecteurs d'écran seulement
+ */
+export function personne({ nom, nomMasque }) {
+  return `<span class="personne">${pastille({ ingredients: [`personne ${nom}`], taille: "avatar" })}<span class="personne-nom${nomMasque ? " masque" : ""}">${t(nom)}</span></span>`;
 }
 
 /* ==========================================================================
@@ -225,7 +243,7 @@ export function fichePosee({ recette: r, petite, date, aujourdhui, nouveau, ouve
   if (petite) {
     return `<article class="fiche" data-position="posee" data-taille="petite" data-etat="cuisinee"${attr("data-cle", r.id)}${attr("aria-current", ouverte && "true")}${apercu(a)}>`
       + pastille({ ingredients: r.ingredients, taille: "petite" })
-      + `<div class="fiche-texte">${ouvrir(r.nom)}${tamponDate({ date, aujourdhui, angle, nouveau })}</div></article>`;
+      + `<div class="fiche-texte">${ouvrir(r.nom)}${tamponDate({ date, aujourdhui, angle, nouveau, retirable: true })}</div></article>`;
   }
   return `<article class="fiche" data-position="posee"${attr("data-cle", r.id)}${attr("aria-current", ouverte && "true")}${apercu(a)}>`
     + `<div class="fiche-tete">${pastille({ ingredients: r.ingredients, taille: "posee" })}${boutonIcone({ icone: "tampon", libelle: `Cuisinée : ${r.nom}`, attributs: 'data-action="cuisinee"' })}</div>`
@@ -235,11 +253,9 @@ export function fichePosee({ recette: r, petite, date, aujourdhui, nouveau, ouve
 /** Une ligne d'ingrédient : un nom sur son filet, sans action. */
 export const ligneIngredient = ({ nom }) => `<li class="ligne" data-variante="ingredient">${t(nom)}</li>`;
 
-function actionsMenu(statut, { aujourdhui, dernier }) {
-  if (statut === "hors") return bouton({ libelle: "Ajouter au menu", variante: "principal", icone: "plus", pleine: true, attributs: 'data-action="ajouter-menu"' });
-  if (statut === "cuite") {
-    return `<div class="fiche-boutons" data-disposition="pile">${bouton({ libelle: "Ajouter au menu", variante: "principal", icone: "plus", attributs: 'data-action="ajouter-menu"' })}${bouton({ libelle: enleverTampon(dernier, aujourdhui), attributs: 'data-action="enlever-tampon"' })}</div>`;
-  }
+function actionsMenu(statut) {
+  /* « cuite » (parmi les derniers plats cuisinés) : comme « hors » ; le tampon s'enlève par sa croix */
+  if (statut === "hors" || statut === "cuite") return bouton({ libelle: "Ajouter au menu", variante: "principal", icone: "plus", pleine: true, attributs: 'data-action="ajouter-menu"' });
   return `<div class="fiche-boutons">${bouton({ libelle: "Cuisinée", variante: "principal", icone: "tampon", attributs: 'data-action="cuisinee"' })}${bouton({ libelle: "Retirer du menu", attributs: 'data-action="retirer-menu"' })}</div>`;
 }
 
@@ -247,7 +263,7 @@ function actionsMenu(statut, { aujourdhui, dernier }) {
  * La recette en main : plein écran au téléphone, à côté de la liste à l'ordinateur.
  * @param {object} p
  * @param {object} p.recette            avec ses tampons (dates, les plus récentes d'abord)
- * @param {"menu"|"hors"|"cuite"} p.statut
+ * @param {"menu"|"hors"|"cuite"} p.statut   « cuite » : parmi les derniers plats cuisinés
  * @param {number} [p.maxTampons]       autant que l'écran en montre
  * @param {boolean} [p.nouveau]         le premier tampon vient d'être posé
  * @param {string} [p.confirmation]     HTML d'une confirmation en place, sous la barre
@@ -266,8 +282,8 @@ export function ficheOuverte({ recette: r, statut = "menu", aujourdhui, maxTampo
     + (conf ? `<div class="fiche-confirmation">${conf}</div>` : "")
     + `<header class="fiche-entete">${pastille({ ingredients: r.ingredients, taille: "ouverte" })}<h1 class="fiche-titre" id="${idNom}">${t(r.nom)}</h1></header>`
     + `<ul class="fiche-ingredients" role="list" aria-label="Ingrédients">${r.ingredients.map((nom) => ligneIngredient({ nom })).join("")}</ul>`
-    + (tampons.length ? `<section class="fiche-cuisinee" aria-label="Cuisinée"><h2 class="etiquette">Cuisinée</h2><div class="fiche-tampons">${tampons.map((date, i) => tamponDate({ date, aujourdhui, angle: i, nouveau: nouveau && i === 0 })).join("")}</div></section>` : "")
-    + `<div class="fiche-actions">${actionsMenu(statut, { aujourdhui, dernier: tampons[0] })}</div></article>`;
+    + (tampons.length ? `<section class="fiche-cuisinee" aria-label="Cuisinée"><h2 class="etiquette">Cuisinée</h2><div class="fiche-tampons">${tampons.map((date, i) => tamponDate({ date, aujourdhui, angle: i, nouveau: nouveau && i === 0, retirable: true })).join("")}</div></section>` : "")
+    + `<div class="fiche-actions">${actionsMenu(statut)}</div></article>`;
 }
 
 /**
@@ -445,7 +461,7 @@ export function squelette({ rangees = 4 } = {}) {
  * Un groupe de taches qui déborde d'un bord de l'écran.
  * @param {object} p
  * @param {string[]} p.encres          trois encres d'ambiance (règle des trois encres)
- * @param {"haut"|"bas"} p.lieu        en haut à droite, en bas à gauche
+ * @param {"haut"|"bas"|"droite"} p.lieu  en haut à droite, en bas à gauche, ou à mi-hauteur à droite
  * @param {string} [p.graine]
  */
 export function ambiance({ encres, lieu = "haut", graine = lieu }) {

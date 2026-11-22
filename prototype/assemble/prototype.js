@@ -23,7 +23,12 @@ let ui = uiVierge();
 function charger() {
   try {
     const s = JSON.parse(localStorage.getItem(STOCKAGE) || "null");
-    if (s?.e && s?.vue) { Object.assign(vue, s.vue, { echec: false }); e = s.e; return; }
+    if (s?.e && s?.vue) {
+      Object.assign(vue, s.vue, { echec: false }); e = s.e;
+      /* Les onglets prennent désormais les six encres : une enseigne enregistrée avant reçoit la sienne */
+      if (e.enseignes.every((x) => x.teinte <= 3)) e.enseignes.forEach((x, i) => { x.teinte = (i % 6) + 1; });
+      return;
+    }
   } catch { /* stockage indisponible */ }
   e = E.creerEtat(JEUX[vue.jeu]);
 }
@@ -49,13 +54,18 @@ function rendre({ hautDePage = false } = {}) {
   const msg = ui.message ? `<div class="proto-message">${C.message({ ton: ui.message.ton, texte: ui.message.texte, mouvement: ui.message.etape })}</div>` : "";
   bas.innerHTML = msg + (r.principal ? `<div class="proto-principal">${r.principal}</div>` : "") + (vue.d === "m" ? nav : "");
   index.innerHTML = r.index || "";
-  const cle = `${ui.page}|${r.encres.join()}`;
-  if (cle !== cleAmbiance) { cleAmbiance = cle; ambiance.innerHTML = C.ambiance({ encres: r.encres, lieu: "haut", graine: ui.page }) + C.ambiance({ encres: r.encres, lieu: "bas", graine: `${ui.page}-bas` }); }
+  const [lieuA, lieuB] = r.lieux ?? ["haut", "bas"];
+  const cle = `${ui.page}|${r.encres.join()}|${lieuA}|${lieuB}`;
+  if (cle !== cleAmbiance) { cleAmbiance = cle; ambiance.innerHTML = C.ambiance({ encres: r.encres, lieu: lieuA, graine: ui.page }) + C.ambiance({ encres: r.encres, lieu: lieuB, graine: `${ui.page}-bas` }); }
 
   if (idActif) {
     const el = document.getElementById(idActif);
     if (el && ecran.contains(el)) { el.focus({ preventScroll: true }); if (sel && el.setSelectionRange) try { el.setSelectionRange(...sel); } catch { /* rien */ } }
   }
+  const tabs = defile.querySelector(".onglets");
+  if (tabs) { const on = tabs.querySelector('[aria-selected="true"]'); tabs.scrollLeft = on ? on.offsetLeft - tabs.offsetLeft - parseFloat(getComputedStyle(tabs).paddingLeft) : 0; }
+  defile.toggleAttribute("data-index", !!r.index);
+  collerFiche();
   if (ui.focusConfirmation) { defile.querySelector(".confirmation-phrase")?.focus(); ui.focusConfirmation = false; }
   if (hautDePage) defile.scrollTop = 0;
   ui.animer = {};
@@ -63,6 +73,16 @@ function rendre({ hautDePage = false } = {}) {
   sauver();
   majVisionneuse();
 }
+
+/* La fiche ouverte à l'ordinateur reste en vue. Plus longue que l'écran, elle défile avec la page
+   et se fixe quand son bas arrive en vue (un « sticky » dont le haut devient négatif). */
+function collerFiche() {
+  const dr = defile.querySelector(".proto-droite:not(.proto-droite-libre)");
+  if (!dr || vue.d !== "d") return;
+  const marge = 24, h = dr.offsetHeight, v = defile.clientHeight;
+  dr.style.top = `${Math.min(marge, v - h - marge)}px`;
+}
+window.addEventListener("load", collerFiche);
 
 /* ---------- Navigation entre pages et écrans ---------- */
 function aller(page) {
@@ -142,7 +162,7 @@ ecran.addEventListener("click", (ev) => {
     case "ajouter-menu": E.ajouterAuMenu(e, b.closest(".fiche").dataset.cle); break;
     case "retirer-menu": E.retirerDuMenu(e, b.closest(".fiche").dataset.cle); break;
     case "cuisinee": { const id = recetteDe(); E.marquerCuisinee(e, id); ui.animer.tampon = id; break; }
-    case "enlever-tampon": E.enleverTampon(e, recetteDe()); break;
+    case "enlever-tampon": E.enleverTampon(e, recetteDe(), v); break;
     case "fermer": Object.assign(ui, { fiche: null, confirmation: null }); break;
     case "modifier": {
       if (b.closest('.fiche[data-position="ouverte"]')) { const r = E.recette(e, recetteDe()); ui.saisie = { id: r.id, nom: r.nom, texte: r.ingredients.join("\n"), etat: "saisie" }; ui.confirmation = null; return rendre({ hautDePage: vue.d === "m" }); }
@@ -154,7 +174,8 @@ ecran.addEventListener("click", (ev) => {
     case "effacer": ui.recherche = ""; break;
     case "retirer-pris": ui.confirmation = { type: "pris" }; ui.focusConfirmation = true; break;
     case "basiques": { const n = E.ajouterBasiques(e); if (n) informer(F.basiquesAjoutes(n)); break; }
-    case "choisir-ouvrir": case "deplacer": { const id = v ?? cleProche(b, "li[data-cle]"); ui.choix = ui.choix === id ? null : id; break; }
+    case "choisir-ouvrir": ui.choix = ui.choix === v ? null : v; break;
+    case "deplacer": return; /* la poignée se glisse, elle ne s'ouvre pas */
     case "choisir-enseigne": E.choisirEnseigne(e, ui.choix, v); ui.choix = null; break;
     case "ajouter-article": { const champ = $("ajout-article"); if (champ) return ajoutClavier(champ); break; }
     case "onglet": ui.enseigneActive = b.dataset.cle; ui.choix = null; break;
@@ -291,4 +312,4 @@ window.addEventListener("resize", () => { clearTimeout(mettreAEchelle.t); mettre
 
 charger();
 rendre();
-if (document.fonts?.ready) document.fonts.ready.then(mettreAEchelle);
+if (document.fonts?.ready) document.fonts.ready.then(() => { mettreAEchelle(); collerFiche(); });

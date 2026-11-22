@@ -219,7 +219,7 @@ Un papier clair et des encres de risographie : une encre bleue pour le texte, de
 - **Tampon** `#C23744` : une seule encre pour tous les tampons. Elle ne sert à rien d'autre. 5,1:1 sur la fiche.
 - **Surligneur** : le jaune `#FFD21F` à 45 % d'opacité (55 % au prototype de l'étape 6, baissé au design system pour la marge de contraste), posé sur le nom d'un produit basique dans la liste de courses. Il le marque seul, sans autre mention, et reste sur un basique pris. Contrastes : encre dessus 8,0:1, encre pâle (basique pris) 4,7:1. En sombre, un jaune à 16 % sur la fiche (`#423E3B`) : encre 8,2:1, encre pâle 4,8:1. Le surligneur lui-même reste sous 3:1 avec le papier (1,2:1 en clair, 1,5:1 en sombre) : accepté, car être basique est une indication secondaire, annoncée aussi aux lecteurs d'écran.
 - **Décalage d'encre** : le rose `#FF9CC2` (voir Typography).
-- **Intercalaires et onglets** : l'orange, le jaune et le rose, les encres d'ambiance pleines, en aplat, dans les deux modes, pour les lettres de la boîte et les enseignes (des encres mêlées au papier, plus pâles, ont été jugées trop ternes). Leur texte est à l'encre de nuit `#14162A`, un bleu-noir de la palette : 6,3:1 sur l'orange, 12,3:1 sur le jaune, 9,2:1 sur le rose (l'encre bleue ne garde que 3,5:1 sur l'orange). Au téléphone, l'onglet actif prend le papier de la feuille et l'encre bleue. Elles distinguent sans coder : la teinte d'un onglet n'a pas de sens en soi, mais une enseigne garde toujours la sienne.
+- **Intercalaires et onglets** : les six encres (orange, jaune, rose, rouge, bleu, vert), pleines, en aplat, dans les deux modes, pour les lettres de la boîte, les mois de l'historique et les enseignes (des encres mêlées au papier ont été jugées trop ternes, puis trois encres trop peu). Leur texte est à l'encre de nuit `#14162A`, de 5,1:1 (rouge) à 12,3:1 (jaune) ; sur le bleu, au papier de la fiche, 6,8:1. Une enseigne garde toujours la sienne. Au téléphone, l'onglet actif prend le papier de la feuille et l'encre bleue.
 
 ### Papier (neutral)
 
@@ -252,7 +252,7 @@ Tiré de la palette claire, il suit le réglage de l'appareil. La table et la fi
 | Erreur | `#8C1D4E` | `#EFA2DA` (orchidée, loin du rose d'ambiance) | 8,0 / 9,2 |
 | Avertissement | `#7A5200` | `#E8B865` | 8,4 / 9,7 |
 | Confirmation | `#1E6B52` | `#7FD6AE` | 8,9 / 10,3 |
-| Onglets | orange, jaune, rose pleins, texte `#14162A` | les mêmes | 6,3 à 12,3 |
+| Onglets | les six encres pleines, texte `#14162A` (papier sur le bleu) | les mêmes | 5,1 à 12,3 |
 | Surligneur | `#FFD21F` à 45 % | `#FFD21F` à 16 % (`#423E3B` sur la fiche) | encre 8,2, encre pâle 4,8 |
 
 - **Encres d'ambiance et des pastilles** : les mêmes, à moitié d'intensité dans les taches et le halo ; les pastilles gardent leurs encres.
@@ -265,7 +265,7 @@ Tiré de la palette claire, il suit le réglage de l'appareil. La table et la fi
 
 **La règle du flou.** La couleur qui fait l'atmosphère a des bords flous et du grain. Un aplat de couleur vive ne sert jamais de fond ; les aplats restent doux et réservés aux objets qu'on manipule.
 
-**La règle des trois encres.** Hors pastilles, un écran n'imprime pas plus de trois encres d'ambiance à la fois, comme un tirage en risographie. Les pastilles restent petites pour que la bibliothèque ne devienne pas un nuancier. Les onglets comptent parmi ces encres : là où ils sont à l'écran (Courses, la boîte), les taches à fond perdu reprennent l'orange, le jaune et le rose, sans le rouge.
+**La règle des trois encres.** Hors pastilles, un écran n'imprime pas plus de trois encres d'ambiance à la fois, comme un tirage en risographie. Les pastilles restent petites pour que la bibliothèque ne devienne pas un nuancier. Comme les pastilles, les onglets n'entrent pas dans ce compte : ils portent les six encres, en petits aplats d'objets ; la règle vaut pour les taches et le halo.
 
 ## Typography
 
@@ -356,7 +356,7 @@ Parties de la fiche :
 - **Pastille (tache d'encre)** : une tache de deux encres, floue et granuleuse, calculée à partir des ingrédients de la recette : la même partout et sur tous les appareils. Elle change quand les ingrédients changent, pas quand la recette est renommée. Tailles : 36 px rangée, 40 px posée, 28 px posée petite, 72 px ouverte au téléphone, 90 px à l'ordinateur. Elle n'est jamais remplacée par une photo, une illustration ou un emoji.
   - **Calcul** : les ingrédients sont normalisés (minuscules, sans accents, espaces réduits, pluriel simple retiré, doublons fusionnés), triés, puis hachés ; le hachage tire, de façon déterministe, l'encre du grand rond (une des six encres des pastilles), celle du petit rond (une des cinq autres, soit 30 paires), la position du grand rond, la place et la taille du petit, et le grain du flou. Le nom et l'identifiant de la recette n'entrent pas dans le calcul.
   - **Deux recettes aux ingrédients très proches** : un seul ingrédient d'écart suffit à un tirage indépendant ; elles ont une chance sur 30 de partager leur paire d'encres, et leurs formes diffèrent. Deux recettes aux ingrédients identiques, et toutes les recettes sans ingrédient, partagent la même pastille : c'est accepté.
-- **Tampon daté** : un jour où le plat a été cuisiné, « 12 nov. », avec l'année quand ce n'est pas l'année en cours (« 13 juil. 2025 »). Rectangulaire, encre du tampon, capitales espacées, légèrement penché, avec le grain d'un tampon encreur. Le même tampon, avec « Au menu » à la place de la date, marque une recette rangée qui est au menu. Il se pose avec un petit mouvement, une seule fois.
+- **Tampon daté** : un jour où le plat a été cuisiné, « 12 nov. », avec l'année quand ce n'est pas l'année en cours (« 13 juil. 2025 »). Rectangulaire, encre du tampon, capitales espacées, légèrement penché, avec le grain d'un tampon encreur. Le même tampon, avec « Au menu » à la place de la date, marque une recette rangée qui est au menu. Il se pose avec un petit mouvement, une seule fois. Un tampon daté s'enlève par une petite croix ronde, à l'encre du tampon, qui apparaît en haut à droite au survol et au focus (au téléphone, au toucher du tampon) ; c'est vrai de tous les tampons datés, sur la fiche ouverte comme sur les plats cuisinés.
 
 ### Feuille
 
@@ -418,7 +418,7 @@ Proposés au catalogue, puis validés à la clôture de l'étape 10.
 
 - **Fiche rangée ouverte à côté** (ordinateur) : un contour d'encre de 2 px autour de la fiche, à la place du trait à gauche des wireframes, que la règle « pas de bordure de couleur sur le côté d'une carte » écarte.
 - **Recherche par ingrédient** : l'ingrédient trouvé (« Avec **lentilles vertes** ») est en gras à l'encre ; le surligneur reste réservé aux basiques.
-- **La poignée au clavier** : c'est un bouton « Déplacer gingembre » ; Entrée ouvre « Choisir l'enseigne » en place, comme au téléphone. Pas de glisser au clavier.
+- **La poignée** : elle se glisse, sans alternative au clavier à l'ordinateur (retouché à l'étape 12 : « Choisir l'enseigne » y est retiré).
 - **Un article déjà à prendre, saisi une seconde fois** : il n'est pas ajouté ; sa ligne revient en vue et se signale une fois (un fond qui s'efface en 600 ms), et les lecteurs d'écran entendent « carottes : déjà dans la liste ».
 - **Avertissement** : aucun écran n'en montre encore ; la forme est prête pour la synchronisation (étape 9).
 
@@ -523,11 +523,11 @@ Les mêmes au téléphone et à l'ordinateur, tous par des boutons visibles : ni
 - **Mettre une recette au menu** : sur sa fiche rangée, un bouton rond « + » (« Ajouter au menu »), sous le pouce, à droite. Une fois la recette ajoutée, il devient « ✓ » (« Retirer du menu ») et la fiche rangée porte le tampon « Au menu » ; le retoucher retire la recette.
 - **Marquer un plat cuisiné** : sur sa fiche posée, un bouton rond « Cuisinée » pose le tampon du jour ; le plat passe avec les plats cuisinés.
 - **Retirer un plat du menu** : sur sa fiche ouverte, « Retirer du menu » ; ou depuis sa fiche rangée, par le bouton « ✓ ».
-- **Enlever un tampon** : sur la fiche ouverte d'un plat qui figure parmi les 6 derniers cuisinés, « Enlever le tampon du 12 nov. » ; le plat revient avec les plats à cuisiner.
+- **Enlever un tampon** : la petite croix du tampon, au survol, sur n'importe quel tampon daté (libellé accessible « Enlever le tampon du 12 nov. »). Si c'était le dernier tampon du plat et qu'il compte parmi les 6 derniers plats cuisinés, le plat revient avec les plats à cuisiner ; sinon, seule la date disparaît. Le bouton « Enlever le tampon du 12 nov. » des wireframes est retiré.
 - **Remettre un plat au menu** : depuis l'historique, par le bouton « + » de sa fiche rangée, ou depuis sa fiche ouverte.
 - **Ouvrir une recette** : toucher sa fiche, rangée ou posée, ailleurs que sur son bouton.
 - **Prendre un article** : toucher sa ligne, n'importe où sauf sur sa poignée ; le retoucher le reprend.
-- **Changer l'enseigne d'un article** : à l'ordinateur, une poignée à gauche de la ligne, visible au survol et au focus ; la ligne se lève et se dépose sur une autre feuille, qui se marque d'un contour. Sur les deux appareils, un article à répartir porte « Choisir l'enseigne », qui ouvre en place la liste des enseignes. L'enseigne choisie est retenue pour les fois suivantes : l'article rejoint « ce qu'on y achète » dans Foyer, où l'on corrige une répartition au téléphone.
+- **Changer l'enseigne d'un article** : à l'ordinateur, une poignée à gauche de la ligne, visible au survol et au focus ; la ligne se lève et se dépose sur une autre feuille, qui se marque d'un contour. Au téléphone, un article à répartir porte « Choisir l'enseigne », qui ouvre en place la liste des enseignes ; à l'ordinateur, la répartition se fait au glisser-déposer seulement, sans alternative au clavier (décision de la personne, étape 12). L'enseigne choisie est retenue pour les fois suivantes : l'article rejoint « ce qu'on y achète » dans Foyer, où l'on corrige une répartition au téléphone.
 
 ### Confirmations
 
@@ -541,9 +541,9 @@ Les numéros sont ceux de la planche de zoning, les mêmes au téléphone et à 
 - **Historique** (« Semaines passées » au zoning) : 1 retour ; 2 en-tête (titre, nombre de plats cuisinés) ; 3 les plats cuisinés, les plus récents d'abord, en fiches rangées sous un onglet par mois, chacune avec sa date et le bouton « + » ; 4 à l'ordinateur, la fiche du plat touché ouverte à côté, comme dans Recettes. Retirée : 5 (« Reprendre cette semaine »).
 - **Courses** : 1 en-tête (titre, « 4 sur 47 », « Retirer les articles pris », confirmé dans la page) ; 2 au téléphone, onglets des enseignes ; 3 feuille de l'enseigne, une enseigne à la fois au téléphone, toutes côte à côte à l'ordinateur ; 4 ajouter un article et « Ajouter les basiques » ; 5 à l'ordinateur, feuille « À répartir », selon les cas (au téléphone, c'est le dernier onglet) ; 6 garde-manger, en bas de la liste.
 - **Recettes** : 1 en-tête (titre, nombre de recettes) ; 2 recherche (nom ou ingrédient) ; 3 tri (ordre alphabétique, ou dernière fois cuisinée, les plus anciennes d'abord) ; 4 bibliothèque (intercalaires et rangées, ajout au menu d'un geste) ; 5 au téléphone, index A–Z sur le bord, sauf avec le tri par dernière fois cuisinée ; 6 « Ajouter une recette » (principal) ; 7 à l'ordinateur, la fiche ouverte à côté ; elle reste ouverte quand une recherche la retire de la liste (aucune fiche rangée n'est alors marquée) ; sans recette ouverte, la zone laisse voir la table nue.
-- **Fiche d'une recette** : 1 barre du haut (retour ou fermer, modifier, supprimer avec confirmation dans la page) ; 2 pastille ; 3 nom ; 4 ingrédients (douze lignes tiennent sur un téléphone avec les tampons) ; 5 « Cuisinée » et ses tampons datés, autant que l'écran en montre, absent si la recette n'a jamais été cuisinée ; 6 action du menu (« Ajouter au menu » ; au menu, « Cuisinée » et « Retirer du menu » ; parmi les 6 derniers cuisinés, « Enlever le tampon du 12 nov. » en plus). Au téléphone, plein écran ; à l'ordinateur, à côté de la bibliothèque.
+- **Fiche d'une recette** : 1 barre du haut (retour ou fermer, modifier, supprimer avec confirmation dans la page) ; 2 pastille ; 3 nom ; 4 ingrédients (douze lignes tiennent sur un téléphone avec les tampons) ; 5 « Cuisinée » et ses tampons datés, autant que l'écran en montre, absent si la recette n'a jamais été cuisinée ; 6 action du menu (« Ajouter au menu » ; au menu, « Cuisinée » et « Retirer du menu » ). Au téléphone, plein écran, les actions sous les tampons, dans le flux de la fiche (plus collées en bas : elles recouvraient la fiche) ; à l'ordinateur, à côté de la bibliothèque, les actions à droite de la barre du haut, ou dessous quand la place manque. Les tampons s'enlèvent par leur croix.
 - **Ajouter une recette** : la fiche vierge, sans import. Le même écran sert à modifier une recette, rempli, sous le titre « Modifier la recette ». 1 annuler (sans confirmation : la saisie est perdue) ; 2 nom ; 3 ingrédients (une recette sans ingrédient est permise), un par ligne (une liste collée avec des virgules se découpe seule), sans texte d'aide ; 4 « Enregistrer ».
-- **Foyer** : 1 en-tête (titre, nom du foyer, saisi et modifié dans l'application) ; 2 produits basiques ; 3 garde-manger ; 4 enseignes, dans l'ordre où on les parcourt (supprimer une enseigne se confirme dans la page) ; 5 personnes du foyer, lues dans Authelia, et « Se déconnecter ».
+- **Foyer** : 1 en-tête (titre ; le nom du foyer est retiré au prototype assemblé : les personnes suffisent) ; 2 produits basiques ; 3 garde-manger ; 4 enseignes, dans l'ordre où on les parcourt (supprimer une enseigne se confirme dans la page) ; 5 personnes du foyer, lues dans Authelia, et « Se déconnecter » (au prototype assemblé, en haut à droite de l'en-tête, avec un avatar en tache).
 
 **États vides.** Au menu sans plat : une ligne et « Ajouter des plats » ; les plats cuisinés restent. Recettes d'un nouveau foyer : une ligne et « Ajouter une recette ». Courses vide : une ligne, « Ajouter les basiques » et un lien vers Recettes. Historique sans plat cuisiné : une ligne.
 
@@ -555,7 +555,15 @@ Prototype : `prototype/assemble/`, les pages des wireframes assemblées avec le 
 - **Halo de la fiche ouverte** : le papier de la fiche passe sur un pseudo-élément, le halo dessous ; sans cela, l'animation de sortie faisait passer le halo par-dessus le papier.
 - **Ouvrir une autre page** referme la fiche ouverte et la saisie en cours.
 - **Quand une fiche est ouverte**, les taches à fond perdu de l'écran prennent les encres de son halo.
-- **Courses à l'ordinateur** : seules les enseignes qui ont des articles ont leur feuille ; « Choisir l'enseigne » mène aux autres. Glisser un article vers « À répartir » ne fait rien. Au téléphone, l'article saisi sur la ligne d'ajout d'une enseigne y est rattaché.
+- **Courses à l'ordinateur** : toutes les enseignes ont leur feuille, même vide, pour qu'on puisse y glisser un article ; « Choisir l'enseigne » n'y existe plus. Glisser un article vers « À répartir » ne fait rien. Au téléphone, l'article saisi sur la ligne d'ajout d'une enseigne y est rattaché.
+- **Onglets des enseignes au téléphone** : la rangée tient dans la largeur de la feuille, sans déborder de chaque côté ; elle défile de côté et l'onglet choisi vient en première position (aussi loin que la rangée défile).
+- **Index A–Z** : une marge le sépare des fiches rangées.
+- **Un nouveau produit basique** rejoint aussi la liste de courses, à son enseigne ou « À répartir ».
+- **Fiche ouverte** : actions dans le flux au téléphone, sous les tampons ; à l'ordinateur, elles passent sous la barre du haut quand la place manque (au lieu de recouvrir les icônes). Ajouté au design system.
+- **Tampon** : une croix au survol l'enlève (composant `tampon`, option `retirer`). Ajouté au design system.
+- **Fiche ouverte à l'ordinateur** : elle reste en vue ; plus longue que l'écran, elle défile avec la page et se fixe quand son bas arrive en vue (son halo n'est jamais coupé). Son halo passe sous la liste de gauche.
+- **Personnes du foyer** : chacune avec un avatar en tache d'encre tiré de son prénom (comme une pastille), et « Se déconnecter » en bouton à icône seule. À l'ordinateur, en haut à droite de Foyer, sur la table unie : les taches de cet écran passent à mi-hauteur du bord droit (lieu « droite », ajouté au design system). Au téléphone, sous le titre ; la tache reste en face. Le foyer n'a plus de nom. Composant `personne` ajouté au design system.
+- **Ajouter un article à l'ordinateur** : le champ seul, Entrée ajoute ; plus de bouton « Ajouter ».
 - **Confirmation brève** : en bas à droite à l'ordinateur, au-dessus du bouton principal et de la navigation au téléphone.
 - **Prendre un article** : le trait se trace d'abord, les compteurs suivent juste après.
 

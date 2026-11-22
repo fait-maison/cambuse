@@ -101,18 +101,22 @@ body {
 .proto-espace { flex: 1; }
 .proto-retour { margin-bottom: calc(var(--espace-16) * -1); }
 .proto-nom-foyer { display: flex; align-items: center; gap: var(--espace-4); }
+.proto-personnes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espace-8) var(--espace-16); margin-top: var(--espace-8); }
 
 /* Courses */
-.proto-onglets { margin-inline: calc(var(--gouttiere) * -1); margin-bottom: calc(var(--espace-entre-groupes) * -1); }
+/* La rangée d'onglets ne dépasse pas de la feuille ; elle défile de côté */
+.proto-onglets { min-width: 0; margin-bottom: calc(var(--espace-entre-groupes) * -1); }
 .proto-onglets + .feuille .feuille-papier { border-top-left-radius: 0; }
 .proto-basiques { margin-top: calc(var(--espace-8) * -1); }
 .proto-garde { margin: 0; color: var(--couleur-encre); font-size: var(--taille-ligne-pale); line-height: var(--interligne-texte); }
 .proto-garde .bouton { min-height: 0; vertical-align: baseline; }
 .proto-confirmation { margin-top: calc(var(--espace-12) * -1); }
 
-/* Fiche pleine page (téléphone) : les actions restent au-dessus de la navigation */
+/* Fiche pleine page (téléphone) */
 .proto-fiche { padding-top: var(--espace-8); }
-.proto-fiche .fiche-actions { bottom: calc(var(--hauteur-navigation) + var(--espace-12)); }
+
+/* Recettes au téléphone : une marge entre la boîte et l'index A–Z */
+.proto-defile[data-index] .boite { margin-right: calc(var(--largeur-index) + var(--espace-4)); }
 
 /* Foyer : une enseigne ouverte en place */
 .proto-edition-enseigne {
@@ -132,7 +136,11 @@ body {
   .proto-principal { display: none; }
   .proto-grille { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--espace-24); align-items: start; }
   .proto-gauche { grid-column: span 5; display: flex; flex-direction: column; gap: var(--espace-entre-groupes); min-width: 0; }
-  .proto-droite { grid-column: span 7; position: sticky; top: 0; min-width: 0; }
+  .proto-gauche { position: relative; z-index: 1; } /* le halo de la fiche ouverte passe sous la liste */
+  /* La fiche ouverte reste en vue (son « top » est réglé par prototype.js quand elle est plus longue que l'écran) */
+  .proto-droite { grid-column: span 7; position: sticky; top: var(--espace-24); z-index: 0; min-width: 0; }
+  .proto-personnes { margin-top: 0; }
+  .proto-personnes .bouton { margin-right: calc(var(--espace-10) * -1); }
   .proto-grille[data-gauche="7"] .proto-gauche { grid-column: span 7; }
   .proto-grille[data-gauche="7"] .proto-droite { grid-column: span 5; }
   .proto-grille[data-gauche="8"] .proto-gauche { grid-column: span 8; }
@@ -142,6 +150,7 @@ body {
   .proto-ajout { display: flex; flex-direction: column; align-items: flex-start; gap: var(--espace-10); }
   .proto-ajout .proto-rang { flex-wrap: nowrap; width: 100%; }
   .proto-ajout .champ { flex: 1; }
+  .proto-feuilles .feuille-papier { min-height: var(--hauteur-ligne-ordinateur); }
   .proto-feuilles { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: var(--espace-24); align-items: start; }
   .proto-deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espace-24); align-items: start; }
 }
