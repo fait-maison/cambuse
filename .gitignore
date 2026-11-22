@@ -41,3 +41,4 @@ coverage
 # Skill impeccable : le lanceur retélécharge son binaire
 .claude/skills/impeccable/scripts/bin/
 dist-ancienne
+authelia/local/

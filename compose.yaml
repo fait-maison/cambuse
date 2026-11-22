@@ -1,7 +1,11 @@
 # PostgreSQL de développement et de test (specs/donnees.md).
 #   npm run base            démarre la base (docker compose up -d --wait base)
 #   docker compose down     l'arrête ; ses données restent dans le volume « veggie-base »
-# La pile Authelia locale (Traefik, Authelia, l'application) est dans authelia/compose.yaml.
+#
+# Tester comme sur le NAS, derrière Traefik et Authelia (README.md, « Tester avec Authelia ») :
+#   npm run authelia:preparer                          une fois : compte, foyer, configuration
+#   docker compose --profile authelia up -d --build    https://vp.localhost (Authelia local)
+#   docker compose --profile nas up -d --build         Authelia du NAS (mode « nas » du script)
 name: veggie-planner
 
 services:
@@ -21,5 +25,46 @@ services:
       timeout: 3s
       retries: 30
 
+  # L'image de production, comme sur le NAS (NODE_ENV=production : seul Remote-User compte).
+  app:
+    profiles: [authelia, nas]
+    build: .
+    image: veggie-planner:local
+    environment:
+      VP_BASE: postgres://veggie:veggie@base:5432/veggie
+      VP_FOYERS: /config/foyers.yaml
+    env_file: # l'adresse de déconnexion d'Authelia (écrite par npm run authelia:preparer)
+      - path: authelia/local/app.env
+        required: false
+    volumes:
+      - ./authelia/local/foyers.yaml:/config/foyers.yaml:ro
+    depends_on:
+      base:
+        condition: service_healthy
+
+  traefik:
+    profiles: [authelia, nas]
+    image: traefik:v3.5
+    ports:
+      - "127.0.0.1:80:80"
+      - "127.0.0.1:443:443"
+    volumes:
+      - ./authelia/traefik.yml:/etc/traefik/traefik.yml:ro
+      - ./authelia/local:/etc/traefik/local:ro
+    depends_on:
+      - app
+
+  authelia:
+    profiles: [authelia]
+    image: authelia/authelia:4.39
+    environment:
+      AUTHELIA_IDENTITY_VALIDATION_RESET_PASSWORD_JWT_SECRET_FILE: /config/secrets/jwt
+      AUTHELIA_SESSION_SECRET_FILE: /config/secrets/session
+      AUTHELIA_STORAGE_ENCRYPTION_KEY_FILE: /config/secrets/stockage
+    volumes:
+      - ./authelia/local:/config
+      - veggie-authelia:/data
+
 volumes:
   veggie-base:
+  veggie-authelia:

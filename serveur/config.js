@@ -11,7 +11,7 @@ export function lireConfig(env = process.env) {
     hote: env.VP_HOTE ?? (production ? "0.0.0.0" : "127.0.0.1"),
     base: env.VP_BASE ?? (production ? undefined : "postgres://veggie:veggie@localhost:5432/veggie"),
     foyers: env.VP_FOYERS ?? (production ? "/config/foyers.yaml" : racine("foyers.dev.yaml")),
-    deconnexion: env.VP_DECONNEXION_URL ?? null,
+    deconnexion: env.VP_DECONNEXION_URL || null,
     /* Tient lieu de l'en-tête Remote-User, hors production seulement (specs/identite.md) */
     devUser: production ? null : env.VP_DEV_USER || null,
     devUserIgnore: production && !!env.VP_DEV_USER,

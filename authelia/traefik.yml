@@ -1,0 +1,20 @@
+# Traefik de la pile locale (compose.yaml, profils « authelia » et « nas ») : le même chemin
+# qu'en production — Traefik, Authelia, l'application. La configuration dynamique (routes,
+# middlewares, certificats) est écrite par npm run authelia:preparer dans authelia/local/.
+entryPoints:
+  web:
+    address: ":80"
+    http:
+      redirections:
+        entryPoint:
+          to: websecure
+          scheme: https
+  websecure:
+    address: ":443"
+providers:
+  file:
+    filename: /etc/traefik/local/dynamique.yml
+    watch: true
+log:
+  level: INFO
+accessLog: {}
