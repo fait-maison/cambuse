@@ -1,0 +1,454 @@
+{
+ "recettes": [
+  {
+   "id": "origine-01",
+   "nom": "bourguignon aux champignons et lentilles",
+   "ingredients": [
+    "lentilles vertes",
+    "champignons de paris",
+    "oignon",
+    "ail",
+    "bouquet garni (laurier + thym)",
+    "carottes",
+    "beurre",
+    "farine",
+    "vin de bourgogne",
+    "bouillon de légumes"
+   ]
+  },
+  {
+   "id": "origine-02",
+   "nom": "lasagnes aux lentilles",
+   "ingredients": [
+    "farine",
+    "œufs",
+    "lait",
+    "beurre",
+    "noix de muscade",
+    "parmesan",
+    "emmental",
+    "lentilles vertes",
+    "oignon",
+    "carottes",
+    "pulpe de tomate",
+    "huile d'olive",
+    "ail",
+    "laurier",
+    "thym",
+    "romarin",
+    "vin rouge"
+   ]
+  },
+  {
+   "id": "origine-03",
+   "nom": "pois chiches butter masala",
+   "ingredients": [
+    "pois chiches",
+    "fromage blanc",
+    "épices tandoori",
+    "garam masala",
+    "cannelle",
+    "piment en poudre",
+    "cumin en graines",
+    "clou de girofle",
+    "beurre ghee",
+    "oignon",
+    "ail",
+    "gingembre",
+    "pulpe de tomates",
+    "noix de cajou",
+    "riz basmati"
+   ]
+  },
+  {
+   "id": "origine-04",
+   "nom": "chili sin carne",
+   "ingredients": [
+    "oignon",
+    "ail",
+    "poivron rouge",
+    "poivron vert",
+    "haricots rouges",
+    "haricots noirs",
+    "pulpe de tomates",
+    "bouillon de légumes",
+    "concentré de tomate",
+    "huile d'olive",
+    "paprika",
+    "piment en poudre",
+    "cumin",
+    "riz basmati"
+   ]
+  },
+  {
+   "id": "origine-05",
+   "nom": "pâtes carbonara aux champignons fumés",
+   "ingredients": [
+    "spaghetti",
+    "crème liquide",
+    "champignons shiitake",
+    "sauce soja",
+    "oignon",
+    "parmesan",
+    "jaunes d'œuf"
+   ]
+  },
+  {
+   "id": "origine-06",
+   "nom": "hachis parmentier",
+   "ingredients": [
+    "lentilles vertes",
+    "carottes",
+    "oignon",
+    "ail",
+    "persil",
+    "concentré de tomate",
+    "chapelure",
+    "emmental",
+    "pommes de terre",
+    "lait",
+    "beurre"
+   ]
+  },
+  {
+   "id": "origine-07",
+   "nom": "bo bun tofu",
+   "ingredients": [
+    "vermicelles de riz",
+    "tofu ferme",
+    "salade verte",
+    "concombre",
+    "carotte",
+    "cacahuètes",
+    "basilic",
+    "coriandre",
+    "sauce soja",
+    "huile de sésame",
+    "gingembre",
+    "ail",
+    "miel"
+   ]
+  },
+  {
+   "id": "origine-08",
+   "nom": "endives au gratin fromager",
+   "ingredients": [
+    "endives",
+    "emmental",
+    "sucre",
+    "beurre",
+    "noix de muscade",
+    "lait",
+    "farine",
+    "noix"
+   ]
+  },
+  {
+   "id": "origine-09",
+   "nom": "croque champignons-épinards",
+   "ingredients": [
+    "pain de mie",
+    "champignons de paris",
+    "épinards",
+    "beurre demi-sel",
+    "emmental"
+   ]
+  },
+  {
+   "id": "origine-10",
+   "nom": "quiche poireaux et champignons",
+   "ingredients": [
+    "pâte brisée",
+    "œufs",
+    "crème fraîche",
+    "lait",
+    "poireaux",
+    "champignons de paris",
+    "emmental",
+    "cumin en graines"
+   ]
+  },
+  {
+   "id": "origine-11",
+   "nom": "pizza",
+   "ingredients": [
+    "farine",
+    "levure boulangère fraîche",
+    "mozzarella",
+    "pulpe de tomate",
+    "basilic",
+    "huile d'olive",
+    "champignons de paris",
+    "poivrons"
+   ]
+  },
+  {
+   "id": "origine-12",
+   "nom": "welsh aux champignons",
+   "ingredients": [
+    "cheddar",
+    "champignons de paris",
+    "pain de campagne",
+    "bière blonde",
+    "moutarde",
+    "paprika",
+    "œufs"
+   ]
+  },
+  {
+   "id": "origine-13",
+   "nom": "couscous",
+   "ingredients": [
+    "oignons",
+    "miel",
+    "raisins secs",
+    "cannelle",
+    "pois chiches",
+    "carottes",
+    "courgettes",
+    "navets",
+    "céleri",
+    "ras-el-hanout",
+    "piment",
+    "coriandre",
+    "concentré de tomates",
+    "semoule",
+    "beurre",
+    "harissa"
+   ]
+  },
+  {
+   "id": "origine-14",
+   "nom": "blanquette de champignons et haricots blancs",
+   "ingredients": [
+    "haricots blancs",
+    "champignons de paris",
+    "carottes",
+    "vin blanc sec",
+    "bouillon de légumes",
+    "oignons",
+    "ail",
+    "beurre",
+    "huile d'olive",
+    "crème fraîche",
+    "citron",
+    "fécule de maïs",
+    "jaune d'œuf",
+    "riz"
+   ]
+  },
+  {
+   "id": "origine-15",
+   "nom": "fajitas d'hiver",
+   "ingredients": [
+    "galettes de maïs",
+    "haricots noirs",
+    "champignons",
+    "salade iceberg",
+    "crème fraîche",
+    "cheddar",
+    "ail",
+    "oignon",
+    "poivrons piquillos",
+    "paprika",
+    "jus de citron",
+    "piment thaï séché",
+    "coriandre"
+   ]
+  },
+  {
+   "id": "origine-16",
+   "nom": "banh bao",
+   "ingredients": [
+    "farine",
+    "sucre",
+    "huile neutre",
+    "levure boulangère",
+    "chou chinois",
+    "shiitake",
+    "tofu ferme",
+    "oignons nouveaux",
+    "sauce soja",
+    "œuf"
+   ]
+  },
+  {
+   "id": "origine-17",
+   "nom": "poivrons farcis",
+   "ingredients": [
+    "poivrons rouges",
+    "lentilles vertes",
+    "champignons de paris",
+    "oignon",
+    "ail",
+    "œuf",
+    "chapelure",
+    "persil",
+    "thym",
+    "riz basmati",
+    "bouillon de légumes"
+   ]
+  },
+  {
+   "id": "origine-18",
+   "nom": "œufs cocotte aux épinards",
+   "ingredients": [
+    "œufs",
+    "épinards frais",
+    "champignons de paris",
+    "emmental",
+    "pommes de terre",
+    "lait",
+    "beurre",
+    "noix de muscade"
+   ]
+  },
+  {
+   "id": "origine-19",
+   "nom": "risotto",
+   "ingredients": [
+    "riz rond",
+    "bouillon de légumes",
+    "beurre",
+    "vin blanc",
+    "parmesan",
+    "crème liquide",
+    "champignons de paris"
+   ]
+  },
+  {
+   "id": "origine-20",
+   "nom": "gratin de chou-fleur",
+   "ingredients": [
+    "chou-fleur",
+    "œufs",
+    "lait",
+    "beurre",
+    "farine",
+    "noix de muscade",
+    "emmental"
+   ]
+  },
+  {
+   "id": "origine-21",
+   "nom": "fondant au chocolat",
+   "ingredients": [
+    "chocolat noir",
+    "cacao",
+    "beurre",
+    "sucre",
+    "farine",
+    "œufs"
+   ]
+  },
+  {
+   "id": "origine-22",
+   "nom": "cookies",
+   "ingredients": [
+    "sucre blanc",
+    "sucre roux",
+    "œufs",
+    "farine",
+    "levure chimique",
+    "beurre",
+    "chocolat noir"
+   ]
+  },
+  {
+   "id": "origine-23",
+   "nom": "tiramisu",
+   "ingredients": [
+    "œufs",
+    "sucre",
+    "farine",
+    "café",
+    "amaretto",
+    "mascarpone",
+    "extrait de vanille",
+    "cacao"
+   ]
+  },
+  {
+   "id": "origine-24",
+   "nom": "muffins",
+   "ingredients": [
+    "farine",
+    "sucre roux",
+    "levure chimique",
+    "beurre",
+    "sucre vanillé",
+    "œuf",
+    "lait",
+    "chocolat blanc",
+    "framboises"
+   ]
+  },
+  {
+   "id": "origine-25",
+   "nom": "cake à la vanille",
+   "ingredients": [
+    "œufs",
+    "beurre",
+    "farine",
+    "sucre",
+    "levure chimique",
+    "lait",
+    "extrait de vanille liquide"
+   ]
+  },
+  {
+   "id": "origine-26",
+   "nom": "sablés",
+   "ingredients": [
+    "beurre",
+    "sucre",
+    "farine",
+    "œuf"
+   ]
+  }
+ ],
+ "enseignes": [
+  {
+   "id": "origine-enseigne-1",
+   "nom": "Maraîcher Wazemmes",
+   "teinte": 1,
+   "produits": []
+  },
+  {
+   "id": "origine-enseigne-2",
+   "nom": "Parents Primeurs",
+   "teinte": 2,
+   "produits": []
+  },
+  {
+   "id": "origine-enseigne-3",
+   "nom": "Asie Nord",
+   "teinte": 3,
+   "produits": []
+  },
+  {
+   "id": "origine-enseigne-4",
+   "nom": "Day by day",
+   "teinte": 4,
+   "produits": []
+  },
+  {
+   "id": "origine-enseigne-5",
+   "nom": "Naturalia/Biocoop",
+   "teinte": 5,
+   "produits": []
+  },
+  {
+   "id": "origine-enseigne-6",
+   "nom": "O'Tera",
+   "teinte": 6,
+   "produits": []
+  }
+ ],
+ "basiques": [
+  "yaourts nature",
+  "œufs bio",
+  "pain au levain",
+  "lait d'avoine"
+ ]
+}
