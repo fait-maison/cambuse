@@ -257,12 +257,28 @@ describe("le foyer", () => {
     expect(e.basiques).toHaveLength(2);
   });
 
-  it("le garde-manger ne touche pas la liste déjà faite", () => {
-    let e = etat(["ajouter-au-menu", { recette: "gratin" }]);
-    e = faire(e, "ajouter-garde", { nom: "Crème" }).etat;
-    expect(noms(e)).toContain("crème");
-    e = faire(e, "retirer-garde", { nom: "crème" }).etat;
+  it("ajouter au garde-manger retire aussitôt l'ingrédient à prendre de la liste, quelle que soit son origine", () => {
+    let e = etat(["ajouter-au-menu", { recette: "chili" }], ["ajouter-au-menu", { recette: "soupe" }], ["ajouter-article", { nom: "lait" }]);
+    e = faire(e, "prendre", { article: art(e, "lait").id }).etat;
+    e = faire(e, "ajouter-article", { nom: "lait" }).etat; /* un second lait, à prendre */
+    const r = faire(e, "ajouter-garde", { nom: "Oignons" });
+    expect(r.resultat.retires).toBe(1);
+    expect(noms(r.etat)).not.toContain("oignon");
+    const r2 = faire(r.etat, "ajouter-garde", { nom: "lait" });
+    expect(r2.resultat.retires).toBe(1);
+    expect(r2.etat.articles.filter((a) => a.nom === "lait").map((a) => a.pris)).toEqual([true]); /* le lait déjà pris reste */
+  });
+
+  it("retirer du garde-manger remet l'ingrédient dans la liste s'il sert à des plats au menu", () => {
+    let e = etat(["ajouter-garde", { nom: "oignon" }], ["ajouter-au-menu", { recette: "chili" }], ["ajouter-au-menu", { recette: "soupe" }]);
+    expect(noms(e)).not.toContain("oignon");
+    e = faire(e, "retirer-garde", { nom: "oignons" }).etat;
     expect(e.garde).toEqual([]);
+    expect(art(e, "oignon").origines).toEqual([{ type: "recette", recette: "chili" }, { type: "recette", recette: "soupe" }]);
+    e = faire(e, "ajouter-garde", { nom: "sel" }).etat;
+    const avant = e.articles;
+    e = faire(e, "retirer-garde", { nom: "sel" }).etat;
+    expect(e.articles).toEqual(avant); /* aucun plat au menu n'en a besoin */
   });
 
   it("une enseigne garde sa casse et prend l'encre suivante", () => {

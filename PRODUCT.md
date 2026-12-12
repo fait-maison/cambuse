@@ -191,6 +191,7 @@ Tranché au zoning (étape 7), le 19 novembre 2026. La V1 refondue comprend tout
 - **Supprimer une enseigne** : confirmation dans la page ; ses produits repassent « À répartir » (19 novembre 2026).
 - **Un même article sous deux formes** : « carotte » et « carottes » sont le même article ; le dédoublonnage compare les noms sans pluriel simple ni accents (20 novembre 2026, prototype assemblé).
 - **Enlever un tampon** : tout tampon daté s'enlève. Si c'était le dernier du plat et qu'il compte parmi les 6 derniers plats cuisinés, le plat revient au menu ; sinon seule la date disparaît. La liste de courses ne bouge pas (20 novembre 2026).
+- **Ajouter un ingrédient au garde-manger** : il quitte aussitôt la liste de courses s'il y est à prendre ; un article déjà pris reste. Le retirer du garde-manger le remet dans la liste s'il sert à un plat au menu (12 décembre 2026, retour de recette).
 - **Ajouter un produit basique** : il rejoint aussi la liste de courses, s'il n'y est pas déjà à prendre (20 novembre 2026).
 - **Répartir un article à l'ordinateur** : au glisser-déposer seulement ; « Choisir l'enseigne » reste au téléphone (20 novembre 2026).
 - **Supprimer une recette au menu** : ses ingrédients encore à prendre quittent la liste, comme quand on la retire du menu (20 novembre 2026).

@@ -517,7 +517,7 @@ Dans Au menu, un geste « Cuisinée » pose sur le plat le tampon du jour. Le pl
 
 ### Le menu et la liste
 
-Mettre un plat au menu ajoute ses ingrédients à la liste de courses, sauf ceux du garde-manger et ceux déjà à prendre. Le retirer du menu retire ses ingrédients encore à prendre, s'ils ne servent à aucun autre plat ; les articles déjà pris restent. Marquer un plat cuisiné ne touche pas la liste. « Ajouter les basiques » ajoute les produits basiques qui ne sont pas déjà à prendre. « Retirer les articles pris » vide la liste de ce qui a été acheté et garde le reste.
+Mettre un plat au menu ajoute ses ingrédients à la liste de courses, sauf ceux du garde-manger et ceux déjà à prendre. Le retirer du menu retire ses ingrédients encore à prendre, s'ils ne servent à aucun autre plat ; les articles déjà pris restent. Marquer un plat cuisiné ne touche pas la liste. « Ajouter les basiques » ajoute les produits basiques qui ne sont pas déjà à prendre. Ajouter un ingrédient au garde-manger le retire aussitôt de la liste s'il y est à prendre ; le retirer du garde-manger le remet dans la liste s'il sert à un plat au menu. « Retirer les articles pris » vide la liste de ce qui a été acheté et garde le reste.
 
 ### Gestes
 
@@ -594,6 +594,7 @@ Décisions techniques qui touchent l'interface (détail dans `architecture.md`).
 - **Titre de la fiche ouverte** : la fin du nom était rognée (la coupe à trois lignes masquait l'interlettrage négatif et le décalage d'encre de la dernière lettre). Un petit retrait en fin de boîte (`--espace-4`) dans `fiche.css`.
 - **Ordre des enseignes** : dans Foyer, à l'ordinateur, une enseigne se glisse par sa poignée (visible au survol et au focus) ; la liste se réordonne sous la main, sa place laissée en creux, et l'enseigne se pose au lâcher (geste `placer-enseigne`). Au téléphone et au clavier, « Monter » et « Descendre » dans l'enseigne ouverte. Courses suit cet ordre (onglets au téléphone, feuilles à l'ordinateur). `ligneEntree` accepte l'état `trou` ou `leve`. Ajouté au design system.
 - **Garde-manger sur la fiche ouverte** : les ingrédients déjà au garde-manger sont surlignés en vert léger (jeton `--couleur-surligneur-garde`, option `garde` de `ligneIngredient` et `ficheOuverte`). Ajouté au design system.
+- **Garde-manger et liste de courses** : ajouter un ingrédient au garde-manger le retire aussitôt de la liste s'il y est à prendre, quelle que soit son origine (plat, basique, ajout à la main) ; un article déjà pris reste. Le retirer du garde-manger le remet dans la liste s'il sert à un plat au menu.
 
 ---
 

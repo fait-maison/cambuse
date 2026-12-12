@@ -19,14 +19,17 @@ export function nouvelArticle(e, c, nom, origine, ens) {
   return a;
 }
 
+/** Un ingrédient d'un plat rejoint la liste, sauf s'il est au garde-manger ; déjà à prendre, l'origine s'y ajoute. */
+export function ajouterIngredient(e, c, id, nom) {
+  if (dansGarde(e, nom)) return;
+  const o = { type: "recette", recette: id };
+  const a = aPrendre(e, nom);
+  if (a) ajouterOrigine(a, o); else nouvelArticle(e, c, nom, o);
+}
+
 /** Ajoute les ingrédients d'un plat : sauf ceux du garde-manger et ceux déjà à prendre (l'origine s'y ajoute). */
 export function ajouterIngredients(e, c, id) {
-  const o = { type: "recette", recette: id };
-  for (const nom of recette(e, id).ingredients) {
-    if (dansGarde(e, nom)) continue;
-    const a = aPrendre(e, nom);
-    if (a) ajouterOrigine(a, o); else nouvelArticle(e, c, nom, o);
-  }
+  for (const nom of recette(e, id).ingredients) ajouterIngredient(e, c, id, nom);
 }
 
 /** Retire ses ingrédients encore à prendre qui ne servent à rien d'autre ; les articles pris restent. */

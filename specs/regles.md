@@ -56,7 +56,7 @@ Les identifiants des lignes créées dérivent de l'identifiant du geste (`${ges
 | `enregistrer-recette` | `recette`, `nom`, `texte` | Nom et ingrédients en minuscules, ingrédients découpés (`decouperIngredients`). Recette inconnue : elle est créée avec cet identifiant (y compris une recette supprimée entre-temps). Au menu : ses ingrédients sont retirés puis rajoutés. |
 | `supprimer-recette` | `recette` | Au menu : retirée du menu d'abord. La recette et ses plats cuisinés disparaissent. |
 | `ajouter-basique` / `retirer-basique` | `nom` | Un nouveau basique rejoint aussi la liste s'il n'y est pas déjà à prendre. |
-| `ajouter-garde` / `retirer-garde` | `nom` | Garde-manger, sans effet sur la liste déjà faite. |
+| `ajouter-garde` / `retirer-garde` | `nom` | Ajouter : l'ingrédient quitte aussitôt la liste s'il y est à prendre (quelle que soit son origine ; un article pris reste) ; `resultat.retires`. Retirer : il rejoint la liste s'il sert à un plat au menu. |
 | `ajouter-enseigne` | `nom` | Casse gardée, espaces réduits ; teinte = (nombre d'enseignes modulo 6) + 1. |
 | `renommer-enseigne` | `enseigne`, `nom` | Nom vide : rien. |
 | `deplacer-enseigne` | `enseigne`, `sens` (−1, +1) | L'ordre de parcours. |

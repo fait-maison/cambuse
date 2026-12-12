@@ -2,8 +2,8 @@
    Le foyer : produits basiques, garde-manger, enseignes et ce qu'on y achète.
    ========================================================================== */
 import { minuscules } from "../design-system/js/formats.js";
-import { meme, enseigne } from "./etat.js";
-import { INTROUVABLE, INVALIDE, ajouterUnBasique, rattacher } from "./liste.js";
+import { meme, enseigne, recette } from "./etat.js";
+import { INTROUVABLE, INVALIDE, ajouterUnBasique, ajouterIngredient, rattacher } from "./liste.js";
 
 const nomEnseigne = (s) => String(s ?? "").trim().replace(/\s+/g, " ");
 
@@ -22,16 +22,25 @@ export function retirerBasique(e, p) {
   return { ok: true };
 }
 
-/** Le garde-manger : sans effet sur la liste déjà faite. */
+/** Ajouter au garde-manger : l'ingrédient quitte aussitôt la liste de courses s'il y est à prendre
+    (quelle que soit son origine) ; un article déjà pris reste jusqu'à « Retirer les articles pris ». */
 export function ajouterGarde(e, p) {
   const nom = minuscules(p.nom);
   if (!nom) return INVALIDE;
   if (!e.garde.some((x) => meme(x, nom))) e.garde.push(nom);
-  return { ok: true };
+  const avant = e.articles.length;
+  e.articles = e.articles.filter((a) => a.pris || !meme(a.nom, nom));
+  return { ok: true, retires: avant - e.articles.length };
 }
-export function retirerGarde(e, p) {
+
+/** Retirer du garde-manger : l'ingrédient rejoint la liste s'il sert à un plat au menu. */
+export function retirerGarde(e, p, c) {
   if (!e.garde.some((x) => meme(x, p.nom))) return INTROUVABLE;
   e.garde = e.garde.filter((x) => !meme(x, p.nom));
+  for (const id of e.menu) {
+    const ingredient = recette(e, id)?.ingredients.find((i) => meme(i, p.nom));
+    if (ingredient) ajouterIngredient(e, c, id, ingredient);
+  }
   return { ok: true };
 }
 
