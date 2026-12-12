@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { appliquer, etatVide, GESTES, schemaParams, journal, derniers, tampons, statut, bibliotheque, laissesDeCote, groupes, cuisineDu } from "./index.js";
+import { appliquer, etatVide, GESTES, schemaParams, journal, derniers, tampons, statut, bibliotheque, laissesDeCote, groupes, cuisineDu, nombrePlats } from "./index.js";
 
 const JOUR = "2026-11-22";
 let compteur = 0;
@@ -194,6 +194,22 @@ describe("la liste de courses", () => {
     e = faire(e, "retirer-du-menu", { recette: "chili" }).etat;
     e = faire(e, "ajouter-au-menu", { recette: "soupe" }).etat;
     expect(art(e, "oignon").enseigne).toBe("marche");
+  });
+
+  it("compte les plats d'où vient un article, sans compter un basique ni un ajout à la main", () => {
+    let e = base();
+    e.basiques = ["crème"];
+    e = faire(e, "ajouter-basiques").etat;
+    e = faire(e, "ajouter-article", { nom: "oignon" }).etat;
+    e = faire(e, "ajouter-au-menu", { recette: "chili" }).etat;
+    e = faire(e, "ajouter-au-menu", { recette: "soupe" }).etat;
+    e = faire(e, "ajouter-au-menu", { recette: "gratin" }).etat;
+    expect(nombrePlats(art(e, "crème"))).toBe(1);           /* basique et gratin : 1 */
+    expect(nombrePlats(art(e, "oignon"))).toBe(2);          /* à la main, chili et soupe : 2 */
+    expect(nombrePlats(art(e, "pommes de terre"))).toBe(2); /* soupe et gratin */
+    expect(nombrePlats(art(e, "haricots rouges"))).toBe(1);
+    e = faire(e, "retirer-du-menu", { recette: "soupe" }).etat;
+    expect(nombrePlats(art(e, "oignon"))).toBe(1);
   });
 
   it("groupe les articles par enseigne, puis « À répartir »", () => {

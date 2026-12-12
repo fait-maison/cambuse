@@ -7,7 +7,7 @@
 import { useLayoutEffect, useState } from "react";
 import { useLocation } from "wouter";
 import * as F from "@ds/js/formats.js";
-import { groupes, estBasique, basiquesTousAPrendre, laissesDeCote, enseigne as trouverEnseigne } from "../../../regles/index.js";
+import { groupes, estBasique, basiquesTousAPrendre, laissesDeCote, nombrePlats, enseigne as trouverEnseigne } from "../../../regles/index.js";
 import { Bouton, Champ, Confirmation, Feuille, LigneArticle, LigneAjout, ChoixEnseigne, Onglets, Vide } from "../composants/index.js";
 import { useFoyer } from "../etat/FoyerProvider.jsx";
 import { Coquille, Entete, useAnnoncer } from "../coquille/Coquille.jsx";
@@ -84,7 +84,7 @@ export function Courses() {
       ? <Bouton libelle="Choisir l'enseigne" taille="petit" action="choisir-ouvrir" valeur={a.id} aria-expanded={String(choix === a.id)} onClick={() => setChoix(choix === a.id ? null : a.id)} />
       : undefined;
     const ligne = (
-      <LigneArticle key={a.id} id={`art-${a.id}`} cle={a.id} nom={a.nom} pris={a.pris} basique={estBasique(etat, a)} poignee={poignee}
+      <LigneArticle key={a.id} id={`art-${a.id}`} cle={a.id} nom={a.nom} pris={a.pris} basique={estBasique(etat, a)} nombre={nombrePlats(a)} poignee={poignee}
         etat={glisse === a.id ? "trou" : signal === a.id ? "signal" : undefined} droite={droite}
         onPrendre={(p) => faire(p ? "prendre" : "reprendre", { article: a.id })}
         onDragStart={(e) => {

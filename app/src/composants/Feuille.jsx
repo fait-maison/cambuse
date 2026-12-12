@@ -38,7 +38,8 @@ export function Trait({ graine }) {
  * Un article de la liste de courses : toute la ligne se touche (une case à cocher pour les
  * lecteurs d'écran). onPrendre(pris). poignee : glisser vers une autre enseigne (ordinateur).
  */
-export function LigneArticle({ id, nom, pris, basique, poignee, etat, droite, cle, onPrendre, onDragStart, onDragEnd }) {
+export function LigneArticle({ id, nom, pris, basique, poignee, etat, droite, nombre, cle, onPrendre, onDragStart, onDragEnd }) {
+  const plusieurs = nombre >= 2;
   return (
     <li className="ligne" data-variante="article" data-cle={cle} data-basique={drapeau(basique)} data-etat={etat}>
       {poignee ? (
@@ -48,7 +49,8 @@ export function LigneArticle({ id, nom, pris, basique, poignee, etat, droite, cl
       ) : null}
       <label className="ligne-cible" htmlFor={id}>
         <input className="masque" type="checkbox" id={id} checked={!!pris} onChange={(e) => onPrendre?.(e.target.checked)} />
-        <span className="ligne-mot">{t(nom)}{basique ? <span className="masque">, basique</span> : null}<Trait graine={nom} /></span>
+        <span className="ligne-mot">{t(nom)}{basique ? <span className="masque">, basique</span> : null}{plusieurs ? <span className="masque">, pour {nombre} plats</span> : null}<Trait graine={nom} /></span>
+        {plusieurs ? <span className="ligne-nombre" aria-hidden="true">(x{nombre})</span> : null}
       </label>
       {droite ? <span className="ligne-droite">{droite}</span> : null}
     </li>

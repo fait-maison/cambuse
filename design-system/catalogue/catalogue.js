@@ -180,7 +180,7 @@ section("feuille", "Feuille", "Une feuille de lignes : une enseigne dans les cou
 section("ligne", "Ligne", "Tout ce qui s'écrit sur un filet. Les articles sont de vraies cases à cocher : toucher une ligne la prend ou la reprend.", [
   { titre: "Article : à prendre, pris, basique, basique pris", statut: "retenu", d: 4,
     note: "Toute la ligne se touche. Un article pris est barré d'un trait de stylo, tracé à la main, différent d'un article à l'autre, et passe à l'encre pâle ; il reste à sa place. Un basique est surligné au jaune, sans autre mention ; les lecteurs d'écran entendent « basique ».",
-    html: () => C.feuille({ lignes: [["champignons de paris"], ["oignons", 1], ["yaourts nature", 0, 1], ["œufs bio", 1, 1], ["bouquet garni (laurier + thym)", 1]].map(([n, p, b]) => C.ligneArticle({ id: id("l"), nom: n, pris: !!p, basique: !!b })).join("") }) },
+    html: () => C.feuille({ lignes: [["champignons de paris", 0, 0, 2], ["oignons", 1, 0, 3], ["yaourts nature", 0, 1], ["œufs bio", 1, 1], ["bouquet garni (laurier + thym)", 1]].map(([n, p, b, k]) => C.ligneArticle({ id: id("l"), nom: n, pris: !!p, basique: !!b, nombre: k })).join("") }) },
   { titre: "Article : survol, appui, focus", statut: "retenu", d: 4,
     note: "Le focus est l'anneau d'encre de la case, autour de la ligne. À l'ordinateur, la poignée apparaît au survol et au focus.",
     html: () => C.feuille({ lignes: ["survol", "appui", "focus"].map((a) => C.ligneArticle({ id: id("l"), nom: `carottes (${a})`, apercu: a, poignee: true })).join("") }) },

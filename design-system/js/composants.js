@@ -358,12 +358,15 @@ export function trait(graine) {
  * @param {boolean} [p.poignee]      ordinateur : glisser vers une autre enseigne
  * @param {"leve"|"trou"|"signal"} [p.etat]
  * @param {string} [p.droite]        HTML à droite (« Choisir l'enseigne »)
+ * @param {number} [p.nombre]        le nombre de plats d'où vient l'article : « (x2) » à partir de 2
  */
-export function ligneArticle({ id, nom, pris, basique, poignee, etat, droite, cle, apercu: a }) {
+export function ligneArticle({ id, nom, pris, basique, poignee, etat, droite, nombre, cle, apercu: a }) {
+  const plusieurs = nombre >= 2;
   return `<li class="ligne" data-variante="article"${attr("data-cle", cle)}${attr("data-basique", basique)}${attr("data-etat", etat)}${apercu(a)}>`
     + (poignee ? `<button type="button" class="ligne-poignee" data-action="deplacer" draggable="true" aria-label="Déplacer ${esc(nom)}" title="Déplacer ${esc(nom)}">${icone("poignee", { taille: "petite" })}</button>` : "")
     + `<label class="ligne-cible" for="${esc(id)}"><input class="masque" type="checkbox" id="${esc(id)}"${attr("checked", pris)}>`
-    + `<span class="ligne-mot">${t(nom)}${basique ? '<span class="masque">, basique</span>' : ""}${trait(nom)}</span></label>`
+    + `<span class="ligne-mot">${t(nom)}${basique ? '<span class="masque">, basique</span>' : ""}${plusieurs ? `<span class="masque">, pour ${nombre} plats</span>` : ""}${trait(nom)}</span>`
+    + `${plusieurs ? `<span class="ligne-nombre" aria-hidden="true">(x${nombre})</span>` : ""}</label>`
     + (droite ? `<span class="ligne-droite">${droite}</span>` : "") + `</li>`;
 }
 

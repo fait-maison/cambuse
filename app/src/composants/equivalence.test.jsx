@@ -124,6 +124,8 @@ const CAS = {
     [<R.Feuille titre="À répartir" pointilles />, C.feuille({ titre: "À répartir", pointilles: true })],
     [<R.LigneArticle id="a2" nom="carottes" etat="signal" droite={<R.Bouton libelle="Choisir l'enseigne" taille="petit" />} />,
       C.ligneArticle({ id: "a2", nom: "carottes", etat: "signal", droite: C.bouton({ libelle: "Choisir l'enseigne", taille: "petit" }) })],
+    [<R.LigneArticle id="a3" nom="oignon" nombre={3} basique />, C.ligneArticle({ id: "a3", nom: "oignon", nombre: 3, basique: true })],
+    [<R.LigneArticle id="a4" nom="crème" nombre={1} />, C.ligneArticle({ id: "a4", nom: "crème", nombre: 1 })],
     [<R.LigneEntree nom="Biocoop" meta="14 produits" action="modifier" poignee cle="bio" />, C.ligneEntree({ nom: "Biocoop", meta: "14 produits", action: "modifier", poignee: true, cle: "bio" })],
     [<R.LigneEntree nom="Alex" action="aucune" />, C.ligneEntree({ nom: "Alex", action: "aucune" })],
     [<R.LigneEntree nom="Biocoop" action="modifier" poignee cle="bio" etat="trou" />, C.ligneEntree({ nom: "Biocoop", action: "modifier", poignee: true, cle: "bio", etat: "trou" })],

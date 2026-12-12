@@ -30,6 +30,15 @@
     white-space: nowrap;
   }
   .ligne-droite { margin-left: auto; display: flex; align-items: center; gap: var(--espace-8); flex: none; }
+  /* Un article qui sert à plusieurs plats : « (x2) », à l'encre pâle, juste après le mot */
+  .ligne-nombre {
+    flex: none;
+    margin-left: var(--espace-6);
+    color: var(--couleur-encre-pale);
+    font-size: var(--taille-ligne-pale);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
   .ligne-meta + .ligne-droite { margin-left: 0; }
 
   /* ---------------- Article ---------------- */

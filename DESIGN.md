@@ -373,7 +373,7 @@ Partie de la feuille et de la bibliothèque :
 
 Tout ce qui s'écrit sur un filet : un ingrédient sur la fiche ouverte, un article de courses, une entrée du Foyer (produit basique, garde-manger, enseigne). Variantes :
 
-- **article** : son nom ; un produit basique est surligné au jaune, sans autre mention (les lecteurs d'écran entendent « basique » après le nom). Toute la ligne se touche ; pour les lecteurs d'écran, elle reste une case à cocher. Un article pris est barré d'un trait de stylo et passe à l'encre pâle ; il reste à sa place. Le trait se trace avec un petit mouvement, de gauche à droite. À l'ordinateur, une poignée permet de le glisser vers une autre enseigne ;
+- **article** : son nom ; un produit basique est surligné au jaune, sans autre mention (les lecteurs d'écran entendent « basique » après le nom). Un article qui sert à plusieurs plats au menu porte « (x2) », « (x3) »… à l'encre pâle. Toute la ligne se touche ; pour les lecteurs d'écran, elle reste une case à cocher. Un article pris est barré d'un trait de stylo et passe à l'encre pâle ; il reste à sa place. Le trait se trace avec un petit mouvement, de gauche à droite. À l'ordinateur, une poignée permet de le glisser vers une autre enseigne ;
 - **ingrédient** : un nom sur son filet, sans action ;
 - **entrée** : un nom et une action pour le retirer (ou le modifier, pour une enseigne) ;
 - **d'ajout** : un champ sur le filet, en dernière ligne d'une feuille.
@@ -595,6 +595,7 @@ Décisions techniques qui touchent l'interface (détail dans `architecture.md`).
 - **Ordre des enseignes** : dans Foyer, à l'ordinateur, une enseigne se glisse par sa poignée (visible au survol et au focus) ; la liste se réordonne sous la main, sa place laissée en creux, et l'enseigne se pose au lâcher (geste `placer-enseigne`). Au téléphone et au clavier, « Monter » et « Descendre » dans l'enseigne ouverte. Courses suit cet ordre (onglets au téléphone, feuilles à l'ordinateur). `ligneEntree` accepte l'état `trou` ou `leve`. Ajouté au design system.
 - **Garde-manger sur la fiche ouverte** : les ingrédients déjà au garde-manger sont surlignés en vert léger (jeton `--couleur-surligneur-garde`, option `garde` de `ligneIngredient` et `ficheOuverte`). Ajouté au design system.
 - **Garde-manger et liste de courses** : ajouter un ingrédient au garde-manger le retire aussitôt de la liste s'il y est à prendre, quelle que soit son origine (plat, basique, ajout à la main) ; un article déjà pris reste. Le retirer du garde-manger le remet dans la liste s'il sert à un plat au menu.
+- **Un article pour plusieurs plats** : « (x2) », « (x3) »… à l'encre pâle, juste après le nom, quand l'article sert à 2 plats au menu ou plus ; rien pour un seul. Un basique ou un ajout à la main ne compte pas en plus (la crème d'un basique et d'un plat : rien). Les lecteurs d'écran entendent « pour 2 plats ». Option `nombre` de `ligneArticle`, classe `ligne-nombre`. Ajouté au design system.
 
 ---
 

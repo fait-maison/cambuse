@@ -76,7 +76,7 @@ Un paramètre qui désigne une ligne absente rend `{ ok: false, erreur: "introuv
 - `creerEtat` laisse place à `etatVide()` et à l'état chargé par `donnees`.
 - Les fonctions modifient une copie (`structuredClone`) : `appliquer` est pure.
 - Le journal range les plats cuisinés le même jour du dernier marqué au premier (l'ordre de `cuisines`, gardé par la base).
-- Lectures ajoutées pour l'interface : `groupes` (les articles par enseigne, puis « À répartir »), `cuisineDu` (le plat cuisiné que désigne un tampon), `article`, `aPrendre`.
+- Lectures ajoutées pour l'interface : `groupes` (les articles par enseigne, puis « À répartir »), `cuisineDu` (le plat cuisiné que désigne un tampon), `article`, `aPrendre`, `nombrePlats` (les plats d'où vient un article, sans compter un basique ni un ajout à la main : « (x2) » dans la liste).
 - Chaque geste déclare ses paramètres (`GESTES`) ; `schemaParams` en tire le schéma JSON du serveur, `paramsValides` la même vérification côté client.
 
 ## Fichiers

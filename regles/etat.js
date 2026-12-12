@@ -54,6 +54,10 @@ export function laissesDeCote(e) {
   return l;
 }
 
+/** Le nombre de plats d'où vient un article (ses origines « recette ») : un basique ou un ajout à la main
+    ne compte pas en plus. La liste affiche « (x2) » à partir de 2. */
+export const nombrePlats = (a) => a.origines.filter((o) => o.type === "recette").length;
+
 export const basiquesTousAPrendre = (e) => e.basiques.every((b) => aPrendre(e, b));
 export const estBasique = (e, a) => e.basiques.some((b) => meme(b, a.nom));
 
