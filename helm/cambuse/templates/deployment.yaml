@@ -46,6 +46,10 @@ spec:
                   key: uri
             - name: CAMBUSE_FOYERS
               value: /config/foyers.yaml
+            {{- if .Values.depart }}
+            - name: CAMBUSE_DEPART
+              value: /config/depart.json
+            {{- end }}
             {{- with .Values.deconnexionUrl }}
             - name: CAMBUSE_DECONNEXION_URL
               value: {{ . | quote }}
@@ -81,8 +85,14 @@ spec:
             {{- toYaml .Values.resources | nindent 12 }}
       volumes:
         - name: foyers
-          configMap:
-            name: {{ include "cambuse.fullname" . }}-foyers
+          projected:
+            sources:
+              - configMap:
+                  name: {{ include "cambuse.fullname" . }}-foyers
+              {{- if .Values.depart }}
+              - secret:
+                  name: {{ include "cambuse.fullname" . }}-depart
+              {{- end }}
         - name: tmp
           emptyDir: {}
       {{- with .Values.nodeSelector }}

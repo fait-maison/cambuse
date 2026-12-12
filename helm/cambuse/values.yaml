@@ -21,6 +21,10 @@ foyers: []
 #      - identifiant: alex
 #        prenom: Alex
 
+# La bibliothèque de départ du foyer « depart: origine » (npm run exporter-depart : exports/depart.values.yaml),
+# semée une fois s'il est vide. Vide : les recettes de départ du dépôt. Hors du dépôt public (values chiffrées).
+depart: {}
+
 # L'adresse de déconnexion d'Authelia, avec retour vers l'application
 # (https://auth.exemple.fr/logout?rd=https://cambuse.exemple.fr). Vide : pas de bouton « Se déconnecter ».
 deconnexionUrl: ""
@@ -58,8 +62,11 @@ postgres:
     # Cron à six champs (secondes d'abord), en UTC : 2 h UTC, soit 3 h à Paris en hiver.
     planning: "0 0 2 * * *"
     # "plugin" : le plugin Barman Cloud (CNPG 1.26 et plus), avec un ObjectStore existant ;
-    # "barmanObjectStore" : la méthode intégrée, décrite dans barmanObjectStore.
+    # "barmanObjectStore" : la méthode intégrée, décrite dans barmanObjectStore ;
+    # "volumeSnapshot" : un instantané du volume par la classe volumeSnapshotClass (Longhorn), sans
+    #   stockage d'objets ; il reste sur le même disque : à compléter par un stockage hors du cluster.
     methode: plugin
+    volumeSnapshotClass: ""
     objectStore: ""
     retention: "14d"
     barmanObjectStore: {}

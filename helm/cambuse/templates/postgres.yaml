@@ -27,6 +27,13 @@ spec:
       isWALArchiver: true
       parameters:
         barmanObjectName: {{ required "postgres.sauvegarde.objectStore est requis avec la méthode plugin" $s.objectStore }}
+  {{- else if and $s.active (eq $s.methode "volumeSnapshot") }}
+  backup:
+    volumeSnapshot:
+      {{- with $s.volumeSnapshotClass }}
+      className: {{ . }}
+      {{- end }}
+      online: true
   {{- else if and $s.active (eq $s.methode "barmanObjectStore") }}
   backup:
     retentionPolicy: {{ $s.retention | quote }}
@@ -46,7 +53,9 @@ spec:
   backupOwnerReference: self
   cluster:
     name: {{ include "cambuse.postgres" . }}
-  {{- if eq $s.methode "plugin" }}
+  {{- if eq $s.methode "volumeSnapshot" }}
+  method: volumeSnapshot
+  {{- else if eq $s.methode "plugin" }}
   method: plugin
   pluginConfiguration:
     name: barman-cloud.cloudnative-pg.io
