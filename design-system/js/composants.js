@@ -250,8 +250,10 @@ export function fichePosee({ recette: r, petite, date, aujourdhui, nouveau, ouve
     + ouvrir(r.nom) + `</article>`;
 }
 
-/** Une ligne d'ingrédient : un nom sur son filet, sans action. */
-export const ligneIngredient = ({ nom }) => `<li class="ligne" data-variante="ingredient">${t(nom)}</li>`;
+/** Une ligne d'ingrédient : un nom sur son filet, sans action. garde : déjà au garde-manger, surligné au vert. */
+export const ligneIngredient = ({ nom, garde }) => garde
+  ? `<li class="ligne" data-variante="ingredient" data-garde><span class="ligne-mot">${t(nom)}<span class="masque">, au garde-manger</span></span></li>`
+  : `<li class="ligne" data-variante="ingredient">${t(nom)}</li>`;
 
 function actionsMenu(statut) {
   /* « cuite » (parmi les derniers plats cuisinés) : comme « hors » ; le tampon s'enlève par sa croix */
@@ -269,8 +271,9 @@ function actionsMenu(statut) {
  * @param {string} [p.confirmation]     HTML d'une confirmation en place, sous la barre
  * @param {boolean} [p.halo=true]
  * @param {"sortie"|"retour"} [p.mouvement]
+ * @param {string[]} [p.garde]          ses ingrédients déjà au garde-manger (surlignés au vert)
  */
-export function ficheOuverte({ recette: r, statut = "menu", aujourdhui, maxTampons = 6, nouveau, confirmation: conf, halo: avecHalo = true, mouvement }) {
+export function ficheOuverte({ recette: r, statut = "menu", aujourdhui, maxTampons = 6, nouveau, confirmation: conf, halo: avecHalo = true, mouvement, garde = [] }) {
   const idNom = idUnique("recette");
   const tampons = (r.tampons || []).slice(0, maxTampons);
   return `<article class="fiche" data-position="ouverte"${attr("data-cle", r.id)} aria-labelledby="${idNom}"${attr("data-mouvement", mouvement)}>`
@@ -281,7 +284,7 @@ export function ficheOuverte({ recette: r, statut = "menu", aujourdhui, maxTampo
     + `<span class="fiche-outils">${boutonIcone({ icone: "crayon", libelle: "Modifier", trait: "nu", attributs: 'data-action="modifier"' })}${boutonIcone({ icone: "corbeille", libelle: "Supprimer", trait: "nu", attributs: 'data-action="supprimer"' })}</span></div>`
     + (conf ? `<div class="fiche-confirmation">${conf}</div>` : "")
     + `<header class="fiche-entete">${pastille({ ingredients: r.ingredients, taille: "ouverte" })}<h1 class="fiche-titre" id="${idNom}">${t(r.nom)}</h1></header>`
-    + `<ul class="fiche-ingredients" role="list" aria-label="Ingrédients">${r.ingredients.map((nom) => ligneIngredient({ nom })).join("")}</ul>`
+    + `<ul class="fiche-ingredients" role="list" aria-label="Ingrédients">${r.ingredients.map((nom) => ligneIngredient({ nom, garde: garde.includes(nom) })).join("")}</ul>`
     + (tampons.length ? `<section class="fiche-cuisinee" aria-label="Cuisinée"><h2 class="etiquette">Cuisinée</h2><div class="fiche-tampons">${tampons.map((date, i) => tamponDate({ date, aujourdhui, angle: i, nouveau: nouveau && i === 0, retirable: true })).join("")}</div></section>` : "")
     + `<div class="fiche-actions">${actionsMenu(statut)}</div></article>`;
 }

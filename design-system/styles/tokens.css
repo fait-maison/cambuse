@@ -81,6 +81,8 @@
     /* Encres de marque */
     --couleur-tampon: light-dark(var(--palette-tampon), var(--palette-nuit-tampon));
     --couleur-surligneur: light-dark(color-mix(in srgb, var(--palette-jaune) 45%, transparent), color-mix(in srgb, var(--palette-jaune) 16%, transparent));
+    /* Un ingrédient déjà au garde-manger, sur la fiche ouverte : un surligneur vert léger (encre dessus : 7,4:1 en clair, 8,7:1 en sombre) */
+    --couleur-surligneur-garde: light-dark(color-mix(in srgb, var(--palette-vert) 22%, transparent), color-mix(in srgb, var(--palette-vert) 22%, transparent));
     --couleur-decalage: light-dark(var(--palette-rose), color-mix(in srgb, var(--palette-rose) 55%, transparent));
 
     /* Intercalaires et onglets : les six encres d'ambiance, pleines, dans les deux modes.

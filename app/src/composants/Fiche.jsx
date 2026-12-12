@@ -53,8 +53,11 @@ export function FichePosee({ recette: r, petite, date, aujourdhui, nouveau, ouve
   );
 }
 
-/** Une ligne d'ingrédient : un nom sur son filet, sans action. */
-export const LigneIngredient = ({ nom }) => <li className="ligne" data-variante="ingredient">{t(nom)}</li>;
+/** Une ligne d'ingrédient : un nom sur son filet, sans action. garde : déjà au garde-manger, surligné au vert. */
+export function LigneIngredient({ nom, garde }) {
+  if (!garde) return <li className="ligne" data-variante="ingredient">{t(nom)}</li>;
+  return <li className="ligne" data-variante="ingredient" data-garde=""><span className="ligne-mot">{t(nom)}<span className="masque">, au garde-manger</span></span></li>;
+}
 
 function ActionsMenu({ statut, onAjouterAuMenu, onCuisinee, onRetirerDuMenu }) {
   /* « cuite » (parmi les derniers plats cuisinés) : comme « hors » ; le tampon s'enlève par sa croix */
@@ -69,7 +72,7 @@ function ActionsMenu({ statut, onAjouterAuMenu, onCuisinee, onRetirerDuMenu }) {
 
 /** La recette en main : plein écran au téléphone, à côté de la liste à l'ordinateur.
     confirmation : une confirmation en place (élément), sous la barre. */
-export function FicheOuverte({ recette: r, statut = "menu", aujourdhui, maxTampons = 6, nouveau, confirmation, halo = true, mouvement, refTitre,
+export function FicheOuverte({ recette: r, statut = "menu", aujourdhui, maxTampons = 6, nouveau, confirmation, halo = true, mouvement, refTitre, garde = [],
   onFermer, onModifier, onSupprimer, onAjouterAuMenu, onCuisinee, onRetirerDuMenu, onEnleverTampon }) {
   const idNom = useIdentifiant("recette");
   const tampons = (r.tampons || []).slice(0, maxTampons);
@@ -89,7 +92,7 @@ export function FicheOuverte({ recette: r, statut = "menu", aujourdhui, maxTampo
         <Pastille ingredients={r.ingredients} taille="ouverte" />
         <h1 className="fiche-titre" id={idNom} tabIndex={refTitre ? -1 : undefined} ref={refTitre}>{t(r.nom)}</h1>
       </header>
-      <ul className="fiche-ingredients" role="list" aria-label="Ingrédients">{r.ingredients.map((nom, i) => <LigneIngredient key={i} nom={nom} />)}</ul>
+      <ul className="fiche-ingredients" role="list" aria-label="Ingrédients">{r.ingredients.map((nom, i) => <LigneIngredient key={i} nom={nom} garde={garde.includes(nom)} />)}</ul>
       {tampons.length ? (
         <section className="fiche-cuisinee" aria-label="Cuisinée">
           <h2 className="etiquette">Cuisinée</h2>

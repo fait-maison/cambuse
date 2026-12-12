@@ -97,11 +97,13 @@ const CAS = {
     [<R.FichePosee recette={BOURG} ouverte />, C.fichePosee({ recette: BOURG, ouverte: true })],
     [<R.FichePosee recette={DAL} petite date="2026-11-19" aujourdhui={AUJ} angle={3} nouveau />, C.fichePosee({ recette: DAL, petite: true, date: "2026-11-19", aujourdhui: AUJ, angle: 3, nouveau: true })],
     [<R.LigneIngredient nom="ail" />, C.ligneIngredient({ nom: "ail" })],
+    [<R.LigneIngredient nom="huile d'olive" garde />, C.ligneIngredient({ nom: "huile d'olive", garde: true })],
   ],
   "fiche ouverte": [
     [<R.FicheOuverte recette={BOURG} statut="hors" aujourdhui={AUJ} />, C.ficheOuverte({ recette: BOURG, statut: "hors", aujourdhui: AUJ })],
     [<R.FicheOuverte recette={BOURG} statut="cuite" aujourdhui={AUJ} maxTampons={2} nouveau mouvement="sortie" />, C.ficheOuverte({ recette: BOURG, statut: "cuite", aujourdhui: AUJ, maxTampons: 2, nouveau: true, mouvement: "sortie" })],
     [<R.FicheOuverte recette={DAL} statut="menu" halo={false} />, C.ficheOuverte({ recette: DAL, statut: "menu", halo: false })],
+    [<R.FicheOuverte recette={BOURG} garde={["ail", "oignon"]} />, C.ficheOuverte({ recette: BOURG, garde: ["ail", "oignon"] })],
     [<R.FicheOuverte recette={DAL} confirmation={<R.Confirmation phrase="La recette et ses tampons seront supprimés." oui="Supprimer la recette" cle="recette" focus={false} />} />,
       C.ficheOuverte({ recette: DAL, confirmation: C.confirmation({ phrase: "La recette et ses tampons seront supprimés.", oui: "Supprimer la recette", cle: "recette" }) })],
   ],

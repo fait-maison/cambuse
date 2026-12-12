@@ -189,7 +189,7 @@ section("ligne", "Ligne", "Tout ce qui s'écrit sur un filet. Les articles sont 
     html: () => C.feuille({ lignes: C.ligneArticle({ id: id("p"), nom: "gingembre", poignee: true, apercu: "focus" }) + C.ligneArticle({ id: id("p"), nom: "carottes", etat: "signal" }) + C.ligneAjout({ id: id("p"), indication: "Ajouter un article", valeur: "carottes" }) }), rejouer: true },
   { titre: "Ingrédient", statut: "retenu", d: 5,
     note: "Un nom sur son filet, sans action, dans l'ordre de la saisie. 34 px au téléphone, 38 à l'ordinateur.",
-    html: () => `<ul class="fiche-ingredients" role="list" style="margin:0;background:var(--couleur-fiche);padding:0 16px">${BOURG.ingredients.slice(0, 5).map((n) => C.ligneIngredient({ nom: n })).join("")}</ul>` },
+    html: () => `<ul class="fiche-ingredients" role="list" style="margin:0;background:var(--couleur-fiche);padding:0 16px">${BOURG.ingredients.slice(0, 5).map((n, i) => C.ligneIngredient({ nom: n, garde: i === 3 })).join("")}</ul>` },
   { titre: "Entrée et ligne d'ajout", statut: "retenu", d: 4,
     note: "Une entrée : un nom et une action pour le retirer, ou le modifier pour une enseigne. La ligne d'ajout : un champ sur le filet, en dernière ligne.",
     html: () => C.feuille({ lignes: C.ligneEntree({ nom: "pain au levain" }) + C.ligneEntree({ nom: "Asie Nord", meta: "5 produits", action: "modifier" }) + C.ligneEntree({ nom: "lait d'avoine", apercu: "survol" }) + C.ligneAjout({ id: id("a"), indication: "Ajouter un produit basique" }) + C.ligneAjout({ id: id("a"), indication: "Ajouter un article", apercu: "focus" }) }) },

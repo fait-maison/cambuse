@@ -54,15 +54,18 @@
   }
   .ligne-mot { transition: color var(--duree-trait) var(--courbe-sortie-quart); }
 
-  /* Basique : surligné, sans autre mention */
-  .ligne[data-basique] .ligne-mot {
+  /* Basique : surligné au jaune, sans autre mention. Ingrédient déjà au garde-manger (fiche
+     ouverte) : surligné au vert léger. Le mot est aussi dit aux lecteurs d'écran. */
+  .ligne:where([data-basique], [data-garde]) .ligne-mot {
+    --_surligneur: var(--couleur-surligneur);
     padding-inline: var(--espace-4);
     margin-inline: calc(var(--espace-4) * -1);
     border-radius: var(--rayon-papier);
-    background: linear-gradient(var(--angle-surligneur), transparent 1%, var(--couleur-surligneur) 2%, var(--couleur-surligneur) 97%, transparent 98%);
+    background: linear-gradient(var(--angle-surligneur), transparent 1%, var(--_surligneur) 2%, var(--_surligneur) 97%, transparent 98%);
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
   }
+  .ligne[data-garde] .ligne-mot { --_surligneur: var(--couleur-surligneur-garde); }
 
   /* Pris : le trait se trace de gauche à droite, le mot pâlit */
   .ligne-trait {

@@ -16,6 +16,7 @@ colors:
   bleu-pastille: "#3255A4"
   vert-pastille: "#00A95C"
   surligneur: "color-mix(in srgb, #FFD21F 45%, transparent)"
+  surligneur-garde: "color-mix(in srgb, #00A95C 22%, transparent)"
   erreur: "#8C1D4E"
   avertissement: "#7A5200"
   confirmation: "#1E6B52"
@@ -26,6 +27,7 @@ colors:
   encre-pale-nuit: "#A4ACD8"
   tampon-nuit: "#FF7D89"
   surligneur-nuit: "color-mix(in srgb, #FFD21F 16%, transparent)"
+  surligneur-garde-nuit: "color-mix(in srgb, #00A95C 22%, transparent)"
   erreur-nuit: "#EFA2DA"
   avertissement-nuit: "#E8B865"
   confirmation-nuit: "#7FD6AE"
@@ -218,6 +220,7 @@ Un papier clair et des encres de risographie : une encre bleue pour le texte, de
 
 - **Tampon** `#C23744` : une seule encre pour tous les tampons. Elle ne sert à rien d'autre. 5,1:1 sur la fiche.
 - **Surligneur** : le jaune `#FFD21F` à 45 % d'opacité (55 % au prototype de l'étape 6, baissé au design system pour la marge de contraste), posé sur le nom d'un produit basique dans la liste de courses. Il le marque seul, sans autre mention, et reste sur un basique pris. Contrastes : encre dessus 8,0:1, encre pâle (basique pris) 4,7:1. En sombre, un jaune à 16 % sur la fiche (`#423E3B`) : encre 8,2:1, encre pâle 4,8:1. Le surligneur lui-même reste sous 3:1 avec le papier (1,2:1 en clair, 1,5:1 en sombre) : accepté, car être basique est une indication secondaire, annoncée aussi aux lecteurs d'écran.
+- **Surligneur du garde-manger** : le vert `#00A95C` à 22 %, posé sur un ingrédient de la fiche ouverte qui est déjà au garde-manger (décembre 2026, retour de recette). Même forme que le surligneur jaune, autre couleur : le jaune reste aux basiques de la liste de courses. Contrastes : encre dessus 7,4:1 en clair, 8,7:1 en sombre. « au garde-manger » est dit aux lecteurs d'écran.
 - **Décalage d'encre** : le rose `#FF9CC2` (voir Typography).
 - **Intercalaires et onglets** : les six encres (orange, jaune, rose, rouge, bleu, vert), pleines, en aplat, dans les deux modes, pour les lettres de la boîte, les mois de l'historique et les enseignes (des encres mêlées au papier ont été jugées trop ternes, puis trois encres trop peu). Leur texte est à l'encre de nuit `#14162A`, de 5,1:1 (rouge) à 12,3:1 (jaune) ; sur le bleu, au papier de la fiche, 6,8:1. Une enseigne garde toujours la sienne. Au téléphone, l'onglet actif prend le papier de la feuille et l'encre bleue.
 
@@ -417,7 +420,7 @@ Vide (un foyer qui démarre : la boîte vide mène à la première recette), cha
 Proposés au catalogue, puis validés à la clôture de l'étape 10.
 
 - **Fiche rangée ouverte à côté** (ordinateur) : un contour d'encre de 2 px autour de la fiche, à la place du trait à gauche des wireframes, que la règle « pas de bordure de couleur sur le côté d'une carte » écarte.
-- **Recherche par ingrédient** : l'ingrédient trouvé (« Avec **lentilles vertes** ») est en gras à l'encre ; le surligneur reste réservé aux basiques.
+- **Recherche par ingrédient** : l'ingrédient trouvé (« Avec **lentilles vertes** ») est en gras à l'encre ; le surligneur reste réservé aux basiques (jaune) et au garde-manger sur la fiche ouverte (vert).
 - **La poignée** : elle se glisse, sans alternative au clavier à l'ordinateur (retouché à l'étape 12 : « Choisir l'enseigne » y est retiré).
 - **Un article déjà à prendre, saisi une seconde fois** : il n'est pas ajouté ; sa ligne revient en vue et se signale une fois (un fond qui s'efface en 600 ms), et les lecteurs d'écran entendent « carottes : déjà dans la liste ».
 - **Avertissement** : un seul écran en montre, la fiche vierge d'une recette modifiée ou supprimée sur un autre appareil pendant la saisie (voir « Tranché au cadrage technique »).
@@ -466,7 +469,7 @@ Un mot par chose, le même partout (écrans, `DESIGN.md`, code). Les noms vienne
 - **Do** calculer une pastille tache d'encre par recette à partir de ses ingrédients, la même partout.
 - **Do** imprimer le texte à l'encre de couleur, l'encre pâle pour le secondaire (la règle de l'encre).
 - **Do** garder la couleur d'ambiance floue et granuleuse, à fond perdu aux bords de l'écran et derrière la fiche ouverte seulement (la règle du flou).
-- **Do** montrer chaque état par un geste et une forme, pas par la couleur seule : un trait de stylo pour un article pris, tampon pour un plat cuisiné, surligneur pour un produit basique.
+- **Do** montrer chaque état par un geste et une forme, pas par la couleur seule : un trait de stylo pour un article pris, tampon pour un plat cuisiné, surligneur jaune pour un produit basique, vert pour un ingrédient déjà au garde-manger.
 - **Do** garder la navigation et les contrôles standard ; le fil conducteur se voit dans la typographie, la couleur, la densité et les gestes.
 - **Do** rendre la liste de courses lisible à bout de bras et utilisable d'une main, une enseigne à la fois au téléphone.
 - **Do** viser WCAG 2.1 AA : contraste du texte, focus visible, libellés accessibles sur les boutons à icône.
@@ -589,6 +592,7 @@ Décisions techniques qui touchent l'interface (détail dans `architecture.md`).
 ### Retours de recette en local (décembre 2026)
 
 - **Titre de la fiche ouverte** : la fin du nom était rognée (la coupe à trois lignes masquait l'interlettrage négatif et le décalage d'encre de la dernière lettre). Un petit retrait en fin de boîte (`--espace-4`) dans `fiche.css`.
+- **Garde-manger sur la fiche ouverte** : les ingrédients déjà au garde-manger sont surlignés en vert léger (jeton `--couleur-surligneur-garde`, option `garde` de `ligneIngredient` et `ficheOuverte`). Ajouté au design system.
 
 ---
 

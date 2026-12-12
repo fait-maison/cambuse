@@ -5,7 +5,7 @@
    ========================================================================== */
 import { useState } from "react";
 import { useLocation, Link } from "wouter";
-import { recette as trouver, pourAffichage, statut, cuisineDu } from "../../../regles/index.js";
+import { recette as trouver, pourAffichage, statut, cuisineDu, dansGarde } from "../../../regles/index.js";
 import { FicheOuverte, Confirmation, Vide } from "../composants/index.js";
 import { useFoyer } from "../etat/FoyerProvider.jsx";
 import { jourLocal } from "../etat/magasin.js";
@@ -43,6 +43,7 @@ export function FicheConnectee({ id, base }) {
       aujourdhui={jourLocal()}
       maxTampons={ordinateur ? 8 : 6}
       nouveau={nouveau === id}
+      garde={r.ingredients.filter((nom) => dansGarde(etat, nom))}
       confirmation={confirmation}
       mouvement="sortie"
       onFermer={() => fermer(naviguer, base)}
