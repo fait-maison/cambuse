@@ -1,11 +1,13 @@
 # Mettre Cambuse en ligne sur le cluster du homelab
 
-Cambuse (ex-Veggie Planner, dépôt `fait-maison/cambuse`) est l'application de menus et de liste de courses du foyer. Ce document dit quoi ajouter au dépôt `ClementineYadro/homelab` pour la faire tourner sur `https://cambuse.${DOMAIN_0}` (`https://cambuse.abmania.org`), derrière Authelia, avec un seul foyer au départ. Les manifestes suivent les conventions du homelab (Flux, sops, cert-manager, middleware `traefik-auth`) et sont prêts à copier.
+Cambuse (ex-Veggie Planner, dépôt `fait-maison/cambuse`) est l'application de menus et de liste de courses du foyer. Ce document dit quoi ajouter au dépôt **`aBMania/homelab`** (celui que Flux surveille ; `ClementineYadro/homelab` en est une fork) pour la faire tourner sur `https://cambuse.${DOMAIN_0}` (`https://cambuse.abmania.org`), derrière Authelia, avec un seul foyer au départ. Les manifestes suivent les conventions du homelab (Flux, sops, cert-manager, middleware `traefik-auth`, namespaces en Pod Security `restricted`, entrées réservées à Traefik).
+
+**État au 12 décembre 2026** : l'étape 1 (groupe LLDAP) est faite ; les étapes 2 à 4 sont dans deux PR, [aBMania/homelab#1253](https://github.com/aBMania/homelab/pull/1253) (règle Authelia et application, valeurs chiffrées) et [aBMania/homelab#1254](https://github.com/aBMania/homelab/pull/1254) (retrait de `veggie-planner`). Avant de fusionner #1253, remplir les personnes du foyer dans le secret (`sops`).
 
 ## Ce qu'est Cambuse, côté cluster
 
 - **Une image** `ghcr.io/fait-maison/cambuse` (Node 24, port 8080, utilisateur non root), et **un chart** `cambuse` publié sur `oci://ghcr.io/fait-maison/helm` (le `HelmRepository` `fait-maison` existe déjà dans `repositories/helm/fait-maison.yaml`).
-- **Une base PostgreSQL** : le chart déclare son propre `Cluster` CloudNativePG (base et rôle `cambuse`, une instance, 2 Gi sur la classe par défaut, donc Longhorn). L'opérateur `cloudnative-pg` du cluster suffit.
+- **Une base PostgreSQL** : le chart déclare son propre `Cluster` CloudNativePG (base et rôle `cambuse`, une instance, 2 Gi sur la classe par défaut `local-data`, OpenEBS hostpath sur le disque de données, `Retain`). L'opérateur `cloudnative-pg` du cluster suffit.
 - **L'identité** : l'application ne gère aucun compte. Elle lit l'en-tête `Remote-User` posé par Authelia (l'`uid` LLDAP) et rattache chaque personne à son foyer d'après une liste fournie par les values (`foyers`). Une personne connectée mais absente de la liste voit « Aucun foyer ».
 - **La sécurité de l'en-tête** : l'ingress enchaîne deux middlewares, un créé par le chart qui efface tout `Remote-User` envoyé par le navigateur, puis `traefik-auth@kubernetescrd`. Une NetworkPolicy n'autorise que les pods de Traefik à joindre l'application.
 - **Une seule réplique**, stratégie `Recreate` (la synchronisation en direct entre appareils passe par la mémoire du pod).
@@ -109,17 +111,16 @@ spec:
     postgres:
       instances: 1
       taille: 2Gi
+      # Pas de sauvegarde CNPG pour l'instant : le disque de données a ses instantanés TrueNAS (§ 5)
       sauvegarde:
-        active: true
-        # En attendant un stockage S3 : un instantané Longhorn chaque nuit (voir § 5)
-        methode: volumeSnapshot
-        volumeSnapshotClass: longhorn-snapshot-vsc
+        active: false
     networkPolicy:
       traefik:
         namespaceSelector:
           kubernetes.io/metadata.name: traefik
-        podSelector:
-          app.kubernetes.io/name: traefik
+      postgres:
+        enabled: true
+        operateurNamespace: cloudnative-pg
 ```
 
 `app/valeurs.secret.yaml`, **à chiffrer avec sops avant tout commit** (`sops -e -i valeurs.secret.yaml` : la règle `\.secret.ya?ml` de `.sops.yaml` chiffre `stringData`) :
@@ -154,8 +155,8 @@ Enfin, dans `clusters/main/kubernetes/apps/kustomization.yaml`, ajouter `- cambu
 
 ## 5. Sauvegardes
 
-- **Pour démarrer** (dans les values ci-dessus) : CloudNativePG prend chaque nuit (2 h UTC) un instantané du volume par la classe `longhorn-snapshot-vsc`. Il protège d'une erreur ou d'une corruption, pas de la perte du disque : avec une réplique Longhorn sur un seul nœud, il reste au même endroit. Les instantanés s'accumulent : en supprimer de temps en temps (`kubectl -n cambuse get backups`).
-- **Ensuite, recommandé** : un stockage S3 hors du cluster (MinIO sur le TrueNAS, par exemple ; les variables `S3_*` de `clusterenv.yaml` sont prévues mais vides). Alors, dans les values :
+- **Aujourd'hui** : rien à faire côté Cambuse. La base vit sur `local-data`, donc sur le disque de données `tank2/talos-data`, dont TrueNAS prend un instantané toutes les heures (gardés 48 h) et chaque jour (gardés 14 jours), répliqués sur le pool HDD (`docs/superpowers/specs/2026-10-18-ssd-storage-design.md` du homelab). Une restauration est cohérente « après crash », ce que PostgreSQL sait reprendre.
+- **Plus tard** (étape 3 du homelab, MinIO) : l'archivage continu de CloudNativePG vers S3, qui permet de restaurer la base seule, à n'importe quel instant. Dans les values :
 
 ```yaml
     postgres:
@@ -171,7 +172,7 @@ Enfin, dans `clusters/main/kubernetes/apps/kustomization.yaml`, ajouter `- cambu
             secretAccessKey: { name: cambuse-s3, key: ACCESS_SECRET_KEY }
 ```
 
-avec un secret `cambuse-s3` (chiffré par sops) dans le namespace `cambuse`. Cela donne l'archivage continu et la restauration à n'importe quel instant des 14 derniers jours.
+avec un secret `cambuse-s3` (chiffré par sops) dans le namespace `cambuse`.
 
 ## 6. Avant de committer, à vérifier
 
@@ -192,7 +193,6 @@ kubectl -n cambuse logs deploy/cambuse | grep -i "semé\|foyer"
 - **Avec une session** (dans le navigateur) : `https://cambuse.${DOMAIN_0}/api/moi` donne la bonne personne et tout le foyer.
 - **Le direct** : deux onglets ouverts, rayer un article dans l'un le raye dans l'autre ; un onglet laissé ouvert 10 minutes reste à jour.
 - **Un redémarrage ne perd rien** : `kubectl -n cambuse rollout restart deploy/cambuse`, puis relire les recettes.
-- **Le lendemain**, une sauvegarde `completed` : `kubectl -n cambuse get backups`.
 - **Se déconnecter**, dans Foyer, mène à la déconnexion d'Authelia.
 
 ## En cas de souci

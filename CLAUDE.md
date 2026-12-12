@@ -96,7 +96,7 @@ src/, veggie-planner-api/, index.html, vite.config.js   # ancienne application, 
 
 - **Image** : `ghcr.io/fait-maison/cambuse`, une seule (Node 24), construite par la CI après les tests
 - **Helm chart** : `helm/cambuse/` (une réplique, Recreate ; ingress Traefik avec un middleware qui efface `Remote-User` puis Authelia ; `Cluster` CloudNativePG et sauvegarde de nuit ; foyers en values, hors du dépôt public)
-- **Hébergement** : le cluster du homelab (Talos), géré par Flux depuis le dépôt `ClementineYadro/homelab` (public, secrets chiffrés par sops) : Traefik, Authelia (comptes LLDAP, `Remote-User` = uid), cert-manager, CloudNativePG sur Longhorn. Mise en ligne (T26) décrite pour la personne qui gère le homelab dans `deploiement/mise-en-ligne-nas.md` : dossier `apps/cambuse`, règle Authelia, groupe LLDAP `cambuse`, retrait de l'ancienne app `veggie-planner`. Adresse : `https://cambuse.abmania.org` (`${DOMAIN_0}` = abmania.org)
+- **Hébergement** : le cluster du homelab (Talos), géré par Flux depuis le dépôt `aBMania/homelab` (public, secrets chiffrés par sops ; `ClementineYadro/homelab` en est une fork, à ne pas prendre pour l'état réel) : Traefik, Authelia (comptes LLDAP, `Remote-User` = uid), cert-manager, CloudNativePG sur `local-data` (OpenEBS hostpath, sauvegardé par les instantanés ZFS de TrueNAS). Mise en ligne (T26) décrite dans `deploiement/mise-en-ligne-nas.md` ; PR ouvertes le 12 décembre 2026 : aBMania/homelab#1253 (app et règle Authelia ; les personnes du foyer sont à remplir dans le secret avant fusion) et #1254 (retrait de `veggie-planner`). Adresse : `https://cambuse.abmania.org` (`${DOMAIN_0}` = abmania.org)
 
 ```bash
 helm lint helm/cambuse/
