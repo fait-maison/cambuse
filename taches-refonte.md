@@ -182,9 +182,11 @@ Values de production hors du dépôt (foyers, déconnexion, stockage d'objets de
 - [ ] Le flux tient 10 minutes ; un redémarrage du pod ne perd rien ; une sauvegarde CNPG existe le lendemain et une restauration a été essayée dans un `Cluster` à part.
 - Dépend de : T25. Fichiers : `README.md` (procédures). **S**. Demander d'abord : tout changement sur le NAS. Spec : `specs/deploiement.md`.
 
-### T27. Audit de sécurité (#18)
+### T27. Audit de sécurité (#18) — fait le 12 décembre 2026
+
+Rapport : `docs/audit-securite.md` (1 critique, 2 moyennes, 6 basses, toutes corrigées ; recommandations restantes listées). La production attend la version 1.0.1.
 Le périmètre de #18, revu pour la nouvelle architecture : confiance dans `Remote-User` (middlewares Traefik) et NetworkPolicy, accès à la base, isolation des foyers, validation des gestes, en-têtes HTTP et CSP, `npm audit`, image (`trivy`), droits du chart.
-- [ ] Rapport par criticité ; critiques et hautes corrigées, moyennes documentées.
+- [x] Rapport par criticité ; critiques et hautes corrigées, moyennes documentées.
 - Dépend de : T26. Fichiers : `docs/audit-securite.md` et correctifs. **M**.
 
 ### T28. Bascule

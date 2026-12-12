@@ -15,6 +15,7 @@ Application web de planification des repas et de gestion des courses, née pour 
 - `specs/` : une spec par brique (`regles`, `donnees`, `identite`, `api`, `synchro`, `composants`, `etat-client`, `pages`, `deploiement`).
 - `docs/adr/` : une ADR par choix structurant (0001 à 0008).
 - `taches-refonte.md` : le découpage en tâches (T1 à T28, points de contrôle), suivi dans ce fichier (pas d'issues GitHub pour l'instant) ; T1 à T25 faites.
+- `docs/audit-securite.md` : l'audit de sécurité (T27), constats, corrections, recommandations restantes.
 - `README.md` : démarrer, commandes, tester avec Authelia en local, foyers, déployer et restaurer.
 - `methode-design-site-lila.md` : la méthode de design suivie pour la refonte.
 
@@ -96,7 +97,7 @@ src/, veggie-planner-api/, index.html, vite.config.js   # ancienne application, 
 
 - **Image** : `ghcr.io/fait-maison/cambuse`, une seule (Node 24), construite par la CI après les tests
 - **Helm chart** : `helm/cambuse/` (une réplique, Recreate ; ingress Traefik avec un middleware qui efface `Remote-User` puis Authelia ; `Cluster` CloudNativePG et sauvegarde de nuit ; foyers en values, hors du dépôt public)
-- **Hébergement** : le cluster du homelab (Talos), géré par Flux depuis le dépôt `aBMania/homelab` (public, secrets chiffrés par sops ; `ClementineYadro/homelab` en est une fork, à ne pas prendre pour l'état réel) : Traefik, Authelia (comptes LLDAP, `Remote-User` = uid), cert-manager, CloudNativePG sur `local-data` (OpenEBS hostpath, sauvegardé par les instantanés ZFS de TrueNAS). Mise en ligne (T26) décrite dans `deploiement/mise-en-ligne-nas.md` ; PR ouvertes le 12 décembre 2026 : aBMania/homelab#1253 (app et règle Authelia ; les personnes du foyer sont à remplir dans le secret avant fusion) et #1254 (retrait de `veggie-planner`). Adresse : `https://cambuse.abmania.org` (`${DOMAIN_0}` = abmania.org)
+- **Hébergement** : le cluster du homelab (Talos), géré par Flux depuis le dépôt `aBMania/homelab` (public, secrets chiffrés par sops ; `ClementineYadro/homelab` en est une fork, à ne pas prendre pour l'état réel) : Traefik, Authelia (comptes LLDAP, `Remote-User` = uid), cert-manager, CloudNativePG sur `local-data` (OpenEBS hostpath, sauvegardé par les instantanés ZFS de TrueNAS). Mise en ligne (T26) décrite dans `deploiement/mise-en-ligne-nas.md` ; PR fusionnées le 12 décembre 2026 : aBMania/homelab#1253 (app et règle Authelia, foyer et bibliothèque chiffrés) et #1254 (retrait de `veggie-planner`). Une modification des règles d'Authelia le redémarre : ~30 s de coupure pour toutes les apps derrière lui. Adresse : `https://cambuse.abmania.org` (`${DOMAIN_0}` = abmania.org)
 
 ```bash
 helm lint helm/cambuse/
@@ -106,7 +107,7 @@ helm upgrade --install cambuse helm/cambuse/ -f values-nas.yaml   # values hors 
 
 ## État de l'application (novembre 2026)
 
-- **En production depuis le 12 décembre 2026** : https://cambuse.abmania.org, un foyer (`maison`, deux personnes). Refonte codée le 22 novembre 2026 (T1 à T25) : Au menu, historique, Courses, Recettes, Foyer, foyers et comptes par Authelia, téléphone et ordinateur, synchronisation en direct. Restent l'audit (T27) et la bascule (T28).
+- **En production depuis le 12 décembre 2026** : https://cambuse.abmania.org, un foyer (`maison`, deux personnes). Refonte codée le 22 novembre 2026 (T1 à T25) : Au menu, historique, Courses, Recettes, Foyer, foyers et comptes par Authelia, téléphone et ordinateur, synchronisation en direct. Audit de sécurité fait le 12 décembre 2026 (T27, `docs/audit-securite.md`, corrections à publier en 1.0.1). Reste la bascule (T28).
 - Ancienne application, en place jusqu'à la bascule : planning (« Ma liste »), bibliothèque (recherche, favoris, ajout manuel, import d'URL, édition des ingrédients, suppression), liste de courses (dédoublonnage, récurrents, ajout manuel, cases à cocher, répartition par enseigne au glisser-déposer), garde-manger, enseignes, historique (archiver, reprendre).
 - La refonte remplace la semaine par un menu continu et une liste de courses stockée (voir `architecture.md`). Les suggestions de recettes sont écartées (novembre 2026) : pas d'IA dans l'usage du produit.
 - L'application n'a encore jamais servi au quotidien : aucune donnée réelle à migrer.
