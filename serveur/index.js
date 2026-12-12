@@ -33,6 +33,7 @@ const app = await construireApp({
   devUser: config.devUser,
   deconnexion: config.deconnexion,
   dist: config.dist,
+  production: config.production,
   journal: { level: process.env.CAMBUSE_JOURNAL ?? "info" },
 });
 

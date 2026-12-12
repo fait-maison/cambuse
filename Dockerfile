@@ -1,7 +1,7 @@
 # Une seule image Node (ADR 0008) : Fastify sert l'API, le flux SSE et le build de app/.
 # Les tests, qui demandent une base PostgreSQL, tournent dans la CI avant la construction.
 
-FROM node:24-bookworm-slim AS construction
+FROM node:24-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 AS construction
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci

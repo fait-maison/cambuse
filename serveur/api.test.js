@@ -112,6 +112,8 @@ describe("api", () => {
     expect(page.statusCode).toBe(200);
     expect(page.body).toContain("<title>Cambuse</title>");
     expect(page.headers["content-security-policy"]).toContain("default-src 'self'");
+    expect(page.headers["permissions-policy"]).toContain("camera=()");
+    expect(page.headers["strict-transport-security"]).toBeUndefined(); /* hors production */
     const asset = await app.inject("/assets/app-123.js");
     expect(asset.headers["cache-control"]).toContain("immutable");
     const api = await app.inject({ url: "/api/rien", headers: comme("alex") });

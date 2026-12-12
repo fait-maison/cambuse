@@ -24,6 +24,10 @@ spec:
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
       {{- end }}
+      # L'application n'appelle pas l'API Kubernetes : ni jeton de compte de service, ni variables
+      # d'environnement des autres services (audit de sécurité)
+      automountServiceAccountToken: false
+      enableServiceLinks: false
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000

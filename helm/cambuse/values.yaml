@@ -85,7 +85,7 @@ networkPolicy:
     podSelector:
       app.kubernetes.io/name: traefik
   postgres:
-    enabled: false
+    enabled: true
     operateurNamespace: cnpg-system
 
 resources:

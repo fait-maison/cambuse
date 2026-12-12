@@ -18,3 +18,10 @@ foyers.local.yaml
 *.md
 !design-system/**/*.md
 exports
+# Rien de local ni de secret dans le contexte de construction (audit de sécurité)
+.env
+.env.*
+*.values.yaml
+values-*.yaml
+foyers*.yaml
+compose.yaml

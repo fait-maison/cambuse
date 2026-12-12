@@ -35,8 +35,10 @@ const CSP = [
  * @param {object|boolean} [options.journal]  le journal Fastify (pino)
  * @param {() => Date} [options.maintenant]
  */
-export async function construireApp({ db, annuaire, devUser = null, deconnexion = null, dist = null, journal = false, maintenant, battement } = {}) {
-  const app = Fastify({ logger: journal, trustProxy: true, bodyLimit: 64 * 1024, forceCloseConnections: true,
+export async function construireApp({ db, annuaire, devUser = null, deconnexion = null, dist = null, journal = false, maintenant, battement, production = false } = {}) {
+  /* Le proxy de confiance (Traefik) est dans le réseau du cluster : seules les adresses privées
+     peuvent dire l'adresse du client (X-Forwarded-For), qui ne sert qu'aux journaux. */
+  const app = Fastify({ logger: journal, trustProxy: ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.1"], bodyLimit: 64 * 1024, forceCloseConnections: true,
     /* Un paramètre en trop est refusé, pas retiré ; aucun type n'est converti. */
     ajv: { customOptions: { removeAdditional: false, coerceTypes: false } } });
   const registre = creerRegistre();
@@ -50,6 +52,10 @@ export async function construireApp({ db, annuaire, devUser = null, deconnexion 
     reply.header("X-Content-Type-Options", "nosniff");
     reply.header("Referrer-Policy", "same-origin");
     reply.header("X-Frame-Options", "DENY");
+    reply.header("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=()");
+    reply.header("Cross-Origin-Opener-Policy", "same-origin");
+    /* En production, l'application n'est servie qu'en HTTPS (Traefik) */
+    if (production) reply.header("Strict-Transport-Security", "max-age=31536000");
     if (request.url.startsWith("/api/")) reply.header("Cache-Control", "no-store");
     return charge;
   });
