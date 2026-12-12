@@ -1,5 +1,5 @@
 ---
-name: Veggie Planner
+name: Cambuse
 description: La boîte à fiches de la cuisine, pour choisir ce qu'on va cuisiner et faire les courses.
 # Jetons capturés depuis design-system/styles/tokens.css (étape 10), qui fait foi.
 # Clair « Imprimé » ; les valeurs « Nuit bleutée » (sombre) portent le suffixe -nuit.
@@ -158,7 +158,7 @@ components:
     padding: "0.375rem 0.75rem 0.25rem"
 ---
 
-# Veggie Planner : règles visuelles et éditoriales
+# Cambuse : règles visuelles et éditoriales
 
 > Les guidelines de l'étape 5 (`methode-design-site-lila.md`), rédigées à partir de `PRODUCT.md`, du benchmark, du moodboard et de la planche des pistes. Les choix de l'étape 6 (palette, police, décalage d'encre, coins du papier, habillage du fond de page, marque d'un article pris) y sont reportés ; elles ont été comparées sur un prototype de la piste (`prototype/`). Les autres valeurs (tailles, espacements, ombres, rayons des contrôles, couleurs d'états, mode sombre, mouvement, icônes) ont été fixées au design system (étape 10), dans `design-system/` : `styles/tokens.css` est le seul fichier où s'écrit une valeur, et le catalogue (`design-system/index.html`) montre chaque composant dans toutes ses positions et tous ses états. Les marques entre crochets renvoient aux étapes suivantes.
 
@@ -168,7 +168,7 @@ components:
 
 **Fil conducteur : « La boîte à fiches »**
 
-Veggie Planner est la boîte à fiches de la cuisine. Chaque recette est une fiche : un nom et ses ingrédients, sans place pour plus. La boîte range la bibliothèque. Quand on a le temps, on sort quelques fiches et on les pose sur la table ; chaque soir, on y pioche. La liste de courses s'écrit d'après elles, sur un bloc qu'on emporte en magasin et qu'on nettoie au retour. Quand un plat est cuisiné, sa fiche reçoit un tampon daté du jour et retourne dans la boîte ; les dernières restent un moment au bord de la table.
+Cambuse est la boîte à fiches de la cuisine. Chaque recette est une fiche : un nom et ses ingrédients, sans place pour plus. La boîte range la bibliothèque. Quand on a le temps, on sort quelques fiches et on les pose sur la table ; chaque soir, on y pioche. La liste de courses s'écrit d'après elles, sur un bloc qu'on emporte en magasin et qu'on nettoie au retour. Quand un plat est cuisiné, sa fiche reçoit un tampon daté du jour et retourne dans la boîte ; les dernières restent un moment au bord de la table.
 
 Le papier est le support, la couleur est de l'encre posée dessus. Le texte est imprimé à l'encre, les recettes portent une tache d'encre, l'ambiance vient d'encres de risographie qui se superposent, avec du grain et des bords flous. La main se voit dans les gestes (surligner, barrer, tamponner), jamais dans une police manuscrite.
 
@@ -585,8 +585,8 @@ Décisions techniques qui touchent l'interface (détail dans `architecture.md`).
 - **Fiche vierge** : une ligne d'avertissement sous la barre, pour « Modifiée sur un autre appareil. » et « Supprimée sur un autre appareil. » (option `avertissement` de `ficheVierge`, zone `confirmation` de la grille). Ajouté au design system.
 - **Police** : servie par l'application (paquet Fontsource, famille « Bricolage Grotesque Variable ») ; `--police` nomme les deux familles, celle de Google Fonts d'abord pour le catalogue et le prototype.
 - **Jetons** : `npm run jetons` vérifie aussi `app/src` (couleurs, polices et tailles de texte ; les longueurs de mise en page y restent permises).
-- **Écran d'erreur de chargement** : le titre « Veggie Planner », un message d'erreur « Le foyer n'a pas pu être chargé. Merci de réessayer. » et « Réessayer » (proposé, à valider). L'écran « Aucun foyer » garde le même titre au-dessus de sa ligne.
-- **Changement d'adresse** : le titre du document suit l'écran (« Recettes · Veggie Planner ») et le focus va sur le titre de l'écran ; au téléphone, l'écran revient en haut.
+- **Écran d'erreur de chargement** : le titre « Cambuse », un message d'erreur « Le foyer n'a pas pu être chargé. Merci de réessayer. » et « Réessayer » (proposé, à valider). L'écran « Aucun foyer » garde le même titre au-dessus de sa ligne.
+- **Changement d'adresse** : le titre du document suit l'écran (« Recettes · Cambuse ») et le focus va sur le titre de l'écran ; au téléphone, l'écran revient en haut.
 - **Se déconnecter** n'apparaît que si l'adresse de déconnexion d'Authelia est configurée.
 
 ### Retours de recette en local (décembre 2026)

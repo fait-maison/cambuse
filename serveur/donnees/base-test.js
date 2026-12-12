@@ -4,7 +4,7 @@ import pg from "pg";
 import { randomUUID } from "node:crypto";
 import { ouvrir } from "./index.js";
 
-export const ADRESSE_TEST = process.env.VP_BASE ?? "postgres://veggie:veggie@localhost:5432/veggie";
+export const ADRESSE_TEST = process.env.CAMBUSE_BASE ?? "postgres://cambuse:cambuse@localhost:5432/cambuse";
 
 export async function baseDeTest() {
   const schema = `test_${randomUUID().replace(/-/g, "").slice(0, 16)}`;

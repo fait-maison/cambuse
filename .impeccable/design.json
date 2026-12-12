@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-11-19T16:51:45.601Z",
-  "title": "Design System: Veggie Planner",
+  "title": "Design System: Cambuse",
   "extensions": {
     "colorMeta": {
       "encre": {
@@ -532,7 +532,7 @@
   ],
   "narrative": {
     "northStar": "La boîte à fiches",
-    "overview": "Veggie Planner est la boîte à fiches de la cuisine. Chaque recette est une fiche : un nom et ses ingrédients, sans place pour plus. Le papier est le support, la couleur est de l'encre posée dessus : texte à l'encre bleue, une tache d'encre par recette, des encres de risographie floues et granuleuses en marge. La main se voit dans les gestes (surligner, barrer, tamponner), jamais dans une police manuscrite. Un outil d'abord : la navigation et les contrôles restent standard.",
+    "overview": "Cambuse est la boîte à fiches de la cuisine. Chaque recette est une fiche : un nom et ses ingrédients, sans place pour plus. Le papier est le support, la couleur est de l'encre posée dessus : texte à l'encre bleue, une tache d'encre par recette, des encres de risographie floues et granuleuses en marge. La main se voit dans les gestes (surligner, barrer, tamponner), jamais dans une police manuscrite. Un outil d'abord : la navigation et les contrôles restent standard.",
     "keyCharacteristics": [
       "Clair d'abord ; mode sombre « Nuit bleutée »",
       "Flou pour l'ambiance, aplat doux pour les objets",

@@ -3,7 +3,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource-variable/bricolage-grotesque/standard.css";
-import "@ds/styles/veggie.css";
+import "@ds/styles/cambuse.css";
 import "./mise-en-page.css";
 import { FoyerProvider } from "./etat/FoyerProvider.jsx";
 import { App } from "./App.jsx";

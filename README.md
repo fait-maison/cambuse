@@ -1,4 +1,4 @@
-# Veggie Planner
+# Cambuse
 
 Le menu et la liste de courses d'un foyer, partagés entre ses personnes et leurs appareils, en direct. Une recette, c'est un nom et ses ingrédients ; on met des plats au menu, leurs ingrédients rejoignent la liste de courses, on marque un plat cuisiné d'un tampon daté. Né pour un foyer végétarien lillois, ouvert à des foyers de proches. Hébergé sur un NAS, derrière Authelia.
 
@@ -17,7 +17,7 @@ npm run base      # PostgreSQL 18 en local (compose.yaml), une fois par session
 npm run dev       # l'application sur http://localhost:5173, le serveur sur http://localhost:3000
 ```
 
-En développement, il n'y a pas d'Authelia : `VP_DEV_USER` (par défaut `alex`) tient lieu de l'en-tête `Remote-User`, et les foyers viennent de `foyers.dev.yaml` (Alex et Sam dans le foyer d'origine, qui reçoit les 26 recettes de départ ; Lou dans un foyer vide). `VP_DEV_USER=lou npm run dev` pour être Lou.
+En développement, il n'y a pas d'Authelia : `CAMBUSE_DEV_USER` (par défaut `alex`) tient lieu de l'en-tête `Remote-User`, et les foyers viennent de `foyers.dev.yaml` (Alex et Sam dans le foyer d'origine, qui reçoit les 26 recettes de départ ; Lou dans un foyer vide). `CAMBUSE_DEV_USER=lou npm run dev` pour être Lou.
 
 ## Commandes
 
@@ -41,7 +41,7 @@ npm run authelia:preparer                         # votre identifiant Authelia, 
 docker compose --profile authelia up -d --build --force-recreate
 ```
 
-Puis ouvrir **https://vp.localhost/** (Chrome ou Firefox ; pour Safari, ajouter `127.0.0.1 vp.localhost auth.vp.localhost` à `/etc/hosts`). Le certificat est celui de Traefik : le navigateur demande une fois de l'accepter, pour `vp.localhost` puis pour `auth.vp.localhost` (avec `mkcert` installé, le script en fait de vrais certificats locaux). Authelia demande l'identifiant et le mot de passe saisis au script ; l'application s'ouvre sur le foyer d'origine.
+Puis ouvrir **https://cambuse.localhost/** (Chrome ou Firefox ; pour Safari, ajouter `127.0.0.1 cambuse.localhost auth.cambuse.localhost` à `/etc/hosts`). Le certificat est celui de Traefik : le navigateur demande une fois de l'accepter, pour `cambuse.localhost` puis pour `auth.cambuse.localhost` (avec `mkcert` installé, le script en fait de vrais certificats locaux). Authelia demande l'identifiant et le mot de passe saisis au script ; l'application s'ouvre sur le foyer d'origine.
 
 - Garder le mot de passe du NAS : copier l'empreinte de votre entrée du `users_database.yml` du NAS dans `authelia/local/users_database.yml`.
 - Utiliser l'Authelia du NAS lui-même : mode `nas` du script, puis `docker compose --profile nas up -d --build --force-recreate`. L'application tourne alors sous un nom de votre domaine (ajouté à `/etc/hosts`), que l'Authelia du NAS doit autoriser.
@@ -57,7 +57,7 @@ app/                  client React (Vite) : composants (le design system porté)
 serveur/              Fastify : donnees/ (PostgreSQL, migrations, départ), identite/, synchro/, routes
 regles/               règles du menu et de la liste, partagées par le client et le serveur
 design-system/        jetons, feuilles et fonctions des composants : la source des styles
-helm/veggie-planner/  le chart : une image, un Cluster CloudNativePG, les middlewares Traefik
+helm/cambuse/         le chart : une image, un Cluster CloudNativePG, les middlewares Traefik
 authelia/             la configuration Traefik de la pile locale (authelia/local/ : générée, hors du dépôt)
 compose.yaml          PostgreSQL de développement, et la pile locale (profils authelia et nas)
 foyers.dev.yaml       les foyers de développement
@@ -81,13 +81,13 @@ Une personne n'appartient qu'à un foyer. Une personne connectée mais absente d
 
 ## Déployer sur le NAS
 
-Une image `ghcr.io/fait-maison/veggie-planner` (construite par la CI après les tests) et le chart `helm/veggie-planner` :
+Une image `ghcr.io/fait-maison/cambuse` (construite par la CI après les tests) et le chart `helm/cambuse` :
 
 ```bash
-helm upgrade --install veggie-planner helm/veggie-planner -f /chemin/hors/du/depot/values-nas.yaml
+helm upgrade --install cambuse helm/cambuse -f /chemin/hors/du/depot/values-nas.yaml
 ```
 
-Values à fournir (exemple dans `values.yaml`) : `foyers`, `deconnexionUrl`, `ingress.enabled` et `ingress.host`, `authelia.middleware` (le middleware Authelia de Traefik) ou `authelia.adresse`, et pour les sauvegardes `postgres.sauvegarde` (plugin Barman Cloud et son `ObjectStore`, ou `barmanObjectStore`). L'opérateur CloudNativePG doit être installé ; le chart déclare le `Cluster` (base `veggie`) et la sauvegarde de chaque nuit.
+Values à fournir (exemple dans `values.yaml`) : `foyers`, `deconnexionUrl`, `ingress.enabled` et `ingress.host`, `authelia.middleware` (le middleware Authelia de Traefik) ou `authelia.adresse`, et pour les sauvegardes `postgres.sauvegarde` (plugin Barman Cloud et son `ObjectStore`, ou `barmanObjectStore`). L'opérateur CloudNativePG doit être installé ; le chart déclare le `Cluster` (base `cambuse`) et la sauvegarde de chaque nuit.
 
 À vérifier au premier déploiement : `curl -H "Remote-User: sam" https://…` sans session est renvoyé vers Authelia ; avec la session d'Alex, `GET /api/moi` répond Alex même avec `-H "Remote-User: sam"` ; le flux tient plus de 10 minutes ; une sauvegarde existe le lendemain.
 

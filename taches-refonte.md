@@ -9,7 +9,7 @@
 ## Phase 0 : socle
 
 ### T1. Arborescence, scripts et Vitest
-Créer `app/` (Vite, alias `@ds`, une page qui importe `@ds/styles/veggie.css` et affiche le titre), `serveur/` (Fastify, `GET /api/sante`), `regles/` vide, `foyers.dev.yaml` ; scripts `dev`, `test`, `jetons`, `build`, `start` ; l'ancienne application reste lançable (`npm run ancienne`).
+Créer `app/` (Vite, alias `@ds`, une page qui importe `@ds/styles/cambuse.css` et affiche le titre), `serveur/` (Fastify, `GET /api/sante`), `regles/` vide, `foyers.dev.yaml` ; scripts `dev`, `test`, `jetons`, `build`, `start` ; l'ancienne application reste lançable (`npm run ancienne`).
 - [x] `npm run dev` ouvre la nouvelle page et le serveur répond sur `/api/sante` par le proxy de Vite.
 - [x] `npm test` lance Vitest (un test témoin).
 - [x] L'ancienne application démarre toujours.
@@ -63,7 +63,7 @@ Gestes `enregistrer-recette`, `supprimer-recette`, basiques, garde-manger, ensei
 - Dépend de : T6. Fichiers : `serveur/donnees/depart.js`, `depart/origine.json`, `index.js`, `donnees.test.js`. **S**. Spec : `specs/donnees.md`.
 
 ### T8. Identité et foyers (#5)
-`serveur/identite/` : lecture et validation de `foyers.yaml`, accord avec la base, crochet `onRequest`, `GET /api/moi`, `VP_DEV_USER` hors production.
+`serveur/identite/` : lecture et validation de `foyers.yaml`, accord avec la base, crochet `onRequest`, `GET /api/moi`, `CAMBUSE_DEV_USER` hors production.
 - [x] 401 sans en-tête, 403 `aucun-foyer` hors du fichier, personne active sinon.
 - [x] Un fichier invalide (personne dans deux foyers) arrête le démarrage avec un message clair.
 - Dépend de : T6. Fichiers : `serveur/identite/foyers.js`, `requete.js`, `identite.test.js`, `foyers.dev.yaml`. **M**. Spec : `specs/identite.md`.
@@ -81,7 +81,7 @@ Gestes `enregistrer-recette`, `supprimer-recette`, basiques, garde-manger, ensei
 - Dépend de : T9. Fichiers : `serveur/synchro/flux.js`, `synchro.test.js`, `serveur/app.js`. **S**. Spec : `specs/synchro.md`.
 
 ### Point de contrôle 2
-- [x] Avec `npm start` et `VP_DEV_USER`, un foyer se lit et se modifie par `curl`, et deux `curl -N /api/flux` reçoivent les gestes.
+- [x] Avec `npm start` et `CAMBUSE_DEV_USER`, un foyer se lit et se modifie par `curl`, et deux `curl -N /api/flux` reçoivent les gestes.
 - [ ] Relecture avec la personne avant le client.
 
 ## Phase 3 : composants (en parallèle dès T1)
@@ -165,14 +165,14 @@ Basiques, garde-manger, enseignes (ajouter, renommer, déplacer, supprimer confi
 
 ### T24. Image Node
 `Dockerfile` (Node 24, Debian slim, non root, port 8080), `.dockerignore`.
-- [x] `docker build`, puis `docker run` branché sur la base de `compose.yaml`, avec un en-tête `Remote-User` posé à la main : l'application tourne sur le foyer de `foyers.dev.yaml`, et `VP_DEV_USER` y est ignoré (production).
+- [x] `docker build`, puis `docker run` branché sur la base de `compose.yaml`, avec un en-tête `Remote-User` posé à la main : l'application tourne sur le foyer de `foyers.dev.yaml`, et `CAMBUSE_DEV_USER` y est ignoré (production).
 - Dépend de : point de contrôle 3. Fichiers : `Dockerfile`, `.dockerignore`, `.github/workflows/docker-build.yml`. **S**. Spec : `specs/deploiement.md`.
 
 ### T25. Chart Helm
-`deployment` (Recreate, sondes, sécurité, `VP_BASE` depuis le secret CNPG), `service`, `ingress` Traefik et ses `Middleware` (effacer `Remote-User`, Authelia), `Cluster` CNPG et `ScheduledBackup`, `configmap-foyers`, NetworkPolicy ; retrait de `backend-*`, `hpa` et des volumes.
+`deployment` (Recreate, sondes, sécurité, `CAMBUSE_BASE` depuis le secret CNPG), `service`, `ingress` Traefik et ses `Middleware` (effacer `Remote-User`, Authelia), `Cluster` CNPG et `ScheduledBackup`, `configmap-foyers`, NetworkPolicy ; retrait de `backend-*`, `hpa` et des volumes.
 - [x] `helm lint` et `helm template` passent ; un changement de `foyers` redémarre le pod.
 - [x] Le pod attend que le `Cluster` soit prêt (sonde de disponibilité), sans redémarrer en boucle.
-- Dépend de : T24. Fichiers : `helm/veggie-planner/values.yaml`, `templates/deployment.yaml`, `ingress.yaml`, `middlewares.yaml`, `postgres.yaml`, `configmap-foyers.yaml`. **M**. Spec : `specs/deploiement.md`.
+- Dépend de : T24. Fichiers : `helm/cambuse/values.yaml`, `templates/deployment.yaml`, `ingress.yaml`, `middlewares.yaml`, `postgres.yaml`, `configmap-foyers.yaml`. **M**. Spec : `specs/deploiement.md`.
 
 ### T26. Mise en ligne sur le NAS (#5)
 Values de production hors du dépôt (foyers, déconnexion, stockage d'objets des sauvegardes), ingress Traefik derrière Authelia, vérifications de `specs/deploiement.md`.

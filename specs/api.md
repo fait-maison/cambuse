@@ -40,9 +40,9 @@ Les erreurs ont toutes la forme `{ erreur: "code" }`, sans pile ni message inter
 | Variable | Rôle | Défaut |
 |---|---|---|
 | `PORT` | port d'écoute | `8080` (`3000` en développement) |
-| `VP_BASE` | adresse PostgreSQL (`postgres://…`) | en production, la clé `uri` du secret créé par CNPG ; hors production, `postgres://veggie:veggie@localhost:5432/veggie` (`compose.yaml`) |
-| `VP_FOYERS`, `VP_DECONNEXION_URL`, `VP_DEV_USER` | voir `specs/identite.md` | |
-| `VP_DIST` | fichiers du build | `./dist` |
+| `CAMBUSE_BASE` | adresse PostgreSQL (`postgres://…`) | en production, la clé `uri` du secret créé par CNPG ; hors production, `postgres://cambuse:cambuse@localhost:5432/cambuse` (`compose.yaml`) |
+| `CAMBUSE_FOYERS`, `CAMBUSE_DECONNEXION_URL`, `CAMBUSE_DEV_USER` | voir `specs/identite.md` | |
+| `CAMBUSE_DIST` | fichiers du build | `./dist` |
 
 ## Fichiers
 

@@ -59,8 +59,8 @@
   .tampon-groupe:where(:hover, :focus-within, [data-apercu="survol"]) .tampon-retirer { opacity: 1; }
   .tampon-retirer:hover { background: var(--couleur-tampon); color: var(--couleur-fiche); }
 
-  .tampon[data-nouveau] { animation: vp-tampon-pose var(--duree-tampon) var(--courbe-sortie-expo) both; }
-  @keyframes vp-tampon-pose {
+  .tampon[data-nouveau] { animation: cambuse-tampon-pose var(--duree-tampon) var(--courbe-sortie-expo) both; }
+  @keyframes cambuse-tampon-pose {
     from { opacity: 0; scale: var(--mouvement-tampon-echelle); }
   }
 }

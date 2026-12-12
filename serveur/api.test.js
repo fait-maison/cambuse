@@ -18,9 +18,9 @@ foyers:
 `);
 
 let b, app;
-const dist = mkdtempSync(join(tmpdir(), "vp-dist-"));
+const dist = mkdtempSync(join(tmpdir(), "cambuse-dist-"));
 mkdirSync(join(dist, "assets"));
-writeFileSync(join(dist, "index.html"), "<!doctype html><title>Veggie Planner</title>");
+writeFileSync(join(dist, "index.html"), "<!doctype html><title>Cambuse</title>");
 writeFileSync(join(dist, "assets", "app-123.js"), "console.log(1)");
 
 const comme = (qui) => ({ "remote-user": qui });
@@ -108,7 +108,7 @@ describe("api", () => {
   it("sert les fichiers du build, index.html pour les adresses de page, 404 en JSON sous /api", async () => {
     const page = await app.inject("/recettes/12");
     expect(page.statusCode).toBe(200);
-    expect(page.body).toContain("<title>Veggie Planner</title>");
+    expect(page.body).toContain("<title>Cambuse</title>");
     expect(page.headers["content-security-policy"]).toContain("default-src 'self'");
     const asset = await app.inject("/assets/app-123.js");
     expect(asset.headers["cache-control"]).toContain("immutable");

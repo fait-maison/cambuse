@@ -2,20 +2,20 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ include "veggie-planner.fullname" . }}
+  name: {{ include "cambuse.fullname" . }}
   labels:
-    {{- include "veggie-planner.labels" . | nindent 4 }}
+    {{- include "cambuse.labels" . | nindent 4 }}
 spec:
   replicas: 1
   strategy:
     type: Recreate
   selector:
     matchLabels:
-      {{- include "veggie-planner.selectorLabels" . | nindent 6 }}
+      {{- include "cambuse.selectorLabels" . | nindent 6 }}
   template:
     metadata:
       labels:
-        {{- include "veggie-planner.selectorLabels" . | nindent 8 }}
+        {{- include "cambuse.selectorLabels" . | nindent 8 }}
       annotations:
         # Un changement des foyers redémarre le pod.
         checksum/foyers: {{ include (print $.Template.BasePath "/configmap-foyers.yaml") . | sha256sum }}
@@ -32,22 +32,22 @@ spec:
           type: RuntimeDefault
       containers:
         - name: {{ .Chart.Name }}
-          image: {{ include "veggie-planner.image" . }}
+          image: {{ include "cambuse.image" . }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           ports:
             - name: http
               containerPort: 8080
               protocol: TCP
           env:
-            - name: VP_BASE
+            - name: CAMBUSE_BASE
               valueFrom:
                 secretKeyRef:
-                  name: {{ include "veggie-planner.secretBase" . }}
+                  name: {{ include "cambuse.secretBase" . }}
                   key: uri
-            - name: VP_FOYERS
+            - name: CAMBUSE_FOYERS
               value: /config/foyers.yaml
             {{- with .Values.deconnexionUrl }}
-            - name: VP_DECONNEXION_URL
+            - name: CAMBUSE_DECONNEXION_URL
               value: {{ . | quote }}
             {{- end }}
           livenessProbe:
@@ -82,7 +82,7 @@ spec:
       volumes:
         - name: foyers
           configMap:
-            name: {{ include "veggie-planner.fullname" . }}-foyers
+            name: {{ include "cambuse.fullname" . }}-foyers
         - name: tmp
           emptyDir: {}
       {{- with .Values.nodeSelector }}

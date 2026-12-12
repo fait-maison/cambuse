@@ -12,7 +12,7 @@ import { t, useIdentifiant } from "./outils.jsx";
 export function Navigation({ active, adresse = (cle) => `#${cle}`, Lien = "a" }) {
   return (
     <nav className="navigation" aria-label="Pages">
-      <span className="navigation-marque">Veggie Planner</span>
+      <span className="navigation-marque">Cambuse</span>
       <ul className="navigation-liste" role="list">
         {PAGES.map(([cle, nom]) => (
           <li key={cle}>

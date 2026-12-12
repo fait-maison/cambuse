@@ -24,7 +24,7 @@ foyers:
         prenom: Sam
 ```
 
-L'annuaire (personne → foyer, personnes de chaque foyer dans l'ordre du fichier) est tenu en mémoire depuis le fichier ; la base en garde le miroir (tables `foyer` et `personne`). Chemin : `VP_FOYERS` (par défaut `/config/foyers.yaml` ; `foyers.dev.yaml` à la racine en développement). Bibliothèque : `yaml`.
+L'annuaire (personne → foyer, personnes de chaque foyer dans l'ordre du fichier) est tenu en mémoire depuis le fichier ; la base en garde le miroir (tables `foyer` et `personne`). Chemin : `CAMBUSE_FOYERS` (par défaut `/config/foyers.yaml` ; `foyers.dev.yaml` à la racine en développement). Bibliothèque : `yaml`.
 
 ## Au démarrage
 
@@ -40,7 +40,7 @@ Un crochet Fastify `onRequest` :
 
 | Situation | Réponse |
 |---|---|
-| Pas d'en-tête `Remote-User` (et pas de `VP_DEV_USER` hors production) | `401 { erreur: "non-authentifie" }` |
+| Pas d'en-tête `Remote-User` (et pas de `CAMBUSE_DEV_USER` hors production) | `401 { erreur: "non-authentifie" }` |
 | Personne inconnue ou inactive | `403 { erreur: "aucun-foyer", deconnexion }` ; l'interface affiche « Aucun foyer » et « Se déconnecter » |
 | Personne active | `request.personne = { identifiant, prenom }`, `request.foyer = id` |
 
@@ -48,11 +48,11 @@ Un crochet Fastify `onRequest` :
 
 ## Route
 
-`GET /api/moi` → `200 { personne: { identifiant, prenom }, foyer: { id, personnes: [{ identifiant, prenom }] }, deconnexion }`, où `deconnexion` vient de `VP_DECONNEXION_URL` (l'adresse de déconnexion d'Authelia, avec retour vers l'application). Les personnes inactives n'y figurent pas.
+`GET /api/moi` → `200 { personne: { identifiant, prenom }, foyer: { id, personnes: [{ identifiant, prenom }] }, deconnexion }`, où `deconnexion` vient de `CAMBUSE_DECONNEXION_URL` (l'adresse de déconnexion d'Authelia, avec retour vers l'application). Les personnes inactives n'y figurent pas.
 
 ## Développement local
 
-`VP_DEV_USER=alex` tient lieu d'en-tête, seulement si `NODE_ENV` n'est pas `production`. En production, la variable est ignorée et un avertissement est journalisé au démarrage si elle est posée. Un en-tête `Remote-User` réel passe toujours avant la variable.
+`CAMBUSE_DEV_USER=alex` tient lieu d'en-tête, seulement si `NODE_ENV` n'est pas `production`. En production, la variable est ignorée et un avertissement est journalisé au démarrage si elle est posée. Un en-tête `Remote-User` réel passe toujours avant la variable.
 
 ## Confiance dans l'en-tête
 
@@ -70,13 +70,13 @@ foyers.dev.yaml     Alex et Sam dans « wazemmes », depart: origine
 
 ## Tests
 
-Validation (doublon de personne, identifiant mal formé, prénom vide) ; accord avec la base (ajout, mise à jour du prénom, désactivation, foyer retiré gardé) ; crochet : 401, 403, personne active ; `VP_DEV_USER` ignoré en production ; `/api/moi` ne liste que les personnes actives du foyer.
+Validation (doublon de personne, identifiant mal formé, prénom vide) ; accord avec la base (ajout, mise à jour du prénom, désactivation, foyer retiré gardé) ; crochet : 401, 403, personne active ; `CAMBUSE_DEV_USER` ignoré en production ; `/api/moi` ne liste que les personnes actives du foyer.
 
 ## Limites
 
 - **Toujours** : prendre le foyer de la requête dans `request.foyer`, jamais dans un paramètre envoyé par le client.
 - **Demander d'abord** : lire un autre en-tête d'Authelia, ajouter un écran de gestion des foyers.
-- **Jamais** : accepter `VP_DEV_USER` en production, journaliser autre chose que l'identifiant de la personne.
+- **Jamais** : accepter `CAMBUSE_DEV_USER` en production, journaliser autre chose que l'identifiant de la personne.
 
 ## Critères de réussite
 
@@ -85,4 +85,4 @@ Validation (doublon de personne, identifiant mal formé, prénom vide) ; accord 
 
 ## Questions ouvertes
 
-- L'adresse exacte de déconnexion d'Authelia sur le NAS (pour `VP_DECONNEXION_URL`).
+- L'adresse exacte de déconnexion d'Authelia sur le NAS (pour `CAMBUSE_DECONNEXION_URL`).

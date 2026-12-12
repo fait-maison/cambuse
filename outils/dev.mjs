@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /* npm run dev : Vite (app/, http://localhost:5173) et le serveur (http://localhost:3000)
-   ensemble, chacun avec son préfixe. VP_DEV_USER vaut « alex » par défaut. */
+   ensemble, chacun avec son préfixe. CAMBUSE_DEV_USER vaut « alex » par défaut. */
 import { spawn } from "node:child_process";
 
-const env = { ...process.env, VP_DEV_USER: process.env.VP_DEV_USER ?? "alex" };
+const env = { ...process.env, CAMBUSE_DEV_USER: process.env.CAMBUSE_DEV_USER ?? "alex" };
 const enfants = [
   ["serveur", ["run", "dev:serveur"]],
   ["app", ["run", "dev:app"]],

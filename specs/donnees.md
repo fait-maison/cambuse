@@ -13,7 +13,7 @@ Garder l'état de chaque foyer dans une base PostgreSQL, le charger sous la form
 
 ## Bibliothèque et connexion
 
-`pg` (node-postgres), en JavaScript pur : un `Pool` de quelques connexions (5 au plus), ouvert sur l'adresse `VP_BASE` (`postgres://…`). En production, cette adresse vient du secret `<release>-postgres-app` créé par CNPG, jamais des values. Toutes les fonctions sont asynchrones.
+`pg` (node-postgres), en JavaScript pur : un `Pool` de quelques connexions (5 au plus), ouvert sur l'adresse `CAMBUSE_BASE` (`postgres://…`). En production, cette adresse vient du secret `<release>-postgres-app` créé par CNPG, jamais des values. Toutes les fonctions sont asynchrones.
 
 Au démarrage, le serveur attend la base (un nouvel essai toutes les 2 s, 60 s au plus, puis il s'arrête et Kubernetes le relance), applique les migrations, puis sème le foyer d'origine.
 
@@ -48,7 +48,7 @@ Le verrou sur la ligne du foyer garantit que deux gestes simultanés du même fo
 ```js
 import { ouvrir } from "./serveur/donnees/index.js";
 
-const db = await ouvrir(process.env.VP_BASE);          // attend la base, applique les migrations
+const db = await ouvrir(process.env.CAMBUSE_BASE);          // attend la base, applique les migrations
 await db.chargerFoyer("wazemmes");                     // → { version, etat } (forme de specs/regles.md)
 await db.appliquerGeste("wazemmes", geste, contexte, regle);
 // une transaction (voir plus haut) → { version, resultat } ; un geste déjà inscrit (même id) n'est pas rejoué
@@ -75,7 +75,7 @@ Aucune dans l'application : CNPG archive les journaux en continu et fait une sau
 
 ## En local
 
-`compose.yaml`, à la racine, fournit un PostgreSQL de la même version majeure que l'image du `Cluster` CNPG (18 au moment du cadrage) : `docker compose up -d base`, adresse `postgres://veggie:veggie@localhost:5432/veggie` (valeur par défaut de `VP_BASE` hors production). Ses données vivent dans un volume Docker nommé, hors du dépôt.
+`compose.yaml`, à la racine, fournit un PostgreSQL de la même version majeure que l'image du `Cluster` CNPG (18 au moment du cadrage) : `docker compose up -d base`, adresse `postgres://cambuse:cambuse@localhost:5432/cambuse` (valeur par défaut de `CAMBUSE_BASE` hors production). Ses données vivent dans un volume Docker nommé, hors du dépôt.
 
 ## Fichiers
 

@@ -1,9 +1,9 @@
-# Veggie Planner : une image Node, une base PostgreSQL tenue par CloudNativePG, derrière
+# Cambuse : une image Node, une base PostgreSQL tenue par CloudNativePG, derrière
 # Traefik et Authelia (specs/deploiement.md, ADR 0008).
 # Les values de production (foyers, déconnexion, sauvegardes) restent hors du dépôt public.
 
 image:
-  repository: ghcr.io/fait-maison/veggie-planner
+  repository: ghcr.io/fait-maison/cambuse
   pullPolicy: IfNotPresent
   # Par défaut, l'appVersion du chart.
   tag: ""
@@ -22,7 +22,7 @@ foyers: []
 #        prenom: Alex
 
 # L'adresse de déconnexion d'Authelia, avec retour vers l'application
-# (https://auth.exemple.fr/logout?rd=https://veggie.exemple.fr). Vide : pas de bouton « Se déconnecter ».
+# (https://auth.exemple.fr/logout?rd=https://cambuse.exemple.fr). Vide : pas de bouton « Se déconnecter ».
 deconnexionUrl: ""
 
 service:
@@ -32,7 +32,7 @@ service:
 ingress:
   enabled: false
   className: traefik
-  host: veggie-planner.local
+  host: cambuse.local
   # Un secret TLS existant ; vide : le certificat par défaut de Traefik.
   tlsSecretName: ""
   annotations: {}
@@ -63,11 +63,11 @@ postgres:
     objectStore: ""
     retention: "14d"
     barmanObjectStore: {}
-    #  destinationPath: s3://sauvegardes/veggie-planner
+    #  destinationPath: s3://sauvegardes/cambuse
     #  endpointURL: https://s3.nas.local
     #  s3Credentials:
-    #    accessKeyId: { name: veggie-s3, key: ACCESS_KEY_ID }
-    #    secretAccessKey: { name: veggie-s3, key: ACCESS_SECRET_KEY }
+    #    accessKeyId: { name: cambuse-s3, key: ACCESS_KEY_ID }
+    #    secretAccessKey: { name: cambuse-s3, key: ACCESS_SECRET_KEY }
 
 # Seul Traefik joint l'application ; la base, seulement l'application et l'opérateur.
 networkPolicy:

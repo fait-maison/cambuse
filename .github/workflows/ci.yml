@@ -13,18 +13,18 @@ jobs:
       base:
         image: postgres:18
         env:
-          POSTGRES_USER: veggie
-          POSTGRES_PASSWORD: veggie
-          POSTGRES_DB: veggie
+          POSTGRES_USER: cambuse
+          POSTGRES_PASSWORD: cambuse
+          POSTGRES_DB: cambuse
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U veggie -d veggie"
+          --health-cmd "pg_isready -U cambuse -d cambuse"
           --health-interval 2s
           --health-timeout 3s
           --health-retries 30
     env:
-      VP_BASE: postgres://veggie:veggie@localhost:5432/veggie
+      CAMBUSE_BASE: postgres://cambuse:cambuse@localhost:5432/cambuse
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -36,4 +36,4 @@ jobs:
       - run: npm test
       - run: npm run build
       - uses: azure/setup-helm@v4
-      - run: helm lint helm/veggie-planner
+      - run: helm lint helm/cambuse

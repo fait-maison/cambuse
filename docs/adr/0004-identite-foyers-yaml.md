@@ -15,7 +15,7 @@ L'application ne lit que `Remote-User`. Le rattachement vit dans un fichier de l
 - Au démarrage, le serveur crée les foyers absents, vides, et met à jour les personnes. Une personne retirée du fichier perd l'accès ; ses plats cuisinés gardent son prénom.
 - Foyer affiche toutes les personnes du fichier, même avant leur première visite.
 - Une personne absente du fichier voit « Aucun foyer ». Une personne dans deux foyers fait échouer le démarrage. Sans `Remote-User`, le serveur répond 401.
-- En local, sans Authelia, `VP_DEV_USER` tient lieu d'en-tête, hors production seulement, avec `foyers.dev.yaml`.
+- En local, sans Authelia, `CAMBUSE_DEV_USER` tient lieu d'en-tête, hors production seulement, avec `foyers.dev.yaml`.
 
 ## Conséquences
 

@@ -1,6 +1,9 @@
-# Veggie Planner – Notes pour Claude
+# Cambuse – Notes pour Claude
 
 ## Projet
+
+Le produit s'appelle **Cambuse** depuis le 12 décembre 2026 (Veggie Planner auparavant) : interface, docs, package, image `ghcr.io/fait-maison/cambuse`, chart `helm/cambuse`, variables `CAMBUSE_*`, base `cambuse`, pile locale `https://cambuse.localhost`. Gardent l'ancien nom : le dépôt GitHub `fait-maison/veggie-planner`, le dossier local, les planches figées, l'ancienne application (`src/`, `veggie-planner-api/`, clés localStorage `veggie-*`).
+
 
 Application web de planification des repas et de gestion des courses, née pour un foyer végétarien lillois et ouverte à des foyers de proches. Ce n'est pas une application de recettes : une recette, c'est un nom et ses ingrédients. Les plats de la semaine ne sont attribués à aucun jour (on y pioche au jour le jour), et aucune photo n'est à gérer, ni par recette ni par ingrédient.
 
@@ -63,12 +66,12 @@ La refonte est codée (tâches T1 à T25, 22 novembre 2026) et tourne à côté 
 
 ```bash
 npm run base                 # PostgreSQL 18 local (compose.yaml)
-npm run dev                  # Vite (http://localhost:5173) et le serveur (http://localhost:3000, VP_DEV_USER=alex)
+npm run dev                  # Vite (http://localhost:5173) et le serveur (http://localhost:3000, CAMBUSE_DEV_USER=alex)
 npm test                     # Vitest, tout le dépôt (demande la base locale)
 npm run jetons               # aucune couleur, police ni taille hors des jetons
 npm run build                # build de app/ dans dist/
 npm start                    # le serveur, qui sert dist/
-npm run authelia:preparer    # pile locale Traefik + Authelia, puis : docker compose --profile authelia up -d --build --force-recreate → https://vp.localhost
+npm run authelia:preparer    # pile locale Traefik + Authelia, puis : docker compose --profile authelia up -d --build --force-recreate → https://cambuse.localhost
 npm run ancienne             # l'ancienne application
 ```
 
@@ -79,7 +82,7 @@ app/                  # client React (Vite) : composants/, etat/, coquille/, pag
 serveur/              # Fastify : donnees/ (PostgreSQL, migrations, départ), identite/, synchro/, gestes.js, app.js
 regles/               # règles du menu et de la liste (ex-prototype/assemble/etat.js), partagées
 design-system/        # jetons, composants, catalogue (étape 10) : source des styles
-helm/veggie-planner/  # chart : une image, Cluster CloudNativePG, middlewares Traefik, ConfigMap des foyers
+helm/cambuse/         # chart : une image, Cluster CloudNativePG, middlewares Traefik, ConfigMap des foyers
 authelia/             # Traefik de la pile locale ; authelia/local/ généré (hors du dépôt)
 compose.yaml          # PostgreSQL de développement ; pile locale (profils authelia, nas)
 foyers.dev.yaml       # foyers de développement (Alex et Sam, Lou)
@@ -90,14 +93,14 @@ src/, veggie-planner-api/, index.html, vite.config.js   # ancienne application, 
 
 ## Déploiement
 
-- **Image** : `ghcr.io/fait-maison/veggie-planner`, une seule (Node 24), construite par la CI après les tests
-- **Helm chart** : `helm/veggie-planner/` (une réplique, Recreate ; ingress Traefik avec un middleware qui efface `Remote-User` puis Authelia ; `Cluster` CloudNativePG et sauvegarde de nuit ; foyers en values, hors du dépôt public)
+- **Image** : `ghcr.io/fait-maison/cambuse`, une seule (Node 24), construite par la CI après les tests
+- **Helm chart** : `helm/cambuse/` (une réplique, Recreate ; ingress Traefik avec un middleware qui efface `Remote-User` puis Authelia ; `Cluster` CloudNativePG et sauvegarde de nuit ; foyers en values, hors du dépôt public)
 - **Hébergement** : le cluster du NAS, ingress Traefik, derrière Authelia, opérateur CloudNativePG. Pas encore déployé (T26) ; l'adresse de déconnexion d'Authelia reste à fournir
 
 ```bash
-helm lint helm/veggie-planner/
-helm template veggie-planner helm/veggie-planner/
-helm upgrade --install veggie-planner helm/veggie-planner/ -f values-nas.yaml   # values hors du dépôt
+helm lint helm/cambuse/
+helm template cambuse helm/cambuse/
+helm upgrade --install cambuse helm/cambuse/ -f values-nas.yaml   # values hors du dépôt
 ```
 
 ## État de l'application (novembre 2026)

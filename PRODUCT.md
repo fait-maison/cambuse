@@ -2,9 +2,9 @@
 
 <!-- impeccable:product-schema 1 -->
 
-> **Veggie Planner** aide un foyer à choisir ce qu'il va cuisiner et à faire ses courses sans rien oublier : on met des plats au menu, la liste de courses se remplit toute seule. Né pour un foyer végétarien lillois, il s'ouvre à des foyers de proches. L'application est privée et tourne sur le NAS.
+> **Cambuse** aide un foyer à choisir ce qu'il va cuisiner et à faire ses courses sans rien oublier : on met des plats au menu, la liste de courses se remplit toute seule. Né pour un foyer végétarien lillois, il s'ouvre à des foyers de proches. L'application est privée et tourne sur le NAS.
 
-Ce document est la seule référence produit de Veggie Planner : à qui il s'adresse, à quoi il sert, ce qu'il doit faire, dans quel cadre et avec quelles contraintes. Il reprend tout l'ancien PRD (`food-planner-prd.md`, janvier à mars 2026, conservé dans l'historique git), mis à jour le 17 novembre 2026, puis au zoning (étape 7) et aux wireframes (étape 8) le 19 novembre 2026, quand la semaine a laissé place à un menu continu. Il ne prend aucune décision visuelle (`DESIGN.md`) ni technique (`architecture.md`).
+Ce document est la seule référence produit de Cambuse : à qui il s'adresse, à quoi il sert, ce qu'il doit faire, dans quel cadre et avec quelles contraintes. Il reprend tout l'ancien PRD (`food-planner-prd.md`, janvier à mars 2026, conservé dans l'historique git), mis à jour le 17 novembre 2026, puis au zoning (étape 7) et aux wireframes (étape 8) le 19 novembre 2026, quand la semaine a laissé place à un menu continu. Il ne prend aucune décision visuelle (`DESIGN.md`) ni technique (`architecture.md`).
 
 ## Platform
 
@@ -37,7 +37,7 @@ Le grand public : il n'y a pas d'inscription libre, l'application est réservée
 
 ## Product Purpose
 
-Veggie Planner allège la charge mentale des repas du quotidien : il propose des idées variées, évite d'oublier les recettes qu'on aime, fait la liste de courses et limite le gaspillage.
+Cambuse allège la charge mentale des repas du quotidien : il propose des idées variées, évite d'oublier les recettes qu'on aime, fait la liste de courses et limite le gaspillage.
 
 ### Objectif n° 1 : ne plus manquer d'idées
 
@@ -225,7 +225,7 @@ Tranché au zoning (étape 7), le 19 novembre 2026. La V1 refondue comprend tout
 
 ### Hors périmètre
 
-- **Les recettes de cuisine** : pas d'étapes, de quantités ni de pas-à-pas. Veggie Planner planifie les repas et gère les courses ; ce n'est pas une application de recettes, et la vue d'une recette reste très simple.
+- **Les recettes de cuisine** : pas d'étapes, de quantités ni de pas-à-pas. Cambuse planifie les repas et gère les courses ; ce n'est pas une application de recettes, et la vue d'une recette reste très simple.
 - **Les photos** : aucune photo ni image à fournir ou à gérer, ni par recette ni par ingrédient. L'application doit rester agréable à regarder sans (voir `DESIGN.md`).
 - **La gestion des comptes** : la création des comptes dans Authelia et le rattachement de chaque personne à son foyer se font hors de l'interface, par un membre du foyer d'origine (le rattachement, dans un fichier de configuration de l'application).
 - **La saisonnalité** : l'application ne porte pas de calendrier des produits de saison.
@@ -266,7 +266,7 @@ Aucune à ce jour. Tranchées au zoning (étape 7), le 19 novembre 2026 : le pé
 
 ## Brand Commitments
 
-- **Nom** : Veggie Planner.
+- **Nom** : Cambuse, depuis le 12 décembre 2026 (Veggie Planner auparavant). Le dépôt GitHub garde son nom `veggie-planner` pour l'instant ; l'image, le chart, la base et la pile locale portent le nouveau nom.
 - **Organisation** : Fait maison (`fait-maison` sur GitHub).
 - **Logo** : à venir (#6). L'identité sera retravaillée en parallèle du design et en dépendra.
 - **Ton** : écrit dans `DESIGN.md` (section Ton éditorial) le 18 novembre 2026 et précisé le 19 : très peu de texte, des libellés à l'infinitif et des messages au présent impersonnel, sans tutoiement ni vouvoiement. Acquis : l'écriture inclusive, au point médian.

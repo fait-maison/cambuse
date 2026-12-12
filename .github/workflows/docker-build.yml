@@ -8,7 +8,7 @@ on:
     branches: [main]
 
 env:
-  IMAGE: ghcr.io/${{ github.repository_owner }}/veggie-planner
+  IMAGE: ghcr.io/${{ github.repository_owner }}/cambuse
 
 jobs:
   test:
@@ -83,10 +83,10 @@ jobs:
         run: |
           APP_VERSION="${GITHUB_REF#refs/tags/v}"
 
-          sed -i "s/^version:.*/version: ${APP_VERSION}/" helm/veggie-planner/Chart.yaml
-          sed -i "s/^appVersion:.*/appVersion: ${APP_VERSION}/" helm/veggie-planner/Chart.yaml
+          sed -i "s/^version:.*/version: ${APP_VERSION}/" helm/cambuse/Chart.yaml
+          sed -i "s/^appVersion:.*/appVersion: ${APP_VERSION}/" helm/cambuse/Chart.yaml
           
 
-          CHART_VERSION=$(grep '^version:' helm/veggie-planner/Chart.yaml | awk '{print $2}')
-          helm package helm/veggie-planner --destination /tmp/helm-pkg
-          helm push /tmp/helm-pkg/veggie-planner-${CHART_VERSION}.tgz oci://ghcr.io/${{ github.repository_owner }}/helm
+          CHART_VERSION=$(grep '^version:' helm/cambuse/Chart.yaml | awk '{print $2}')
+          helm package helm/cambuse --destination /tmp/helm-pkg
+          helm push /tmp/helm-pkg/cambuse-${CHART_VERSION}.tgz oci://ghcr.io/${{ github.repository_owner }}/helm

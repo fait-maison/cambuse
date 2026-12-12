@@ -1,7 +1,0 @@
-apiVersion: v2
-name: veggie-planner
-description: Veggie Planner — menus et liste de courses partagés par foyer (une image Node, PostgreSQL par CloudNativePG, derrière Traefik et Authelia)
-type: application
-version: 0.2.0
-appVersion: "latest"
-icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f331.svg

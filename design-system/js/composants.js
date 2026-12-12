@@ -44,7 +44,7 @@ const attr = (nom, valeur) => (valeur === undefined || valeur === null || valeur
 const apercu = (a) => attr("data-apercu", a);
 let compteur = 0;
 /** Un identifiant unique (en React : useId). */
-export const idUnique = (prefixe = "vp") => `${prefixe}-${(++compteur).toString(36)}`;
+export const idUnique = (prefixe = "cambuse") => `${prefixe}-${(++compteur).toString(36)}`;
 
 function filtreEncre(id, m, graine) {
   return `<filter id="${id}" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">`
@@ -408,7 +408,7 @@ export const PAGES = [["au-menu", "Au menu"], ["courses", "Courses"], ["recettes
  * @param {string} [p.apercu]         sur l'entrée « survol »
  */
 export function navigation({ active, survol, focus }) {
-  return `<nav class="navigation" aria-label="Pages"><span class="navigation-marque">Veggie Planner</span><ul class="navigation-liste" role="list">`
+  return `<nav class="navigation" aria-label="Pages"><span class="navigation-marque">Cambuse</span><ul class="navigation-liste" role="list">`
     + PAGES.map(([cle, nom]) => `<li><a class="navigation-lien" href="#${cle}"${attr("aria-current", cle === active && "page")}${apercu(cle === survol ? "survol" : cle === focus ? "focus" : null)}>${icone(cle)}<span>${t(nom)}</span></a></li>`).join("")
     + `</ul></nav>`;
 }

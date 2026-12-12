@@ -8,13 +8,13 @@ export function lireConfig(env = process.env) {
   return {
     production,
     port: Number(env.PORT ?? (production ? 8080 : 3000)),
-    hote: env.VP_HOTE ?? (production ? "0.0.0.0" : "127.0.0.1"),
-    base: env.VP_BASE ?? (production ? undefined : "postgres://veggie:veggie@localhost:5432/veggie"),
-    foyers: env.VP_FOYERS ?? (production ? "/config/foyers.yaml" : racine("foyers.dev.yaml")),
-    deconnexion: env.VP_DECONNEXION_URL || null,
+    hote: env.CAMBUSE_HOTE ?? (production ? "0.0.0.0" : "127.0.0.1"),
+    base: env.CAMBUSE_BASE ?? (production ? undefined : "postgres://cambuse:cambuse@localhost:5432/cambuse"),
+    foyers: env.CAMBUSE_FOYERS ?? (production ? "/config/foyers.yaml" : racine("foyers.dev.yaml")),
+    deconnexion: env.CAMBUSE_DECONNEXION_URL || null,
     /* Tient lieu de l'en-tête Remote-User, hors production seulement (specs/identite.md) */
-    devUser: production ? null : env.VP_DEV_USER || null,
-    devUserIgnore: production && !!env.VP_DEV_USER,
-    dist: env.VP_DIST ?? racine("dist"),
+    devUser: production ? null : env.CAMBUSE_DEV_USER || null,
+    devUserIgnore: production && !!env.CAMBUSE_DEV_USER,
+    dist: env.CAMBUSE_DIST ?? racine("dist"),
   };
 }

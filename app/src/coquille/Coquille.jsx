@@ -38,7 +38,7 @@ export function Coquille({ titre, encres, lieux = ["haut", "bas"], graine, princ
 
   /* Un titre par écran ; le focus va sur le titre quand l'adresse change (pas au premier affichage) */
   const premier = useRef(true);
-  useEffect(() => { document.title = titre ? `${titre} · Veggie Planner` : "Veggie Planner"; }, [titre]);
+  useEffect(() => { document.title = titre ? `${titre} · Cambuse` : "Cambuse"; }, [titre]);
   useEffect(() => {
     if (premier.current) { premier.current = false; return; }
     const h1 = defile.current?.querySelector(".titre-ecran, .fiche-titre, .fiche-barre-titre");

@@ -25,7 +25,7 @@ const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
  * @param {object} [options.journal]     un journal (pino) pour les nouveaux essais
  */
 export async function ouvrir(adresse, { schema, attente = 60000, journal } = {}) {
-  if (!adresse) throw new Error("VP_BASE manque : l'adresse de la base PostgreSQL (postgres://…).");
+  if (!adresse) throw new Error("CAMBUSE_BASE manque : l'adresse de la base PostgreSQL (postgres://…).");
   const pool = new pg.Pool({ connectionString: adresse, max: 5, types, ...(schema ? { options: `-c search_path=${schema}` } : {}) });
   pool.on("error", (e) => journal?.error({ err: e }, "connexion à la base perdue"));
 

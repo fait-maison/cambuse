@@ -33,7 +33,7 @@ export function App() {
   if (statut === "aucun-foyer") {
     return (
       <EcranSeul>
-        <h1 className="titre-ecran">Veggie Planner</h1>
+        <h1 className="titre-ecran">Cambuse</h1>
         <Vide texte="Aucun foyer" actions={deconnexion ? <Bouton libelle="Se déconnecter" icone="sortie" onClick={() => { window.location.href = deconnexion; }} /> : null} />
       </EcranSeul>
     );
@@ -41,7 +41,7 @@ export function App() {
   if (statut === "erreur") {
     return (
       <EcranSeul>
-        <h1 className="titre-ecran">Veggie Planner</h1>
+        <h1 className="titre-ecran">Cambuse</h1>
         <Message ton="erreur" texte="Le foyer n'a pas pu être chargé. Merci de réessayer." action={<Bouton libelle="Réessayer" onClick={() => window.location.reload()} />} />
       </EcranSeul>
     );

@@ -188,10 +188,10 @@
   .fiche > .halo { position: absolute; inset: var(--halo-debord); z-index: -2; pointer-events: none; }
 
   /* La fiche qui sort de la boîte, et qui y retourne */
-  .fiche[data-mouvement="sortie"] { animation: vp-fiche-sortie var(--duree-fiche-sortie) var(--courbe-sortie-expo) both; }
-  .fiche[data-mouvement="retour"] { animation: vp-fiche-retour var(--duree-fiche-retour) var(--courbe-entree-quart) both; }
-  @keyframes vp-fiche-sortie { from { opacity: 0; translate: 0 var(--_distance); } }
-  @keyframes vp-fiche-retour { to { opacity: 0; translate: 0 var(--_distance); } }
+  .fiche[data-mouvement="sortie"] { animation: cambuse-fiche-sortie var(--duree-fiche-sortie) var(--courbe-sortie-expo) both; }
+  .fiche[data-mouvement="retour"] { animation: cambuse-fiche-retour var(--duree-fiche-retour) var(--courbe-entree-quart) both; }
+  @keyframes cambuse-fiche-sortie { from { opacity: 0; translate: 0 var(--_distance); } }
+  @keyframes cambuse-fiche-retour { to { opacity: 0; translate: 0 var(--_distance); } }
 
   /* --------------------------------------------------------------------
      Vierge : la saisie d'une recette

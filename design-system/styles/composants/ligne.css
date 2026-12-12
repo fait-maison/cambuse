@@ -120,8 +120,8 @@
   .ligne[data-etat="trou"] > * { visibility: hidden; }
 
   /* Signal : un article déjà à prendre, saisi une seconde fois, se signale une fois */
-  .ligne[data-etat="signal"] { animation: vp-signal var(--duree-signal) var(--courbe-sortie-quart) both; }
-  @keyframes vp-signal {
+  .ligne[data-etat="signal"] { animation: cambuse-signal var(--duree-signal) var(--courbe-sortie-quart) both; }
+  @keyframes cambuse-signal {
     from { background-color: var(--couleur-appui); }
     to { background-color: transparent; }
   }
@@ -166,7 +166,7 @@
     border-bottom: var(--trait-filet) solid var(--couleur-filet);
     background: var(--couleur-survol);
     list-style: none;
-    animation: vp-fondu var(--duree-confirmation) var(--courbe-sortie-quart) both;
+    animation: cambuse-fondu var(--duree-confirmation) var(--courbe-sortie-quart) both;
   }
 
   @container ecran (width >= 60rem) {
@@ -175,5 +175,5 @@
     .ligne[data-variante="ingredient"] { --_hauteur: var(--hauteur-ingredient-ordinateur); }
   }
 
-  @keyframes vp-fondu { from { opacity: 0; } }
+  @keyframes cambuse-fondu { from { opacity: 0; } }
 }

@@ -1,7 +1,7 @@
 /* ==========================================================================
    L'application : de la mise en page seulement (specs/pages.md), d'après
    prototype/assemble/style.css. Couleurs, polices, tailles de texte et
-   espaces viennent des jetons du design system (@ds/styles/veggie.css).
+   espaces viennent des jetons du design system (@ds/styles/cambuse.css).
    ========================================================================== */
 :root { color-scheme: light dark; }
 html, body { height: 100%; }

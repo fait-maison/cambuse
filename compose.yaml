@@ -1,26 +1,26 @@
 # PostgreSQL de développement et de test (specs/donnees.md).
 #   npm run base            démarre la base (docker compose up -d --wait base)
-#   docker compose down     l'arrête ; ses données restent dans le volume « veggie-base »
+#   docker compose down     l'arrête ; ses données restent dans le volume « cambuse-base »
 #
 # Tester comme sur le NAS, derrière Traefik et Authelia (README.md, « Tester avec Authelia ») :
 #   npm run authelia:preparer                          une fois : compte, foyer, configuration
-#   docker compose --profile authelia up -d --build --force-recreate    https://vp.localhost (Authelia local)
+#   docker compose --profile authelia up -d --build --force-recreate    https://cambuse.localhost (Authelia local)
 #   docker compose --profile nas up -d --build --force-recreate         Authelia du NAS (mode « nas » du script)
-name: veggie-planner
+name: cambuse
 
 services:
   base:
     image: postgres:18
     environment:
-      POSTGRES_USER: veggie
-      POSTGRES_PASSWORD: veggie
-      POSTGRES_DB: veggie
+      POSTGRES_USER: cambuse
+      POSTGRES_PASSWORD: cambuse
+      POSTGRES_DB: cambuse
     ports:
       - "127.0.0.1:5432:5432"
     volumes:
-      - veggie-base:/var/lib/postgresql
+      - cambuse-base:/var/lib/postgresql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U veggie -d veggie"]
+      test: ["CMD-SHELL", "pg_isready -U cambuse -d cambuse"]
       interval: 2s
       timeout: 3s
       retries: 30
@@ -29,10 +29,10 @@ services:
   app:
     profiles: [authelia, nas]
     build: .
-    image: veggie-planner:local
+    image: cambuse:local
     environment:
-      VP_BASE: postgres://veggie:veggie@base:5432/veggie
-      VP_FOYERS: /config/foyers.yaml
+      CAMBUSE_BASE: postgres://cambuse:cambuse@base:5432/cambuse
+      CAMBUSE_FOYERS: /config/foyers.yaml
     env_file: # l'adresse de déconnexion d'Authelia (écrite par npm run authelia:preparer)
       - path: authelia/local/app.env
         required: false
@@ -63,8 +63,8 @@ services:
       AUTHELIA_STORAGE_ENCRYPTION_KEY_FILE: /config/secrets/stockage
     volumes:
       - ./authelia/local:/config
-      - veggie-authelia:/data
+      - cambuse-authelia:/data
 
 volumes:
-  veggie-base:
-  veggie-authelia:
+  cambuse-base:
+  cambuse-authelia:

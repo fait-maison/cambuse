@@ -41,7 +41,7 @@ Communs : `Coquille.jsx` (navigation en bas au téléphone, en haut à l'ordinat
 
 ## Accessibilité et performance
 
-- WCAG 2.1 AA : navigation au clavier sur toutes les pages, focus visible, focus déplacé sur la phrase d'une confirmation en place, Échap la referme ; libellés accessibles de `composants.js` ; titre de document par écran (« Recettes · Veggie Planner ») et focus sur le titre après un changement d'adresse.
+- WCAG 2.1 AA : navigation au clavier sur toutes les pages, focus visible, focus déplacé sur la phrase d'une confirmation en place, Échap la referme ; libellés accessibles de `composants.js` ; titre de document par écran (« Recettes · Cambuse ») et focus sur le titre après un changement d'adresse.
 - Exception décidée : à l'ordinateur, la répartition par enseigne se fait au glisser-déposer seulement (`DESIGN.md`, Gestes).
 - Premier affichage en moins de 2 s sur un téléphone en 4G (build Vite, code découpé par page au besoin), interactions en moins de 500 ms (`etat-client`). Mesuré avec Lighthouse sur le NAS.
 - Chrome, Firefox, Safari et Edge, dernières versions stables.

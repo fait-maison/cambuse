@@ -13,7 +13,7 @@ Donner à l'application les composants du design system en React, qui produisent
 
 ## Import du design system
 
-- Alias Vite `@ds` → `design-system/`. `app/src/main.jsx` importe `@ds/styles/veggie.css` (qui importe jetons, base et composants).
+- Alias Vite `@ds` → `design-system/`. `app/src/main.jsx` importe `@ds/styles/cambuse.css` (qui importe jetons, base et composants).
 - `formats.js`, `pastille.js` et `icones.js` sont importés tels quels (fonctions pures).
 - **Police** : Bricolage Grotesque est servie par l'application (paquet `@fontsource-variable/bricolage-grotesque`) au lieu de Google Fonts (que chargent le catalogue et le prototype) : pas de requête vers un tiers, une CSP plus simple, un premier affichage plus sûr. Les axes et graisses utilisés par `tokens.css` doivent y être.
 

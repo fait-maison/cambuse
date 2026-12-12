@@ -28,10 +28,10 @@ const app = await construireApp({
   devUser: config.devUser,
   deconnexion: config.deconnexion,
   dist: config.dist,
-  journal: { level: process.env.VP_JOURNAL ?? "info" },
+  journal: { level: process.env.CAMBUSE_JOURNAL ?? "info" },
 });
 
-if (config.devUserIgnore) app.log.warn("VP_DEV_USER est ignoré en production.");
+if (config.devUserIgnore) app.log.warn("CAMBUSE_DEV_USER est ignoré en production.");
 if (config.devUser) app.log.info(`Développement : les requêtes sans Remote-User sont celles de « ${config.devUser} ».`);
 for (const f of semes) app.log.info(`Foyer « ${f} » semé avec les données de départ.`);
 app.log.info(`${foyers.length} foyer(s), ${foyers.reduce((n, f) => n + f.personnes.length, 0)} personne(s).`);

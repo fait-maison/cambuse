@@ -2,18 +2,18 @@
 {{- if not (or .Values.authelia.middleware .Values.authelia.adresse) }}
 {{- fail "authelia.middleware ou authelia.adresse est requis : l'application n'est jamais exposée sans Authelia." }}
 {{- end }}
-{{- $authelia := .Values.authelia.middleware | default (printf "%s-%s-authelia@kubernetescrd" .Release.Namespace (include "veggie-planner.fullname" .)) }}
+{{- $authelia := .Values.authelia.middleware | default (printf "%s-%s-authelia@kubernetescrd" .Release.Namespace (include "cambuse.fullname" .)) }}
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: {{ include "veggie-planner.fullname" . }}
+  name: {{ include "cambuse.fullname" . }}
   labels:
-    {{- include "veggie-planner.labels" . | nindent 4 }}
+    {{- include "cambuse.labels" . | nindent 4 }}
   annotations:
     traefik.ingress.kubernetes.io/router.entrypoints: websecure
     traefik.ingress.kubernetes.io/router.tls: "true"
     # L'ordre compte : effacer l'en-tête du navigateur, puis Authelia.
-    traefik.ingress.kubernetes.io/router.middlewares: {{ printf "%s-%s-sans-remote-user@kubernetescrd,%s" .Release.Namespace (include "veggie-planner.fullname" .) $authelia | quote }}
+    traefik.ingress.kubernetes.io/router.middlewares: {{ printf "%s-%s-sans-remote-user@kubernetescrd,%s" .Release.Namespace (include "cambuse.fullname" .) $authelia | quote }}
     {{- with .Values.ingress.annotations }}
     {{- toYaml . | nindent 4 }}
     {{- end }}
@@ -32,7 +32,7 @@ spec:
             pathType: Prefix
             backend:
               service:
-                name: {{ include "veggie-planner.fullname" . }}
+                name: {{ include "cambuse.fullname" . }}
                 port:
                   name: http
 {{- end }}

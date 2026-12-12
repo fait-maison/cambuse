@@ -25,10 +25,10 @@
   .message > .icone { color: var(--_ton); }
   .message-texte { flex: 1; min-width: 0; padding-block: var(--espace-4); }
   .message-action { flex: none; }
-  .message[data-mouvement="arrivee"] { animation: vp-bandeau var(--duree-bandeau) var(--courbe-sortie-quart) both; }
-  .message[data-mouvement="depart"] { animation: vp-bandeau-depart var(--duree-bandeau) var(--courbe-entree-quart) both; }
-  @keyframes vp-bandeau { from { opacity: 0; translate: 0 var(--mouvement-bandeau); } }
-  @keyframes vp-bandeau-depart { to { opacity: 0; } }
+  .message[data-mouvement="arrivee"] { animation: cambuse-bandeau var(--duree-bandeau) var(--courbe-sortie-quart) both; }
+  .message[data-mouvement="depart"] { animation: cambuse-bandeau-depart var(--duree-bandeau) var(--courbe-entree-quart) both; }
+  @keyframes cambuse-bandeau { from { opacity: 0; translate: 0 var(--mouvement-bandeau); } }
+  @keyframes cambuse-bandeau-depart { to { opacity: 0; } }
 
   /* Confirmation en place : à l'endroit du bouton touché */
   .confirmation {
@@ -39,12 +39,12 @@
     border: var(--trait-contour) solid var(--couleur-encre);
     border-radius: var(--rayon-papier);
     background: var(--couleur-fiche);
-    animation: vp-fondu-confirmation var(--duree-confirmation) var(--courbe-sortie-quart) both;
+    animation: cambuse-fondu-confirmation var(--duree-confirmation) var(--courbe-sortie-quart) both;
   }
   .confirmation-phrase { font-size: var(--taille-texte); line-height: var(--interligne-texte); outline: none; }
   .confirmation-boutons { display: flex; flex-wrap: wrap; gap: var(--espace-10); }
   .confirmation-boutons > .bouton { flex: 1; }
-  @keyframes vp-fondu-confirmation { from { opacity: 0; } }
+  @keyframes cambuse-fondu-confirmation { from { opacity: 0; } }
 
   /* Écran vide : une ligne et une action */
   .vide { display: flex; flex-direction: column; align-items: flex-start; gap: var(--espace-14); padding-block: var(--espace-20); }

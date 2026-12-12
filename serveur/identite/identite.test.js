@@ -65,7 +65,7 @@ describe("l'identité d'une requête", () => {
     expect((await app.inject("/api/sante")).statusCode).toBe(200);
   });
 
-  it("VP_DEV_USER tient lieu d'en-tête, et l'en-tête réel passe avant", async () => {
+  it("CAMBUSE_DEV_USER tient lieu d'en-tête, et l'en-tête réel passe avant", async () => {
     const app = await appDeTest({ devUser: "alex" });
     expect((await app.inject("/api/qui")).json().personne.identifiant).toBe("alex");
     expect((await app.inject({ url: "/api/qui", headers: { "remote-user": "lou" } })).json().foyer).toBe("fives");

@@ -1,4 +1,4 @@
-# Architecture technique — Veggie Planner
+# Architecture technique — Cambuse
 
 > La carte technique de la refonte, tranchée à l'étape 9 de la méthode (`methode-design-site-lila.md`), le 22 novembre 2026 : les décisions, les briques, leurs dépendances et l'ordre de construction. Chaque brique a sa spec dans `specs/`, chaque choix structurant son ADR dans `docs/adr/`, et le découpage en tâches est dans `taches-refonte.md`. En fin de document, l'état constaté avant la refonte, qui reste vrai jusqu'à la bascule.
 
@@ -9,7 +9,7 @@
 | 1 | Stockage serveur | Backend Node (Fastify, JavaScript) et PostgreSQL, tenu par CloudNativePG sur le cluster du NAS (`pg` côté serveur). `veggie-planner-api/` sort du chart et du dépôt jusqu'au retour de l'import d'URL. | [0001](docs/adr/0001-node-fastify-postgresql.md) |
 | 2 | Modèle de données | Une table par entité, chaque ligne rattachée à son foyer ; clé normalisée des noms pour le dédoublonnage ; ingrédients d'une recette en liste JSON ordonnée. | [0002](docs/adr/0002-modele-en-tables.md) |
 | 3 | Règles du menu et de la liste | `etat.js` devient `regles/`, partagé, en fonctions pures. Le client envoie des gestes (une route par geste) et les applique tout de suite ; le serveur les applique dans une transaction, sous le verrou de la ligne du foyer, et fait foi. | [0003](docs/adr/0003-regles-partagees.md) |
-| 4 | Identité et foyer | Authelia authentifie, l'application lit `Remote-User`. Le rattachement des personnes aux foyers vit dans `foyers.yaml` (ConfigMap). `VP_DEV_USER` en local. | [0004](docs/adr/0004-identite-foyers-yaml.md) |
+| 4 | Identité et foyer | Authelia authentifie, l'application lit `Remote-User`. Le rattachement des personnes aux foyers vit dans `foyers.yaml` (ConfigMap). `CAMBUSE_DEV_USER` en local. | [0004](docs/adr/0004-identite-foyers-yaml.md) |
 | 5 | Synchronisation | Flux SSE par foyer, rattrapage par `Last-Event-ID`. Gestes à l'état voulu (« prendre », jamais « basculer ») ; pour une recette, le dernier enregistrement gagne, la saisie ouverte est avertie. | [0005](docs/adr/0005-synchro-sse.md) |
 | 6 | Adresses | De vrais chemins avec wouter : `/menu`, `/menu/historique`, `/courses`, `/recettes`, `/recettes/:recette`, `/recettes/nouvelle`, `/recettes/:recette/modifier`, `/foyer`. La fiche a sa propre adresse, le retour la ferme. | [0006](docs/adr/0006-adresses-wouter.md) |
 | 7 | Arborescence et portage | Un seul `package.json` : `app/`, `serveur/`, `regles/`, `design-system/` inchangé (`@ds`). Chaque fonction de `composants.js` devient un composant React au même HTML, vérifié par un test d'équivalence. | [0007](docs/adr/0007-arborescence-et-portage.md) |
@@ -21,7 +21,7 @@
 |---|---|---|---|
 | `regles` | Forme de l'état d'un foyer, lectures, un geste par action (ex-`etat.js`), pures et déterministes | `design-system` (`formats.js`, `pastille.js`) | [specs/regles.md](specs/regles.md) |
 | `donnees` | Schéma PostgreSQL, migrations, charger un foyer, écrire la différence d'un geste sous le verrou du foyer, journal des gestes, données de départ | `regles` | [specs/donnees.md](specs/donnees.md) |
-| `identite` | `foyers.yaml`, `Remote-User`, personnes du foyer, `/api/moi`, `VP_DEV_USER` | `donnees` | [specs/identite.md](specs/identite.md) |
+| `identite` | `foyers.yaml`, `Remote-User`, personnes du foyer, `/api/moi`, `CAMBUSE_DEV_USER` | `donnees` | [specs/identite.md](specs/identite.md) |
 | `api` | Fastify : `/api/etat`, une route par geste, fichiers du build et repli `index.html`, en-têtes de sécurité | `regles`, `donnees`, `identite` | [specs/api.md](specs/api.md) |
 | `synchro` | Flux SSE `/api/flux`, diffusion par foyer, rattrapage | `api` | [specs/synchro.md](specs/synchro.md) |
 | `composants` | Le design system porté en React, au même HTML, avec le test d'équivalence | `design-system` | [specs/composants.md](specs/composants.md) |
@@ -57,7 +57,7 @@ app/                  client React (Vite) : composants, pages, état du foyer
 serveur/              Fastify : donnees/ (PostgreSQL, migrations, départ), identite/, synchro/, routes
 regles/               règles du menu et de la liste, partagées
 design-system/        inchangé, source vivante (alias @ds)
-helm/veggie-planner/  chart : une image, Cluster CNPG, middlewares Traefik, ConfigMap des foyers
+helm/cambuse/         chart : une image, Cluster CNPG, middlewares Traefik, ConfigMap des foyers
 docs/adr/             décisions
 specs/                une spec par brique
 foyers.dev.yaml       foyers de développement
@@ -74,7 +74,7 @@ package.json          un seul
 
 ```bash
 docker compose up -d base   # PostgreSQL local (compose.yaml), une fois par session
-npm run dev       # Vite (app/, http://localhost:5173) et le serveur (http://localhost:3000, VP_DEV_USER=alex) ensemble
+npm run dev       # Vite (app/, http://localhost:5173) et le serveur (http://localhost:3000, CAMBUSE_DEV_USER=alex) ensemble
 npm test          # Vitest, tout le dépôt (demande la base locale) ; npm test -- regles pour une brique
 npm run jetons    # node design-system/outils/verifier-jetons.mjs
 npm run build     # build Vite dans dist/
@@ -113,7 +113,7 @@ npm run authelia:preparer   # la pile locale Traefik + Authelia (README.md)
 
 ## Questions ouvertes
 
-- **Adresse de déconnexion d'Authelia** (`VP_DECONNEXION_URL`) : donnée plus tard.
+- **Adresse de déconnexion d'Authelia** (`CAMBUSE_DECONNEXION_URL`) : donnée plus tard.
 - **Middleware Authelia de Traefik** : réutiliser celui du NAS (son nom) ou en créer un (l'adresse d'Authelia).
 - **Sauvegardes CNPG** : le stockage d'objets qui les reçoit et le secret de ses identifiants.
 - **Values de production** (`foyers`, déconnexion, sauvegardes) : hors du dépôt public, dans un fichier sur le NAS (proposé).

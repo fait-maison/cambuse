@@ -10,7 +10,7 @@ Aujourd'hui, deux images : le frontend (Nginx) et le backend d'import (FastAPI),
 
 ## Décision
 
-- **Une image** `ghcr.io/fait-maison/veggie-planner`, sur Node 24 (LTS) : Fastify sert l'API, le flux SSE et les fichiers du build, sans Nginx.
+- **Une image** `ghcr.io/fait-maison/cambuse`, sur Node 24 (LTS) : Fastify sert l'API, le flux SSE et les fichiers du build, sans Nginx.
 - **Chart Helm** : un Deployment (une réplique, stratégie Recreate), un service, un ingress Traefik derrière Authelia (middleware `forwardAuth`), une ConfigMap pour `/config/foyers.yaml`, un `Cluster` CNPG pour la base et sa `ScheduledBackup`. L'application n'a plus de volume. Le backend d'import et l'autoscaling sortent du chart.
 - **Migrations** : des fichiers SQL numérotés, appliqués au démarrage, chacun dans une transaction, sous un verrou consultatif (deux pods ne migrent jamais ensemble).
 - **Sauvegardes** : par CNPG, archivage continu des journaux et sauvegarde complète chaque nuit vers le stockage d'objets configuré sur le NAS, 14 jours gardés ; restauration à un instant donné dans un nouveau `Cluster`.

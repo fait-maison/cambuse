@@ -4,9 +4,9 @@
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
-  name: {{ include "veggie-planner.postgres" . }}
+  name: {{ include "cambuse.postgres" . }}
   labels:
-    {{- include "veggie-planner.labels" . | nindent 4 }}
+    {{- include "cambuse.labels" . | nindent 4 }}
 spec:
   instances: {{ .Values.postgres.instances }}
   {{- with .Values.postgres.imageName }}
@@ -14,8 +14,8 @@ spec:
   {{- end }}
   bootstrap:
     initdb:
-      database: veggie
-      owner: veggie
+      database: cambuse
+      owner: cambuse
   storage:
     size: {{ .Values.postgres.taille }}
     {{- with .Values.postgres.storageClass }}
@@ -38,14 +38,14 @@ spec:
 apiVersion: postgresql.cnpg.io/v1
 kind: ScheduledBackup
 metadata:
-  name: {{ include "veggie-planner.postgres" . }}-nuit
+  name: {{ include "cambuse.postgres" . }}-nuit
   labels:
-    {{- include "veggie-planner.labels" . | nindent 4 }}
+    {{- include "cambuse.labels" . | nindent 4 }}
 spec:
   schedule: {{ $s.planning | quote }}
   backupOwnerReference: self
   cluster:
-    name: {{ include "veggie-planner.postgres" . }}
+    name: {{ include "cambuse.postgres" . }}
   {{- if eq $s.methode "plugin" }}
   method: plugin
   pluginConfiguration:

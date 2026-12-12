@@ -4,13 +4,13 @@
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: {{ include "veggie-planner.fullname" . }}
+  name: {{ include "cambuse.fullname" . }}
   labels:
-    {{- include "veggie-planner.labels" . | nindent 4 }}
+    {{- include "cambuse.labels" . | nindent 4 }}
 spec:
   podSelector:
     matchLabels:
-      {{- include "veggie-planner.selectorLabels" . | nindent 6 }}
+      {{- include "cambuse.selectorLabels" . | nindent 6 }}
   policyTypes: [Ingress]
   ingress:
     - from:
@@ -27,25 +27,25 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: {{ include "veggie-planner.postgres" . }}
+  name: {{ include "cambuse.postgres" . }}
   labels:
-    {{- include "veggie-planner.labels" . | nindent 4 }}
+    {{- include "cambuse.labels" . | nindent 4 }}
 spec:
   podSelector:
     matchLabels:
-      cnpg.io/cluster: {{ include "veggie-planner.postgres" . }}
+      cnpg.io/cluster: {{ include "cambuse.postgres" . }}
   policyTypes: [Ingress]
   ingress:
     - from:
         - podSelector:
             matchLabels:
-              {{- include "veggie-planner.selectorLabels" . | nindent 14 }}
+              {{- include "cambuse.selectorLabels" . | nindent 14 }}
       ports:
         - port: 5432
     - from:
         - podSelector:
             matchLabels:
-              cnpg.io/cluster: {{ include "veggie-planner.postgres" . }}
+              cnpg.io/cluster: {{ include "cambuse.postgres" . }}
     - from:
         - namespaceSelector:
             matchLabels:
