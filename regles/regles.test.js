@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { appliquer, etatVide, GESTES, schemaParams, journal, derniers, tampons, statut, bibliotheque, laissesDeCote, groupes, cuisineDu, nombrePlats, gardeDu } from "./index.js";
+import { appliquer, etatVide, GESTES, schemaParams, journal, derniers, tampons, statut, bibliotheque, laissesDeCote, groupes, cuisineDu, nombrePlats, gardeDu, PLAFONDS } from "./index.js";
 
 const JOUR = "2026-11-22";
 let compteur = 0;
@@ -396,6 +396,16 @@ describe("appliquer", () => {
       expect(a).toEqual(b);
       expect(JSON.stringify(e)).toBe(gele);
     }
+  });
+
+  it("refuse un geste qui dépasserait un plafond, sans empêcher de rétrécir", () => {
+    const texte = Array.from({ length: PLAFONDS.ingredients + 1 }, (_, i) => `ingrédient ${i}`).join(",");
+    const r = appliquer(base(), { id: "g", nom: "enregistrer-recette", params: { recette: "x", nom: "trop", texte } }, { jour: JOUR });
+    expect(r.resultat).toEqual({ ok: false, erreur: "invalide" });
+    const plein = base();
+    plein.garde = Array.from({ length: PLAFONDS.garde + 3 }, (_, i) => ({ nom: `produit ${i}`, rayon: "sec" }));
+    expect(appliquer(plein, { id: "g", nom: "ajouter-garde", params: { nom: "encore un" } }, { jour: JOUR }).resultat.ok).toBe(false);
+    expect(appliquer(plein, { id: "g", nom: "retirer-garde", params: { nom: "produit 0" } }, { jour: JOUR }).resultat.ok).toBe(true);
   });
 
   it("donne à chaque geste un schéma de paramètres", () => {

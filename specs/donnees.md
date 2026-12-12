@@ -13,7 +13,7 @@ Garder l'état de chaque foyer dans une base PostgreSQL, le charger sous la form
 
 ## Bibliothèque et connexion
 
-`pg` (node-postgres), en JavaScript pur : un `Pool` de quelques connexions (5 au plus), ouvert sur l'adresse `CAMBUSE_BASE` (`postgres://…`). En production, cette adresse vient du secret `<release>-postgres-app` créé par CNPG, jamais des values. Toutes les fonctions sont asynchrones.
+`pg` (node-postgres), en JavaScript pur : un `Pool` de quelques connexions (5 au plus), ouvert sur l'adresse `CAMBUSE_BASE` (`postgres://…`). En production, cette adresse vient du secret `<release>-postgres-app` créé par CNPG, jamais des values. Toutes les fonctions sont asynchrones. Délais (audit de sécurité) : 5 s pour obtenir une connexion, 10 s par requête (`statement_timeout`).
 
 Au démarrage, le serveur attend la base (un nouvel essai toutes les 2 s, 60 s au plus, puis il s'arrête et Kubernetes le relance), applique les migrations, puis sème le foyer d'origine.
 

@@ -64,6 +64,8 @@ Les identifiants des lignes créées dérivent de l'identifiant du geste (`${ges
 | `supprimer-enseigne` | `enseigne` | Ses articles repassent « À répartir ». |
 | `ajouter-produit` / `retirer-produit` | `enseigne`, `nom` | Ce qu'on achète dans l'enseigne ; les articles de ce nom suivent. |
 
+**Plafonds** (audit de sécurité, 12 décembre 2026) : 2 000 recettes, 100 ingrédients par recette, 1 000 articles, 50 enseignes, 500 produits par enseigne, 500 basiques, 500 au garde-manger, 50 000 plats cuisinés (`PLAFONDS`). Un geste qui ferait grossir une liste au-delà rend `invalide` ; une liste déjà au-delà peut toujours rétrécir.
+
 Un paramètre qui désigne une ligne absente rend `{ ok: false, erreur: "introuvable" }` et l'état inchangé, sauf pour `enregistrer-recette` (création). Un paramètre mal formé rend `invalide`.
 
 ## Écarts avec `etat.js`

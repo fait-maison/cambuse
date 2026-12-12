@@ -26,7 +26,10 @@ const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
  */
 export async function ouvrir(adresse, { schema, attente = 60000, journal } = {}) {
   if (!adresse) throw new Error("CAMBUSE_BASE manque : l'adresse de la base PostgreSQL (postgres://…).");
-  const pool = new pg.Pool({ connectionString: adresse, max: 5, types, ...(schema ? { options: `-c search_path=${schema}` } : {}) });
+  /* Des délais : une connexion qui ne vient pas, une requête qui traîne ne bloquent pas tout le monde
+     (audit de sécurité). */
+  const options = ["-c statement_timeout=10000", ...(schema ? [`-c search_path=${schema}`] : [])].join(" ");
+  const pool = new pg.Pool({ connectionString: adresse, max: 5, connectionTimeoutMillis: 5000, types, options });
   pool.on("error", (e) => journal?.error({ err: e }, "connexion à la base perdue"));
 
   const fin = Date.now() + attente;
@@ -161,6 +164,12 @@ export async function ouvrir(adresse, { schema, attente = 60000, journal } = {})
     async personnesDuFoyer(foyer) {
       const { rows } = await pool.query("SELECT identifiant, prenom FROM personne WHERE foyer = $1 AND actif ORDER BY prenom", [foyer]);
       return rows;
+    },
+
+    /** La version d'un foyer, sans charger son état (le flux SSE). Null si le foyer n'existe pas. */
+    async version(foyer) {
+      const { rows } = await pool.query("SELECT version FROM foyer WHERE id = $1", [foyer]);
+      return rows[0]?.version ?? null;
     },
 
     /** La base répond (sonde de disponibilité). */

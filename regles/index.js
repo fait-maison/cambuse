@@ -42,6 +42,26 @@ export const GESTES = {
 export const LONGUEUR_ID = 120;
 export const LONGUEUR_TEXTE = 4000;
 
+/* Des plafonds larges pour un foyer, qui empêchent un seul membre d'engorger le serveur partagé
+   (audit de sécurité). Un geste qui ferait grossir une liste au-delà est refusé (« invalide ») ;
+   une liste déjà au-delà peut toujours rétrécir. */
+export const PLAFONDS = { recettes: 2000, ingredients: 100, articles: 1000, enseignes: 50, produits: 500, basiques: 500, garde: 500, cuisines: 50000 };
+const tailles = (e) => ({
+  recettes: e.recettes.length,
+  ingredients: Math.max(0, ...e.recettes.map((r) => r.ingredients.length)),
+  articles: e.articles.length,
+  enseignes: e.enseignes.length,
+  produits: Math.max(0, ...e.enseignes.map((x) => x.produits.length)),
+  basiques: e.basiques.length,
+  garde: e.garde.length,
+  cuisines: e.cuisines.length,
+});
+/** Le plafond dépassé par le passage de « avant » à « apres », ou null. */
+export function plafondDepasse(avant, apres) {
+  const a = tailles(avant), b = tailles(apres);
+  return Object.keys(PLAFONDS).find((k) => b[k] > PLAFONDS[k] && b[k] > a[k]) ?? null;
+}
+
 /** Le schéma JSON des paramètres d'un geste (validé par le serveur, specs/api.md). */
 export function schemaParams(nom) {
   const properties = {}, required = [];
@@ -89,5 +109,7 @@ export function appliquer(etat, geste, contexte) {
   let n = 0;
   const c = { jour: contexte.jour, personne: contexte.personne ?? null, nouvelId: () => `${geste.id}:${n++}` };
   const resultat = g.regle(e, params, c);
-  return resultat.ok ? { etat: e, resultat } : { etat, resultat };
+  if (!resultat.ok) return { etat, resultat };
+  if (plafondDepasse(etat, e)) return { etat, resultat: { ok: false, erreur: "invalide" } };
+  return { etat: e, resultat };
 }

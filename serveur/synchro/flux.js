@@ -11,11 +11,15 @@
    ========================================================================== */
 
 const BATTEMENT = 25000;
+/* Au plus tant de flux ouverts par personne (onglets, appareils) : au-delà, 429 (audit de sécurité). */
+export const FLUX_PAR_PERSONNE = 10;
 
 export function creerRegistre() {
   const parFoyer = new Map();
   return {
     ajouter(foyer, c) { if (!parFoyer.has(foyer)) parFoyer.set(foyer, new Set()); parFoyer.get(foyer).add(c); },
+    /** Le nombre de flux ouverts par une personne. */
+    deLaPersonne(personne) { let n = 0; for (const s of parFoyer.values()) for (const c of s) if (c.personne === personne) n++; return n; },
     retirer(foyer, c) { parFoyer.get(foyer)?.delete(c); if (!parFoyer.get(foyer)?.size) parFoyer.delete(foyer); },
     /** Écrit l'événement d'un geste sur chaque connexion du foyer, celle qui l'a fait comprise. */
     diffuser(foyer, evenement) { for (const c of parFoyer.get(foyer) ?? []) c.recevoir(evenement); },
@@ -33,6 +37,7 @@ const lireVersion = (v) => (v !== undefined && v !== "" && /^\d+$/.test(String(v
 export function brancherFlux(app, { db, registre, battement = BATTEMENT }) {
   app.get("/api/flux", async (request, reply) => {
     const foyer = request.foyer;
+    if (registre.deLaPersonne(request.personne.identifiant) >= FLUX_PAR_PERSONNE) return reply.code(429).send({ erreur: "trop-de-flux" });
     const depuis = lireVersion(request.headers["last-event-id"]) ?? lireVersion(request.query?.depuis);
 
     reply.hijack();
@@ -53,7 +58,7 @@ export function brancherFlux(app, { db, registre, battement = BATTEMENT }) {
       derniere = ev.version;
       ecrire(bloc({ id: ev.version, event: "geste", data: ev }));
     };
-    const connexion = { recevoir: (ev) => (pret ? envoyer(ev) : enAttente.push(ev)) };
+    const connexion = { personne: request.personne.identifiant, recevoir: (ev) => (pret ? envoyer(ev) : enAttente.push(ev)) };
     registre.ajouter(foyer, connexion);
 
     const battre = setInterval(() => ecrire(": ping\n\n"), battement);
@@ -67,15 +72,15 @@ export function brancherFlux(app, { db, registre, battement = BATTEMENT }) {
     res.on("error", fermer);
 
     try {
-      const courant = await db.chargerFoyer(foyer);
+      const version = await db.version(foyer);
       if (depuis !== null) {
         const manques = await db.gestesDepuis(foyer, depuis);
         if (manques === null) {
           /* Le journal ne comble pas l'écart : le client relit l'état. */
-          ecrire(bloc({ event: "recharger", data: { version: courant.version } }));
-          derniere = courant.version;
+          ecrire(bloc({ event: "recharger", data: { version } }));
+          derniere = version;
         } else manques.forEach(envoyer);
-      } else derniere = courant.version;
+      } else derniere = version;
       pret = true;
       enAttente.splice(0).forEach(envoyer);
       ecrire(bloc({ id: derniere, event: "bonjour", data: { version: derniere } }));

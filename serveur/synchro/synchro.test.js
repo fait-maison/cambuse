@@ -123,6 +123,14 @@ describe("synchro", () => {
     expect(app.registre.compter("fives")).toBe(0);
   });
 
+  it("refuse plus de 10 flux ouverts par une même personne", async () => {
+    const ouverts = [];
+    for (let i = 0; i < 10; i++) { const f = await ouvrirFlux("sam"); await f.jusqua((r) => r.some((e) => e.event === "bonjour")); ouverts.push(f); }
+    const r = await fetch(`${adresse}/api/flux`, { headers: { "remote-user": "sam" } });
+    expect(r.status).toBe(429);
+    ouverts.forEach((f) => f.fermer());
+  });
+
   it("refuse un flux sans identité", async () => {
     const r = await fetch(`${adresse}/api/flux`);
     expect(r.status).toBe(401);

@@ -17,6 +17,8 @@ Qu'un geste fait sur un appareil apparaisse en direct sur tous les autres appare
 | `recharger` | — | `{ version }` | quand le rattrapage est impossible |
 | (commentaire) `: ping` | — | — | toutes les 25 s, pour garder la connexion |
 
+Au plus 10 flux ouverts par personne (onglets et appareils confondus) : au-delà, `429 { erreur: "trop-de-flux" }` (audit de sécurité). L'ouverture ne lit que la version du foyer, pas son état.
+
 ## Rattrapage
 
 À la première ouverture, le client passe `?depuis=<version>` (la version de l'état qu'il vient de lire) : rien ne se perd entre `GET /api/etat` et l'ouverture du flux. À la reconnexion, `EventSource` renvoie de lui-même l'en-tête `Last-Event-ID`, qui passe avant `?depuis=`. Le serveur rejoue alors les gestes du journal dont la version suit (`donnees.gestesDepuis`), puis envoie `bonjour`. Si le journal ne permet pas de combler l'écart, ou si `Last-Event-ID` est plus grand que la version du foyer, il envoie `recharger` : le client relit `GET /api/etat`.
