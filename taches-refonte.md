@@ -174,7 +174,9 @@ Basiques, garde-manger, enseignes (ajouter, renommer, déplacer, supprimer confi
 - [x] Le pod attend que le `Cluster` soit prêt (sonde de disponibilité), sans redémarrer en boucle.
 - Dépend de : T24. Fichiers : `helm/cambuse/values.yaml`, `templates/deployment.yaml`, `ingress.yaml`, `middlewares.yaml`, `postgres.yaml`, `configmap-foyers.yaml`. **M**. Spec : `specs/deploiement.md`.
 
-### T26. Mise en ligne sur le NAS (#5)
+### T26. Mise en ligne sur le NAS (#5) — en cours
+
+Procédure pour le homelab (Flux) dans `deploiement/mise-en-ligne-nas.md` ; bibliothèque exportée par `npm run exporter-depart`.
 Values de production hors du dépôt (foyers, déconnexion, stockage d'objets des sauvegardes), ingress Traefik derrière Authelia, vérifications de `specs/deploiement.md`.
 - [ ] Connexion par Authelia ; un `Remote-User` envoyé par le navigateur n'a aucun effet.
 - [ ] Le flux tient 10 minutes ; un redémarrage du pod ne perd rien ; une sauvegarde CNPG existe le lendemain et une restauration a été essayée dans un `Cluster` à part.
