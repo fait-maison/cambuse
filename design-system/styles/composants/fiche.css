@@ -167,6 +167,9 @@
     line-height: var(--interligne-titre);
     text-shadow: var(--decalage-titre);
     overflow-wrap: anywhere;
+    /* La coupe à trois lignes (overflow: hidden) rognait la fin du titre : l'interlettrage
+       négatif et le décalage d'encre débordent de la boîte. Un peu de place à la fin. */
+    padding-inline-end: var(--espace-4);
   }
   .fiche-ingredients { grid-area: ingredients; margin: 0; padding: 0; list-style: none; }
   .fiche-cuisinee { grid-area: cuisinee; display: flex; flex-direction: column; gap: var(--espace-10); }

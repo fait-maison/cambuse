@@ -586,6 +586,10 @@ Décisions techniques qui touchent l'interface (détail dans `architecture.md`).
 - **Changement d'adresse** : le titre du document suit l'écran (« Recettes · Veggie Planner ») et le focus va sur le titre de l'écran ; au téléphone, l'écran revient en haut.
 - **Se déconnecter** n'apparaît que si l'adresse de déconnexion d'Authelia est configurée.
 
+### Retours de recette en local (décembre 2026)
+
+- **Titre de la fiche ouverte** : la fin du nom était rognée (la coupe à trois lignes masquait l'interlettrage négatif et le décalage d'encre de la dernière lettre). Un petit retrait en fin de boîte (`--espace-4`) dans `fiche.css`.
+
 ---
 
 ## Annexes : d'où viennent ces règles
