@@ -33,6 +33,7 @@ export const GESTES = {
   "ajouter-enseigne": { params: { nom: "texte" }, regle: foyer.ajouterEnseigne },
   "renommer-enseigne": { params: { enseigne: "id", nom: "texte" }, regle: foyer.renommerEnseigne },
   "deplacer-enseigne": { params: { enseigne: "id", sens: "sens" }, regle: foyer.deplacerEnseigne },
+  "placer-enseigne": { params: { enseigne: "id", apres: "id?" }, regle: foyer.placerEnseigne },
   "supprimer-enseigne": { params: { enseigne: "id" }, regle: foyer.supprimerEnseigne },
   "ajouter-produit": { params: { enseigne: "id", nom: "texte" }, regle: foyer.ajouterProduit },
   "retirer-produit": { params: { enseigne: "id", nom: "texte" }, regle: foyer.retirerProduit },

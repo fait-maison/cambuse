@@ -35,7 +35,7 @@ Une fonction de `prototype/assemble/pages.js` devient un composant de page ; ses
 | `courses` | `Courses.jsx` | `prendre`, `reprendre`, `ajouter-article`, `ajouter-basiques`, `retirer-pris`, `choisir-enseigne` (glisser-déposer à l'ordinateur, « Choisir l'enseigne » au téléphone), garde-manger en bas |
 | `recettes`, `fiche` | `Recettes.jsx`, `Fiche.jsx` | `ajouter-au-menu`, `retirer-du-menu`, `supprimer-recette` (confirmée en place), `enlever-tampon` |
 | `ajouter`, `saisie` | `Saisie.jsx` | `enregistrer-recette` ; avertissement « Modifiée sur un autre appareil. » / « Supprimée sur un autre appareil. » (`useSaisieRecette`) |
-| `foyer` | `Foyer.jsx` | basiques, garde-manger, enseignes (ajouter, renommer, déplacer, supprimer confirmée en place), produits |
+| `foyer` | `Foyer.jsx` | basiques, garde-manger, enseignes (ajouter, renommer, déplacer : glisser-déposer à l'ordinateur, « Monter » et « Descendre » dans l'enseigne ouverte ; supprimer confirmée en place), produits |
 
 Communs : `Coquille.jsx` (navigation en bas au téléphone, en haut à l'ordinateur, ambiance de l'écran), `Introuvable.jsx`, `AucunFoyer.jsx`, la confirmation brève (4 s) et le message d'échec. La mise en page de `prototype/assemble/style.css` passe dans `app/src/mise-en-page.css`, en jetons seulement.
 

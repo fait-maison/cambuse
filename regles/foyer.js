@@ -58,6 +58,17 @@ export function deplacerEnseigne(e, p) {
   if (j >= 0 && j < e.enseignes.length) [e.enseignes[i], e.enseignes[j]] = [e.enseignes[j], e.enseignes[i]];
   return { ok: true };
 }
+/** Poser une enseigne à sa place dans l'ordre de parcours : juste après « apres », ou en tête sans lui
+    (le glisser-déposer de Foyer, à l'ordinateur). */
+export function placerEnseigne(e, p) {
+  const x = enseigne(e, p.enseigne);
+  if (!x || (p.apres && !enseigne(e, p.apres))) return INTROUVABLE;
+  if (p.apres === p.enseigne) return { ok: true };
+  e.enseignes = e.enseignes.filter((y) => y !== x);
+  e.enseignes.splice(p.apres ? e.enseignes.findIndex((y) => y.id === p.apres) + 1 : 0, 0, x);
+  return { ok: true };
+}
+
 /** Supprimer une enseigne : ses articles repassent « À répartir ». */
 export function supprimerEnseigne(e, p) {
   if (!enseigne(e, p.enseigne)) return INTROUVABLE;

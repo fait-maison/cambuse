@@ -592,6 +592,7 @@ Décisions techniques qui touchent l'interface (détail dans `architecture.md`).
 ### Retours de recette en local (décembre 2026)
 
 - **Titre de la fiche ouverte** : la fin du nom était rognée (la coupe à trois lignes masquait l'interlettrage négatif et le décalage d'encre de la dernière lettre). Un petit retrait en fin de boîte (`--espace-4`) dans `fiche.css`.
+- **Ordre des enseignes** : dans Foyer, à l'ordinateur, une enseigne se glisse par sa poignée (visible au survol et au focus) ; la liste se réordonne sous la main, sa place laissée en creux, et l'enseigne se pose au lâcher (geste `placer-enseigne`). Au téléphone et au clavier, « Monter » et « Descendre » dans l'enseigne ouverte. Courses suit cet ordre (onglets au téléphone, feuilles à l'ordinateur). `ligneEntree` accepte l'état `trou` ou `leve`. Ajouté au design system.
 - **Garde-manger sur la fiche ouverte** : les ingrédients déjà au garde-manger sont surlignés en vert léger (jeton `--couleur-surligneur-garde`, option `garde` de `ligneIngredient` et `ficheOuverte`). Ajouté au design system.
 
 ---

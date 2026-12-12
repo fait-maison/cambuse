@@ -126,6 +126,7 @@ const CAS = {
       C.ligneArticle({ id: "a2", nom: "carottes", etat: "signal", droite: C.bouton({ libelle: "Choisir l'enseigne", taille: "petit" }) })],
     [<R.LigneEntree nom="Biocoop" meta="14 produits" action="modifier" poignee cle="bio" />, C.ligneEntree({ nom: "Biocoop", meta: "14 produits", action: "modifier", poignee: true, cle: "bio" })],
     [<R.LigneEntree nom="Alex" action="aucune" />, C.ligneEntree({ nom: "Alex", action: "aucune" })],
+    [<R.LigneEntree nom="Biocoop" action="modifier" poignee cle="bio" etat="trou" />, C.ligneEntree({ nom: "Biocoop", action: "modifier", poignee: true, cle: "bio", etat: "trou" })],
     [<R.LigneAjout id="x" indication="Ajouter un article" valeur="riz" />, C.ligneAjout({ id: "x", indication: "Ajouter un article", valeur: "riz" })],
     [<R.ChoixEnseigne article="carottes" enseignes={[{ cle: "bio", nom: "Biocoop" }, { cle: "m", nom: "Marché" }]} />, C.choixEnseigne({ article: "carottes", enseignes: [{ cle: "bio", nom: "Biocoop" }, { cle: "m", nom: "Marché" }] })],
   ],

@@ -286,6 +286,24 @@ describe("le foyer", () => {
     expect(art(e, "oignon").enseigne).toBeNull();
   });
 
+  it("pose une enseigne à sa place, en tête ou après une autre ; Courses suit cet ordre", () => {
+    let e = base();
+    for (const n of ["Lidl", "Fournil"]) e = faire(e, "ajouter-enseigne", { nom: n }).etat;
+    const [bio, marche, lidl, fournil] = e.enseignes.map((x) => x.id);
+    e = faire(e, "placer-enseigne", { enseigne: fournil }).etat;
+    expect(e.enseignes.map((x) => x.id)).toEqual([fournil, bio, marche, lidl]);
+    e = faire(e, "placer-enseigne", { enseigne: fournil, apres: marche }).etat;
+    expect(e.enseignes.map((x) => x.id)).toEqual([bio, marche, fournil, lidl]);
+    e = faire(e, "placer-enseigne", { enseigne: bio, apres: lidl }).etat;
+    expect(e.enseignes.map((x) => x.id)).toEqual([marche, fournil, lidl, bio]);
+    e = faire(e, "ajouter-produit", { enseigne: lidl, nom: "pain" }).etat;
+    e = faire(e, "ajouter-produit", { enseigne: marche, nom: "poireaux" }).etat;
+    e = faire(e, "ajouter-article", { nom: "pain" }).etat;
+    e = faire(e, "ajouter-article", { nom: "poireaux" }).etat;
+    expect(groupes(e).map((g) => g.cle)).toEqual([marche, lidl]);
+    expect(faire(e, "placer-enseigne", { enseigne: bio, apres: "rien" }, { attendu: false }).resultat.erreur).toBe("introuvable");
+  });
+
   it("un produit rattaché entraîne les articles de ce nom, un produit retiré les remet à répartir", () => {
     let e = etat(["ajouter-au-menu", { recette: "soupe" }]);
     e = faire(e, "ajouter-produit", { enseigne: "marche", nom: "Pommes de terre" }).etat;
@@ -325,7 +343,7 @@ describe("appliquer", () => {
       "choisir-enseigne": { article: e.articles[0].id, enseigne: "marche" }, "enregistrer-recette": { recette: "chili", nom: "chili", texte: "maïs" },
       "supprimer-recette": { recette: "chili" }, "ajouter-basique": { nom: "thé" }, "retirer-basique": { nom: "pain au levain" },
       "ajouter-garde": { nom: "sel" }, "retirer-garde": { nom: "sel" }, "ajouter-enseigne": { nom: "Lidl" },
-      "renommer-enseigne": { enseigne: "bio", nom: "Bio" }, "deplacer-enseigne": { enseigne: "bio", sens: 1 },
+      "renommer-enseigne": { enseigne: "bio", nom: "Bio" }, "deplacer-enseigne": { enseigne: "bio", sens: 1 }, "placer-enseigne": { enseigne: "marche" },
       "supprimer-enseigne": { enseigne: "bio" }, "ajouter-produit": { enseigne: "bio", nom: "riz" }, "retirer-produit": { enseigne: "bio", nom: "oignons" },
     };
     expect(Object.keys(exemples).sort()).toEqual(Object.keys(GESTES).sort());

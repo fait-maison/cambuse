@@ -60,6 +60,7 @@ Les identifiants des lignes créées dérivent de l'identifiant du geste (`${ges
 | `ajouter-enseigne` | `nom` | Casse gardée, espaces réduits ; teinte = (nombre d'enseignes modulo 6) + 1. |
 | `renommer-enseigne` | `enseigne`, `nom` | Nom vide : rien. |
 | `deplacer-enseigne` | `enseigne`, `sens` (−1, +1) | L'ordre de parcours. |
+| `placer-enseigne` | `enseigne`, `apres?` | L'ordre de parcours : l'enseigne se pose juste après `apres`, ou en tête sans lui (glisser-déposer de Foyer). |
 | `supprimer-enseigne` | `enseigne` | Ses articles repassent « À répartir ». |
 | `ajouter-produit` / `retirer-produit` | `enseigne`, `nom` | Ce qu'on achète dans l'enseigne ; les articles de ce nom suivent. |
 

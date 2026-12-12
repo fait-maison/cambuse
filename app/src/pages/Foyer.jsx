@@ -55,6 +55,7 @@ export function Foyer() {
   const { etat, faire, moi, deconnexion } = useFoyer();
   const ordinateur = useOrdinateur();
   const [edition, setEdition] = useState(null);
+  const [glisse, setGlisse] = useState(null); /* { id, apres, parti } : l'enseigne qu'on glisse et où elle irait */
 
   const basiques = (
     <Feuille cle="basiques" titre="Produits basiques" compte={String(etat.basiques.length)}>
@@ -69,11 +70,55 @@ export function Foyer() {
     </Feuille>
   );
   const fermerEdition = (id) => { setEdition(null); requestAnimationFrame(() => document.querySelector(`li[data-cle="${CSS.escape(id)}"] [data-action="modifier"]`)?.focus()); };
+
+  /* À l'ordinateur, l'ordre de parcours se change en glissant une enseigne par sa poignée : la liste
+     se réordonne sous la main, l'enseigne se pose au lâcher. Au téléphone (et au clavier),
+     « Monter » et « Descendre » dans l'enseigne ouverte. Courses suit cet ordre. */
+  const ordre = etat.enseignes.map((x) => x.id);
+  const affichees = (() => {
+    if (!glisse) return etat.enseignes;
+    const reste = etat.enseignes.filter((x) => x.id !== glisse.id);
+    const i = glisse.apres ? reste.findIndex((x) => x.id === glisse.apres) + 1 : 0;
+    return [...reste.slice(0, i), etat.enseignes.find((x) => x.id === glisse.id), ...reste.slice(i)].filter(Boolean);
+  })();
+  const survoler = (e) => {
+    if (!glisse) return;
+    const li = e.target.closest?.("li[data-cle]");
+    if (!li || !ordre.includes(li.dataset.cle)) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "move";
+    if (li.dataset.cle === glisse.id) return;
+    const r = li.getBoundingClientRect();
+    const dessous = e.clientY > r.top + r.height / 2;
+    const reste = affichees.filter((x) => x.id !== glisse.id).map((x) => x.id);
+    const i = reste.indexOf(li.dataset.cle);
+    const apres = dessous ? li.dataset.cle : (reste[i - 1] ?? null);
+    if (apres !== glisse.apres) setGlisse({ ...glisse, apres });
+  };
+  const poser = (e) => {
+    if (!glisse) return;
+    e.preventDefault();
+    const avant = ordre.indexOf(glisse.id) > 0 ? ordre[ordre.indexOf(glisse.id) - 1] : null;
+    if (glisse.apres !== avant) faire("placer-enseigne", { enseigne: glisse.id, ...(glisse.apres ? { apres: glisse.apres } : {}) });
+    setGlisse(null);
+  };
+
   const enseignes = (
-    <Feuille cle="enseignes" titre="Enseignes" compte={String(etat.enseignes.length)}>
-      {etat.enseignes.map((x) => (edition === x.id
+    <Feuille cle="enseignes" titre="Enseignes" compte={String(etat.enseignes.length)} onDragOver={survoler} onDrop={poser}>
+      {affichees.map((x) => (edition === x.id
         ? <EditionEnseigne key={x.id} x={x} faire={faire} onFermer={() => fermerEdition(x.id)} />
-        : <LigneEntree key={x.id} nom={x.nom} cle={x.id} meta={F.nombreProduits(x.produits.length)} action="modifier" onModifier={() => setEdition(x.id)} />))}
+        : <LigneEntree key={x.id} nom={x.nom} cle={x.id} meta={F.nombreProduits(x.produits.length)} action="modifier" onModifier={() => setEdition(x.id)}
+            poignee={ordinateur && etat.enseignes.length > 1} etat={glisse?.id === x.id && glisse.parti ? "trou" : undefined}
+            onDragStart={(e) => {
+              e.dataTransfer.effectAllowed = "move";
+              e.dataTransfer.setData("text/plain", x.nom);
+              const li = e.currentTarget.closest("li");
+              if (li) e.dataTransfer.setDragImage(li, 24, 24);
+              const i = ordre.indexOf(x.id);
+              setGlisse({ id: x.id, apres: i > 0 ? ordre[i - 1] : null });
+              requestAnimationFrame(() => setGlisse((g) => (g ? { ...g, parti: true } : g)));
+            }}
+            onDragEnd={() => setGlisse(null)} />))}
       <LigneAjout id="ajout-enseigne" cle="enseignes" indication="Ajouter une enseigne" onAjouter={(v) => faire("ajouter-enseigne", { nom: v })} />
     </Feuille>
   );

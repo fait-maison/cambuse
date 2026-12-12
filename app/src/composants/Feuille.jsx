@@ -56,13 +56,13 @@ export function LigneArticle({ id, nom, pris, basique, poignee, etat, droite, cl
 }
 
 /** Une entrée du Foyer : un produit basique, du garde-manger, une enseigne. */
-export function LigneEntree({ nom, meta, action = "retirer", poignee, cle, onRetirer, onModifier }) {
+export function LigneEntree({ nom, meta, action = "retirer", poignee, cle, etat, onRetirer, onModifier, onDragStart, onDragEnd }) {
   const b = action === "aucune" ? null : action === "modifier"
     ? <BoutonIcone icone="crayon" libelle={`Modifier ${nom}`} trait="nu" petit action="modifier" onClick={onModifier} />
     : <BoutonIcone icone="fermer" libelle={`Retirer ${nom}`} trait="nu" petit action="retirer" onClick={onRetirer} />;
   return (
-    <li className="ligne" data-variante="entree" data-cle={cle}>
-      {poignee ? <button type="button" className="ligne-poignee" data-action="deplacer" draggable="true" aria-label={`Déplacer ${nom}`}><Icone nom="poignee" taille="petite" /></button> : null}
+    <li className="ligne" data-variante="entree" data-cle={cle} data-etat={etat}>
+      {poignee ? <button type="button" className="ligne-poignee" data-action="deplacer" draggable="true" aria-label={`Déplacer ${nom}`} onDragStart={onDragStart} onDragEnd={onDragEnd}><Icone nom="poignee" taille="petite" /></button> : null}
       <span className="ligne-mot">{t(nom)}</span>
       {meta ? <span className="ligne-meta">{t(meta)}</span> : null}
       {b ? <span className="ligne-droite">{b}</span> : null}

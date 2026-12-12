@@ -374,12 +374,13 @@ export function ligneArticle({ id, nom, pris, basique, poignee, etat, droite, cl
  * @param {string} [p.meta]                 « 14 produits »
  * @param {"retirer"|"modifier"|"aucune"} [p.action="retirer"]  « aucune » : une entrée lue ailleurs (personnes du foyer)
  * @param {boolean} [p.poignee]             réordonner (ordinateur)
+ * @param {"leve"|"trou"} [p.etat]          la ligne qu'on déplace : sa place laissée en creux
  */
-export function ligneEntree({ nom, meta, action = "retirer", poignee, cle, apercu: a }) {
+export function ligneEntree({ nom, meta, action = "retirer", poignee, cle, etat, apercu: a }) {
   const b = action === "aucune" ? "" : action === "modifier"
     ? boutonIcone({ icone: "crayon", libelle: `Modifier ${nom}`, trait: "nu", petit: true, attributs: 'data-action="modifier"' })
     : boutonIcone({ icone: "fermer", libelle: `Retirer ${nom}`, trait: "nu", petit: true, attributs: 'data-action="retirer"' });
-  return `<li class="ligne" data-variante="entree"${attr("data-cle", cle)}${apercu(a)}>`
+  return `<li class="ligne" data-variante="entree"${attr("data-cle", cle)}${attr("data-etat", etat)}${apercu(a)}>`
     + (poignee ? `<button type="button" class="ligne-poignee" data-action="deplacer" draggable="true" aria-label="Déplacer ${esc(nom)}">${icone("poignee", { taille: "petite" })}</button>` : "")
     + `<span class="ligne-mot">${t(nom)}</span>${meta ? `<span class="ligne-meta">${t(meta)}</span>` : ""}${b ? `<span class="ligne-droite">${b}</span>` : ""}</li>`;
 }
