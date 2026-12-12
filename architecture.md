@@ -119,7 +119,7 @@ npm run authelia:preparer   # la pile locale Traefik + Authelia (README.md)
 - **Values de production** (`foyers`, déconnexion, sauvegardes) : hors du dépôt public, dans un fichier sur le NAS (proposé).
 - **Durée de vie du journal des gestes** : tout garder, proposé (`specs/donnees.md`).
 
-Réglées : l'ingress du NAS (Traefik) ; la base, son volume et ses sauvegardes (PostgreSQL tenu par CloudNativePG, à la place de SQLite, le 22 novembre 2026) ; le backend d'import sans CORS (même domaine, et il sort de la V1) ; les limites du `localStorage` (données côté serveur) ; le coût des suggestions IA (écartées) ; les modifications simultanées, dernier point ouvert des wireframes (ADR 0005).
+Réglées : pas d'environnement de staging (12 décembre 2026) : on essaie en local (`npm run dev`, ou la pile Traefik + Authelia de `compose.yaml`) avant de pousser en production ; l'ingress du NAS (Traefik) ; la base, son volume et ses sauvegardes (PostgreSQL tenu par CloudNativePG, à la place de SQLite, le 22 novembre 2026) ; le backend d'import sans CORS (même domaine, et il sort de la V1) ; les limites du `localStorage` (données côté serveur) ; le coût des suggestions IA (écartées) ; les modifications simultanées, dernier point ouvert des wireframes (ADR 0005).
 
 ---
 
