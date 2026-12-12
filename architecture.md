@@ -113,11 +113,10 @@ npm run authelia:preparer   # la pile locale Traefik + Authelia (README.md)
 
 ## Questions ouvertes
 
-- **Le domaine** : `cambuse.ab-mania.org` d'après la personne, alors que le middleware Authelia du homelab renvoie vers `auth.abmania.org` ; les manifestes n'utilisent que `${DOMAIN_0}` (`deploiement/mise-en-ligne-nas.md`).
 - **Sauvegardes hors du cluster** : pour démarrer, un instantané Longhorn chaque nuit ; un stockage S3 (MinIO sur le TrueNAS) reste à monter pour l'archivage continu.
 - **Durée de vie du journal des gestes** : tout garder, proposé (`specs/donnees.md`).
 
-Réglées : le déploiement passe par Flux, depuis le dépôt `ClementineYadro/homelab` (un `HelmRelease` qui tire le chart de `oci://ghcr.io/fait-maison/helm`, cert-manager `domain-0-le-prod`, le middleware Authelia `traefik-auth@kubernetescrd`, les foyers et la bibliothèque de départ dans un secret chiffré par sops ; procédure dans `deploiement/mise-en-ligne-nas.md`, 12 décembre 2026) ; pas d'environnement de staging (12 décembre 2026) : on essaie en local (`npm run dev`, ou la pile Traefik + Authelia de `compose.yaml`) avant de pousser en production ; l'ingress du NAS (Traefik) ; la base, son volume et ses sauvegardes (PostgreSQL tenu par CloudNativePG, à la place de SQLite, le 22 novembre 2026) ; le backend d'import sans CORS (même domaine, et il sort de la V1) ; les limites du `localStorage` (données côté serveur) ; le coût des suggestions IA (écartées) ; les modifications simultanées, dernier point ouvert des wireframes (ADR 0005).
+Réglées : le domaine, `abmania.org` (`https://cambuse.abmania.org`, 12 décembre 2026) ; le déploiement passe par Flux, depuis le dépôt `ClementineYadro/homelab` (un `HelmRelease` qui tire le chart de `oci://ghcr.io/fait-maison/helm`, cert-manager `domain-0-le-prod`, le middleware Authelia `traefik-auth@kubernetescrd`, les foyers et la bibliothèque de départ dans un secret chiffré par sops ; procédure dans `deploiement/mise-en-ligne-nas.md`, 12 décembre 2026) ; pas d'environnement de staging (12 décembre 2026) : on essaie en local (`npm run dev`, ou la pile Traefik + Authelia de `compose.yaml`) avant de pousser en production ; l'ingress du NAS (Traefik) ; la base, son volume et ses sauvegardes (PostgreSQL tenu par CloudNativePG, à la place de SQLite, le 22 novembre 2026) ; le backend d'import sans CORS (même domaine, et il sort de la V1) ; les limites du `localStorage` (données côté serveur) ; le coût des suggestions IA (écartées) ; les modifications simultanées, dernier point ouvert des wireframes (ADR 0005).
 
 ---
 

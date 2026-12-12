@@ -1,6 +1,6 @@
 # Mettre Cambuse en ligne sur le cluster du homelab
 
-Cambuse (ex-Veggie Planner, dépôt `fait-maison/cambuse`) est l'application de menus et de liste de courses du foyer. Ce document dit quoi ajouter au dépôt `ClementineYadro/homelab` pour la faire tourner sur `https://cambuse.${DOMAIN_0}`, derrière Authelia, avec un seul foyer au départ. Les manifestes suivent les conventions du homelab (Flux, sops, cert-manager, middleware `traefik-auth`) et sont prêts à copier.
+Cambuse (ex-Veggie Planner, dépôt `fait-maison/cambuse`) est l'application de menus et de liste de courses du foyer. Ce document dit quoi ajouter au dépôt `ClementineYadro/homelab` pour la faire tourner sur `https://cambuse.${DOMAIN_0}` (`https://cambuse.abmania.org`), derrière Authelia, avec un seul foyer au départ. Les manifestes suivent les conventions du homelab (Flux, sops, cert-manager, middleware `traefik-auth`) et sont prêts à copier.
 
 ## Ce qu'est Cambuse, côté cluster
 
@@ -175,7 +175,7 @@ avec un secret `cambuse-s3` (chiffré par sops) dans le namespace `cambuse`. Cel
 
 ## 6. Avant de committer, à vérifier
 
-- **Le domaine** : le middleware `auth` de Traefik renvoie vers `https://auth.abmania.org/` (écrit en dur), et Clémentine parle de `cambuse.ab-mania.org`. Confirmer que `${DOMAIN_0}` est le bon domaine ; les manifestes ci-dessus n'utilisent que la variable.
+- **Le domaine** : `${DOMAIN_0}` vaut `abmania.org` (confirmé par Clémentine) : l'application sera sur `https://cambuse.abmania.org`.
 - **Les étiquettes des pods de Traefik**, pour la NetworkPolicy : `kubectl -n traefik get pods --show-labels`. Si ce n'est pas `app.kubernetes.io/name=traefik`, ajuster `networkPolicy.traefik.podSelector`. Sans cela, Traefik ne joint pas l'application (erreur 504).
 - **Le DNS** : `cambuse.${DOMAIN_0}` doit pointer comme les autres sous-domaines (`TRAEFIK_IP`).
 - **Le chart `cambuse` 1.0.0** existe sur `oci://ghcr.io/fait-maison/helm` (publié par la CI du dépôt `fait-maison/cambuse` au tag `v1.0.0`).
