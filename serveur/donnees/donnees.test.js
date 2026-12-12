@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { baseDeTest } from "./base-test.js";
 import { migrer } from "./migrations.js";
 import { appliquer, etatVide } from "../../regles/index.js";
+import { etatOrigine, exporterDepart, verifierDepart } from "./depart.js";
 
 let b, db;
 const FOYERS = [
@@ -139,6 +140,25 @@ describe("donnees", () => {
     expect(await db.gestesDepuis("fives", version)).toEqual([]);
     expect(await db.gestesDepuis("fives", version + 1)).toBeNull();
     expect(await db.gestesDepuis("inconnu", 0)).toBeNull();
+  });
+
+  it("exporte une bibliothèque et la sème dans un foyer vide, sans menu, liste ni plats cuisinés", async () => {
+    const source = (await db.chargerFoyer("wazemmes")).etat;
+    const depart = verifierDepart(exporterDepart(source));
+    expect(depart.recettes.map((r) => r.nom)).toEqual(source.recettes.map((r) => r.nom));
+    expect(depart.recettes[0].id).toBe("recette-001");
+    await db.accorderFoyers([...FOYERS, { id: "maison", depart: "origine", personnes: [{ identifiant: "max", prenom: "Max" }] }], { depart });
+    const semee = (await db.chargerFoyer("maison")).etat;
+    expect(semee).toEqual(etatOrigine("maison", depart));
+    expect(semee.recettes).toHaveLength(source.recettes.length);
+    expect(semee.garde).toEqual(source.garde);
+    expect(semee.enseignes.map((x) => [x.nom, x.produits])).toEqual(source.enseignes.map((x) => [x.nom, x.produits]));
+    expect([semee.menu, semee.articles, semee.cuisines]).toEqual([[], [], []]);
+  });
+
+  it("refuse une bibliothèque de départ mal formée", () => {
+    expect(() => verifierDepart({ recettes: [], enseignes: [{ id: "e", nom: "Lidl", teinte: 9 }], basiques: [] })).toThrow(/teinte/);
+    expect(() => verifierDepart({ recettes: [], enseignes: [], basiques: [], garde: [{ nom: "riz", rayon: "cave" }] })).toThrow(/rayon/);
   });
 
   it("répond à la sonde de disponibilité", async () => {

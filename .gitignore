@@ -42,3 +42,4 @@ coverage
 .claude/skills/impeccable/scripts/bin/
 dist-ancienne
 authelia/local/
+exports/

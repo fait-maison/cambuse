@@ -121,9 +121,10 @@ export async function ouvrir(adresse, { schema, attente = 60000, journal } = {})
 
     /**
      * Accorde la base avec foyers.yaml (specs/identite.md) : crée les foyers absents, sème le foyer
-     * d'origine s'il est vide, ajoute ou met à jour les personnes, désactive celles qui n'y sont plus.
+     * d'origine s'il est vide (avec `depart`, la bibliothèque exportée ; sinon les recettes du dépôt),
+     * ajoute ou met à jour les personnes, désactive celles qui n'y sont plus.
      */
-    async accorderFoyers(foyers) {
+    async accorderFoyers(foyers, { depart } = {}) {
       return transaction(async (client) => {
         const semes = [];
         for (const f of foyers) {
@@ -134,7 +135,7 @@ export async function ouvrir(adresse, { schema, attente = 60000, journal } = {})
               [p.identifiant, f.id, p.prenom],
             );
           }
-          if (f.depart === "origine" && (await estVide(client, f.id))) { await semer(client, f.id); semes.push(f.id); }
+          if (f.depart === "origine" && (await estVide(client, f.id))) { await semer(client, f.id, depart ?? undefined); semes.push(f.id); }
         }
         const presents = foyers.flatMap((f) => f.personnes.map((p) => p.identifiant));
         await client.query("UPDATE personne SET actif = false WHERE NOT (identifiant = ANY($1::text[]))", [presents]);

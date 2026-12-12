@@ -17,7 +17,8 @@
     "start": "node serveur/index.js",
     "ancienne": "vite --config vite.config.js",
     "ancienne:build": "vite build --config vite.config.js --outDir dist-ancienne",
-    "authelia:preparer": "node outils/authelia-local.mjs"
+    "authelia:preparer": "node outils/authelia-local.mjs",
+    "exporter-depart": "node outils/exporter-depart.mjs"
   },
   "dependencies": {
     "@fastify/compress": "^9.3.0",

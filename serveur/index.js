@@ -3,6 +3,7 @@ import { lireConfig } from "./config.js";
 import { construireApp } from "./app.js";
 import { ouvrir } from "./donnees/index.js";
 import { lireFoyers, annuaire, FoyersInvalides } from "./identite/foyers.js";
+import { lireDepart } from "./donnees/depart.js";
 
 const config = lireConfig();
 
@@ -20,7 +21,11 @@ try {
 /* Un journal minimal, avant que Fastify ait le sien, pour l'attente de la base. */
 const avant = { warn: (m) => console.warn(m), error: (o, m) => console.error(m, o?.err?.message ?? "") };
 const db = await ouvrir(config.base, { journal: avant });
-const { semes } = await db.accorderFoyers(foyers);
+let depart = null;
+if (config.depart) {
+  try { depart = lireDepart(config.depart); } catch (erreur) { console.error(`Bibliothèque de départ invalide. ${erreur.message}`); process.exit(1); }
+}
+const { semes } = await db.accorderFoyers(foyers, { depart });
 
 const app = await construireApp({
   db,
@@ -33,7 +38,7 @@ const app = await construireApp({
 
 if (config.devUserIgnore) app.log.warn("CAMBUSE_DEV_USER est ignoré en production.");
 if (config.devUser) app.log.info(`Développement : les requêtes sans Remote-User sont celles de « ${config.devUser} ».`);
-for (const f of semes) app.log.info(`Foyer « ${f} » semé avec les données de départ.`);
+for (const f of semes) app.log.info(`Foyer « ${f} » semé avec ${depart ? `la bibliothèque de ${config.depart} (${depart.recettes.length} recettes)` : "les recettes de départ du dépôt"}.`);
 app.log.info(`${foyers.length} foyer(s), ${foyers.reduce((n, f) => n + f.personnes.length, 0)} personne(s).`);
 
 await app.listen({ port: config.port, host: config.hote });

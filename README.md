@@ -29,6 +29,7 @@ En développement, il n'y a pas d'Authelia : `CAMBUSE_DEV_USER` (par défaut `al
 | `npm run build` | le build de `app/` dans `dist/` |
 | `npm start` | le serveur, qui sert `dist/` (comme dans l'image) |
 | `npm run authelia:preparer` | prépare la pile locale Traefik + Authelia (voir plus bas) |
+| `npm run exporter-depart` | exporte la bibliothèque du foyer local (recettes, enseignes, basiques, garde-manger) dans `exports/`, hors du dépôt, pour la semer en production |
 | `npm run ancienne` | l'application d'avant la refonte, jusqu'à la bascule |
 
 ## Tester avec Authelia, comme sur le NAS

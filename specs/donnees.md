@@ -74,6 +74,8 @@ Aucune dans l'application : CNPG archive les journaux en continu et fait une sau
 
 `serveur/donnees/depart/origine.json`, produit une fois depuis `src/data/demoData.js`, `defaultEnseignes.js` et les produits récurrents d'`App.jsx` : 26 recettes (nom et ingrédients en minuscules, champ `protein` et favoris laissés de côté), 6 enseignes dans leur ordre (casse gardée, sans produits rattachés), 4 basiques (« yaourts nature », « œufs bio », « pain au levain », « lait d'avoine »), garde-manger, menu, liste et plats cuisinés vides. Semé au démarrage, dans une transaction, dans le foyer marqué `depart: origine`, s'il n'a aucune recette, aucune enseigne et aucun basique ; jamais ensuite.
 
+**En production**, la bibliothèque vient d'une base locale où elle a été saisie et essayée : `npm run exporter-depart` (`outils/exporter-depart.mjs`) en tire les recettes, les enseignes et ce qu'on y achète, les basiques et le garde-manger (sec et frais), avec des identifiants refaits, sans menu, liste ni plats cuisinés. Le fichier va dans `exports/`, ignoré par git et par l'image ; il atteint la production par les values Helm chiffrées (`depart`), montées en `/config/depart.json`, que lit le serveur par `CAMBUSE_DEPART`. Une bibliothèque mal formée arrête le démarrage. Sans `CAMBUSE_DEPART`, le foyer d'origine reçoit `depart/origine.json`.
+
 ## En local
 
 `compose.yaml`, à la racine, fournit un PostgreSQL de la même version majeure que l'image du `Cluster` CNPG (18 au moment du cadrage) : `docker compose up -d base`, adresse `postgres://cambuse:cambuse@localhost:5432/cambuse` (valeur par défaut de `CAMBUSE_BASE` hors production). Ses données vivent dans un volume Docker nommé, hors du dépôt.

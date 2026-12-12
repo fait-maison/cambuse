@@ -72,6 +72,7 @@ npm run jetons               # aucune couleur, police ni taille hors des jetons
 npm run build                # build de app/ dans dist/
 npm start                    # le serveur, qui sert dist/
 npm run authelia:preparer    # pile locale Traefik + Authelia, puis : docker compose --profile authelia up -d --build --force-recreate → https://cambuse.localhost
+npm run exporter-depart      # la bibliothèque du foyer local → exports/ (hors du dépôt), semée en production
 npm run ancienne             # l'ancienne application
 ```
 
