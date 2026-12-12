@@ -90,9 +90,11 @@ export function decouperIngredients(texte) {
 const FINE = " "; /* espace fine insécable */
 const INSECABLE = " ";
 
-/** Espaces insécables : avant ; ! ? » (fine) et : (insécable), après « (fine). */
+/** Espaces insécables : avant ; ! ? » (fine) et : (insécable), après « (fine).
+    Et une coupure possible, invisible, après une barre entre deux lettres (« Naturalia/Biocoop »). */
 export function typo(texte) {
   return String(texte)
+    .replace(/(\p{L})\/(?=\p{L})/gu, "$1/\u200B")
     .replace(/«\s*/g, `«${FINE}`)
     .replace(/\s*»/g, `${FINE}»`)
     .replace(/\s+([;!?])/g, `${FINE}$1`)

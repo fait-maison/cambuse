@@ -144,6 +144,9 @@
 
   /* ---------------- Entrée du Foyer ---------------- */
   .ligne[data-variante="entree"] { padding-inline: var(--espace-14) var(--espace-4); }
+  /* Dans une colonne étroite, un nom se coupe d'abord où il le peut (après « / » : « Naturalia/ Biocoop »),
+     au milieu d'un mot seulement s'il le faut */
+  .ligne[data-variante="entree"] .ligne-mot { overflow-wrap: break-word; }
   .ligne[data-variante="entree"]:has(.ligne-poignee) { padding-left: 0; }
 
   /* ---------------- Ligne d'ajout ---------------- */

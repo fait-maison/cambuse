@@ -107,4 +107,10 @@ body { overflow: hidden; background: var(--couleur-table); }
   .app-feuilles { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: var(--espace-24); align-items: start; }
   .app-deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espace-24); align-items: start; }
   .app-rayons { gap: var(--espace-24); }
+  /* Foyer : quatre feuilles sur une même ligne (basiques, sec, frais, enseignes) ; l'étiquette
+     « Garde-manger » coiffe les deux rayons, sur une ligne à elle, pour que les feuilles partent à la même hauteur */
+  .app-foyer { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--espace-12) var(--espace-24); align-items: start; }
+  .app-foyer :where(.app-garde-manger, .app-rayons) { display: contents; }
+  .app-foyer .app-garde-titre { grid-column: 2 / span 2; grid-row: 1; }
+  .app-foyer > .feuille, .app-foyer .app-rayons > .feuille { grid-row: 2; }
 }

@@ -73,8 +73,8 @@ export function Foyer() {
     </Feuille>
   );
   const garde = (
-    <section className="app-groupe" aria-labelledby="titre-garde">
-      <h2 className="etiquette" id="titre-garde">Garde-manger</h2>
+    <section className="app-groupe app-garde-manger" aria-labelledby="titre-garde">
+      <h2 className="etiquette app-garde-titre" id="titre-garde">Garde-manger</h2>
       <div className="app-rayons">{rayon("sec", "Sec")}{rayon("frais", "Frais")}</div>
     </section>
   );
@@ -141,14 +141,12 @@ export function Foyer() {
   );
 
   if (ordinateur) {
-    /* À l'ordinateur, les personnes en haut à droite, sur la table unie : les taches passent à mi-hauteur */
+    /* À l'ordinateur, les personnes en haut à droite, sur la table unie : les taches passent à mi-hauteur.
+       Les quatre feuilles sur une même ligne : basiques, sec, frais, enseignes. */
     return (
       <Coquille titre="Foyer" encres={encresEcran("foyer")} lieux={["droite", "bas"]} graine="foyer">
         <header className="app-entete"><div className="app-titre"><h1 className="titre-ecran">Foyer</h1></div>{personnes}</header>
-        <div className="app-grille" data-gauche="8">
-          <div className="app-gauche"><div className="app-pile app-pile-large">{basiques}{garde}</div></div>
-          <div className="app-droite app-droite-libre">{enseignes}</div>
-        </div>
+        <div className="app-foyer">{basiques}{garde}{enseignes}</div>
       </Coquille>
     );
   }
