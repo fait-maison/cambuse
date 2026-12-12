@@ -60,6 +60,16 @@ describe("l'identité d'une requête", () => {
     expect(ok.json()).toEqual({ personne: { identifiant: "sam", prenom: "Sam" }, foyer: "wazemmes" });
   });
 
+  it("ne se laisse pas contourner par une adresse encodée (/%61pi/…)", async () => {
+    const app = await appDeTest();
+    for (const url of ["/%61pi/qui", "/%61pi/moi", "/api/%71ui", "//api/qui"]) {
+      const r = await app.inject(url);
+      expect([401, 404], url).toContain(r.statusCode);
+      expect(r.body, url).not.toContain("wazemmes");
+    }
+    expect((await app.inject({ url: "/%61pi/qui", headers: { "remote-user": "sam" } })).json().foyer).toBe("wazemmes");
+  });
+
   it("laisse passer les sondes sans identité", async () => {
     const app = await appDeTest();
     expect((await app.inject("/api/sante")).statusCode).toBe(200);

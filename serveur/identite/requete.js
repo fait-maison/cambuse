@@ -17,9 +17,16 @@ export function brancherIdentite(app, { annuaire, devUser = null, deconnexion = 
   app.decorateRequest("personne", null);
   app.decorateRequest("foyer", null);
 
+  /* La route reconnue décide, pas l'adresse brute : le routeur décode l'adresse (« /%61pi/etat »
+     mène à /api/etat), une comparaison sur l'adresse brute laissait passer sans identité
+     (audit de sécurité). Une route /api inconnue répond 404 sans rien lire. */
+  const protegee = (request) => {
+    const route = request.routeOptions?.url;
+    return typeof route === "string" && route.startsWith("/api/") && !LIBRES.has(route);
+  };
+
   app.addHook("onRequest", async (request, reply) => {
-    const chemin = request.url.split("?")[0];
-    if (!chemin.startsWith("/api/") || LIBRES.has(chemin)) return;
+    if (!protegee(request)) return;
     const entete = request.headers["remote-user"];
     const identifiant = (Array.isArray(entete) ? entete[0] : entete)?.trim() || devUser;
     if (!identifiant) return reply.code(401).send({ erreur: "non-authentifie" });
@@ -27,6 +34,11 @@ export function brancherIdentite(app, { annuaire, devUser = null, deconnexion = 
     if (!p) return reply.code(403).send({ erreur: "aucun-foyer", deconnexion });
     request.personne = { identifiant: p.identifiant, prenom: p.prenom };
     request.foyer = p.foyer;
+  });
+
+  /* Second verrou, juste avant chaque route protégée : sans foyer établi, rien ne passe. */
+  app.addHook("preHandler", async (request, reply) => {
+    if (protegee(request) && (!request.foyer || !request.personne)) return reply.code(401).send({ erreur: "non-authentifie" });
   });
 
   app.get("/api/moi", async (request) => ({

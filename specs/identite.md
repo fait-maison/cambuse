@@ -44,7 +44,7 @@ Un crochet Fastify `onRequest` :
 | Personne inconnue ou inactive | `403 { erreur: "aucun-foyer", deconnexion }` ; l'interface affiche « Aucun foyer » et « Se déconnecter » |
 | Personne active | `request.personne = { identifiant, prenom }`, `request.foyer = id` |
 
-`/api/sante` et `/api/pret` ne sont pas soumis au crochet (sondes Kubernetes).
+`/api/sante` et `/api/pret` ne sont pas soumis au crochet (sondes Kubernetes). Le crochet décide d'après la route reconnue (`request.routeOptions.url`), pas d'après l'adresse brute, que le routeur décode (« /%61pi/etat » mène à `/api/etat`) ; un second verrou (`preHandler`) refuse toute route `/api` protégée sans personne ni foyer établis (audit de sécurité, 12 décembre 2026).
 
 ## Route
 
