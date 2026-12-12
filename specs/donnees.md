@@ -23,6 +23,7 @@ Le schéma fait foi dans `serveur/donnees/migrations/001-initial.sql`. Une table
 
 - **`rang`** sur chaque liste de l'état (recettes, plats cuisinés, menu, enseignes, produits d'une enseigne, articles, origines d'un article, basiques, garde-manger) : relire un foyer rend les listes dans l'ordre exact où les règles les ont laissées. Le journal des plats cuisinés et l'ordre d'ajout en dépendent.
 - `cle` = `normaliserIngredient(nom)` : clé primaire `(foyer, cle)` des produits, basiques et ingrédients du garde-manger. Un article pris et un article à prendre de même clé peuvent coexister : la règle « déjà à prendre » vit dans `regles`, pas dans une contrainte.
+- **`garde`** : un `rayon`, « sec » ou « frais » (migration `002-garde-rayon.sql` ; les produits d'avant passent au sec).
 - **`origine`** : clé `(article, rang)`, type `recette`, `basique` ou `main` ; l'unicité des origines d'un article est garantie par les règles.
 - **`geste`** : identifiant (UUID du client), version (unique par foyer), nom, paramètres et **résultat** en `jsonb`, personne, jour : un geste renvoyé rend sa réponse d'origine (version et contexte compris), sans être rejoué.
 - `jour` est une date (`AAAA-MM-JJ`, jour de Paris fourni par le contexte du geste) ; `pg` est réglé pour la rendre telle quelle, en chaîne, sans la convertir en `Date` (pas de décalage de fuseau). Les horodatages sont en UTC.

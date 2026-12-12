@@ -8,6 +8,7 @@ import * as F from "@ds/js/formats.js";
 import { encresEcran } from "@ds/js/pastille.js";
 import { Bouton, BoutonIcone, Champ, Confirmation, Feuille, LigneEntree, LigneAjout, Personne } from "../composants/index.js";
 import { useFoyer } from "../etat/FoyerProvider.jsx";
+import { gardeDu } from "../../../regles/index.js";
 import { Coquille } from "../coquille/Coquille.jsx";
 import { useOrdinateur } from "../coquille/outils.js";
 
@@ -63,11 +64,19 @@ export function Foyer() {
       <LigneAjout id="ajout-basique" cle="basiques" indication="Ajouter un produit basique" onAjouter={(v) => faire("ajouter-basique", { nom: v })} />
     </Feuille>
   );
-  const garde = (
-    <Feuille cle="garde" titre="Garde-manger" compte={String(etat.garde.length)}>
-      {etat.garde.map((g) => <LigneEntree key={g} nom={g} cle={g} onRetirer={() => faire("retirer-garde", { nom: g })} />)}
-      <LigneAjout id="ajout-garde" cle="garde" indication="Ajouter au garde-manger" onAjouter={(v) => faire("ajouter-garde", { nom: v })} />
+  /* Le garde-manger en deux rayons côte à côte, sec et frais : le même comportement, rangé en deux.
+     Saisir dans l'autre rayon un produit déjà au garde-manger l'y déplace. */
+  const rayon = (r, titre) => (
+    <Feuille cle={`garde-${r}`} titre={titre} compte={String(gardeDu(etat, r).length)}>
+      {gardeDu(etat, r).map((g) => <LigneEntree key={g.nom} nom={g.nom} cle={g.nom} onRetirer={() => faire("retirer-garde", { nom: g.nom })} />)}
+      <LigneAjout id={`ajout-garde-${r}`} cle={`garde-${r}`} indication={`Ajouter au ${r}`} onAjouter={(v) => faire("ajouter-garde", { nom: v, rayon: r })} />
     </Feuille>
+  );
+  const garde = (
+    <section className="app-groupe" aria-labelledby="titre-garde">
+      <h2 className="etiquette" id="titre-garde">Garde-manger</h2>
+      <div className="app-rayons">{rayon("sec", "Sec")}{rayon("frais", "Frais")}</div>
+    </section>
   );
   const fermerEdition = (id) => { setEdition(null); requestAnimationFrame(() => document.querySelector(`li[data-cle="${CSS.escape(id)}"] [data-action="modifier"]`)?.focus()); };
 
@@ -137,7 +146,7 @@ export function Foyer() {
       <Coquille titre="Foyer" encres={encresEcran("foyer")} lieux={["droite", "bas"]} graine="foyer">
         <header className="app-entete"><div className="app-titre"><h1 className="titre-ecran">Foyer</h1></div>{personnes}</header>
         <div className="app-grille" data-gauche="8">
-          <div className="app-gauche"><div className="app-deux">{basiques}{garde}</div></div>
+          <div className="app-gauche"><div className="app-pile app-pile-large">{basiques}{garde}</div></div>
           <div className="app-droite app-droite-libre">{enseignes}</div>
         </div>
       </Coquille>

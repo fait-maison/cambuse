@@ -55,6 +55,7 @@ describe("donnees", () => {
       geste("ajouter-basiques"),
       geste("ajouter-article", { nom: "Kombucha", enseigne: e1 }),
       geste("ajouter-garde", { nom: "sel" }),
+      geste("ajouter-garde", { nom: "kéfir", rayon: "frais" }),
       geste("marquer-cuisinee", { recette: r1 }),
       geste("ajouter-enseigne", { nom: "Lidl" }),
       geste("deplacer-enseigne", { enseigne: e2, sens: -1 }),

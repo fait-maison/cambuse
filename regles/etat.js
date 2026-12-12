@@ -8,7 +8,7 @@
      menu:      [idRecette…],                                      dans l'ordre d'ajout
      enseignes: [{ id, nom, teinte: 1…6, produits: [nom…] }],      dans l'ordre de parcours
      basiques:  [nom…],
-     garde:     [nom…],
+     garde:     [{ nom, rayon: "sec" | "frais" }],
      articles:  [{ id, nom, pris, enseigne: id | null, origines: [origine…] }],
    }
    Une origine : { type: "recette", recette } | { type: "basique" } | { type: "main" }.
@@ -29,7 +29,10 @@ export const article = (e, id) => e.articles.find((a) => a.id === id);
 export const enseigneDe = (e, nom) => e.enseignes.find((x) => x.produits.some((p) => meme(p, nom)))?.id ?? null;
 /** L'article de ce nom encore à prendre, s'il y en a un. */
 export const aPrendre = (e, nom) => e.articles.find((a) => !a.pris && meme(a.nom, nom));
-export const dansGarde = (e, nom) => e.garde.some((g) => meme(g, nom));
+export const dansGarde = (e, nom) => e.garde.some((g) => meme(g.nom, nom));
+export const RAYONS = ["sec", "frais"];
+/** Les produits d'un rayon du garde-manger, dans l'ordre d'ajout. */
+export const gardeDu = (e, rayon) => e.garde.filter((g) => g.rayon === rayon);
 
 /** Les plats cuisinés, les plus récents d'abord ; le même jour, le dernier marqué d'abord. */
 export const journal = (e) => [...e.cuisines].reverse().sort((a, b) => (a.jour < b.jour ? 1 : a.jour > b.jour ? -1 : 0));

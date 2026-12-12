@@ -26,7 +26,7 @@ const TABLES = [
   { nom: "basique", cle: ["foyer", "cle"],
     lignes: (f, e) => e.basiques.map((nom, rang) => ({ foyer: f, cle: normaliserIngredient(nom), nom, rang })) },
   { nom: "garde", cle: ["foyer", "cle"],
-    lignes: (f, e) => e.garde.map((nom, rang) => ({ foyer: f, cle: normaliserIngredient(nom), nom, rang })) },
+    lignes: (f, e) => e.garde.map((g, rang) => ({ foyer: f, cle: normaliserIngredient(g.nom), nom: g.nom, rayon: g.rayon, rang })) },
 ];
 
 const indexer = (table, lignes) => new Map(lignes.map((l) => [json(table.cle.map((k) => l[k])), l]));
@@ -69,7 +69,7 @@ export async function chargerEtat(client, foyer) {
   const articles = await q("SELECT id, nom, pris, enseigne FROM article WHERE foyer = $1 ORDER BY rang");
   const origines = await q("SELECT o.article, o.type, o.recette FROM origine o JOIN article a ON a.id = o.article WHERE a.foyer = $1 ORDER BY o.article, o.rang");
   const basiques = await q("SELECT nom FROM basique WHERE foyer = $1 ORDER BY rang");
-  const garde = await q("SELECT nom FROM garde WHERE foyer = $1 ORDER BY rang");
+  const garde = await q("SELECT nom, rayon FROM garde WHERE foyer = $1 ORDER BY rang");
   const parArticle = new Map();
   for (const o of origines) {
     if (!parArticle.has(o.article)) parArticle.set(o.article, []);
@@ -81,7 +81,7 @@ export async function chargerEtat(client, foyer) {
     menu: menu.map((m) => m.recette),
     enseignes: enseignes.map((x) => ({ id: x.id, nom: x.nom, teinte: x.teinte, produits: produits.filter((p) => p.enseigne === x.id).map((p) => p.nom) })),
     basiques: basiques.map((b) => b.nom),
-    garde: garde.map((g) => g.nom),
+    garde: garde.map((g) => ({ nom: g.nom, rayon: g.rayon })),
     articles: articles.map((a) => ({ id: a.id, nom: a.nom, pris: a.pris, enseigne: a.enseigne, origines: parArticle.get(a.id) ?? [] })),
   };
 }

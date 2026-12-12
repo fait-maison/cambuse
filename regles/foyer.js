@@ -22,12 +22,15 @@ export function retirerBasique(e, p) {
   return { ok: true };
 }
 
-/** Ajouter au garde-manger : l'ingrédient quitte aussitôt la liste de courses s'il y est à prendre
+/** Ajouter au garde-manger, au rayon sec (par défaut) ou frais ; déjà au garde-manger, le produit
+    change de rayon. L'ingrédient quitte aussitôt la liste de courses s'il y est à prendre
     (quelle que soit son origine) ; un article déjà pris reste jusqu'à « Retirer les articles pris ». */
 export function ajouterGarde(e, p) {
   const nom = minuscules(p.nom);
   if (!nom) return INVALIDE;
-  if (!e.garde.some((x) => meme(x, nom))) e.garde.push(nom);
+  const rayon = p.rayon ?? "sec";
+  const deja = e.garde.find((x) => meme(x.nom, nom));
+  if (deja) deja.rayon = rayon; else e.garde.push({ nom, rayon });
   const avant = e.articles.length;
   e.articles = e.articles.filter((a) => a.pris || !meme(a.nom, nom));
   return { ok: true, retires: avant - e.articles.length };
@@ -35,8 +38,8 @@ export function ajouterGarde(e, p) {
 
 /** Retirer du garde-manger : l'ingrédient rejoint la liste s'il sert à un plat au menu. */
 export function retirerGarde(e, p, c) {
-  if (!e.garde.some((x) => meme(x, p.nom))) return INTROUVABLE;
-  e.garde = e.garde.filter((x) => !meme(x, p.nom));
+  if (!e.garde.some((x) => meme(x.nom, p.nom))) return INTROUVABLE;
+  e.garde = e.garde.filter((x) => !meme(x.nom, p.nom));
   for (const id of e.menu) {
     const ingredient = recette(e, id)?.ingredients.find((i) => meme(i, p.nom));
     if (ingredient) ajouterIngredient(e, c, id, ingredient);

@@ -144,7 +144,7 @@ describe("le magasin du navigateur", () => {
     await new Promise((r) => setTimeout(r, 0));
     expect(m.version()).toBe(1);
     expect(m.lire().menu).toEqual(["dal"]);
-    expect(m.lire().garde).toEqual(["sel"]);
+    expect(m.lire().garde).toEqual([{ nom: "sel", rayon: "sec" }]);
     await s.repondre();
     expect(m.lire()).toEqual(s.lire().etat);
   });

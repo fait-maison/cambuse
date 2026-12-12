@@ -12,7 +12,7 @@ import * as foyer from "./foyer.js";
 export * from "./etat.js";
 
 /* Les paramètres de chaque geste : "id" (une ligne désignée), "texte" (une saisie),
-   "sens" (−1 ou +1) ; un « ? » les rend facultatifs. */
+   "sens" (−1 ou +1), "rayon" (« sec » ou « frais ») ; un « ? » les rend facultatifs. */
 export const GESTES = {
   "ajouter-au-menu": { params: { recette: "id" }, regle: menu.ajouterAuMenu },
   "retirer-du-menu": { params: { recette: "id" }, regle: menu.retirerDuMenu },
@@ -28,7 +28,7 @@ export const GESTES = {
   "supprimer-recette": { params: { recette: "id" }, regle: recettes.supprimerRecette },
   "ajouter-basique": { params: { nom: "texte" }, regle: foyer.ajouterBasique },
   "retirer-basique": { params: { nom: "texte" }, regle: foyer.retirerBasique },
-  "ajouter-garde": { params: { nom: "texte" }, regle: foyer.ajouterGarde },
+  "ajouter-garde": { params: { nom: "texte", rayon: "rayon?" }, regle: foyer.ajouterGarde },
   "retirer-garde": { params: { nom: "texte" }, regle: foyer.retirerGarde },
   "ajouter-enseigne": { params: { nom: "texte" }, regle: foyer.ajouterEnseigne },
   "renommer-enseigne": { params: { enseigne: "id", nom: "texte" }, regle: foyer.renommerEnseigne },
@@ -49,6 +49,7 @@ export function schemaParams(nom) {
     const type = typeBrut.replace("?", "");
     if (!typeBrut.endsWith("?")) required.push(cle);
     properties[cle] = type === "sens" ? { type: "integer", enum: [-1, 1] }
+      : type === "rayon" ? { type: "string", enum: ["sec", "frais"] }
       : type === "id" ? { type: "string", minLength: 1, maxLength: LONGUEUR_ID }
       : { type: "string", maxLength: LONGUEUR_TEXTE };
   }
@@ -65,6 +66,7 @@ export function paramsValides(nom, params) {
     if (v === undefined || v === null) { if (typeBrut.endsWith("?")) continue; return false; }
     const type = typeBrut.replace("?", "");
     if (type === "sens" ? v !== -1 && v !== 1 : typeof v !== "string") return false;
+    if (type === "rayon" && v !== "sec" && v !== "frais") return false;
     if (type === "id" && (!v || v.length > LONGUEUR_ID)) return false;
     if (type === "texte" && v.length > LONGUEUR_TEXTE) return false;
   }

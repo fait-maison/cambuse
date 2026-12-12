@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { appliquer, etatVide, GESTES, schemaParams, journal, derniers, tampons, statut, bibliotheque, laissesDeCote, groupes, cuisineDu, nombrePlats } from "./index.js";
+import { appliquer, etatVide, GESTES, schemaParams, journal, derniers, tampons, statut, bibliotheque, laissesDeCote, groupes, cuisineDu, nombrePlats, gardeDu } from "./index.js";
 
 const JOUR = "2026-11-22";
 let compteur = 0;
@@ -271,6 +271,16 @@ describe("le foyer", () => {
     expect(e.basiques).toHaveLength(3);
     e = faire(e, "retirer-basique", { nom: "œufs bio" }).etat;
     expect(e.basiques).toHaveLength(2);
+  });
+
+  it("le garde-manger a deux rayons, sec par défaut ; ajouter dans l'autre rayon y déplace le produit", () => {
+    let e = faire(base(), "ajouter-garde", { nom: "Riz" }).etat;
+    e = faire(e, "ajouter-garde", { nom: "yaourts", rayon: "frais" }).etat;
+    expect(e.garde).toEqual([{ nom: "riz", rayon: "sec" }, { nom: "yaourts", rayon: "frais" }]);
+    expect(gardeDu(e, "frais").map((g) => g.nom)).toEqual(["yaourts"]);
+    e = faire(e, "ajouter-garde", { nom: "yaourt", rayon: "sec" }).etat;
+    expect(e.garde).toEqual([{ nom: "riz", rayon: "sec" }, { nom: "yaourts", rayon: "sec" }]);
+    expect(appliquer(e, { id: "x", nom: "ajouter-garde", params: { nom: "lait", rayon: "congélateur" } }, { jour: JOUR }).resultat.erreur).toBe("invalide");
   });
 
   it("ajouter au garde-manger retire aussitôt l'ingrédient à prendre de la liste, quelle que soit son origine", () => {
