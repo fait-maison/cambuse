@@ -266,7 +266,7 @@ Aucune à ce jour. Tranchées au zoning (étape 7), le 19 novembre 2026 : le pé
 
 ## Brand Commitments
 
-- **Nom** : Cambuse, depuis le 12 décembre 2026 (Veggie Planner auparavant). Le dépôt GitHub garde son nom `veggie-planner` pour l'instant ; l'image, le chart, la base et la pile locale portent le nouveau nom.
+- **Nom** : Cambuse, depuis le 12 décembre 2026 (Veggie Planner auparavant). Le dépôt GitHub (`fait-maison/cambuse`), l'image, le chart, la base et la pile locale portent le nouveau nom.
 - **Organisation** : Fait maison (`fait-maison` sur GitHub).
 - **Logo** : à venir (#6). L'identité sera retravaillée en parallèle du design et en dépendra.
 - **Ton** : écrit dans `DESIGN.md` (section Ton éditorial) le 18 novembre 2026 et précisé le 19 : très peu de texte, des libellés à l'infinitif et des messages au présent impersonnel, sans tutoiement ni vouvoiement. Acquis : l'écriture inclusive, au point médian.
@@ -278,7 +278,7 @@ Aucune à ce jour. Tranchées au zoning (étape 7), le 19 novembre 2026 : le pé
 | Recherche utilisateur (janvier 2026, résumée dans l'ancien PRD) | 1. Le manque d'inspiration est le problème n° 1, critique. 2. Organiser la liste à la main est long et répétitif. 3. Oublier les recettes testées et appréciées est une frustration récurrente. 4. La contrainte de protéines comptait alors ; elle a été retirée des exigences depuis. |
 | Conversation avec Claude (janvier 2026) | Les cas limites ci-dessus, l'historique (fait depuis) et deux idées non retenues à ce jour : des tags (saison, temps de préparation) pour filtrer, des suggestions d'après les favoris. Ses recommandations de design sont dans `DESIGN.md`. |
 | `recettes-import.csv` | Les 26 recettes du foyer d'origine, avec leurs adaptations végétariennes. |
-| Backlog GitHub `fait-maison/veggie-planner` | Ce qui est fait (#7 à #13) et ce qui est demandé (#2 à #6, #14 à #18). |
+| Backlog GitHub `fait-maison/cambuse` (ex-`veggie-planner`) | Ce qui est fait (#7 à #13) et ce qui est demandé (#2 à #6, #14 à #18). |
 | L'application actuelle | Les fonctions qui existent et leurs mots (Ma liste, récurrents, garde-manger, enseignes). |
 | `maquette-app-courses.jsx` | La maquette de janvier 2026 dont vient l'interface actuelle. |
 | Benchmark (17 novembre 2026, planche claude.ai, source dans `benchmark/`) | Six applis comparées d'après leurs fiches App Store France : Jow, Samsung Food, AnyList, Paprika 4, Menu de la Semaine, Bring!. Quatre pistes retenues le 18 novembre 2026 : des suggestions qui commencent par les recettes du foyer (AnyList « Make It Again »), une fiche recette minimale (aucune autre ne le fait), la liste par enseigne d'abord, pas de photos (seule Bring! s'en passe, avec des vignettes dessinées). |

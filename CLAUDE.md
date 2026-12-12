@@ -2,7 +2,7 @@
 
 ## Projet
 
-Le produit s'appelle **Cambuse** depuis le 12 décembre 2026 (Veggie Planner auparavant) : interface, docs, package, image `ghcr.io/fait-maison/cambuse`, chart `helm/cambuse`, variables `CAMBUSE_*`, base `cambuse`, pile locale `https://cambuse.localhost`. Gardent l'ancien nom : le dépôt GitHub `fait-maison/veggie-planner`, le dossier local, les planches figées, l'ancienne application (`src/`, `veggie-planner-api/`, clés localStorage `veggie-*`).
+Le produit s'appelle **Cambuse** depuis le 12 décembre 2026 (Veggie Planner auparavant) : interface, docs, package, image `ghcr.io/fait-maison/cambuse`, chart `helm/cambuse`, variables `CAMBUSE_*`, base `cambuse`, pile locale `https://cambuse.localhost`. Le dépôt GitHub est devenu `fait-maison/cambuse` (l'ancienne adresse redirige). Gardent l'ancien nom : le dossier local, les planches figées, l'ancienne application (`src/`, `veggie-planner-api/`, clés localStorage `veggie-*`).
 
 
 Application web de planification des repas et de gestion des courses, née pour un foyer végétarien lillois et ouverte à des foyers de proches. Ce n'est pas une application de recettes : une recette, c'est un nom et ses ingrédients. Les plats de la semaine ne sont attribués à aucun jour (on y pioche au jour le jour), et aucune photo n'est à gérer, ni par recette ni par ingrédient.
@@ -113,7 +113,7 @@ helm upgrade --install cambuse helm/cambuse/ -f values-nas.yaml   # values hors 
 
 ## Gestion du backlog
 
-- Repo GitHub : `fait-maison/veggie-planner`
+- Repo GitHub : `fait-maison/cambuse` (renommé le 12 décembre 2026 ; `fait-maison/veggie-planner` redirige)
 - Projet GitHub : `https://github.com/orgs/fait-maison/projects/1`
 - `gh` est authentifié avec le compte `ClementineYadro`
 - Un workflow GitHub ajoute automatiquement toute nouvelle issue au projet — **ne pas faire `gh project item-add` manuellement**
