@@ -2,7 +2,7 @@
 
 > Découpage de la carte des briques (`architecture.md`) en tâches, suivies dans ce fichier (pas d'issues GitHub pour l'instant). Chaque tâche renvoie à la spec de sa brique (`specs/`), qui fait foi pour le détail.
 >
-> **Avancement (22 novembre 2026)** : T1 à T25 faites, chacune commitée (sans push) ; les points de contrôle 1 et 2 sont passés, sauf la relecture avec la personne. Restent T26 (mise en ligne sur le NAS), T27 (audit), T28 (bascule) et, au point de contrôle 3, le mode sombre, Lighthouse et la relecture. Une pile locale Traefik + Authelia permet d'essayer l'application comme sur le NAS (`README.md`).
+> **Avancement** : T1 à T26 faites (en ligne le 12 décembre 2026 sur https://cambuse.abmania.org) ; au 22 novembre 2026, T1 à T25 faites, chacune commitée (sans push) ; les points de contrôle 1 et 2 sont passés, sauf la relecture avec la personne. Restent T26 (mise en ligne sur le NAS), T27 (audit), T28 (bascule) et, au point de contrôle 3, le mode sombre, Lighthouse et la relecture. Une pile locale Traefik + Authelia permet d'essayer l'application comme sur le NAS (`README.md`).
 >
 > Taille : **S** 1 à 2 fichiers, **M** 3 à 5, **L** à découper. Vérification commune à toutes les tâches : `npm test` et `npm run jetons` verts, `npm run build` réussi, la spec relue et mise à jour si la tâche l'a fait bouger.
 
@@ -174,11 +174,11 @@ Basiques, garde-manger, enseignes (ajouter, renommer, déplacer, supprimer confi
 - [x] Le pod attend que le `Cluster` soit prêt (sonde de disponibilité), sans redémarrer en boucle.
 - Dépend de : T24. Fichiers : `helm/cambuse/values.yaml`, `templates/deployment.yaml`, `ingress.yaml`, `middlewares.yaml`, `postgres.yaml`, `configmap-foyers.yaml`. **M**. Spec : `specs/deploiement.md`.
 
-### T26. Mise en ligne sur le NAS (#5) — en cours
+### T26. Mise en ligne sur le NAS (#5) — faite le 12 décembre 2026
 
-Procédure pour le homelab (Flux) dans `deploiement/mise-en-ligne-nas.md` ; bibliothèque exportée par `npm run exporter-depart`.
+https://cambuse.abmania.org, par Flux depuis `aBMania/homelab` (PR #1253 et #1254) ; bibliothèque exportée par `npm run exporter-depart`. Vérifié : redirection vers Authelia, 401 sans session et avec un `Remote-User` forgé, certificat valide, bibliothèque semée, foyer à deux, direct entre appareils.
 Values de production hors du dépôt (foyers, déconnexion, stockage d'objets des sauvegardes), ingress Traefik derrière Authelia, vérifications de `specs/deploiement.md`.
-- [ ] Connexion par Authelia ; un `Remote-User` envoyé par le navigateur n'a aucun effet.
+- [x] Connexion par Authelia ; un `Remote-User` envoyé par le navigateur n'a aucun effet.
 - [ ] Le flux tient 10 minutes ; un redémarrage du pod ne perd rien ; une sauvegarde CNPG existe le lendemain et une restauration a été essayée dans un `Cluster` à part.
 - Dépend de : T25. Fichiers : `README.md` (procédures). **S**. Demander d'abord : tout changement sur le NAS. Spec : `specs/deploiement.md`.
 

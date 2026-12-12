@@ -106,7 +106,7 @@ helm upgrade --install cambuse helm/cambuse/ -f values-nas.yaml   # values hors 
 
 ## État de l'application (novembre 2026)
 
-- Refonte codée le 22 novembre 2026 (T1 à T25) : Au menu, historique, Courses, Recettes, Foyer, foyers et comptes par Authelia, téléphone et ordinateur, synchronisation en direct. Restent la mise en ligne sur le NAS (T26), l'audit (T27) et la bascule (T28).
+- **En production depuis le 12 décembre 2026** : https://cambuse.abmania.org, un foyer (`maison`, deux personnes). Refonte codée le 22 novembre 2026 (T1 à T25) : Au menu, historique, Courses, Recettes, Foyer, foyers et comptes par Authelia, téléphone et ordinateur, synchronisation en direct. Restent l'audit (T27) et la bascule (T28).
 - Ancienne application, en place jusqu'à la bascule : planning (« Ma liste »), bibliothèque (recherche, favoris, ajout manuel, import d'URL, édition des ingrédients, suppression), liste de courses (dédoublonnage, récurrents, ajout manuel, cases à cocher, répartition par enseigne au glisser-déposer), garde-manger, enseignes, historique (archiver, reprendre).
 - La refonte remplace la semaine par un menu continu et une liste de courses stockée (voir `architecture.md`). Les suggestions de recettes sont écartées (novembre 2026) : pas d'IA dans l'usage du produit.
 - L'application n'a encore jamais servi au quotidien : aucune donnée réelle à migrer.
