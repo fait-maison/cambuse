@@ -57,6 +57,8 @@ export function Foyer() {
   const ordinateur = useOrdinateur();
   const [edition, setEdition] = useState(null);
   const [glisse, setGlisse] = useState(null); /* { id, apres, parti } : l'enseigne qu'on glisse et où elle irait */
+  const [glisseGarde, setGlisseGarde] = useState(null); /* { nom, depuis, parti } : le produit du garde-manger qu'on glisse */
+  const [cibleGarde, setCibleGarde] = useState(null);
 
   const basiques = (
     <Feuille cle="basiques" titre="Produits basiques" compte={String(etat.basiques.length)}>
@@ -65,10 +67,39 @@ export function Foyer() {
     </Feuille>
   );
   /* Le garde-manger en deux rayons côte à côte, sec et frais : le même comportement, rangé en deux.
-     Saisir dans l'autre rayon un produit déjà au garde-manger l'y déplace. */
+     Saisir dans l'autre rayon un produit déjà au garde-manger l'y déplace ; à l'ordinateur, on l'y glisse
+     aussi par sa poignée (la feuille d'arrivée se marque d'un contour). */
+  const versRayon = (r) => ({
+    cible: glisseGarde && glisseGarde.depuis !== r && cibleGarde === r,
+    onDragOver: (e) => {
+      if (!glisseGarde || glisseGarde.depuis === r) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect = "move";
+      if (cibleGarde !== r) setCibleGarde(r);
+    },
+    onDragLeave: (e) => { if (!e.currentTarget.contains(e.relatedTarget) && cibleGarde === r) setCibleGarde(null); },
+    onDrop: (e) => {
+      if (!glisseGarde || glisseGarde.depuis === r) return;
+      e.preventDefault();
+      faire("ajouter-garde", { nom: glisseGarde.nom, rayon: r });
+      setGlisseGarde(null); setCibleGarde(null);
+    },
+  });
   const rayon = (r, titre) => (
-    <Feuille cle={`garde-${r}`} titre={titre} compte={String(gardeDu(etat, r).length)}>
-      {gardeDu(etat, r).map((g) => <LigneEntree key={g.nom} nom={g.nom} cle={g.nom} onRetirer={() => faire("retirer-garde", { nom: g.nom })} />)}
+    <Feuille cle={`garde-${r}`} titre={titre} compte={String(gardeDu(etat, r).length)} {...versRayon(r)}>
+      {gardeDu(etat, r).map((g) => (
+        <LigneEntree key={g.nom} nom={g.nom} cle={g.nom} onRetirer={() => faire("retirer-garde", { nom: g.nom })}
+          poignee={ordinateur} etat={glisseGarde?.nom === g.nom && glisseGarde.parti ? "trou" : undefined}
+          onDragStart={(e) => {
+            e.dataTransfer.effectAllowed = "move";
+            e.dataTransfer.setData("text/plain", g.nom);
+            const li = e.currentTarget.closest("li");
+            if (li) e.dataTransfer.setDragImage(li, 24, 24);
+            setGlisseGarde({ nom: g.nom, depuis: r });
+            requestAnimationFrame(() => setGlisseGarde((x) => (x ? { ...x, parti: true } : x)));
+          }}
+          onDragEnd={() => { setGlisseGarde(null); setCibleGarde(null); }} />
+      ))}
       <LigneAjout id={`ajout-garde-${r}`} cle={`garde-${r}`} indication={`Ajouter au ${r}`} onAjouter={(v) => faire("ajouter-garde", { nom: v, rayon: r })} />
     </Feuille>
   );
