@@ -156,6 +156,19 @@ describe("donnees", () => {
     expect([semee.menu, semee.articles, semee.cuisines]).toEqual([[], [], []]);
   });
 
+  it("cloisonne les foyers : une recette d'un autre foyer ne se prend, ne s'écrase ni ne se supprime", async () => {
+    const victime = await db.chargerFoyer("wazemmes");
+    const cible = victime.etat.recettes[0];
+    /* Lou (fives) vise une recette de wazemmes par son identifiant, devinable pour les recettes de départ */
+    const r = await db.appliquerGeste("fives", geste("enregistrer-recette", { recette: cible.id, nom: "volée", texte: "x" }), ctx("lou"));
+    expect(r.resultat).toEqual({ ok: false, erreur: "invalide" });
+    const apres = await db.chargerFoyer("wazemmes");
+    expect(apres).toEqual(victime);
+    expect((await db.chargerFoyer("fives")).etat.recettes.map((x) => x.id)).not.toContain(cible.id);
+    /* Les clés composées : même par la base, une ligne de menu ne désigne pas la recette d'un autre foyer */
+    await expect(db.pool.query("INSERT INTO menu (foyer, recette, rang) VALUES ('fives', $1, 0)", [cible.id])).rejects.toThrow(/menu_recette_fkey/);
+  });
+
   it("refuse une bibliothèque de départ mal formée", () => {
     expect(() => verifierDepart({ recettes: [], enseignes: [{ id: "e", nom: "Lidl", teinte: 9 }], basiques: [] })).toThrow(/teinte/);
     expect(() => verifierDepart({ recettes: [], enseignes: [], basiques: [], garde: [{ nom: "riz", rayon: "cave" }] })).toThrow(/rayon/);

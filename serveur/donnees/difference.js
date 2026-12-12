@@ -31,14 +31,25 @@ const TABLES = [
 
 const indexer = (table, lignes) => new Map(lignes.map((l) => [json(table.cle.map((k) => l[k])), l]));
 
-/** Écrit, sur la connexion de la transaction, ce qui change entre deux états d'un foyer. */
+/** Une écriture qui toucherait une ligne d'un autre foyer : le geste est refusé, rien n'est écrit. */
+export class ConflitFoyer extends Error {}
+
+/* Le foyer d'une ligne : sa colonne « foyer », ou celui de son article (table origine). */
+const auFoyer = (t, p) => (t.nom === "origine" ? `article IN (SELECT id FROM article WHERE foyer = ${p})` : `foyer = ${p}`);
+
+/**
+ * Écrit, sur la connexion de la transaction, ce qui change entre deux états d'un foyer.
+ * Cloisonnement (audit de sécurité) : les identifiants sont globaux et certains viennent du client
+ * (une recette nouvelle) ; une écriture ne change donc jamais le foyer d'une ligne, et échoue si la
+ * ligne appartient à un autre foyer. Les suppressions sont bornées au foyer.
+ */
 export async function ecrireDifference(client, foyer, avant, apres) {
   const plans = TABLES.map((t) => ({ t, avant: indexer(t, t.lignes(foyer, avant)), apres: indexer(t, t.lignes(foyer, apres)) }));
   for (const { t, avant: a, apres: b } of [...plans].reverse()) {
     for (const [k, ligne] of a) {
       if (b.has(k)) continue;
       const conditions = t.cle.map((c, i) => `${c} = $${i + 1}`).join(" AND ");
-      await client.query(`DELETE FROM ${t.nom} WHERE ${conditions}`, t.cle.map((c) => ligne[c]));
+      await client.query(`DELETE FROM ${t.nom} WHERE ${conditions} AND ${auFoyer(t, `$${t.cle.length + 1}`)}`, [...t.cle.map((c) => ligne[c]), foyer]);
     }
   }
   for (const { t, avant: a, apres: b } of plans) {
@@ -46,13 +57,16 @@ export async function ecrireDifference(client, foyer, avant, apres) {
       const ancienne = a.get(k);
       if (ancienne && json(ancienne) === json(ligne)) continue;
       const colonnes = Object.keys(ligne);
-      const maj = colonnes.filter((c) => !t.cle.includes(c)).map((c) => `${c} = EXCLUDED.${c}`);
+      const maj = colonnes.filter((c) => !t.cle.includes(c) && c !== "foyer").map((c) => `${c} = EXCLUDED.${c}`);
       if (t.misAJour) maj.push(t.misAJour);
-      await client.query(
+      const valeurs = colonnes.map((c) => ligne[c]);
+      const garde = t.nom === "origine" ? auFoyer(t, `$${valeurs.length + 1}`).replace(/^article/, "origine.article") : `${t.nom}.foyer = EXCLUDED.foyer`;
+      const r = await client.query(
         `INSERT INTO ${t.nom} (${colonnes.join(", ")}) VALUES (${colonnes.map((_, i) => `$${i + 1}`).join(", ")})`
-          + ` ON CONFLICT (${t.cle.join(", ")}) DO ${maj.length ? `UPDATE SET ${maj.join(", ")}` : "NOTHING"}`,
-        colonnes.map((c) => ligne[c]),
+          + ` ON CONFLICT (${t.cle.join(", ")}) DO UPDATE SET ${maj.join(", ")} WHERE ${garde}`,
+        t.nom === "origine" ? [...valeurs, foyer] : valeurs,
       );
+      if (r.rowCount !== 1) throw new ConflitFoyer(`${t.nom} ${k} : ligne d'un autre foyer`);
     }
   }
 }

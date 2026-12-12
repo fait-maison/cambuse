@@ -100,6 +100,8 @@ describe("api", () => {
     expect(fives.etat.recettes).toEqual([]);
     const r = await geste("supprimer-recette", { recette: wazemmes.etat.recettes[0].id }, "lou");
     expect(r.statusCode).toBe(404);
+    const volee = await geste("enregistrer-recette", { recette: wazemmes.etat.recettes[1].id, nom: "volée", texte: "x" }, "lou");
+    expect([volee.statusCode, volee.json().erreur]).toEqual([400, "invalide"]);
     const article = wazemmes.etat.articles[0].id;
     expect((await geste("prendre", { article }, "lou")).statusCode).toBe(404);
     expect((await app.inject({ url: "/api/etat", headers: comme("alex") })).json().version).toBe(wazemmes.version);

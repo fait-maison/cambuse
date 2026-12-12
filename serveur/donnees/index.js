@@ -7,7 +7,7 @@
 import pg from "pg";
 import { appliquer } from "../../regles/index.js";
 import { migrer } from "./migrations.js";
-import { chargerEtat, ecrireDifference } from "./difference.js";
+import { chargerEtat, ecrireDifference, ConflitFoyer } from "./difference.js";
 import { semer, estVide } from "./depart.js";
 
 /* Une date (AAAA-MM-JJ, jour de Paris) reste une chaîne : pas de conversion en Date, pas de décalage de fuseau. */
@@ -93,7 +93,15 @@ export async function ouvrir(adresse, { schema, attente = 60000, journal } = {})
         const avant = await chargerEtat(client, foyer);
         const { etat: apres, resultat } = appliquer(avant, geste, contexte);
         if (!resultat.ok) return { annuler: true, version, resultat };
-        await ecrireDifference(client, foyer, avant, apres);
+        try {
+          await client.query("SAVEPOINT ecriture");
+          await ecrireDifference(client, foyer, avant, apres);
+        } catch (erreur) {
+          /* Un identifiant qui désigne une ligne d'un autre foyer : refusé, sans rien écrire */
+          if (!(erreur instanceof ConflitFoyer)) throw erreur;
+          await client.query("ROLLBACK TO SAVEPOINT ecriture");
+          return { annuler: true, version, resultat: { ok: false, erreur: "invalide" } };
+        }
         const nouvelle = version + 1;
         await client.query("UPDATE foyer SET version = $2 WHERE id = $1", [foyer, nouvelle]);
         await client.query(
